@@ -1274,6 +1274,8 @@ label.f .inp,label.f .sel{color:var(--fg);font-size:.9rem;width:100%}
 button.mtile>.mic{margin-bottom:0!important}
 button.mtile>.mk{margin-top:16px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .vcard,.lfcard{content-visibility:auto;contain-intrinsic-size:auto 200px}
+.vzap svg{flex:none;margin-right:6px}
+.btn.vzap,button.btn.vzap,a.btn.vzap{background:#25d366!important;border-color:#25d366!important;color:#fff!important;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.btn.vzap:hover{background:#1ebe5a!important;border-color:#1ebe5a!important}
 </style>
 </head>
 <body>
@@ -2003,7 +2005,7 @@ function renderLista(fin,p,listId,countId,rotuloFin){
       if(!semAcento(q).split(" ").filter(Boolean).every(w=>alvo.includes(w)))return false}
     return true}).sort((a,b)=>(a[1].ordem??1e6)-(b[1].ordem??1e6)||cmp(a[1].endereco,b[1].endereco)||cmp(a[1].unidade,b[1].unidade));
   SEL_VIS[fin]=rows.map(([id])=>id);const SS=selDe(fin);[...SS].forEach(id=>{if(!S.imoveis.has(id))SS.delete(id)});setTimeout(selFab,0);
-  $(countId).innerHTML=`<span class="vmodo" role="group" aria-label="Modo de exibição"><button type="button" data-vmodo="1" aria-pressed="${S.vitrine!==false}">Vitrine</button><button type="button" data-vmodo="0" aria-pressed="${S.vitrine===false}">Lista</button></span><span>${rows.length} de ${all.length} imóveis para ${rotuloFin}</span>${rows.length?`<span class="selbar"><button class="btn sm ghost" type="button" data-selall="${fin}">${rows.every(([id])=>SS.has(id))?"Desmarcar todos":"Selecionar todos ("+rows.length+")"}</button>${SS.size?`<button class="btn sm pri" type="button" data-selenv="${fin}">Enviar ${SS.size} ${SS.size===1?"imóvel":"imóveis"} ao cliente</button><button class="btn sm ghost" type="button" data-sellimpa="${fin}">Limpar</button>`:""}</span>`:""}`;
+  $(countId).innerHTML=`<span class="vmodo" role="group" aria-label="Modo de exibição"><button type="button" data-vmodo="1" aria-pressed="${S.vitrine!==false}">Vitrine</button><button type="button" data-vmodo="0" aria-pressed="${S.vitrine===false}">Lista</button></span><span>${rows.length} de ${all.length} imóveis para ${rotuloFin}</span>${rows.length?`<span class="selbar"><button class="btn sm ghost" type="button" data-selall="${fin}">${rows.every(([id])=>SS.has(id))?"Desmarcar todos":"Selecionar todos ("+rows.length+")"}</button>${SS.size?`<button class="btn sm vzap" type="button" data-selenv="${fin}">${ZAP_SVG}Enviar ${SS.size} ${SS.size===1?"imóvel":"imóveis"} ao cliente</button><button class="btn sm ghost" type="button" data-sellimpa="${fin}">Limpar</button>`:""}</span>`:""}`;
   if(!all.length){$(listId).innerHTML=`<div class="empty"><b>Nenhum imóvel para ${rotuloFin}</b>Use “+ Novo imóvel” para cadastrar o primeiro.</div>`;return}
   if(!rows.length){$(listId).innerHTML=`<div class="empty"><b>Nada encontrado</b>Ajuste a busca ou os filtros.</div>`;return}
   if(S.vitrine!==false){$(listId).classList.add("vitr");$(listId).innerHTML=rows.map(([id,m])=>vitCard(id,m,fin,SS.has(id))).join("");return}
@@ -2089,7 +2091,7 @@ function vitCard(id,m,fin,marcado){const s=STATUS[m.status]||STATUS.indisponivel
 async function fotoParaB64(f){const b=await reduzirFoto(f);return await new Promise((ok,er)=>{const rd=new FileReader();rd.onload=()=>ok(String(rd.result).split(",")[1]);rd.onerror=er;rd.readAsDataURL(b)})}
 function vitFotos(id){const m=S.imoveis.get(id);if(!m)return;const F=fotosDe(m);const pode=S.master&&S.canWrite;
   openModal({body:`<header><h2>${esc(tituloCurto(m))}</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd">
-   ${F.length?`<div class="vfgal">${F.map((f,i)=>`<figure><img src="${esc(f.url)}" alt="Foto ${i+1}">${pode?`<button type="button" class="btn sm ghost" data-vfrem="${i}">Remover</button>`:""}</figure>`).join("")}</div>`:`<p class="note">Este imóvel ainda não tem fotos.</p>`}
+   ${F.length?`<div class="vfgal">${F.map((f,i)=>`<figure><img src="${esc(f.grande||f.url)}" alt="Foto ${i+1}">${pode?`<button type="button" class="btn sm ghost" data-vfrem="${i}">Remover</button>`:""}</figure>`).join("")}</div>`:`<p class="note">Este imóvel ainda não tem fotos.</p>`}
    ${pode&&F.length<2?`<label class="f">Adicionar foto (até 2 por imóvel)<input class="inp" type="file" id="vfArq" accept="image/*"></label><p class="note">A foto é reduzida antes de enviar e fica guardada no Google Drive da Park Sul.</p>`:""}<p class="err" id="vfErr"></p></div>
    <footer>${m.link?`<a class="btn" href="${esc(m.link)}" target="_blank" rel="noopener" style="margin-right:auto">Abrir o anúncio ↗</a>`:""}<button class="btn pri" data-close-btn>Fechar</button></footer>`},()=>{
     document.querySelectorAll("[data-vfrem]").forEach(b=>b.onclick=async()=>{const n=F.filter((_,i)=>i!==+b.dataset.vfrem);await db.doc("imoveis/"+id).update({fotos:n,atualizadoEm:nowISO()});m.fotos=n;logEv("foto",{...evImv(id,m),detalhe:"Foto removida"});closeModal();toast("Foto removida");vitFotos(id)});
@@ -2132,7 +2134,7 @@ function selEnviar(fin){
    ${semLink||naoDisp?`<p class="warnbox">${semLink?`${semLink} ${semLink===1?"imóvel está":"imóveis estão"} sem link do anúncio. `:""}${naoDisp?`Atenção: ${naoDisp} ${naoDisp===1?"não está disponível":"não estão disponíveis"} no momento.`:""}</p>`:""}
    <label class="f">Mensagem<textarea class="inp" id="sel_msg" rows="14" style="font-size:.88rem;line-height:1.4">${esc(msgImoveis(fin,ids))}</textarea></label>
    <label class="f">WhatsApp do cliente (opcional)<input class="inp" id="sel_tel" inputmode="tel" placeholder="(61) 9 9999-9999"></label>
-  </div><footer><button class="btn" id="sel_cp" type="button">Copiar mensagem</button><button class="btn pri" id="sel_wa" type="button">Abrir no WhatsApp</button></footer>`},()=>{
+  </div><footer><button class="btn" id="sel_cp" type="button">Copiar mensagem</button><button class="btn vzap" id="sel_wa" type="button">${ZAP_SVG}Enviar no WhatsApp</button></footer>`},()=>{
     $("#sel_cp").onclick=()=>copiar($("#sel_msg").value,"Mensagem copiada: cole no WhatsApp do cliente");
     $("#sel_wa").onclick=()=>{const n=waNum($("#sel_tel").value);window.open("https://wa.me/"+(n||"")+"?text="+encodeURIComponent($("#sel_msg").value),"_blank","noopener")};
   })}
@@ -6885,7 +6887,7 @@ setInterval(()=>{if(S.ready&&!$("#modal").innerHTML)renderAll()},60000);
 
 /* ---------- Conexão (Google Apps Script + planilha) ---------- */
 // Atualização automática: se houver versão nova do painel no GitHub, recarrega sozinho
-const VERSAO_PAINEL="2026-11-30-v175";
+const VERSAO_PAINEL="2026-11-30-v176";
 async function checarVersao(){try{if(pendente&&pendente())return;const t=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=t.match(/VERSAO_PAINEL="([^"]+)"/);if(m&&m[1]!==VERSAO_PAINEL){toast("Atualizando para a nova versão do painel…");setTimeout(()=>location.reload(),1200)}}catch{}}
 setInterval(checarVersao,5*60*1000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checarVersao()});
 const API_URL="https://script.google.com/macros/s/AKfycbzkzXeDJUB698vFuUBdLUteSaUWGOmOjsy98-JzSHgwz5LKTXdpw1RnzjEMQWJlP-cjlw/exec";   // endereço do App da Web (termina em /exec)
