@@ -1217,8 +1217,7 @@ label.f .inp,label.f .sel{color:var(--fg);font-size:.9rem;width:100%}
   <button class="btn pri" id="gOk" type="submit">Entrar</button>
   <button type="button" class="gesq" id="gEsq">Esqueci minha senha</button>
   <p class="gmsg gesqmsg" id="gEsqMsg" hidden></p>
-  <p class="gnote">Primeiro acesso? Peça à gerência o seu link pessoal. Esqueceu a senha? Digite o seu usuário e toque em “Esqueci minha senha”: o link para criar uma senha nova chega no e-mail cadastrado na Park Sul.</p>
-  <p class="gnote">O acesso é criado pela gerência da Park Sul. Use o usuário e a senha que você recebeu.</p>
+  <p class="gnote">Primeiro acesso? Peça seu link à gerência.</p>
 </form>
 <form class="gbox" id="tForm" autocomplete="off" hidden>
   <p class="gtit">Crie a sua senha</p>
@@ -5034,9 +5033,9 @@ $("#gForm").onsubmit=async e=>{e.preventDefault();$("#gErr").textContent="";
 
 // "Esqueci minha senha": o corretor pede o link pessoal no e-mail cadastrado (sem depender da gerência)
 $("#gEsq").onclick=async()=>{const b=$("#gEsq"),m=$("#gEsqMsg");$("#gErr").textContent="";m.hidden=true;
-  const us=$("#gNome").value.trim();if(!us){$("#gErr").textContent="Digite o seu usuário acima e toque de novo em “Esqueci minha senha”.";$("#gNome").focus();return}
+  const us=$("#gNome").value.trim();if(!us){$("#gErr").textContent="Digite seu usuário primeiro.";$("#gNome").focus();return}
   b.disabled=true;const tx=b.textContent;b.textContent="Enviando…";
-  try{const j=await api("esqueciSenha",{usuario:us});m.textContent=j.msg||"Se o usuário estiver cadastrado com e-mail, enviamos o link.";m.hidden=false}
+  try{const j=await api("esqueciSenha",{usuario:us});m.textContent="Pronto! Se o usuário existir, o link chega no seu e-mail.";m.hidden=false}
   catch(x){$("#gErr").textContent=x.message}
   finally{b.disabled=false;b.textContent=tx}};
 let T_USU="",T_FORTE=false;
@@ -6303,7 +6302,7 @@ setInterval(()=>{if(S.ready&&!$("#modal").innerHTML)renderAll()},60000);
 
 /* ---------- Conexão (Google Apps Script + planilha) ---------- */
 // Atualização automática: se houver versão nova do painel no GitHub, recarrega sozinho
-const VERSAO_PAINEL="2026-11-30-v153";
+const VERSAO_PAINEL="2026-11-30-v154";
 async function checarVersao(){try{if(pendente&&pendente())return;const t=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=t.match(/VERSAO_PAINEL="([^"]+)"/);if(m&&m[1]!==VERSAO_PAINEL){toast("Atualizando para a nova versão do painel…");setTimeout(()=>location.reload(),1200)}}catch{}}
 setInterval(checarVersao,5*60*1000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checarVersao()});
 const API_URL="https://script.google.com/macros/s/AKfycbzkzXeDJUB698vFuUBdLUteSaUWGOmOjsy98-JzSHgwz5LKTXdpw1RnzjEMQWJlP-cjlw/exec";   // endereço do App da Web (termina em /exec)
