@@ -1276,6 +1276,8 @@ button.mtile>.mk{margin-top:16px!important;white-space:nowrap;overflow:hidden;te
 .vcard,.lfcard{content-visibility:auto;contain-intrinsic-size:auto 200px}
 .vzap svg{flex:none;margin-right:6px}
 .btn.vzap,button.btn.vzap,a.btn.vzap{background:#25d366!important;border-color:#25d366!important;color:#fff!important;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.btn.vzap:hover{background:#1ebe5a!important;border-color:#1ebe5a!important}
+/* v177: botões mais quadradinhos (cantos de 6px) em todo o sistema; ícones redondos do topo e cartões continuam como estão */
+button:not(.menubtn):not(.avatar):not(.temabtn):not(.mtile):not(.gtile):not(.lfcard):not(.stat):not(.rcard):not(.rcx),.btn,a.btn,label.btn,.stpill,.vfadd,.vedit,.cobrar,.vzap,.vsel,.kbtn,.seg button,.seg{border-radius:6px!important}
 </style>
 </head>
 <body>
@@ -1968,7 +1970,7 @@ function chaveBtns(id,m){
   if(r)return tem?`<button class="btn sm brass kbtn" data-act="reservarFora" data-id="${esc(id)}">Reservar</button>`:"";
   if(rv&&!tem)return "";
   if(rv&&tem&&!resTravada(rv))return `<button class="btn sm kbtn" data-act="reservarRec" data-id="${esc(id)}">Reservar chave</button>`;
-  if(rv)return `<button class="btn sm brass kbtn" data-act="retirar" data-id="${esc(id)}">Confirmar retirada</button>`;
+  if(rv)return `<button class="btn sm brass kbtn" data-act="retirar" data-id="${esc(id)}">Confirmar retirada</button><button class="btn sm kbtn" data-act="reservarRec" data-id="${esc(id)}">Reservar outro horário</button>`;
   // alugado: a chave vai para o inquilino · indisponível: volta para o proprietário
   if(tem&&["alugado","indisponivel"].includes(m.status))return `<button class="btn sm pri kbtn" data-act="entregar" data-id="${esc(id)}" data-fin="${esc(m.finalidade||"")}">Entregar chave</button>`;
   if(tem)return `<button class="btn sm kbtn" data-act="reservarRec" data-id="${esc(id)}">Reservar chave</button>`;
@@ -5374,6 +5376,10 @@ const RES_JANELA=2*36e5;
 const resIni=r=>new Date(r.para).getTime(),resFim=r=>resIni(r)+RES_JANELA;
 function resTodas(m){const L=[...(Array.isArray(m?.reservas)?m.reservas:[])];if(m?.reserva&&!L.some(x=>x.para===m.reserva.para&&x.corretor===m.reserva.corretor))L.push(m.reserva);
   return L.filter(r=>r&&r.para&&resFim(r)>Date.now()-RES_JANELA).sort((a,b)=>resIni(a)-resIni(b))}
+// v177: reserva que passou do horário (2 h depois do início) e não virou retirada deixa de travar a chave: libera para outra reserva
+function resNormaliza(m){if(!m||(!m.reserva&&!Array.isArray(m.reservas)))return m;const ag=Date.now();const L=[...(Array.isArray(m.reservas)?m.reservas:[])];if(m.reserva&&!L.some(x=>x&&x.para===m.reserva.para&&x.corretor===m.reserva.corretor))L.push(m.reserva);
+  const V=L.filter(r=>r&&r.para&&resFim(r)>ag).sort((a,b)=>resIni(a)-resIni(b));if(V.length===L.length&&(V[0]||null)===(m.reserva||null))return m;return {...m,reservas:V,reserva:V[0]||null}}
+setInterval(()=>{if(!S.imoveis)return;let mud=false;for(const [id,m] of S.imoveis){const n=resNormaliza(m);if(n!==m){S.imoveis.set(id,n);mud=true}}if(mud)try{schedule()}catch(x){}},60000);
 const resGrava=L=>{L=[...L].sort((a,b)=>resIni(a)-resIni(b));return {reservas:L,reserva:L[0]||null}};
 function resConflito(m,paraISO,ignorar){const a=new Date(paraISO).getTime(),b=a+RES_JANELA;return resTodas(m).find(r=>r!==ignorar&&a<resFim(r)&&b>resIni(r))||null}
 const resFaixa=r=>diaHora(new Date(r.para))+"–"+String(new Date(resFim(r)).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit",timeZone:"America/Sao_Paulo"}));
@@ -6887,7 +6893,7 @@ setInterval(()=>{if(S.ready&&!$("#modal").innerHTML)renderAll()},60000);
 
 /* ---------- Conexão (Google Apps Script + planilha) ---------- */
 // Atualização automática: se houver versão nova do painel no GitHub, recarrega sozinho
-const VERSAO_PAINEL="2026-11-30-v176";
+const VERSAO_PAINEL="2026-11-30-v177";
 async function checarVersao(){try{if(pendente&&pendente())return;const t=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=t.match(/VERSAO_PAINEL="([^"]+)"/);if(m&&m[1]!==VERSAO_PAINEL){toast("Atualizando para a nova versão do painel…");setTimeout(()=>location.reload(),1200)}}catch{}}
 setInterval(checarVersao,5*60*1000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checarVersao()});
 const API_URL="https://script.google.com/macros/s/AKfycbzkzXeDJUB698vFuUBdLUteSaUWGOmOjsy98-JzSHgwz5LKTXdpw1RnzjEMQWJlP-cjlw/exec";   // endereço do App da Web (termina em /exec)
@@ -6948,7 +6954,7 @@ let ligado=false;
 function ligarEscutas(){
   if(ligado)return;ligado=true;
   const onErr=()=>{};
-  db.collection("imoveis").onSnapshot(s=>{S.imoveis=new Map(s.docs.map(d=>[d.id,d.data()]));S.ready=true;schedule()},onErr);
+  db.collection("imoveis").onSnapshot(s=>{S.imoveis=new Map(s.docs.map(d=>[d.id,resNormaliza(d.data())]));S.ready=true;schedule()},onErr);
   db.collection("acessos").onSnapshot(s=>{S.acessos=new Map(s.docs.map(d=>[d.id,d.data()]))},onErr);
   db.collection("fichas").onSnapshot(s=>{S.fichas=new Map(s.docs.map(d=>[d.id,d.data()]));if(!$("#v-fvend").hidden)renderFichaLista();if(!$("#v-fpainel").hidden)renderFPainel();if(!$("#v-locfic").hidden)renderLocFic();if(!$("#v-centr").hidden)renderEntrada()},onErr);
   const badgesRV=()=>{const ab=renLista().filter(r=>["avencer","negociacao"].includes(renSit(r))&&diasAte(r.vigencia)!==null&&diasAte(r.vigencia)<=30).length;const en=encLista().filter(e=>encSit(e)!=="concluido").length;const vi=vistTodas().filter(v=>!v.quando&&!v.feita).length;
