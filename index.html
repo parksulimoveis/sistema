@@ -1648,7 +1648,7 @@ function frase(t){t=String(t||"").trim().replace(/[ \t]+/g," ");if(!t)return t;
   return t.replace(/(^\s*|[.!?]\s+)([a-zà-ÿ])/g,(m,a,b)=>a+b.toLocaleUpperCase("pt-BR"))}
 
 const SEM_SENHAS=true; // fase de testes: nenhuma ação pede senha
-const MOSTRAR_CHAVES=true;
+const MOSTRAR_CHAVES=false; // v152: número da chave e senha da porta ficam ocultos; o corretor toca no olho para ver por 30 s
 const PEDIR_SENHA_EDITAR=false; // em teste: corrigir imóvel sem senha
 // Registro separado de cada acontecimento (coleção "eventos"); não bloqueia a ação principal
 function logEv(tipo,d={}){if(!db)return;db.collection("eventos").doc().set({tipo,em:nowISO(),por:S.uid||"",porNome:S.sessao?.nome||"",imovelId:d.imovelId||"",imovelRotulo:d.imovelRotulo||"",codigo:d.codigo||"",corretor:d.corretor||"",detalhe:d.detalhe||""}).catch(()=>{})}
@@ -2456,7 +2456,7 @@ const LGPD_TERMO=[
  ["Por quanto tempo","Mantemos os dados enquanto durar a relação com você e até que você peça a exclusão. Depois do pedido, deixamos de usá-los para fins comerciais e os guardamos por até 5 (cinco) anos, ou enquanto houver obrigação legal, fiscal ou processual a cumprir."],
  ["Os seus direitos","A qualquer momento, você pode pedir: confirmação de que tratamos os seus dados; acesso aos dados; correção de dados incompletos, inexatos ou desatualizados; anonimização, bloqueio ou eliminação de dados desnecessários ou excessivos; portabilidade a outro fornecedor; eliminação dos dados tratados com o seu consentimento (exceto nos casos do art. 16 da LGPD); informação sobre com quem compartilhamos; informação sobre a possibilidade de não consentir e as consequências disso; e revogação do consentimento. Você também pode procurar a Autoridade Nacional de Proteção de Dados (ANPD)."],
  ["Revogação do consentimento","Você pode revogar este consentimento a qualquer momento, por e-mail ou carta (art. 8º, § 5º, da LGPD). Mesmo assim, a controladora poderá manter os dados para: cumprir obrigações legais ou exigências de órgãos de fiscalização; exercer direitos em processo judicial, administrativo ou arbitral; proteger a vida ou a integridade física do titular ou de terceiros; e atender a interesses legítimos, quando não prevalecerem os direitos do titular."],
- ["Contato","E-mail para assuntos de privacidade e dados pessoais: parksullocacao@gmail.com · Atendimento: assistentedelocacao@parksulimoveis.com e financeiroadm@parksulimoveis.com · WhatsApp (61) 97402-9192 · Telefone (61) 3026-2211 · SGCV Lote 22, Mezanino L2, Shopping CasaPark, Park Sul, Brasília/DF, CEP 71215-720."]];
+ ["Contato","E-mail para assuntos de privacidade e dados pessoais: relacionamento@parksulimoveis.com · Atendimento: assistentedelocacao@parksulimoveis.com e financeiroadm@parksulimoveis.com · WhatsApp (61) 97402-9192 · Telefone (61) 3026-2211 · SGCV Lote 22, Mezanino L2, Shopping CasaPark, Park Sul, Brasília/DF, CEP 71215-720."]];
 function lgpdHtml(){return `<div class="lgpdt"><p class="lgpdh">TERMO DE PRIVACIDADE E CONSENTIMENTO · LGPD<br><small>Park Sul Imóveis LTDA · versão ${LGPD_VER}</small></p>${LGPD_TERMO.map(([t,c],i)=>`<h4>${i+1}. ${esc(t)}</h4>${Array.isArray(c)?`<ul>${c.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<p>${esc(c)}</p>`}`).join("")}<p class="lgpdf">O titular declara que leu e concorda com este Termo de Privacidade e Consentimento e com a Política de Privacidade da Park Sul Imóveis LTDA.</p></div>`}
 const LOC_LGPD="Li e concordo com o Termo de Privacidade e Consentimento (LGPD) e com a Política de Privacidade da Park Sul Imóveis LTDA.";
 const LOC_PPE=["Não sou pessoa politicamente exposta (PPE)","Sou pessoa politicamente exposta (PPE)"];
@@ -6292,7 +6292,7 @@ setInterval(()=>{if(S.ready&&!$("#modal").innerHTML)renderAll()},60000);
 
 /* ---------- Conexão (Google Apps Script + planilha) ---------- */
 // Atualização automática: se houver versão nova do painel no GitHub, recarrega sozinho
-const VERSAO_PAINEL="2026-11-17-v151";
+const VERSAO_PAINEL="2026-11-30-v152";
 async function checarVersao(){try{if(pendente&&pendente())return;const t=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=t.match(/VERSAO_PAINEL="([^"]+)"/);if(m&&m[1]!==VERSAO_PAINEL){toast("Atualizando para a nova versão do painel…");setTimeout(()=>location.reload(),1200)}}catch{}}
 setInterval(checarVersao,5*60*1000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checarVersao()});
 const API_URL="https://script.google.com/macros/s/AKfycbzkzXeDJUB698vFuUBdLUteSaUWGOmOjsy98-JzSHgwz5LKTXdpw1RnzjEMQWJlP-cjlw/exec";   // endereço do App da Web (termina em /exec)
