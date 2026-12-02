@@ -998,6 +998,23 @@ html[data-theme="dark"] .lfanbox{background:rgba(255,255,255,.05);border-color:v
 .anutag.arq{background:#fff1cc;color:#6b4a00}.anucard.arq{background:#fffdf6}.anumot{font-size:.82rem}
 @media(max-width:1100px){.anucols{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:640px){.anucols{grid-template-columns:1fr!important}}
+/* v184: fase de contrato e reprovado */
+#ceLista .lfcard.et-contrato{border-left:6px solid #7c3aed;background:#f7f3ff}
+#ceLista .lfcard.et-contrato .lfst{background:#ece4ff;color:#4c1d95}
+#ceLista .lfcard.et-reprovado{border-left:6px solid #b42318;background:#fdf4f3;opacity:.9}
+#ceLista .lfcard.et-reprovado .lfst{background:#fde2dc;color:#8a1c12}
+#ceLista .lfcard.et-encerrada{border-left-color:#64748b;background:#f5f7fa}
+#ceLista .lfcard.et-encerrada .lfst{background:#e2e8f0;color:#334155}
+html[data-theme="dark"] #ceLista .lfcard.et-contrato,html[data-theme="dark"] #ceLista .lfcard.et-reprovado{background:var(--surface)}
+#ceFiltro button[data-cef="contrato"]:not([aria-pressed="true"]){border-color:#c9b5f5;color:#5b21b6}
+#ceFiltro button[data-cef="reprovado"]:not([aria-pressed="true"]){border-color:#f0b8aa;color:#a8321c}
+/* Todos = quadro por etapa */
+.cekb{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(270px,1fr);grid-template-columns:none!important;overflow-x:auto;gap:10px;padding-bottom:8px}
+.cekb .kblist{display:grid;gap:8px}.cekb .lfcard{margin:0}
+.cekc.c-novos header{box-shadow:inset 0 -3px 0 #C1652F}.cekc.c-andamento header{box-shadow:inset 0 -3px 0 #2f6fdb}.cekc.c-contrato header{box-shadow:inset 0 -3px 0 #7c3aed}
+.cekc.c-concluido header{box-shadow:inset 0 -3px 0 #1e8a4c}.cekc.c-reprovado header{box-shadow:inset 0 -3px 0 #b42318}.cekc.c-encerrada header{box-shadow:inset 0 -3px 0 #64748b}.cekc.c-aguardando header{box-shadow:inset 0 -3px 0 #9aa3b5}
+.cesum{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.cesum span{border:1px solid var(--line);border-radius:10px;padding:6px 12px;background:var(--surface);font-size:.86rem}
+.cesum .ok{border-color:#9fd3b0;color:#1f7a3f}.cesum .nao{border-color:#f0b8aa;color:#a8321c}.cesum .des{border-color:#cbd5e1;color:#334155}
 
 /* tema azul (escuro): botões do menu um pouco mais claros; painel de fichas em branco */
 :root[data-theme="dark"] .hgrid:not(.cgrid) .mtile:not(:first-child),:root[data-theme="dark"] #v-fvenda .fvgrid .mtile:not(.fpTile){background:#1e3255!important;border-color:#3a5179!important;box-shadow:0 10px 26px -18px rgba(0,0,0,.8)}
@@ -3083,8 +3100,10 @@ function fichaSchemaLoc(tipo){
 /* ---------- processo de locação ---------- */
 const LOC_ST={aberto:"Cadastro",analise:"Em análise",aprovado:"Aprovado",andamento:"Em andamento",concluido:"Concluído",reprovado:"Reprovado",desistencia:"Desistência",carteira:"Concluído · na carteira",passo:"Etapa"};
 /* Entrada (Contratos · Locação): ficha recebida → em andamento → concluído, como nas O.S. */
-const ENT_ET=[["aguardando","Aguardando ficha"],["novos","Cadastro recebido"],["andamento","Em andamento"],["concluido","Concluído"],["encerrada","Desistência"],["todas","Todos"]]; // v183: "Não seguiram" virou "Desistência" (inclui reprovados)
-const locEtapa=p=>{const st=p.status||"aberto";return st==="aberto"?(locPrincipal(locFichas(p.id))?.status==="recebida"?"novos":"aguardando"):["analise","aprovado","andamento"].includes(st)?"andamento":["concluido","carteira"].includes(st)?"concluido":"encerrada"};
+const entEt=k=>ENT_ET.filter(x=>k!=="adm"||x[0]!=="reprovado"); // administração não tem "reprovado"
+const ENT_ET=[["aguardando","Aguardando ficha"],["novos","Cadastro recebido"],["andamento","Em andamento"],["contrato","Fase de contrato"],["concluido","Concluído"],["reprovado","Reprovado"],["encerrada","Desistência"],["todas","Todos"]]; // v184: + Fase de contrato (aprovada, gerando contrato) e Reprovado separado da Desistência // v183: "Não seguiram" virou "Desistência" (inclui reprovados)
+const locEtapa=p=>{const st=p.status||"aberto";if((p.kind||"loc")==="adm"&&st==="andamento")return p.passos?.contrato?"contrato":"andamento"; // adm: contrato de administração enviado = fase de contrato
+  return st==="aberto"?(locPrincipal(locFichas(p.id))?.status==="recebida"?"novos":"aguardando"):["analise","andamento"].includes(st)?"andamento":st==="aprovado"?"contrato":["concluido","carteira"].includes(st)?"concluido":st==="reprovado"?"reprovado":"encerrada"};
 // v183: conferências de "Em andamento" antes da entrega das chaves (a garantia só para seguro fiança, título de capitalização ou caução)
 const LOC_PASSOS={loc:[["imob","Cadastro de todos no Simob"],["gerar","Contrato gerado e enviado para assinatura"],["contrato","Assinaturas do contrato"],["seguro","Seguro incêndio contratado"],["garantia","Garantia contratada e enviada para assinatura"],["boletos","Boletos gerados, enviados e pagos"],["vistoria","Vistoria de entrada realizada"],["laudo","Laudo de vistoria gerado, enviado e assinado"],["anuncio","Baixa do anúncio solicitada · anúncio desativado"],["propfim","Proprietário comunicado: contrato fechado"]],
   adm:[["docs","Documentos do proprietário conferidos"],["contrato","Contrato de administração enviado"]]};
@@ -3094,14 +3113,15 @@ const LOC_GAR_ASSIN=["Seguro fiança","Título de capitalização"]; // v183: s�
 const locPassosDe=p=>LOC_PASSOS[p?.kind||"loc"].filter(([k])=>k!=="garantia"||((p?.kind||"loc")==="loc"?LOC_GAR_ASSIN:LOC_GAR_VALOR).includes(locGarTipo(p)));
 const locFaltam=p=>locPassosDe(p).filter(([k])=>!p.passos?.[k]&&!(k==="propfim"&&p.propCom2));
 function locEtapaTxt(p){if((p.kind||"loc")==="adm"&&(p.status||"aberto")==="andamento"){const f=locFaltam(p);return f.length?"Falta: "+f.map(x=>x[1].toLowerCase()).join(", "):"Pronto para concluir"}const k=p.kind||"loc",st=p.status||"aberto";if(st==="aberto")return (k==="loc"&&!p.atend?"Novo · atender · ":"")+locFase(p)[1];
-  if(st==="analise")return "Em análise";if(st==="aprovado"||st==="andamento"){const f=locFaltam(p);return (st==="aprovado"?"Em andamento · ":"")+(f.length?"faltam "+f.length+" etapa"+(f.length>1?"s":""):"pronto para concluir")}
+  if(st==="analise")return "Em análise";if(st==="aprovado"||st==="andamento"){const f=locFaltam(p);return (st==="aprovado"?"Fase de contrato · ":"")+(f.length?"faltam "+f.length+" etapa"+(f.length>1?"s":""):"pronto para concluir")}
   if(st==="concluido"||st==="carteira"){const em=p.concl?.em||p.cart?.em||"";return (k==="adm"?"Na carteira":"Concluído")+(em?" desde "+em.split("-").reverse().join("/"):"")}return LOC_ST[st]||st}
 const LOC_ADM=10; // taxa de administração (% do aluguel)
 const locCondTxt=pct=>`Condições da Park Sul Imóveis: intermediação de ${pct}% do primeiro aluguel, cobrada no primeiro mês (e de novo na renovação do contrato ou em uma nova locação). Nos meses seguintes, taxa de administração de ${LOC_ADM}% do aluguel.`;
 const LOC_MOT_REP=["Renda insuficiente","Restrição cadastral","Documentação incompleta","Garantia não aceita","Outro"];
 const LOC_MOT_DES=["Cliente desistiu","Escolheu outro imóvel","Proprietário desistiu","Sem retorno do cliente","Outro"];
 const locPode=()=>{const c=S.corr?.get(S.sessao?.id);return !!S.full||nivelDe(c)==="colaborador"||!!c?.locacao};   // quem opera: master, todos os colaboradores e quem tem "Operação de locação" no cadastro
-const locFichas=pid=>[...(S.fichas||new Map()).entries()].map(([id,r])=>({id,...r})).filter(r=>r.procId===pid).sort((a,b)=>String(a.criadoEm).localeCompare(String(b.criadoEm)));
+const ehFiador=f=>(f?.papel||f?.tipo)==="fiador";
+const locFichas=pid=>{const oc=S.locprocs?.get(pid)?.fiaOcultos||[];return [...(S.fichas||new Map()).entries()].map(([id,r])=>({id,...r})).filter(r=>r.procId===pid&&(!oc.includes(r.id)||r.status==="recebida")).sort((a,b)=>String(a.criadoEm).localeCompare(String(b.criadoEm)))};
 const LOC_PAPEL={locpf:"Locatário",locpj:"Locatário (empresa)",fiador:"Fiador",socio:"Sócio/administrador",locador:"Proprietário"};
 function locFase(p){if((p.status||"aberto")!=="aberto")return [p.status,locEtapaTxt(p)];const F=locFichas(p.id);
   const main=locPrincipal(F);if(!main||main.status!=="recebida")return ["aguardando",p.kind==="adm"?"Aguardando a ficha do proprietário":"Aguardando a ficha do locatário"];
@@ -4215,16 +4235,19 @@ document.addEventListener("click",e=>{const t=e.target;
 
 /* Contratos · Locação · Entrada: o mesmo esquema das O.S. (situação → cartões → janela com botões da etapa) */
 function renderEntrada(){const box=$("#ceBox");if(!box)return;
-  const k=S.ceKind||"loc",f=S.ceFil||"novos";const L=locVisiveis().filter(p=>(p.kind||"loc")===k).sort((a,b)=>String(b.criadoEm).localeCompare(String(a.criadoEm)));
+  const k=S.ceKind||"loc";if(k==="adm"&&S.ceFil==="reprovado")S.ceFil="novos";const f=S.ceFil||"novos";if(box.dataset.k!==k){box.innerHTML="";box.dataset.k=k}const L=locVisiveis().filter(p=>(p.kind||"loc")===k).sort((a,b)=>String(b.criadoEm).localeCompare(String(a.criadoEm)));
   const busca=semAcento(S.ceBusca||"").toLowerCase().trim();const casa=p=>!busca||semAcento([p.ref,p.cliNome,p.corretor,p.garantia,...locFichas(p.id).map(x=>x.dados?.nome||x.clienteNome)].filter(Boolean).join(" ")).toLowerCase().includes(busca);
   const cont=e=>L.filter(p=>e==="todas"||locEtapa(p)===e).length;const vis=L.filter(p=>(f==="todas"||locEtapa(p)===f)&&casa(p));
-  if(!$("#ceBusca")){box.innerHTML=`<div class="oshead"><p class="note">${k==="loc"?"Locatários (pessoa física ou empresa): cada ficha do corretor chega aqui.":"Proprietários (pessoa física ou empresa): cada ficha de captação chega aqui."} Abra o cartão e mude a situação pelos botões: <b>aguardando ficha → cadastro recebido → em andamento → concluído</b>.</p>
+  if(!$("#ceBusca")){box.innerHTML=`<div class="oshead"><p class="note">${k==="loc"?"Locatários (pessoa física ou empresa): cada ficha do corretor chega aqui.":"Proprietários (pessoa física ou empresa): cada ficha de captação chega aqui."} Abra o cartão e mude a situação pelos botões: <b>aguardando ficha → cadastro recebido → em andamento → fase de contrato → concluído</b>.</p>
     <div class="placoes"><button class="btn pri" type="button" id="ceNova">${k==="loc"?"+ Nova ficha do locatário":"+ Nova ficha do proprietário"}</button></div>
-    <div class="seg" id="ceFiltro" role="group" aria-label="Situação">${ENT_ET.map(([e,l])=>`<button type="button" data-cef="${e}"></button>`).join("")}</div></div>
+    <div class="seg" id="ceFiltro" role="group" aria-label="Situação">${entEt(k).map(([e,l])=>`<button type="button" data-cef="${e}"></button>`).join("")}</div></div>
     <input class="inp osbusca" id="ceBusca" type="search" placeholder="Buscar: imóvel, cliente, corretor…" value="${esc(S.ceBusca||"")}"><div id="ceLista"></div>`;
     $("#ceBusca").oninput=e=>{S.ceBusca=e.target.value;renderEntrada()};$("#ceNova").onclick=()=>{S.lfManter=1;S.lfTela=k==="loc"?"loc":"locador";setView("locfic");S.lfManter=0}}
   document.querySelectorAll("#ceFiltro [data-cef]").forEach(b=>{const e=b.dataset.cef;b.setAttribute("aria-pressed",e===f);b.textContent=ENT_ET.find(x=>x[0]===e)[1]+" ("+cont(e)+")"});
-  $("#ceLista").innerHTML=vis.length?`<div class="lflist">${vis.map(locCard).join("")}</div>`:`<div class="empty"><b>${busca?"Nada encontrado":"Nada aqui"}</b>${busca?"Tente o apartamento, o condomínio, o cliente ou o corretor.":f==="novos"?"Fichas que o cliente já preencheu: atenda e analise. Pode avançar mesmo com algum documento pendente.":f==="aguardando"?"O corretor enviou a ficha e o cliente ainda não preencheu.":f==="andamento"?"As fichas em análise e os contratos em preparação ficam aqui.":f==="concluido"?(k==="loc"?"Locações com contrato, vistoria e chaves entregues.":"Imóveis que entraram na carteira de administração."):""}</div>`}
+  if(f==="todas"&&vis.length){const cols=entEt(k).filter(x=>x[0]!=="todas");const nE=e=>vis.filter(p=>locEtapa(p)===e).length;const fin=nE("concluido")+nE("contrato"),rep=nE("reprovado"),des=nE("encerrada"),dec=fin+rep+des;const pc=n=>dec?Math.round(n*100/dec)+"%":"—";
+    const resumo=`<div class="cesum"><span><b>${vis.length}</b> fichas no total</span><span class="ok"><b>${fin}</b> aprovadas (${pc(fin)})</span>${k==="adm"?"":`<span class="nao"><b>${rep}</b> reprovadas (${pc(rep)})</span>`}<span class="des"><b>${des}</b> desistências (${pc(des)})</span><span><b>${nE("aguardando")+nE("novos")+nE("andamento")}</b> em aberto</span></div>`;
+    $("#ceLista").innerHTML=resumo+`<div class="kbcols cekb">${cols.map(([e,l])=>{const C=vis.filter(p=>locEtapa(p)===e);return `<section class="kbcol cekc c-${e}"><header><b>${esc(l)}</b><span class="kbn">${C.length}</span></header><div class="kblist">${C.map(locCard).join("")||`<p class="kbvz">Nada aqui</p>`}</div></section>`}).join("")}</div>`;return}
+  $("#ceLista").innerHTML=vis.length?`<div class="lflist">${vis.map(locCard).join("")}</div>`:`<div class="empty"><b>${busca?"Nada encontrado":"Nada aqui"}</b>${busca?"Tente o apartamento, o condomínio, o cliente ou o corretor.":f==="novos"?"Fichas que o cliente já preencheu: atenda e analise. Pode avançar mesmo com algum documento pendente.":f==="aguardando"?"O corretor enviou a ficha e o cliente ainda não preencheu.":f==="andamento"?"As fichas em análise, garantia e orçamento ficam aqui.":f==="contrato"?"Locações aprovadas: cadastro no Simob, contrato, assinaturas, vistoria, boletos e chaves.":f==="reprovado"?"Cadastros reprovados na análise.":f==="encerrada"?"Quem desistiu da locação.":f==="concluido"?(k==="loc"?"Locações com contrato, vistoria e chaves entregues.":"Imóveis que entraram na carteira de administração."):""}</div>`}
 document.addEventListener("click",e=>{const f=e.target.closest("[data-cef]");if(f){S.ceFil=f.dataset.cef;renderEntrada()}});
 document.addEventListener("click",e=>{
   const ps=e.target.closest('[data-lfacao="passo"]');if(ps){locPasso(ps.dataset.lfproc2,ps.dataset.passo);return}
@@ -4402,7 +4425,7 @@ function locCaptDialog(pid){const p=S.locprocs?.get(pid);if(!p)return;const c=lo
 document.addEventListener("click",e=>{const b=e.target.closest("[data-lpcapt]");if(!b)return;e.preventDefault();e.stopPropagation();locCaptDialog(b.dataset.lpcapt)},true);
 // v183: concluído = arquivado para o histórico (base dos indicadores): ninguém altera; só o master reabre, com confirmação
 const locTravado=p=>["concluido","carteira"].includes(p?.status||"");
-function locProcDialog(pid){const p=S.locprocs?.get(pid);if(!p)return;S.lfDocsCtx=null;const P={id:pid,...p};const [fk,fl]=locFase(P);const F=locFichas(pid);const loc=(p.kind||"loc")==="loc";const trav=locTravado(p);const pode=locPode()&&!trav;
+function locProcDialog(pid){const p=S.locprocs?.get(pid);if(!p)return;try{if(!S.fiaLimpo?.[pid]){(S.fiaLimpo=S.fiaLimpo||{})[pid]=1;locLimpaFiadores(pid)}}catch(x){}S.lfDocsCtx=null;const P={id:pid,...p};const [fk,fl]=locFase(P);const F=locFichas(pid);const loc=(p.kind||"loc")==="loc";const trav=locTravado(p);const pode=locPode()&&!trav;
   const fiads=F.filter(f=>(f.papel||f.tipo)==="fiador"),socs=F.filter(f=>(f.papel||f.tipo)==="socio");const AV=p.fichaAval||{};const DA=p.docAval||{};const main=locPrincipal(F);const md=main?.dados||{};
   const ab=["aberto","analise","andamento"].includes(p.status||"aberto");const ap=p.aprov||{};const ct=p.cart||{};const st=p.status||"aberto";const faltam=locFaltam(p);
   const B=(ac,l,pri)=>`<button class="btn${pri?" pri":""}" type="button" data-lfacao="${ac}" data-lfproc2="${esc(pid)}">${l}</button>`;
@@ -4478,6 +4501,12 @@ function locProcDialog(pid){const p=S.locprocs?.get(pid);if(!p)return;S.lfDocsCt
    ${(()=>{const H=[...(p.hist||[])].reverse();const li=h=>`<li><span class="lfhd2">${esc(dt(h.em))} · ${esc(h.por||"")}</span>${esc(h.obs||LOC_ST[h.st]||h.st)}</li>`;return `<details class="lfhistd"><summary><b>Histórico</b> <span class="note">${H.length} registro${H.length>1?"s":""}${H[0]?" · último: "+esc((H[0].obs||LOC_ST[H[0].st]||"").slice(0,60))+" · "+esc(dt(H[0].em).slice(0,10)):""}</span></summary><ol class="lfhist">${H.map(li).join("")}</ol></details>`})()}</div>
   <footer><button class="btn pri" data-close-btn>Fechar</button></footer>`})}
 const LOC_BOL_IT=[{k:"ger",n:"Gerados",r:"confirmado pelo Financeiro"},{k:"env",n:"Enviados",r:"a locação envia ao locatário"},{k:"pago",n:"Pagos",r:"boleto de entrada pago"}];
+/* v184: limpa links de fiador duplicados (ficam só Fiador 1 e 2). As fichas não são apagadas: ficam ocultas na locação (p.fiaOcultos). */
+function locLimpaFiadores(pid){const p=S.locprocs?.get(pid);if(!p||!locPode()||locTravado(p))return false;const AV=p.fichaAval||{};
+  const fs=locFichas(pid).filter(ehFiador);const val=fs.filter(f=>!["nao","des"].includes(AV[f.id]?.st));const nec=locFiadNec(p);if(val.length<=nec)return false;
+  const tem=f=>f.status==="recebida"||AV[f.id]||AV[f.id+":cj"];const manter=[...val.filter(tem),...val.filter(f=>!tem(f))].slice(0,Math.max(nec,val.filter(tem).length));
+  const ocultar=val.filter(f=>!manter.includes(f)&&!tem(f)).map(f=>f.id);if(!ocultar.length)return false;
+  db.doc("locprocs/"+pid).update({fiaOcultos:[...(p.fiaOcultos||[]),...ocultar],hist:locHist(p,p.status,"Removidos "+ocultar.length+" links de fiador repetidos (ficaram só Fiador 1 e 2)"),atualizadoEm:nowISO()}).then(()=>{toast(ocultar.length+" links de fiador repetidos removidos");closeModal();locProcDialog(pid)}).catch(()=>{});return true}
 function locAssinar(pid,key,tipo){const p=S.locprocs?.get(pid);if(!p||!locPode()||locTravado(p))return;const im=tipo==="imob",bo=tipo==="boletos";const campo=bo?"bolChk":im?"imobCad":"assin",pk=bo?"boletos":im?"imob":"contrato";const AS={...(p[campo]||{})};
   const SG=bo?LOC_BOL_IT:locSignatarios(pid,p).filter(x=>!im||x.k!=="diretor");const x=SG.find(y=>y.k===key);if(!x)return;const auto=bo?"gerados, enviados e pagos":im?"todos cadastrados":"todos assinaram";
   if(AS[key])delete AS[key];else AS[key]={em:nowISO(),por:S.sessao?.nome||""};const todos=SG.every(y=>AS[y.k]);const ps={...(p.passos||{})};
@@ -4684,8 +4713,8 @@ function locAcao(pid,ac,ds={}){const p=S.locprocs?.get(pid);if(!p||!locPode())re
   const eu=(S.sessao?.nome||"").split(" ")[0];const n1=locNome1({id:pid,...p});const salvo=(d,h)=>db.doc("locprocs/"+pid).update({...d,hist:locHist(p,p.status,h),atualizadoEm:nowISO()});
   if(ac==="fiadum"){const v=!p.fiadUm;db.doc("locprocs/"+pid).update({fiadUm:v,hist:locHist(p,p.status,v?"Seguir com 1 fiador só (contratual)":"Voltar a exigir "+LOC_FIADORES+" fiadores"),atualizadoEm:nowISO()});toast(v?"Seguindo com 1 fiador":"Exigindo "+LOC_FIADORES+" fiadores de novo");setTimeout(()=>{closeModal();locProcDialog(pid)},60);return}
   if(ac==="garesc"){const g=ds.g;if(!g)return;db.doc("locprocs/"+pid).update({garantia:g,garObs:"",garPor:S.sessao?.nome||"",garRes:null,hist:locHist(p,p.status,"Locatário escolheu a garantia: "+g),atualizadoEm:nowISO()});
-    if(g==="Fiador"){(async()=>{const AVx=p.fichaAval||{};const val=locFichas(pid).filter(f=>f.tipo==="fiador"&&!["nao","des"].includes(AVx[f.id]?.st));
-      const fz=[];for(let n=val.length;n<LOC_FIADORES;n++)fz.push(locCriarFicha(pid,"fiador","fiador",{ref:p.ref,corretor:p.corretor,corrEmail:p.corrEmail,nome:"",tel:"",em:""}));await Promise.all(fz);
+    if(g==="Fiador"){(async()=>{S.fiaLock=S.fiaLock||{};if(S.fiaLock[pid])return;S.fiaLock[pid]=1;try{const AVx=p.fichaAval||{};const val=locFichas(pid).filter(f=>ehFiador(f)&&!["nao","des"].includes(AVx[f.id]?.st));
+      for(let n=val.length;n<locFiadNec(p);n++)await locCriarFicha(pid,"fiador","fiador",{ref:p.ref,corretor:p.corretor,corrEmail:p.corrEmail,nome:"",tel:"",em:""})}finally{setTimeout(()=>{delete S.fiaLock[pid]},4000)}
       setTimeout(()=>{closeModal();locProcDialog(pid)},300)})();toast("Garantia escolhida: Fiador");return}
     toast("Garantia escolhida: "+g);setTimeout(()=>{closeModal();locProcDialog(pid)},60);return}
   if(ac==="fialinks"){const AVx=p.fichaAval||{};const L=locFichas(pid).filter(f=>f.tipo==="fiador"&&f.status!=="recebida"&&!["nao","des"].includes(AVx[f.id]?.st));if(!L.length){toast("Todas as fichas de fiador já chegaram");return}
@@ -4717,7 +4746,7 @@ function locAcao(pid,ac,ds={}){const p=S.locprocs?.get(pid);if(!p||!locPode())re
     <label class="f" style="margin-top:10px">Observação (valor, nº de aluguéis, seguradora…)<input class="inp" id="lg_obs" value="${esc(p.garObs||"")}"></label><p class="err" id="lgErr"></p></div>
     <footer><button class="btn" data-close-btn>Cancelar</button><button class="btn pri" id="lgOk">Salvar</button></footer>`},()=>{$("#lgOk").onclick=()=>{const g=document.querySelector('input[name="lg_g"]:checked')?.value;if(!g){$("#lgErr").textContent="Escolha a garantia.";return}
       const obs=frase($("#lg_obs").value);db.doc("locprocs/"+pid).update({garantia:g,garObs:obs,garPor:S.sessao?.nome||"",garRes:null,hist:locHist(p,p.status,"Garantia: "+g+(obs?" · "+obs:"")),atualizadoEm:nowISO()});
-      closeModal();toast("Garantia definida");setTimeout(()=>{locProcDialog(pid);if(g==="Fiador"&&locFichas(pid).filter(f=>f.tipo==="fiador").length<locFiadNec(p))setTimeout(()=>locAddFicha(pid,"fiador"),80)},60)}});return}const upd=d=>db.doc("locprocs/"+pid).update({...d,atualizadoEm:nowISO()});
+      closeModal();toast("Garantia definida");setTimeout(()=>{locProcDialog(pid);if(g==="Fiador"&&locFichas(pid).filter(f=>ehFiador(f)&&!["nao","des"].includes((p.fichaAval||{})[f.id]?.st)).length<locFiadNec(p))setTimeout(()=>locAddFicha(pid,"fiador"),80)},60)}});return}const upd=d=>db.doc("locprocs/"+pid).update({...d,atualizadoEm:nowISO()});
   const imv=st=>{if(p.imovelId&&S.imoveis.get(p.imovelId))db.doc("imoveis/"+p.imovelId).update({status:st,atualizadoEm:nowISO()})};
   if(ac==="analise"){const [fk,fl]=locFase({id:pid,...p});const F_=locFichas(pid);const go=()=>{upd({status:"analise",hist:locHist(p,"analise","Análise iniciada"+(fk==="pendente"?" · pendências: "+F_.flatMap(f=>f.status==="recebida"?fichaFaltaRec(f).map(x=>x.l):[]).join(", "):""))});closeModal();setTimeout(()=>locProcDialog(pid),50);toast(fk==="pendente"?"Em análise · pendências anotadas":"Proposta em análise")};
     if(fk==="aguardando"){openModal({sm:1,body:`<header><h2>Iniciar a análise?</h2></header><div class="bd"><p>A ficha do locatário ainda não foi preenchida. Pode iniciar mesmo assim, se já tiver os dados por outro meio.</p></div><footer><button class="btn" data-close-btn>Voltar</button><button class="btn pri" id="laOk">Iniciar mesmo assim</button></footer>`},()=>$("#laOk").onclick=go);return}go();return}
@@ -8109,7 +8138,7 @@ function ligarEscutas(){
   db.collection("renovacoes").onSnapshot(s=>{S.renovacoes=new Map(s.docs.map(d=>[d.id,d.data()]));if(!$("#v-cren").hidden)renderRenov();badgesRV()},onErr);
   db.collection("encerramentos").onSnapshot(s=>{S.encerramentos=new Map(s.docs.map(d=>[d.id,d.data()]));if(!$("#v-cenc").hidden)renderEncerr();if(!$("#v-cvis").hidden)renderVist();badgesRV()},onErr);
   db.collection("locprocs").onSnapshot(s=>{S.locprocs=new Map(s.docs.map(d=>[d.id,d.data()]));if(!$("#v-locfic").hidden)renderLocFic();if(!$("#v-centr").hidden)renderEntrada();if(!$("#v-cvis").hidden)renderVist();try{badgesRV()}catch{}const V=locVisiveis();const n=locPode()?V.filter(p=>p.status==="analise").length:0;$("#hbLoc")&&($("#hbLoc").textContent=n?n+" em análise":"");
-    const rc=(k,e)=>V.filter(p=>(p.kind||"loc")===k&&locEtapa(p)===e).length;selos("hbCLoc",rc("loc","novos"),rc("loc","andamento"),["recebido","recebidos"]);selos("hbCAdm",rc("adm","novos"),rc("adm","andamento"),["recebido","recebidos"]);try{selosFin()}catch(x){}},onErr);
+    const rc=(k,e)=>V.filter(p=>(p.kind||"loc")===k&&locEtapa(p)===e).length;selos("hbCLoc",rc("loc","novos"),rc("loc","andamento")+rc("loc","contrato"),["recebido","recebidos"]);selos("hbCAdm",rc("adm","novos"),rc("adm","andamento"),["recebido","recebidos"]);try{selosFin()}catch(x){}},onErr);
   db.collection("contatos").onSnapshot(s=>{S.contatos=new Map(s.docs.map(d=>[d.id,d.data()]));if(!$("#v-aut").hidden)autPreencheCorr()},onErr);
   db.collection("condominios").onSnapshot(s=>{S.conds=new Map(s.docs.map(d=>[d.id,d.data()]));if(S.ready&&(!$("#v-loc").hidden||!$("#v-ven").hidden))schedule()},onErr);
   db.collection("autorizacoes").onSnapshot(s=>{S.autz=new Map(s.docs.map(d=>[d.id,d.data()]));if(!$("#v-aut").hidden)renderAutLista();if(!$("#v-fpainel").hidden)renderFPainel()},onErr);
