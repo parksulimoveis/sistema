@@ -994,6 +994,10 @@ html[data-theme="dark"] .lfanbox{background:rgba(255,255,255,.05);border-color:v
 .anubt{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
 @media(max-width:860px){.anucols{grid-template-columns:1fr!important}}
 @media(max-width:640px){.lfpasso{flex-wrap:wrap}.lfpasso>div{flex-basis:calc(100% - 40px)}.lfpasso>input,.lfpasso>.inp{flex:1;min-width:0}.lfpasso>.btn{margin-left:auto}}
+.anucols{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.anutag.arq{background:#fff1cc;color:#6b4a00}.anucard.arq{background:#fffdf6}.anumot{font-size:.82rem}
+@media(max-width:1100px){.anucols{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:640px){.anucols{grid-template-columns:1fr!important}}
 
 /* tema azul (escuro): botões do menu um pouco mais claros; painel de fichas em branco */
 :root[data-theme="dark"] .hgrid:not(.cgrid) .mtile:not(:first-child),:root[data-theme="dark"] #v-fvenda .fvgrid .mtile:not(.fpTile){background:#1e3255!important;border-color:#3a5179!important;box-shadow:0 10px 26px -18px rgba(0,0,0,.8)}
@@ -1492,6 +1496,10 @@ label.f .inp,label.f .sel{color:var(--fg);font-size:.9rem;width:100%}
 .fgs{font-size:.8rem;font-weight:600;color:var(--muted)}.fgs.st-pago{color:#1e8a4c}.fgs.st-programado{color:#2457c5}
 @media(max-width:640px){.fgr{grid-template-columns:1fr 1fr}.fgs{grid-column:1/-1}}
 .finper{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.finper .f{margin:0;min-width:150px}.finperq{display:flex;flex-wrap:wrap;gap:6px}
+/* v183: baixar / reativar anúncio */
+.anubx{display:block;margin-top:6px;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:6px;padding:2px 8px;font:inherit;font-size:.7rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.anubx:hover{border-color:var(--acc);color:var(--acc)}
+.anubx.arq{background:#fff1cc;border-color:#e8c766;color:#6b4a00}
 </style>
 <style id="retmini-css">
 /* Chave fora no card da vitrine: compacto, sem esticar o card nem a foto */
@@ -1644,6 +1652,7 @@ input[type=radio]:disabled{opacity:.5;cursor:default}
       <button class="mtile" type="button" data-goto="plantao"><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.7.8 2.7 2.5 3 5.2"/></svg></span><span class="mk">Corretores</span><b>Plantão</b><span class="md">Escala da semana: escolha os seus plantões.</span></button>
       <button class="mtile" type="button" data-goto="pres"><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8l1.5 1.5L12 7M8 14l1.5 1.5L12 13M14 8.5h3M14 14.5h3"/></svg></span><span class="mk">Corretores · Bolsão</span><b>Check-in de presença</b><span class="md">Presença diária na imobiliária.</span></button>
       <button class="mtile" type="button" data-goto="com"><span class="mbadge" id="hbMkt"></span><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></span><span class="mk">Fotos · vídeos</span><b>Marketing</b><span class="md">Agenda de fotos e vídeos dos imóveis, e-mail marketing e comunicados.</span></button>
+      <button class="mtile" type="button" data-goto="anun" id="tileAnun" hidden><span class="mbadge" id="hbAnun"></span><span class="mic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a2 2 0 0 0 2 2h2l5 4V5L7 9H5a2 2 0 0 0-2 2z"/><path d="M16 8a5 5 0 0 1 0 8"/><path d="M19 5a9 9 0 0 1 0 14"/></svg></span><span class="mk">Anúncios</span><b>Baixar e subir</b><span class="md">Imóvel alugado para dar baixa e encerramento para subir o anúncio.</span></button>
       <button class="mtile" type="button" data-goto="os"><span class="mbadge" id="hbOs"></span><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><span class="mk">Manutenção</span><b>O.S. · Ordem de serviço</b><span class="md">Abrir chamado de manutenção do imóvel.</span></button>
       <button class="mtile" type="button" data-goto="painel"><span class="mbadge" id="hbPainel"></span><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></span><span class="mk">Meu desempenho</span><b>Meu painel</b><span class="md">Tudo o que é seu: imóveis captados (venda e locação), contratos, chaves e reservas.</span></button>
       <button class="mtile" type="button" data-goto="fin" data-finmodo="meu"><span class="mbadge" id="hbFin"></span><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.6"/><path d="M6 10v5M18 10v5"/></svg></span><span class="mk">Meus recebíveis</span><b>Financeiro</b><span class="md">As suas comissões: valores, imposto, próximos pagamentos e pagamentos recebidos.</span></button>
@@ -1659,7 +1668,6 @@ input[type=radio]:disabled{opacity:.5;cursor:default}
       <button class="mtile ctile" type="button" data-goto="cenc"><span class="mbadge" id="hbEnc"></span><span class="mic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></span><span class="mk">Contratos</span><b>Encerramento</b><span class="md">Fim do contrato: data de saída, devolução das chaves e vistoria de saída.</span></button>
       <button class="mtile ctile" type="button" data-goto="cvis"><span class="mbadge" id="hbVis"></span><span class="mic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><circle cx="11.5" cy="13.5" r="2.5"/><path d="m16 18-2.7-2.7"/></svg></span><span class="mk">Vistoria</span><b>Entrada e saída</b><span class="md">Vistoria de entrada na locação e de saída na devolução do imóvel.</span></button>
       <button class="mtile ctile" type="button" data-goto="oskb"><span class="mbadge" id="hbOsKb"></span><span class="mic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg></span><span class="mk">Manutenção</span><b>Painel das O.S.</b><span class="md">Acompanhar as ordens de serviço por etapa.</span></button>
-      <button class="mtile ctile" type="button" data-goto="anun"><span class="mbadge" id="hbAnun"></span><span class="mic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a2 2 0 0 0 2 2h2l5 4V5L7 9H5a2 2 0 0 0-2 2z"/><path d="M16 8a5 5 0 0 1 0 8"/><path d="M19 5a9 9 0 0 1 0 14"/></svg></span><span class="mk">Anúncios</span><b>Baixar e subir</b><span class="md">Imóvel alugado para dar baixa e encerramento para subir o anúncio.</span></button>
     </div>
     <p class="hsec secInd">Indicadores</p>
     <button class="mtile mind secInd" type="button" data-goto="indloc"><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><span><span class="mk">Locação · administração</span><b>Indicadores de locação</b><span class="md">Captações, locações, VGL, fechamentos, vistorias, renovações, rankings e equipes.</span></span></button>
@@ -2089,13 +2097,13 @@ function fillFilters(){
   fillSelect($("#lTipo"),"Tipo",TIPOS);
   fillSelect($("#lQuartos"),"Quartos",["0","1","2","3","4","5","6"],v=>v==="0"?"Sem quartos":v+(v==="1"?" quarto":" quartos"));
   fillSelect($("#lBairro"),"Bairro",bairros(loc));
-  fillSelect($("#lStatus"),"Status: todos",[...ST_LOC,"aguardando"],v=>v==="aguardando"?"Aguardando baixa (alugado/indisponível)":STATUS[v][0]);
+  fillSelect($("#lStatus"),"Status: todos",[...ST_LOC,"aguardando","anuarq"],v=>v==="aguardando"?"Aguardando baixa (alugado/indisponível)":v==="anuarq"?"📦 Anúncios arquivados":STATUS[v][0]);
   $("#legendL").innerHTML=ST_LOC.map(s=>`<span style="--c:var(${STATUS[s][1]})"><i></i>${STATUS[s][0]}</span>`).join("");
   const vset=im.filter(m=>m.finalidade==="venda"&&ativoImv(m));
   fillSelect($("#vTipo"),"Tipo",TIPOS);
   fillSelect($("#vQuartos"),"Quartos",["0","1","2","3","4","5","6"],v=>v==="0"?"Sem quartos":v+(v==="1"?" quarto":" quartos"));
   fillSelect($("#vBairro"),"Bairro",bairros(vset));
-  fillSelect($("#vStatus"),"Status: todos",[...ST_VEN,"aguardando"],v=>v==="aguardando"?"Aguardando baixa (vendido/indisponível)":STATUS[v][0]);
+  fillSelect($("#vStatus"),"Status: todos",[...ST_VEN,"aguardando","anuarq"],v=>v==="aguardando"?"Aguardando baixa (vendido/indisponível)":v==="anuarq"?"📦 Anúncios arquivados":STATUS[v][0]);
   $("#legendV").innerHTML=ST_VEN.map(s=>`<span style="--c:var(${STATUS[s][1]})"><i></i>${STATUS[s][0]}</span>`).join("");
 }
 /* ---------- Células comuns ---------- */
@@ -2180,8 +2188,24 @@ function statusCell(id,m){
     else cruz=m.status==="disponivel"&&!m.statusObs?"":(o.finalidade==="venda"?"Também à venda":"Também para locação")}
   const obs=(sub?`<small class="stobs">${esc(sub)}${venc?' <span class="late">previsão passou</span>':""}</small>`:"")+aluguel+(cruz?`<small class="cruz">${esc(cruz)}</small>`:"");
   if(!S.canWrite)return `<div class="stc" data-l="Status"><span class="stpill">${s[0]}</span>${obs}</div>`;
-  return `<div class="stc" data-l="Status"><button class="stpill stbtn" data-act="chstatus" data-id="${esc(id)}" data-fin="${m.finalidade}" title="Alterar status">${s[0]}${SEM_SENHAS?"":`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`}</button>${obs}</div>`;
+  return `<div class="stc" data-l="Status"><button class="stpill stbtn" data-act="chstatus" data-id="${esc(id)}" data-fin="${m.finalidade}" title="Alterar status">${s[0]}${SEM_SENHAS?"":`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`}</button>${obs}${anuBt(id,m)}</div>`;
 }
+/* v183: anúncio no portal · baixar (arquivar) e reativar depois */
+function anuArqDe(id,fin){const r=S.imoveis?.get(id);return r?.anuArq?.[fin]||null}
+function anuBt(id,m){const a=anuArqDe(id,m.finalidade);if(!a)return "";return `<button type="button" class="anubx${a?" arq":""}" data-act="anuarq" data-id="${esc(id)}" data-fin="${esc(m.finalidade)}" title="${a?"Anúncio baixado em "+esc(dBR(String(a.em).slice(0,10)))+(a.por?" por "+esc(a.por):"")+(a.mot?" · motivo: "+esc(a.mot):"")+". Clique para reativar":"Baixar (arquivar) o anúncio no portal"}">${a?"📦 Anúncio baixado · reativar":"Baixar anúncio"}</button>`}
+const ANU_MOT=["Alugado","Vendido","Proprietário retirou o imóvel","Imóvel indisponível","Anúncio vencido no portal","Outro"];
+async function anuArqSalvar(id,fin,mot){const r=S.imoveis?.get(id);if(!r)return;const A={...(r.anuArq||{})};
+  if(mot)A[fin]={em:nowISO(),por:S.sessao?.nome||"",mot};else delete A[fin];
+  try{await db.doc("imoveis/"+id).update({anuArq:A});r.anuArq=A;toast(mot?"Anúncio baixado · está em Anúncios › Arquivados":"Anúncio reativado · voltou para a lista");if(typeof renderAll==="function")renderAll();if(typeof renderAnuncios==="function")renderAnuncios();try{window.__badgesRV&&window.__badgesRV()}catch(x){}}catch(e){toast(e.message||String(e))}}
+function anuArqToggle(id,fin){const r=S.imoveis?.get(id);if(!r)return;if(r.anuArq?.[fin]){anuArqSalvar(id,fin,null);return}
+  const m=vista(r,fin)||r;const sug=m.status==="alugado"?"Alugado":m.status==="vendido"?"Vendido":m.status==="indisponivel"?(/retir/i.test(m.statusObs||"")?"Proprietário retirou o imóvel":"Imóvel indisponível"):"";
+  openModal({sm:1,body:`<header><h2>Baixar anúncio</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd">
+   <p><b>${esc(rotulo(m))}</b><br><span class="note">${fin==="venda"?"Anúncio de venda":"Anúncio de locação"} · fica em Anúncios › Arquivados e dá para reativar depois.</span></p>
+   <p class="sec" style="margin:8px 0">Motivo</p><div class="motivos">${ANU_MOT.map(t=>`<label class="mot"><input type="radio" name="anumot" value="${esc(t)}" ${t===sug?"checked":""}> ${esc(t)}</label>`).join("")}</div>
+   <label class="f" id="anuOutL" hidden>Qual o motivo?<input class="inp" id="anuOut"></label><p class="err" id="anuErr"></p></div>
+   <footer><button class="btn" data-close-btn>Cancelar</button><button class="btn pri" id="anuOk">Baixar anúncio</button></footer>`},()=>{
+   document.querySelectorAll('input[name="anumot"]').forEach(i=>i.onchange=()=>{$("#anuOutL").hidden=i.value!=="Outro"});
+   $("#anuOk").onclick=()=>{let v=document.querySelector('input[name="anumot"]:checked')?.value||"";if(v==="Outro")v=frase($("#anuOut").value);if(!v){$("#anuErr").textContent="Escolha o motivo.";return}closeModal();anuArqSalvar(id,fin,v)}})}
 function secretTags(id,m){
   const sec=S.seg.get(id);const ac=m.acesso||"nao_informado";
   if(ac==="captador")return `<span class="kcap"><span class="chcom">Com o captador</span><b class="quem">${esc(m.captador||"—")}</b></span>`;
@@ -2282,11 +2306,12 @@ function renderLista(fin,p,listId,countId,rotuloFin){
   const v=k=>$("#"+p+k).value;
   { const lb=document.querySelector(`[data-limpar="${p}"]`);if(lb)lb.classList.toggle("on",["q","Tipo","Quartos","Bairro","Status","Chave"].some(k=>($("#"+p+k)?.value||"").trim()!=="")); }const q=$("#"+p+"q").value.trim().toLowerCase(),ft=v("Tipo"),fq=v("Quartos"),fb=v("Bairro"),fs=v("Status"),fc=v("Chave");
   const all=[...S.imoveis.entries()].map(([id,m])=>[id,vista(m,fin)]).filter(([,m])=>m&&ativoImv(m)&&!m.cautela&&(S.admin||!devolverProp(m)));
-  const rows=all.filter(([,m])=>{
+  const rows=all.filter(([id,m])=>{
+    const arq=!!anuArqDe(id,fin);if(fs==="anuarq"?!arq:arq)return false;
     if(ft&&m.tipo!==ft)return false;
     if(fq!==""&&String(m.quartos??0)!==fq)return false;
     if(fb&&(m.bairro||"").trim()!==fb)return false;
-    if(fs==="aguardando"){if(!["alugado","vendido","indisponivel"].includes(m.status))return false}else if(fs&&m.status!==fs)return false;
+    if(fs==="aguardando"){if(!["alugado","vendido","indisponivel"].includes(m.status))return false}else if(fs&&fs!=="anuarq"&&m.status!==fs)return false;
     if(fc==="fora"&&!m.retirada)return false;if(fc==="dentro"&&m.retirada)return false;
     if(q){const alvo=semAcento([m.codigo,unidadeTxt(m),tituloCurto(m),m.unidade,m.endereco,m.bairro,m.tipo,m.obs,m.captador,m.retirada?.corretor].join(" "));
       if(!semAcento(q).split(" ").filter(Boolean).every(w=>alvo.includes(w)))return false}
@@ -5620,7 +5645,7 @@ function homeCheckin(){const el=$("#hCheckin");if(!el)return;
 function selos(id,novos,andam,novoTxt,andTxt){const el=$("#"+id);if(!el)return;const P=(n,s,p)=>n+" "+(n>1?p:s);
   el.innerHTML=(novos?`<span class="sbn" title="Precisa de atenção"><i></i>${esc(P(novos,...(novoTxt||["novo","novos"])))}</span>`:"")+(andam?`<span class="sba">${esc(P(andam,...(andTxt||["em andamento","em andamento"])))}</span>`:"");el.classList.toggle("mselos",!!(novos||andam))}
 function selosFin(){if(!finAdm())return;selos("hbFinAdm",finPendentes().length,finRecs().filter(r=>!r.ps&&r.status!=="pago").length,["para lançar","para lançar"],["a pagar","a pagar"])}
-function renderHome(){homeCheckin();try{document.querySelectorAll(".finAdmTile").forEach(t=>t.hidden=!finAdm());selosFin()}catch(x){}
+function renderHome(){homeCheckin();try{anuTile()}catch(x){}try{document.querySelectorAll(".finAdmTile").forEach(t=>t.hidden=!finAdm());selosFin()}catch(x){}
   if(!S.ready)return;const hj=new Date();
   const dia=new Intl.DateTimeFormat("pt-BR",{timeZone:TZ,weekday:"long",day:"numeric",month:"long"}).format(hj);
   const h=Number(new Intl.DateTimeFormat("pt-BR",{timeZone:TZ,hour:"numeric",hour12:false}).format(hj));
@@ -5797,7 +5822,7 @@ function pessoaDialog(id){
    <label class="f">Função *<select class="sel" id="rn_tipo">${TIPO_OPTS.map(([k,v])=>`<option value="${k}" ${(c.tipo||"corretor")===k?"selected":""}>${v}</option>`).join("")}</select></label>
    <label class="f">Acesso ao sistema *<select class="sel" id="rn_nivel">${Object.entries(NIVEL_LBL).map(([k,v])=>`<option value="${k}" ${nivelDe(c)===k?"selected":""}>${v}</option>`).join("")}</select></label></div>
    <div class="pdpode" id="rn_pode"></div>
-   <label class="chkl" id="rn_contrW"><input type="checkbox" id="rn_contr" ${c.contratos?"checked":""}> <span><b>Secretaria de Vendas</b> · marque só para quem cuida dos contratos de venda (ex.: Samuel). Continua com o mesmo acesso e ganha a parte de vendas.</span></label>
+   <label class="chkl" id="rn_contrW"><input type="checkbox" id="rn_contr" ${c.contratos?"checked":""}> <span><b>Secretaria de Vendas</b> · marque para quem cuida dos contratos de venda (ex.: Samuel). Ganha a parte de vendas. Para continuar vendo também os contratos de locação (ex.: Mariana, do administrativo), marque junto “Operação de locação”.</span></label>
    <label class="chkl" id="rn_mktW"><input type="checkbox" id="rn_mkt" ${c.marketing?"checked":""}> <span><b>Setor de marketing / comunicação</b> · agenda de fotos e vídeos, e-mail marketing, comunicados e base de clientes. Continua com o mesmo acesso de corretor no resto.</span></label>
    <label class="chkl" id="rn_finW"><input type="checkbox" id="rn_fin" ${c.financeiro?"checked":""}> <span><b>Administrador financeiro</b> · vê os recebíveis de todos os corretores, informa o Imposto de Renda e confirma os pagamentos. O acesso master já tem.</span></label>
    <label class="chkl" id="rn_locW"><input type="checkbox" id="rn_loc" ${c.locacao?"checked":""}> <span><b>Operação de locação</b> · marque para quem analisa as fichas e atualiza a situação das propostas de locação. O acesso master já opera.</span></label>
@@ -5951,6 +5976,15 @@ const MOTIVOS_IND=[
   ["ocupado","Ocupado (tem locatário no imóvel)"],
   ["desocupacao","Imóvel em desocupação"],
   ["outro","Outro motivo…"]];
+/* v183: ao marcar Indisponível, pergunta se dá baixa (arquiva) no anúncio; ao voltar para Disponível, pergunta se reativa */
+function anuPerguntar(id,fin,v,obs){if(typeof anuArqDe!=="function")return;const arq=anuArqDe(id,fin);const r=S.imoveis?.get(id);if(!r)return;const m=vista(r,fin)||r;
+  if(["indisponivel","alugado","vendido"].includes(v)&&!arq){const mot=v==="alugado"?"Alugado":v==="vendido"?"Vendido":(obs||"Imóvel indisponível");
+    openModal({sm:1,body:`<header><h2>Dar baixa no anúncio?</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd"><p><b>${esc(rotulo(m))}</b></p>
+      <p class="note">O status mudou para <b>${esc(STATUS[v]?.[0]||v)}</b>. Quer dar baixa no anúncio do portal agora? Ele vai para <b>Anúncios › Arquivados</b> com o motivo “${esc(mot)}” e dá para reativar depois.</p></div>
+      <footer><button class="btn" data-close-btn>Não, só mudar o status</button><button class="btn pri" id="anqSim">Sim, dar baixa e arquivar</button></footer>`},()=>{$("#anqSim").onclick=()=>{closeModal();anuArqSalvar(id,fin,mot)}});return}
+  if(v==="disponivel"&&arq){openModal({sm:1,body:`<header><h2>Reativar o anúncio?</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd"><p><b>${esc(rotulo(m))}</b></p>
+      <p class="note">O imóvel voltou a ficar disponível, mas o anúncio está arquivado (motivo: ${esc(arq.mot||"—")}). Quer reativar o anúncio?</p></div>
+      <footer><button class="btn" data-close-btn>Agora não</button><button class="btn pri" id="anqSim">Sim, reativar</button></footer>`},()=>{$("#anqSim").onclick=()=>{closeModal();anuArqSalvar(id,fin,null)}})}}
 function statusDialog(id,fin){
   const raw=S.imoveis.get(id);const m=vista(raw,fin||raw.finalidade)||raw;
   openModal({sm:1,body:`<header><h2>Alterar status</h2><button class="btn ghost x" data-close-btn>Fechar</button></header>
@@ -5962,7 +5996,7 @@ function statusDialog(id,fin){
    <label class="f">Valor da venda (R$)<input class="inp" id="vendValor" inputmode="decimal" value="${m.vendaValor||m.valor?Number(m.vendaValor||m.valor).toLocaleString("pt-BR"):""}"></label>
    <label class="f">Data da venda<input class="inp" id="vendEm" type="date" value="${esc(m.vendaEm||hojeISO())}"></label></div></div>
   <div id="ocupBox" hidden><label class="f">Previsão de entrega pelo inquilino atual<input class="inp" id="ocupData" type="date" value="${esc(m.prevEntrega||"")}"></label></div>
-  <div id="indBox" hidden>
+  <div id="stIndBox" hidden>
     <p class="sec" style="margin:4px 0 8px">Motivo da indisponibilidade</p>
     <div class="motivos">${MOTIVOS_IND.filter(([k])=>m.finalidade!=="venda"||MOT_VENDA.includes(k)).map(([k,t])=>`<label class="mot"><input type="radio" name="mot" value="${k}"> ${t}</label>`).join("")}</div>
     <label class="f" id="motDataL" hidden>Devolução ao proprietário em<input class="inp" id="motData" type="date"></label>
@@ -5976,11 +6010,11 @@ function statusDialog(id,fin){
       if((v==="alugado"||v==="vendido")&&m.dataAnuncio&&!m.anuncioBaixaEm)up.anuncioBaixaEm=nowISO();
       md.querySelectorAll("button").forEach(x=>x.disabled=true);
       const {atualizadoEm,...upF}=up;
-      try{await db.doc("imoveis/"+id).update({...patchFin(raw,m.finalidade,upF),atualizadoEm});logEv("status",{...evImv(id,m),detalhe:(STATUS[m.status]?.[0]||m.status)+" → "+STATUS[v][0]+" · "+(obs||subPadrao(v,m.finalidade))});closeModal();toast("Status: "+STATUS[v][0]+" · "+(obs||subPadrao(v,m.finalidade)))}
+      try{await db.doc("imoveis/"+id).update({...patchFin(raw,m.finalidade,upF),atualizadoEm});logEv("status",{...evImv(id,m),detalhe:(STATUS[m.status]?.[0]||m.status)+" → "+STATUS[v][0]+" · "+(obs||subPadrao(v,m.finalidade))});closeModal();toast("Status: "+STATUS[v][0]+" · "+(obs||subPadrao(v,m.finalidade)));setTimeout(()=>anuPerguntar(id,m.finalidade,v,obs),120)}
       catch(err){md.querySelectorAll("button").forEach(x=>x.disabled=false);$("#sErr").textContent=writeErr(err)}};
     md.querySelectorAll(".stopt").forEach(b=>b.onclick=()=>{const v=b.dataset.st;$("#sErr").textContent="";
       md.querySelectorAll(".stopt").forEach(x=>x.setAttribute("aria-pressed",x===b));
-      alvo=v;$("#indBox").hidden=v!=="indisponivel";$("#ocupBox").hidden=v!=="disp_ocupado";$("#vendBox").hidden=!(v==="vendido"&&m.finalidade==="venda");
+      alvo=v;$("#stIndBox").hidden=v!=="indisponivel";$("#ocupBox").hidden=v!=="disp_ocupado";$("#vendBox").hidden=!(v==="vendido"&&m.finalidade==="venda");
       if(v==="vendido"&&m.finalidade==="venda"){$("#stFoot").hidden=false;$("#vendNome").focus();return}
       if(v==="disp_ocupado"){$("#stFoot").hidden=false;$("#ocupData").focus();return}
       if(v!=="indisponivel"){if(v===m.status&&!m.statusObs&&!m.prevEntrega){closeModal();return}salvar(v,"");return}
@@ -6670,7 +6704,7 @@ function aplicarPerfil(){
   S.full=!!(S.sessao?.full||(S.sessao?.master&&S.sessao?.full===undefined&&nivelDe(S.corr.get(S.sessao?.id))==="master"));document.documentElement.classList.toggle("ehfull",S.full);
   document.documentElement.classList.toggle("colab",S.master&&!S.full);
   document.documentElement.classList.toggle("fichasac",!!(S.full||S.sessao?.fichas));
-  document.documentElement.classList.toggle("secvenda",!S.full&&!!S.sessao?.fichas); // Secretaria de Vendas: não vê os contratos de locação
+  document.documentElement.classList.toggle("secvenda",!S.full&&!!S.sessao?.fichas&&!S.corr?.get(S.sessao?.id)?.locacao); // Secretaria de Vendas: não vê os contratos de locação, salvo quem também tem "Operação de locação" (ex.: Mariana, colaboradora do administrativo)
   S.canWrite=S.master&&S.podeGravar;
   document.documentElement.classList.toggle("usuario",!S.master);
   document.documentElement.classList.toggle("podeincluir",!S.master&&!!S.podeGravar&&souCorretorPl());
@@ -6678,8 +6712,9 @@ function aplicarPerfil(){
     if(S.sessao){const pn=S.sessao.nome.split(" ");av.textContent=(pn[0][0]+(pn[1]?pn[1][0]:(pn[0][1]||""))).toUpperCase();
       $("#avNome").textContent=S.sessao.nome;const c=S.corr.get(S.sessao.id);$("#avFunc").textContent=[c?TIPO_LBL[c.tipo||"corretor"]:(S.sessao.tipoConta==="parceiro"?"Parceiro":""),"Acesso "+(S.full?"master":S.master?"colaborador":"corretor")].filter(Boolean).join(" · ");}
     $("#avPainel").hidden=true;av.setAttribute("aria-expanded","false"); }
-  {const ok=S.full?null:["home","aut","fvenda","fvend","fpainel","agenda","loc","ven","plantao","pres","os"];
+  {const ok=S.full?null:["home","aut","fvenda","fvend","fpainel","agenda","loc","ven","plantao","pres","os","anun"];
    if(ok&&!ok.some(v=>!$("#v-"+v).hidden))setView("home")}
+  try{anuTile()}catch(e){}
   if(S.ready)schedule();
 }
 try{localStorage.removeItem("qc_previa_usuario")}catch{}
@@ -7936,6 +7971,7 @@ document.addEventListener("click",e=>{
   if(t){const id=t.dataset.id,a=t.dataset.act;
     if(a==="reveal"){if((S.reveal.get(id)||0)>Date.now()){S.reveal.delete(id);schedule()}else pinDialog("Revelar chave e senha",()=>{S.reveal.set(id,Date.now()+30000);schedule();setTimeout(schedule,30100)})}
     else if(a==="chstatus")pedirStatus(id,t.dataset.fin);
+    else if(a==="anuarq")anuArqToggle(id,t.dataset.fin);
     else if(a==="reservarCorr")reservaCorretor(id);else if(a==="reservarRec")retiradaDialog(id,null,false,false,"res");else if(a==="verSenha")mostrarSenha(id,S.imoveis.get(id)?.reserva?.para);else if(a==="reservarSemChave")retiradaDialog(id,null,true);else if(a==="reservarFora")retiradaDialog(id,null,false,false,true);else if(a==="entregar")entregaDialog(id,t.dataset.fin);else if(a==="retirarLivre")retiradaDialog(id,null,false,true);
     else if(a==="cancelMinhaRes"){const m=S.imoveis.get(id);if(!resTodas(m).some(r=>r.corretor===meuNomePl()))return;
       if(!t.dataset.c){t.dataset.c=1;t.textContent="Cancelar?";t.classList.add("conf");setTimeout(()=>{if(t.isConnected){delete t.dataset.c;renderAll()}},4000);return}
@@ -8066,10 +8102,10 @@ function ligarEscutas(){
   db.collection("imoveis").onSnapshot(s=>{S.imoveis=new Map(s.docs.map(d=>[d.id,resNormaliza(d.data())]));S.ready=true;schedule()},onErr);
   db.collection("acessos").onSnapshot(s=>{S.acessos=new Map(s.docs.map(d=>[d.id,d.data()]))},onErr);
   db.collection("fichas").onSnapshot(s=>{S.fichas=new Map(s.docs.map(d=>[d.id,d.data()]));if(!$("#v-fvend").hidden)renderFichaLista();if(!$("#v-fpainel").hidden)renderFPainel();if(!$("#v-locfic").hidden)renderLocFic();if(!$("#v-centr").hidden)renderEntrada()},onErr);
-  const badgesRV=()=>{const ab=renLista().filter(r=>["avencer","negociacao"].includes(renSit(r))&&diasAte(r.vigencia)!==null&&diasAte(r.vigencia)<=30).length;const en=encLista().filter(e=>encSit(e)!=="concluido").length;const vi=vistTodas().filter(v=>!v.quando&&!v.feita).length;
+  const badgesRV=window.__badgesRV=()=>{const ab=renLista().filter(r=>["avencer","negociacao"].includes(renSit(r))&&diasAte(r.vigencia)!==null&&diasAte(r.vigencia)<=30).length;const en=encLista().filter(e=>encSit(e)!=="concluido").length;const vi=vistTodas().filter(v=>!v.quando&&!v.feita).length;
     const neg=renLista().filter(r=>renSit(r)==="negociacao").length;selos("hbRen",ab,neg,["vencendo","vencendo"],["em negociação","em negociação"]);
     const sol=[...(S.encsolic||new Map()).values()];const nv=sol.filter(x=>["nova","analise","aguardando"].includes(x.status)).length,at=sol.filter(x=>x.status==="atendida").length;selos("hbEnc",nv,en+at,["nova solicitação","novas solicitações"]);
-    const ag=vistTodas().filter(v=>v.quando&&!v.feita).length;selos("hbVis",vi,ag,["a agendar","a agendar"],["agendada","agendadas"]);try{const AN=anuItens().filter(x=>!x.feito);selos("hbAnun",AN.filter(x=>x.acao==="baixar").length,AN.filter(x=>x.acao==="subir").length,["a baixar","a baixar"],["a subir","a subir"])}catch(e){}try{const O=[...(S.os||new Map()).values()].filter(o=>!osArq(o));selos("hbOsKb",O.filter(o=>(o.status||"aberta")==="aberta").length,O.filter(o=>["andamento","execucao"].includes(o.status)).length,["aberta","abertas"],["em andamento","em andamento"])}catch(x){}try{selosFin()}catch(x){}};
+    const ag=vistTodas().filter(v=>v.quando&&!v.feita).length;selos("hbVis",vi,ag,["a agendar","a agendar"],["agendada","agendadas"]);try{const AN=anuItens().filter(x=>!x.feito);selos("hbAnun",AN.filter(x=>x.acao==="baixar").length,AN.filter(x=>x.acao==="subir").length+0,["a baixar","a baixar"],["a subir","a subir"]);const nA=anuArquivados().length;const hb=$("#hbAnun");if(hb&&nA){hb.insertAdjacentHTML("beforeend",`<span class="sba">${nA} arquivado${nA>1?"s":""}</span>`);hb.classList.add("mselos")}}catch(e){}try{const O=[...(S.os||new Map()).values()].filter(o=>!osArq(o));selos("hbOsKb",O.filter(o=>(o.status||"aberta")==="aberta").length,O.filter(o=>["andamento","execucao"].includes(o.status)).length,["aberta","abertas"],["em andamento","em andamento"])}catch(x){}try{selosFin()}catch(x){}};
   db.collection("renovacoes").onSnapshot(s=>{S.renovacoes=new Map(s.docs.map(d=>[d.id,d.data()]));if(!$("#v-cren").hidden)renderRenov();badgesRV()},onErr);
   db.collection("encerramentos").onSnapshot(s=>{S.encerramentos=new Map(s.docs.map(d=>[d.id,d.data()]));if(!$("#v-cenc").hidden)renderEncerr();if(!$("#v-cvis").hidden)renderVist();badgesRV()},onErr);
   db.collection("locprocs").onSnapshot(s=>{S.locprocs=new Map(s.docs.map(d=>[d.id,d.data()]));if(!$("#v-locfic").hidden)renderLocFic();if(!$("#v-centr").hidden)renderEntrada();if(!$("#v-cvis").hidden)renderVist();try{badgesRV()}catch{}const V=locVisiveis();const n=locPode()?V.filter(p=>p.status==="analise").length:0;$("#hbLoc")&&($("#hbLoc").textContent=n?n+" em análise":"");
@@ -8081,7 +8117,7 @@ function ligarEscutas(){
   db.collection("checkins").onSnapshot(s=>{S.checkins=new Map(s.docs.map(d=>[d.id,d.data()]));if(!$("#v-pres").hidden)renderPres();homeCheckin()},onErr);
   db.collection("plantao").onSnapshot(s=>{const mp=new Map(s.docs.map(d=>[d.id,d.data()]));if(S.plPrev){S.plantaoReal=mp;return}S.plantao=mp;if(!$("#v-plantao").hidden)renderPlantao()},onErr);
   db.collection("contas").onSnapshot(s=>{S.contas=new Map(s.docs.map(d=>[d.id,d.data()]));schedule()},onErr);
-  db.collection("corretores").onSnapshot(s=>{S.corr=new Map(s.docs.map(d=>[d.id,d.data()]));document.documentElement.classList.toggle("podeincluir",!S.master&&!!S.podeGravar&&souCorretorPl());schedule()},onErr);
+  db.collection("corretores").onSnapshot(s=>{S.corr=new Map(s.docs.map(d=>[d.id,d.data()]));document.documentElement.classList.toggle("podeincluir",!S.master&&!!S.podeGravar&&souCorretorPl());document.documentElement.classList.toggle("secvenda",!S.full&&!!S.sessao?.fichas&&!S.corr?.get(S.sessao?.id)?.locacao);try{anuTile()}catch(x){}schedule()},onErr);
   db.collection("eventos").orderBy("em","desc").limit(500).onSnapshot(s=>{S.evs=s.docs.map(d=>({id:d.id,...d.data()}));schedule()},onErr);
   db.collection("movimentos").orderBy("retiradaEm","desc").limit(1000).onSnapshot(s=>{S.movs=s.docs.map(d=>({id:d.id,...d.data()}));schedule()},onErr);
   db.collection("avisos").onSnapshot(s=>{S.avisos=s.docs.map(d=>({id:d.id,...d.data()}));renderHome()},onErr);
@@ -8163,7 +8199,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-kbpri]");i
 /* v183 · Painel de anúncios: o que BAIXAR (imóvel alugado, aguardando as chaves) e o que SUBIR (encerramentos e anúncios avulsos).
    Anúncios avulsos (imóvel fora do sistema) ficam guardados na coleção "boletos" com o prefixo "anu_" (não altera o servidor). */
 const ANU_PREF="anu_";
-const anuPode=()=>!!(S.full||S.master||(typeof locPode==="function"&&locPode()));
+const anuPode=()=>{const c=S.corr?.get(S.sessao?.id);return !!(S.full||S.master||c?.marketing||c?.anuncios||(typeof locPode==="function"&&locPode()))}; // master, colaboradores, operação de locação e setor de marketing (Mariana)
+function anuTile(){const t=$("#tileAnun");if(t){const ok=anuPode();t.hidden=!ok;t.style.display=ok?"":"none"}}
 function anuAvulsos(){return [...(S.boletos||new Map()).entries()].filter(([k,v])=>k.startsWith(ANU_PREF)&&v?.tipo==="anuncio")}
 function anuItens(){const L=[];const hoje=hojeISO();const d30=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
   for(const [id,p] of (S.locprocs||new Map())){if((p.kind||"loc")!=="loc")continue;const st=p.status||"aberto";
@@ -8176,6 +8213,11 @@ function anuItens(){const L=[];const hoje=hojeISO();const d30=new Date(Date.now(
   for(const [k,v] of anuAvulsos()){const feito=v.feito;if(feito&&String(feito.em).slice(0,10)<d30)continue;
     L.push({k:"anu:"+k,acao:v.acao||"subir",src:"anu",id:k,tit:v.imovel||"Imóvel",sub:"Avulso · "+(v.fin||"locação")+(v.obs?" · "+v.obs:""),quando:v.prev||"",prev:v.prev||"",feito})}
   return L.sort((a,b)=>String(a.quando||"9").localeCompare(String(b.quando||"9")))}
+function anuArquivados(){const L=[];for(const [id,r] of (S.imoveis||new Map())){for(const [fin,a] of Object.entries(r?.anuArq||{})){if(!a)continue;const m=vista(r,fin)||r;
+    L.push({id,fin,a,tit:typeof rotulo==="function"?rotulo(m):(m.unidade||m.endereco||"Imóvel"),cod:m.codigo||"",bairro:m.bairro||""})}}return L.sort((x,y)=>String(y.a.em).localeCompare(String(x.a.em)))}
+function anuArqCard(x){return `<div class="anucard arq"><span class="anutag arq">📦 Arquivado · ${x.fin==="venda"?"venda":"locação"}</span><b>${esc(x.tit)}</b><small class="s">${esc([x.cod,x.bairro].filter(Boolean).join(" · "))}</small>
+  <small class="anumot">Motivo: <b>${esc(x.a.mot||"não informado")}</b></small><small class="s">${esc(dBR(String(x.a.em).slice(0,10)))}${x.a.por?" · "+esc(String(x.a.por).split(" ")[0]):""}</small>
+  ${anuPode()?`<div class="anubt"><button class="btn sm bt-okv" type="button" data-anureat="${esc(x.id)}" data-fin="${esc(x.fin)}">↺ Reativar anúncio</button></div>`:""}</div>`}
 function anuCard(x){const pode=anuPode();const atras=!x.feito&&x.quando&&x.quando<hojeISO();
   return `<div class="anucard${x.feito?" ok":""}${atras?" atras":""}"><span class="anutag ${x.acao}">${x.feito?(x.acao==="baixar"?"✓ Baixa feita":"✓ Publicado"):x.acao==="baixar"?(x.sol?"Baixa solicitada":"Dar baixa"):"Subir anúncio"}</span>
     <b>${esc(x.tit)}</b><small class="s">${esc(x.sub)}</small>
@@ -8185,7 +8227,7 @@ function anuCard(x){const pode=anuPode();const atras=!x.feito&&x.quando&&x.quand
 function renderAnuncios(){const box=$("#anuBox");if(!box)return;const L=anuItens();const col=(t,d,arr,c)=>`<section class="kbcol anucol c-${c}"><header><b>${t}</b><span class="kbn">${arr.length}</span><small>${d}</small></header><div class="kblist">${arr.map(anuCard).join("")||`<p class="kbvz">Nada aqui</p>`}</div></section>`;
   box.innerHTML=`<div class="kbhead"><p class="note">Imóvel <b>alugado</b> aparece aqui sozinho para <b>dar baixa</b> no anúncio. Imóvel em <b>encerramento</b> aparece para <b>subir</b> o anúncio, com a previsão de publicação. Anúncio de imóvel que não está no sistema: use <b>+ Subir anúncio</b>.</p>
     ${anuPode()?`<div class="kbfil"><button class="btn sm pri" type="button" id="anuNovo">+ Subir anúncio</button></div>`:""}</div>
-    <div class="kbcols anucols">${col("Dar baixa","imóvel alugado",L.filter(x=>x.acao==="baixar"&&!x.feito),"baixar")}${col("Subir anúncio","encerramento ou avulso",L.filter(x=>x.acao==="subir"&&!x.feito),"subir")}${col("Feitos","últimos 30 dias",L.filter(x=>x.feito),"feito")}</div>`;
+    <div class="kbcols anucols">${col("Dar baixa","imóvel alugado",L.filter(x=>x.acao==="baixar"&&!x.feito),"baixar")}${col("Subir anúncio","encerramento ou avulso",L.filter(x=>x.acao==="subir"&&!x.feito),"subir")}${col("Feitos","últimos 30 dias",L.filter(x=>x.feito),"feito")}${(()=>{const A=anuArquivados();return `<section class="kbcol anucol c-arq"><header><b>Arquivados</b><span class="kbn">${A.length}</span><small>anúncios baixados · dá para reativar</small></header><div class="kblist">${A.map(anuArqCard).join("")||`<p class="kbvz">Nenhum anúncio arquivado</p>`}</div></section>`})()}</div>`;
   if($("#anuNovo"))$("#anuNovo").onclick=anuNovo}
 function anuNovo(){openModal({sm:1,body:`<header><h2>Subir anúncio</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd">
   <p class="note" style="margin:0 0 8px">Para imóvel que ainda não está cadastrado no sistema.</p>
@@ -8197,11 +8239,13 @@ function anuNovo(){openModal({sm:1,body:`<header><h2>Subir anúncio</h2><button 
     try{await db.doc("boletos/"+k).set(d);(S.boletos=S.boletos||new Map()).set(k,d);closeModal();toast("Anúncio incluído");renderAnuncios()}catch(er){$("#anErr").textContent=er.message||String(er)}}})}
 async function anuMarcar(key){const [src,...r]=key.split(":");const id=r.join(":");const mk={em:nowISO(),por:S.sessao?.nome||""};
   if(src==="loc"){const p=S.locprocs?.get(id);if(!p)return;const v=p.anBaixa?null:mk;const ps={...(p.passos||{})};if(v&&!ps.anuncio)ps.anuncio={em:hojeISO(),por:mk.por};
-    await db.doc("locprocs/"+id).update({anBaixa:v,passos:ps,hist:locHist(p,p.status,v?"Anúncio: baixa feita":"Anúncio: baixa desfeita"),atualizadoEm:nowISO()})}
+    await db.doc("locprocs/"+id).update({anBaixa:v,passos:ps,hist:locHist(p,p.status,v?"Anúncio: baixa feita":"Anúncio: baixa desfeita"),atualizadoEm:nowISO()});
+    if(p.imovelId&&S.imoveis?.get(p.imovelId)&&typeof anuArqSalvar==="function"){const ja=S.imoveis.get(p.imovelId).anuArq?.locacao;if(v&&!ja)await anuArqSalvar(p.imovelId,"locacao","Alugado");if(!v&&ja?.mot==="Alugado")await anuArqSalvar(p.imovelId,"locacao",null)}}
   else if(src==="enc"){const e=S.encerramentos?.get(id);if(!e)return;const v=e.anPub?null:mk;await db.doc("encerramentos/"+id).update({anPub:v,atualizadoEm:nowISO()});e.anPub=v}
   else{const a=S.boletos?.get(id);if(!a)return;const v=a.feito?null:mk;await db.doc("boletos/"+id).update({feito:v});a.feito=v}
-  toast("Anúncio atualizado");renderAnuncios()}
+  toast("Anúncio atualizado");renderAnuncios();try{window.__badgesRV&&window.__badgesRV()}catch(x){}}
 document.addEventListener("click",e=>{const ok=e.target.closest("[data-anuok]");if(ok){anuMarcar(ok.dataset.anuok);return}
+  const re=e.target.closest("[data-anureat]");if(re){if(confirm("Reativar este anúncio? O imóvel volta para a lista."))anuArqSalvar(re.dataset.anureat,re.dataset.fin,null);return}
   const vr=e.target.closest("[data-anuver]");if(vr){const [src,id]=vr.dataset.anuver.split(":");if(src==="loc")locProcDialog(id);else if(typeof encDialog==="function")encDialog(id);return}
   const dl=e.target.closest("[data-anudel]");if(dl){if(!confirm("Excluir este anúncio avulso da lista?"))return;const id=dl.dataset.anudel.split(":").slice(1).join(":");db.doc("boletos/"+id).delete().then(()=>{S.boletos?.delete(id);renderAnuncios()}).catch(er=>toast(er.message||String(er)))}});
 document.addEventListener("change",e=>{const i=e.target.closest("[data-anuprev]");if(!i)return;const [src,...r]=i.dataset.anuprev.split(":");const id=r.join(":");
