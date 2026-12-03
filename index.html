@@ -2727,8 +2727,10 @@ const FICHA_INFO={vendedor:{titulo:"Ficha do vendedor",quem:"vendedor",intro:"Da
   locpj:{mod:"loc",titulo:"Ficha do locatário · pessoa jurídica",quem:"locatário",intro:"Dados da empresa e documentos para a análise cadastral da locação.",sub:"ANÁLISE CADASTRAL PARA LOCAÇÃO · PESSOA JURÍDICA",msg:"a análise cadastral da locação",cob:"a análise da locação"},
   fiador:{mod:"loc",titulo:"Ficha do fiador",quem:"fiador",intro:"Dados e documentos do fiador para a análise da locação.",sub:"ANÁLISE CADASTRAL PARA LOCAÇÃO · FIADOR",msg:"a análise do fiador da locação",cob:"a análise da locação"}};
 // campos com condição (se: {k, v}) — vale para a seção e os campos dela
-function fichaNorm(sch){let se=null;return sch.map(f=>{if(f.sec){se=f.se||null;return f}return se&&!f.se?{...f,se,secSe:1}:f})}
-const fichaSeOk=(f,get)=>!f.se||[].concat(f.se.v).includes(get(f.se.k));
+// v192: "se" pode ser uma condição ou uma lista de condições (todas precisam valer); campo dentro de seção com condição herda a da seção
+const fichaSeL=f=>f.se?[].concat(f.se):[];
+function fichaNorm(sch){let se=null;return sch.map(f=>{if(f.sec){se=f.se||null;return f}if(!se)return f;return f.se?{...f,se:[...[].concat(se),...fichaSeL(f)]}:{...f,se,secSe:1}})}
+const fichaSeOk=(f,get)=>fichaSeL(f).every(c=>[].concat(c.v).includes(get(c.k)));
 const fichaCasado=v=>v==="Casado(a)"||v==="União estável";
 const fichaDocs=(tipo,ec,d)=>fichaSchema(tipo).filter(f=>f.t==="file"&&(!f.casado||fichaCasado(ec))&&fichaSeOk(f,k=>(d||{})[k]||""));
 // autorização no painel: mesmo formato das fichas
@@ -2739,8 +2741,8 @@ const AUT_DOC_LBL={doc:"Documento pessoal",iptu:"IPTU",esc:"Escritura ou matríc
 function autChips(r){if(!r.temDados)return "";return `<div class="fpdocs">${Object.entries(AUT_DOC_LBL).map(([k,l])=>{const L=(r.anexos||{})[k]||[];return L.length?`<a class="fpdoc ok" href="${esc(L[0].url||"#")}" target="_blank" rel="noopener">✓ ${esc(l)}${L.length>1?` (${L.length})`:""}</a>`:`<span class="fpdoc nao">${esc(l)} · não enviado</span>`}).join("")}</div>`}
 function fichaFaltaRec(r){if(r.kind==="aut")return [];const ax=r.anexos||{};return fichaDocs(r.tipo||"vendedor",r.dados?.ec,r.dados).filter(f=>f.req&&!(ax[f.k]||[]).length).map(f=>({k:f.k,l:f.l}))}
 function fichaHtml(sch){let h="",aberto=false;const fecha=()=>{if(aberto){h+="</div></fieldset>";aberto=false}};
-  const seA=f=>f.se?` data-se="${f.se.k}" data-sev="${esc([].concat(f.se.v).join("|"))}" hidden`:"";
-  sch.forEach(f=>{if(f.sec){fecha();h+=`<fieldset class="autsec ${f.doc?"fdocs":""}" ${f.casado?`data-casado hidden`:""}${seA(f)}><legend>${esc(f.sec)}</legend>${f.nota?`<p class="note" style="margin:0">${esc(f.nota)}</p>`:""}<div class="grid2">`;aberto=true;return}
+  const seA=f=>f.se?` data-se="${esc(JSON.stringify(fichaSeL(f).map(c=>[c.k,[].concat(c.v)])))}" hidden`:"";
+  sch.forEach(f=>{if(f.legado)return;if(f.sec){fecha();h+=`<fieldset class="autsec ${f.doc?"fdocs":""}" ${f.casado?`data-casado hidden`:""}${seA(f)}><legend>${esc(f.sec)}</legend>${f.nota?`<p class="note" style="margin:0">${esc(f.nota)}</p>`:""}<div class="grid2">`;aberto=true;return}
     const req=f.req?" *":"";const cls=(f.full||f.t==="txt"||f.t==="chk"||f.t==="aceite"?' style="grid-column:1/-1"':"")+(f.casado?" data-casado hidden":"")+(f.se&&!f.secSe?seA(f):"");
     if(f.t==="sel")h+=`<label class="f"${cls}>${esc(f.l)}${req}<select class="sel" data-fk="${f.k}"><option value="">Selecione…</option>${f.opts.map(o=>`<option>${esc(o)}</option>`).join("")}</select></label>`;
     else if(f.t==="file")h+=`<label class="f fax"${cls}>${esc(f.l)}${req}<input class="inp" type="file" data-fk="${f.k}" accept="image/*,application/pdf" multiple></label>`;
@@ -2752,7 +2754,7 @@ function fichaHtml(sch){let h="",aberto=false;const fecha=()=>{if(aberto){h+="</
 function fichaLigar(root){root.addEventListener("input",e=>{const t=e.target;if(t.matches("[data-cpf]"))t.value=mascCPF(t.value);else if(t.matches("[data-cnpj]"))t.value=mascCNPJ(t.value);else if(t.matches("[data-cep]")){const d=t.value.replace(/\D/g,"").slice(0,8);t.value=d.length>5?d.slice(0,5)+"-"+d.slice(5):d}});
   root.addEventListener("focusout",e=>{const t=e.target;if(t.matches("[data-money]")&&t.value.trim()){const n=numBR(t.value);t.value=isNaN(n)?t.value:n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}});
   const se=()=>{const c=fichaCasado(root.querySelector('[data-fk="ec"]')?.value||"");root.querySelectorAll("[data-casado],[data-se]").forEach(x=>{let ok=x.hasAttribute("data-casado")?c:true;
-    if(ok&&x.dataset.se){const v=root.querySelector(`[data-fk="${x.dataset.se}"]`)?.value||"";ok=x.dataset.sev.split("|").includes(v)}x.hidden=!ok})};
+    if(ok&&x.dataset.se){let L=[];try{L=JSON.parse(x.dataset.se)}catch{}ok=L.every(([k,v])=>v.includes(root.querySelector(`[data-fk="${k}"]`)?.value||""))}x.hidden=!ok})};
   root.addEventListener("change",e=>{if(e.target.dataset.fk)se()});se()}
 const mascCNPJ=v=>{const d=String(v).replace(/\D/g,"").slice(0,14);return d.replace(/^(\d{2})(\d)/,"$1.$2").replace(/^(\d{2})\.(\d{3})(\d)/,"$1.$2.$3").replace(/\.(\d{3})(\d)/,".$1/$2").replace(/(\d{4})(\d)/,"$1-$2")};
 const numBR=v=>{let t=String(v||"").replace(/[^\d,.-]/g,"");if(t.includes(","))t=t.replace(/\./g,"").replace(",",".");else if(/^\d{1,3}(\.\d{3})+$/.test(t))t=t.replace(/\./g,"");return t?Number(t):NaN};
@@ -2831,7 +2833,7 @@ function fichaLinkDialog(r,id){const I=FICHA_INFO[r.tipo||"vendedor"];const url=
       catch(e){$("#flErr").textContent=e.message}finally{b.disabled=false;b.textContent="Enviar por e-mail"}}})}
 const copiar=(t,ok)=>(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(ok)).catch(()=>toast("Não foi possível copiar"));
 function fichaDoc(r){const tipo=r.tipo||"vendedor",sch=fichaSchema(tipo),titulo=FICHA_INFO[tipo].titulo,I=FICHA_INFO[tipo];const d=r.dados||{};const E=esc;let h="",ab=false;const cas=fichaCasado(d.ec);
-  sch.forEach(f=>{if(f.casado&&!cas)return;if(!fichaSeOk(f,k=>d[k]||""))return;if(f.sec){if(ab)h+="</div></div>";h+=`<div class="bx"><div class="bt">${E(f.sec)}</div><div class="g2">`;ab=true;return}
+  sch.forEach(f=>{if(f.casado&&!cas)return;if(f.legado&&!d[f.k])return;if(!fichaSeOk(f,k=>d[k]||""))return;if(f.sec){if(ab)h+="</div></div>";h+=`<div class="bx"><div class="bt">${E(f.sec)}</div><div class="g2">`;ab=true;return}
     let v=d[f.k],cl="";if(f.t==="file"){const L=(r.anexos?.[f.k]||[]);v=L.length?L.map(x=>x.nome).join(", "):(f.req?"Pendente":"—");if(!L.length&&f.req)cl=' class="pend"'}if(f.t==="cpf")v=fmtCPF(v||"");if(f.t==="date"&&v)v=v.split("-").reverse().join("/");
     h+=`<div class="c"${f.full||f.t==="txt"||f.t==="chk"||f.t==="aceite"?' style="grid-column:1/-1"':""}><span>${E(f.l)}</span><b${cl}>${E(v||"—")}</b></div>`});
   if(ab)h+="</div></div>";
@@ -3101,16 +3103,32 @@ function fichaSchemaLoc(tipo){
     {k:"ie",l:"Inscrição estadual",req:1},{k:"fund",l:"Data de fundação",t:"date",req:1},{k:"junta",l:"Nº de registro na Junta Comercial",req:1},
     {k:"ativ",l:"Atividade",req:1},{k:"end",l:"Endereço da sede, com CEP",req:1,full:1},{k:"sede",l:"Sede",t:"sel",opts:["Própria","Alugada"],req:1},
     {k:"tel",l:"Telefone (WhatsApp)",t:"tel",req:1},{k:"email",l:"E-mail",t:"email",req:1},
-    {sec:"Representante legal (quem assina o contrato)"},{k:"rep_nome",l:"Nome completo",req:1,full:1},{k:"rep_cpf",l:"CPF",t:"cpf",req:1},
-    {k:"rep_cargo",l:"Cargo na empresa",req:1},{k:"rep_tel",l:"Telefone (WhatsApp)",t:"tel",req:1},{k:"rep_email",l:"E-mail",t:"email",req:1},
-    {sec:"Sócios e administradores",nota:"Cada sócio ou administrador também preenche a ficha de pessoa física, pelo link que o corretor envia."},
-    ...[1,2,3,4].flatMap(i=>[{k:`s${i}_nome`,l:`Sócio/administrador ${i} · nome`},{k:`s${i}_cpf`,l:`Sócio/administrador ${i} · CPF`,t:"cpf"},{k:`s${i}_tel`,l:`Sócio/administrador ${i} · WhatsApp`,t:"tel"},{k:`s${i}_func`,l:`Sócio/administrador ${i} · função`,t:"sel",opts:["Sócio","Administrador","Sócio-administrador"]}]),
+    // v192: representante legal com dados pessoais completos + cônjuge (só dados) + documentos na própria ficha
+    {sec:"Representante legal (quem assina o contrato)",nota:"Dados pessoais de quem assina o contrato pela empresa. Os documentos dele são anexados no final desta ficha."},
+    {k:"rep_nome",l:"Nome completo",req:1,full:1},{k:"rep_nasc",l:"Data de nascimento",t:"date",req:1},{k:"rep_cpf",l:"CPF",t:"cpf",req:1},
+    {k:"rep_rg",l:"RG e órgão emissor",req:1},{k:"rep_nac",l:"Nacionalidade",ph:"Ex.: brasileira",req:1},{k:"rep_cargo",l:"Cargo na empresa",req:1},
+    {k:"rep_tel",l:"Telefone (WhatsApp)",t:"tel",req:1},{k:"rep_email",l:"E-mail",t:"email",req:1},
+    {k:"rep_end",l:"Endereço residencial completo, com CEP",req:1,full:1},{k:"rep_ec",l:"Estado civil",t:"sel",opts:EC_FICHA,req:1,full:1},
+    {sec:"Cônjuge do representante legal",se:{k:"rep_ec",v:["Casado(a)","União estável"]},nota:"Só estes dados. Não precisa enviar documentos do cônjuge."},
+    {k:"rep_cj_nome",l:"Nome completo do cônjuge",req:1,full:1},{k:"rep_cj_cpf",l:"CPF do cônjuge",t:"cpf",req:1},{k:"rep_cj_rg",l:"RG do cônjuge",req:1},{k:"rep_cj_tel",l:"Telefone do cônjuge",t:"tel",req:1},
+    {sec:"Sócios e administradores"},
+    {k:"soc_tem",l:"A empresa tem outros sócios ou administradores, além do representante legal?",t:"sel",opts:["Sim","Não"],req:1,full:1},
+    {k:"soc_qtd",l:"Quantos?",t:"sel",opts:["1","2","3","4","5"],req:1,se:{k:"soc_tem",v:"Sim"}},
+    // fichas antigas (antes da v192): só aparecem na ficha recebida, se tiverem sido preenchidas
+    ...[1,2,3,4].flatMap(i=>[{k:`s${i}_nome`,l:`Sócio/administrador ${i} · nome`,legado:1},{k:`s${i}_cpf`,l:`Sócio/administrador ${i} · CPF`,t:"cpf",legado:1},{k:`s${i}_tel`,l:`Sócio/administrador ${i} · WhatsApp`,t:"tel",legado:1},{k:`s${i}_func`,l:`Sócio/administrador ${i} · função`,legado:1}]),
+    ...[1,2,3,4,5].flatMap(i=>{const P=k=>`sc${i}_${k}`,ass={k:P("assina"),v:"Sim"};return [
+      {sec:`Sócio ou administrador ${i}`,se:[{k:"soc_tem",v:"Sim"},{k:"soc_qtd",v:["1","2","3","4","5"].slice(i-1)}]},
+      {k:P("nome"),l:"Nome completo",req:1,full:1},{k:P("cpf"),l:"CPF",t:"cpf",req:1},{k:P("rg"),l:"RG e órgão emissor",req:1},
+      {k:P("cargo"),l:"Cargo na empresa",req:1},{k:P("tel"),l:"Telefone (WhatsApp)",t:"tel",req:1},{k:P("email"),l:"E-mail",t:"email",req:1},
+      {k:P("end"),l:"Endereço residencial completo, com CEP",req:1,full:1},
+      {k:P("assina"),l:"Pelo contrato social, este sócio precisa assinar o contrato de locação junto com o representante legal?",t:"sel",opts:["Não","Sim"],req:1,full:1},
+      {k:`ax_sc${i}doc`,l:`RG e CPF ou CNH do sócio ${i}`,t:"file",req:1,full:1,se:ass},{k:`ax_sc${i}end`,l:`Comprovante de residência do sócio ${i}`,t:"file",req:1,full:1,se:ass}]}),
     {sec:"Patrimônio da empresa"},{k:"pat_total",l:"Valor total do patrimônio (R$)",t:"money"},{k:"pat_desc",l:"Bens (imóveis, veículos, ações etc.)",t:"txt"},
     {sec:"Documentos",doc:1,nota:"Anexe foto ou PDF de cada documento (até 5 arquivos em cada)."},
     {k:"ax_cnpj",l:"Cartão do CNPJ atualizado",t:"file",req:1,full:1},{k:"ax_contrato",l:"Contrato social e últimas alterações",t:"file",req:1,full:1},
     {k:"ax_junta",l:"Certidão atualizada da Junta Comercial",t:"file",req:1,full:1},{k:"ax_balanco",l:"Último balanço e balancete",t:"file",req:1,full:1},
     {k:"ax_bens",l:"Relação de bens da empresa",t:"file",req:1,full:1},{k:"ax_nada",l:"Certidão de nada consta",t:"file",req:1,full:1},
-    {k:"ax_repdoc",l:"RG e CPF ou CNH do representante legal",t:"file",req:1,full:1},
+    {k:"ax_repdoc",l:"RG e CPF ou CNH do representante legal",t:"file",req:1,full:1},{k:"ax_repend",l:"Comprovante de residência do representante legal",t:"file",req:1,full:1},
     ...decl];
   const fiador=tipo==="fiador";
   return [
@@ -4635,7 +4653,8 @@ const locGrpHd=(loc,k,i,A)=>{const g=loc&&LOC_GRP[k];return g&&(i===0||LOC_GRP[A
 const LOC_DIRETOR={k:"diretor",n:"Júlio César",r:"Diretor · Park Sul"};
 function locSignatarios(pid,p){const F=locFichas(pid).filter(f=>f.status==="recebida");const AV=p.fichaAval||{};const L=[];const add=(k,n,r)=>{if(n)L.push({k,n,r})};
   const main=locPrincipal(locFichas(pid));const cj=f=>{const d=f.dados||{};if(fichaCasado(d.ec)&&d.cj_nome)add(f.id+":cj",d.cj_nome,"Cônjuge")};
-  if(main?.status==="recebida"){const d=main.dados||{};add(main.id,(main.tipo==="locpj"&&d.razao)||d.nome||p.cliNome,main.tipo==="locpj"?"Locatário · empresa":"Locatário");cj(main)}
+  if(main?.status==="recebida"){const d=main.dados||{};add(main.id,(main.tipo==="locpj"&&d.razao)||d.nome||p.cliNome,main.tipo==="locpj"?"Locatário · empresa":"Locatário");cj(main)
+    if(main.tipo==="locpj"){add(main.id+":rep",d.rep_nome,"Representante legal da empresa");if(d.soc_tem==="Sim")for(let i=1;i<=Number(d.soc_qtd||0);i++)if(d["sc"+i+"_assina"]==="Sim")add(main.id+":sc"+i,d["sc"+i+"_nome"],"Sócio · assina junto com o representante")}}
   F.filter(f=>(f.papel||f.tipo)==="socio"&&!["nao","des"].includes(AV[f.id]?.st)).forEach(f=>{add(f.id,f.dados?.nome,"Sócio ou administrador");cj(f)});
   if(p.garantia==="Fiador")F.filter(f=>(f.papel||f.tipo)==="fiador"&&!["nao","des"].includes(AV[f.id]?.st)).forEach((f,i)=>{add(f.id,f.dados?.nome,"Fiador "+(i+1));cj(f)});
   L.push(LOC_DIRETOR);return L}
@@ -4969,7 +4988,9 @@ async function autPublicaTela(t){
   if(c.tipo){$("#aut_tipo").value=c.tipo}if(c.valor){$("#aut_valor").value=mascValor(c.valor);$("#aut_valor").readOnly=true}
   if(!$("#autProps").children.length)$("#autProps").innerHTML=autPropHtml(0);autCarVis();
   $("#autLimpar").hidden=true;$("#autGerar").textContent="Assinar e enviar ao corretor";
-  $("#autGerar").onclick=async ev=>{ev.preventDefault();const a=lerAut();const er=validaAut(a);$("#autErr").textContent=er;if(er)return;
+  // v192: toda ficha/autorização preenchida pelo cliente tem o termo LGPD e o aceite de e-mails
+  if(!$("#apLgpd")){const lg=document.createElement("fieldset");lg.className="autsec";lg.id="apLgpd";lg.innerHTML=`<legend>Privacidade (LGPD)</legend><div class="faceitew"><details class="lgpdd"><summary>Ler o Termo de Privacidade e Consentimento (LGPD)</summary>${lgpdHtml()}</details><label class="faceite"><input type="checkbox" id="ap_lgpd"> <span>${esc(LOC_LGPD)} *</span></label></div><div class="faceitew"><label class="faceite"><input type="checkbox" id="ap_mkt"> <span>Aceito receber e-mails da Park Sul Imóveis com ofertas, promoções e comunicados. Posso cancelar quando quiser.</span></label></div>`;$("#autErr").before(lg)}
+  $("#autGerar").onclick=async ev=>{ev.preventDefault();const a=lerAut();const er=validaAut(a)||(!$("#ap_lgpd")?.checked?"Marque: "+LOC_LGPD:"");$("#autErr").textContent=er;if(er)return;
     // assinatura do(s) proprietário(s) e cônjuge(s)
     const L=signatarios(a);let ab=$("#apAssin");
     if(!ab){ab=document.createElement("fieldset");ab.className="autsec";ab.id="apAssin";ab.innerHTML=`<legend>Assinatura</legend><p class="note" style="margin:0">Assine com o dedo (celular) ou com o mouse. O corretor assina depois e você recebe a autorização assinada por e-mail.</p><div class="apads"></div>`;$("#autErr").before(ab)}
@@ -4978,7 +4999,7 @@ async function autPublicaTela(t){
     if(f.length){$("#autErr").textContent="Falta assinar: "+f.join(", ")+".";ab.scrollIntoView({behavior:"smooth",block:"start"});return}
     const b=$("#autGerar");b.disabled=true;b.textContent="Enviando…";
     try{const anexos=[];for(const k of ["doc","iptu","esc"])for(const f of [...($("#aut_ax_"+k).files||[])].slice(0,4)){const x=await arqB64(f);anexos.push({campo:k,...x})}
-      const {anexos:_,corrEmail,exc,prazo,com,corretor,creci,...dados}=a;
+      const {anexos:_,corrEmail,exc,prazo,com,corretor,creci,...dados}=a;dados.lgpd="Sim · termo LGPD versão "+LGPD_VER+" · "+new Date().toLocaleString("pt-BR");dados.mkt=$("#ap_mkt")?.checked?"Sim":"Não";
       await api("autEnviar",{t,dados,anexos,assin});
       box.innerHTML=`<div class="opw apw"><div class="opbrand"><b>PARK SUL</b><span>IMÓVEIS</span></div><div class="opcard apfim"><div class="apok">✓</div><span class="opk">Autorização de venda</span><h2>Documento assinado e enviado ao corretor</h2><p>Obrigado! A sua autorização foi assinada e enviada para <b>${esc(c.corretor)}</b>, da Park Sul Imóveis.</p><p>Assim que o corretor assinar, você recebe a autorização completa no seu e-mail.</p><p class="note">Pode fechar esta página.</p></div></div>`;box.scrollTop=0;window.scrollTo({top:0})}
     catch(e){b.disabled=false;b.textContent="Assinar e enviar ao corretor";$("#autErr").textContent=e.message}};
