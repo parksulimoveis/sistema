@@ -1037,6 +1037,21 @@ html[data-theme="dark"] #ceLista .lfcard.et-contrato,html[data-theme="dark"] #ce
 .imvopt{display:grid;gap:2px;text-align:left;border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:8px 12px;font:inherit;color:inherit;cursor:pointer}
 .imvopt small{color:var(--muted);font-size:.78rem}.imvopt:hover{border-color:var(--acc)}.imvopt.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--surface))}
 .lforc2:has(#lo_fian){grid-template-columns:150px 1fr 1fr 170px}@media(max-width:640px){.lforc2:has(#lo_fian){grid-template-columns:1fr}}
+/* v188: status do imóvel na ficha */
+.lfimvst{display:grid;gap:6px;margin:10px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.lfimvb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.imvst{display:grid;gap:2px;text-align:left;border:1px solid;border-left-width:5px;border-radius:9px;padding:8px 10px;font:inherit;cursor:pointer;opacity:.75}
+.imvst b{font-size:.88rem}.imvst small{font-size:.72rem;opacity:.85}
+.imvst.st-disponivel{background:#e6f4ea;border-color:#9fd3b0;border-left-color:#1e8a4c;color:#14532d}
+.imvst.st-analise{background:#fbece3;border-color:#f0c4a6;border-left-color:#C1652F;color:#7a3410}
+.imvst.st-alugado{background:#fde4e1;border-color:#f3b2a8;border-left-color:#d92d20;color:#8a1c12}
+.imvst.on{opacity:1;box-shadow:0 0 0 2px currentColor inset;cursor:default}.imvst:not(.on):not([disabled]):hover{opacity:1}
+.imvst[disabled]:not(.on){cursor:default}
+@media(max-width:640px){.lfimvb{grid-template-columns:1fr}}
+/* v189: roteiro por portal */
+.anupl{display:grid;gap:8px}.anupr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:10px}
+.anupr b{font-size:.92rem}.anupt{font-size:.74rem;color:var(--muted)}
+@media(max-width:520px){.anupr{flex-direction:column;align-items:flex-start}}
 
 /* tema azul (escuro): botões do menu um pouco mais claros; painel de fichas em branco */
 :root[data-theme="dark"] .hgrid:not(.cgrid) .mtile:not(:first-child),:root[data-theme="dark"] #v-fvenda .fvgrid .mtile:not(.fpTile){background:#1e3255!important;border-color:#3a5179!important;box-shadow:0 10px 26px -18px rgba(0,0,0,.8)}
@@ -2233,10 +2248,10 @@ function statusCell(id,m){
 function anuArqDe(id,fin){const r=S.imoveis?.get(id);return r?.anuArq?.[fin]||null}
 function anuBt(id,m){const a=anuArqDe(id,m.finalidade);if(!a)return "";return `<button type="button" class="anubx${a?" arq":""}" data-act="anuarq" data-id="${esc(id)}" data-fin="${esc(m.finalidade)}" title="${a?"Anúncio baixado em "+esc(dBR(String(a.em).slice(0,10)))+(a.por?" por "+esc(a.por):"")+(a.mot?" · motivo: "+esc(a.mot):"")+". Clique para reativar":"Baixar (arquivar) o anúncio no portal"}">${a?"📦 Anúncio baixado · reativar":"Baixar anúncio"}</button>`}
 const ANU_MOT=["Alugado","Vendido","Proprietário retirou o imóvel","Imóvel indisponível","Anúncio vencido no portal","Outro"];
-async function anuArqSalvar(id,fin,mot){const r=S.imoveis?.get(id);if(!r)return;const A={...(r.anuArq||{})};
-  if(mot)A[fin]={em:nowISO(),por:S.sessao?.nome||"",mot};else delete A[fin];
-  try{await db.doc("imoveis/"+id).update({anuArq:A});r.anuArq=A;toast(mot?"Anúncio baixado · está em Anúncios › Arquivados":"Anúncio reativado · voltou para a lista");if(typeof renderAll==="function")renderAll();if(typeof renderAnuncios==="function")renderAnuncios();try{window.__badgesRV&&window.__badgesRV()}catch(x){}}catch(e){toast(e.message||String(e))}}
-function anuArqToggle(id,fin){const r=S.imoveis?.get(id);if(!r)return;if(r.anuArq?.[fin]){anuArqSalvar(id,fin,null);return}
+async function anuArqSalvar(id,fin,mot,portais,op){const r=S.imoveis?.get(id);if(!r)return;const A={...(r.anuArq||{})};const AT={...(r.anuAtiv||{})};
+  if(mot)A[fin]={em:nowISO(),por:S.sessao?.nome||"",mot,...(portais?{portais}:{}),...(op?.pend?{pend:op.pend}:{})};else{delete A[fin];if(portais)AT[fin]={em:nowISO(),por:S.sessao?.nome||"",portais}}
+  try{await db.doc("imoveis/"+id).update({anuArq:A,...(portais&&!mot?{anuAtiv:AT}:{})});r.anuArq=A;if(portais&&!mot)r.anuAtiv=AT;toast(mot?(op?.pend?"Imóvel saiu da lista · falta dar baixa nos portais (Anúncios)":"Anúncio baixado · está em Anúncios › Arquivados"):"Anúncio reativado · voltou para a lista");if(typeof renderAll==="function")renderAll();if(typeof renderAnuncios==="function")renderAnuncios();try{window.__badgesRV&&window.__badgesRV()}catch(x){}}catch(e){toast(e.message||String(e))}}
+function anuArqToggle(id,fin){const r=S.imoveis?.get(id);if(!r)return;if(r.anuArq?.[fin]){const m0=vista(r,fin)||r;anuPortaisDialog(rotulo(m0),"ativacao",pt=>anuArqSalvar(id,fin,null,pt));return}
   const m=vista(r,fin)||r;const sug=m.status==="alugado"?"Alugado":m.status==="vendido"?"Vendido":m.status==="indisponivel"?(/retir/i.test(m.statusObs||"")?"Proprietário retirou o imóvel":"Imóvel indisponível"):"";
   openModal({sm:1,body:`<header><h2>Baixar anúncio</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd">
    <p><b>${esc(rotulo(m))}</b><br><span class="note">${fin==="venda"?"Anúncio de venda":"Anúncio de locação"} · fica em Anúncios › Arquivados e dá para reativar depois.</span></p>
@@ -2244,7 +2259,7 @@ function anuArqToggle(id,fin){const r=S.imoveis?.get(id);if(!r)return;if(r.anuAr
    <label class="f" id="anuOutL" hidden>Qual o motivo?<input class="inp" id="anuOut"></label><p class="err" id="anuErr"></p></div>
    <footer><button class="btn" data-close-btn>Cancelar</button><button class="btn pri" id="anuOk">Baixar anúncio</button></footer>`},()=>{
    document.querySelectorAll('input[name="anumot"]').forEach(i=>i.onchange=()=>{$("#anuOutL").hidden=i.value!=="Outro"});
-   $("#anuOk").onclick=()=>{let v=document.querySelector('input[name="anumot"]:checked')?.value||"";if(v==="Outro")v=frase($("#anuOut").value);if(!v){$("#anuErr").textContent="Escolha o motivo.";return}closeModal();anuArqSalvar(id,fin,v)}})}
+   $("#anuOk").onclick=()=>{let v=document.querySelector('input[name="anumot"]:checked')?.value||"";if(v==="Outro")v=frase($("#anuOut").value);if(!v){$("#anuErr").textContent="Escolha o motivo.";return}closeModal();anuPortaisDialog(rotulo(m),"baixa",pt=>anuArqSalvar(id,fin,v,pt),"Motivo: "+v)}})}
 function secretTags(id,m){
   const sec=S.seg.get(id);const ac=m.acesso||"nao_informado";
   if(ac==="captador")return `<span class="kcap"><span class="chcom">Com o captador</span><b class="quem">${esc(m.captador||"—")}</b></span>`;
@@ -4437,6 +4452,25 @@ function locCaptFontes(p,pid){const k=v=>semAcento(String(v||"")).toLowerCase().
   const cap=im?.m?(im.m.captador||(im.m.outra?.finalidade==="locacao"?im.m.outra?.captador:"")):"";if(cap)F.push({nome:cap,origem:"anúncio do imóvel",imovelId:im.id});return F}
 function locCaptador(p,pid){if(p.captador)return {nome:p.captador,origem:p.captOrigem||"corrigido na locação"};const F=locCaptFontes(p,pid);return F[0]||{nome:"",origem:"não encontrado no anúncio, na ficha nem no contrato de administração"}}
 /* v185: trocar o imóvel da ficha sem o cliente preencher outra (administrativo ou o corretor da ficha, enquanto o cadastro está em aberto) */
+/* v188: status do imóvel no anúncio direto da ficha (Disponível · Em análise · Alugado). Muda o mesmo status da lista de imóveis. */
+const LOC_IMV_ST=[["disponivel","Disponível","anúncio ativo"],["analise","Em análise","ficha deste cliente"],["alugado","Alugado","aguardando as chaves"]];
+function locImvStBloco(pid,p){const r=p.imovelId&&S.imoveis?.get(p.imovelId);if(!r)return "";const m=vista(r,"locacao");if(!m)return "";const st=m.status||"disponivel";const pode=locPode();
+  return `<div class="lfimvst"><span class="lfgk">Status do imóvel no anúncio</span><div class="lfimvb">${LOC_IMV_ST.map(([k,l,d])=>`<button type="button" class="imvst st-${k}${st===k?" on":""}" ${pode&&st!==k?`data-lpimvst="${k}" data-pid="${esc(pid)}"`:"disabled"}><b>${st===k?"✓ ":""}${l}</b><small>${d}</small></button>`).join("")}</div>
+   ${!["disponivel","analise","alugado"].includes(st)?`<small class="s">Hoje está: <b>${esc(STATUS[st]?.[0]||st)}</b>${m.statusObs?" · "+esc(m.statusObs):""}</small>`:`<small class="s">Muda junto na lista de imóveis disponíveis.</small>`}</div>`}
+async function locImvStatus(pid,v){const p=S.locprocs?.get(pid);if(!p||!locPode())return;const id=p.imovelId,raw=S.imoveis?.get(id);if(!raw)return;const m=vista(raw,"locacao");if(!m)return;
+  const cli=String(locPrincipal(locFichas(pid))?.dados?.nome||p.cliNome||"").trim();const obs=v==="analise"?(cli?"Ficha de "+cli:"Ficha em análise"):v==="alugado"?(cli?"Alugado para "+cli:""):"";
+  const up={status:v,statusObs:obs,prevEntrega:null};if(v==="alugado"&&m.dataAnuncio&&!m.anuncioBaixaEm)up.anuncioBaixaEm=nowISO();
+  try{await db.doc("imoveis/"+id).update({...patchFin(raw,"locacao",up),atualizadoEm:nowISO()});logEv("status",{...evImv(id,m),detalhe:(STATUS[m.status]?.[0]||m.status)+" → "+STATUS[v][0]+" · "+(obs||subPadrao(v,"locacao"))+" (pela ficha de locação)"});
+    await db.doc("locprocs/"+pid).update({hist:locHist(p,p.status||"aberto","Status do imóvel: "+STATUS[v][0]),atualizadoEm:nowISO()});
+    toast("Imóvel agora está: "+STATUS[v][0]);closeModal();locProcDialog(pid);if(typeof anuPerguntar==="function")setTimeout(()=>anuPerguntar(id,"locacao",v,obs),150)}catch(e){toast(e.message||String(e))}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-lpimvst]");if(!b)return;e.preventDefault();e.stopPropagation();locImvStatus(b.dataset.pid,b.dataset.lpimvst)},true);
+/* v188: o status do imóvel acompanha a locação sozinho: análise → Em análise; contrato assinado → Alugado; desistência/reprovado → Disponível */
+async function locImvAuto(pid,v){try{const p=S.locprocs?.get(pid);if(!p||(p.kind||"loc")!=="loc"||!p.imovelId)return;const raw=S.imoveis?.get(p.imovelId);if(!raw)return;const m=vista(raw,"locacao");if(!m)return;const st=m.status||"disponivel";
+  if(v==="analise"&&st!=="disponivel")return;if(v==="alugado"&&!["disponivel","analise"].includes(st))return;
+  if(v==="disponivel"){if(!["analise","alugado"].includes(st))return;if([...S.locprocs.entries()].some(([id,x])=>id!==pid&&x.imovelId===p.imovelId&&["aberto","analise","aprovado"].includes(x.status||"aberto")))return}
+  const cli=String(locPrincipal(locFichas(pid))?.dados?.nome||p.cliNome||"").trim();const obs=v==="analise"?(cli?"Ficha de "+cli:"Ficha em análise"):v==="alugado"?(cli?"Alugado para "+cli:""):"";
+  const up={status:v,statusObs:obs,prevEntrega:null};if(v==="alugado"&&m.dataAnuncio&&!m.anuncioBaixaEm)up.anuncioBaixaEm=nowISO();
+  await db.doc("imoveis/"+p.imovelId).update({...patchFin(raw,"locacao",up),atualizadoEm:nowISO()});logEv("status",{...evImv(p.imovelId,m),detalhe:(STATUS[st]?.[0]||st)+" → "+STATUS[v][0]+" · automático pela ficha de locação"});toast("Imóvel atualizado: "+STATUS[v][0])}catch(e){}}
 function locImvPode(pid){const p=S.locprocs?.get(pid);if(!p||(p.kind||"loc")!=="loc"||(p.status||"aberto")!=="aberto")return false;if(locPode())return true;const eu=S.sessao||{};return !!(eu.nome&&p.corretor===eu.nome)||!!(eu.email&&p.corrEmail&&p.corrEmail===eu.email)}
 function locImvDialog(pid){const p=S.locprocs?.get(pid);if(!p||!locImvPode(pid))return;
   const L=[...(S.imoveis||new Map()).entries()].map(([id,r])=>{const m=vista(r,"locacao");return m&&ativoImv(r)?{id,m}:null}).filter(Boolean).filter(x=>x.id!==p.imovelId);
@@ -4481,7 +4515,7 @@ function locProcDialog(pid){const p=S.locprocs?.get(pid);if(!p)return;try{if(!S.
      ${loc?C("Valor de anúncio",an?esc(brlV(an)):"—")+C("Valor da proposta",p.proposta?esc(brlV(vp)):"sem proposta")+(p.proposta&&an?C("Desconto sobre o anúncio",desc>0?esc(desc.toLocaleString("pt-BR",{maximumFractionDigits:1}))+"% · "+esc(brlV(an-vp)):desc<0?"acima do anúncio":"sem desconto"):"")
        :C("Valor de anúncio",an?esc(brlV(an)):"—")+C("Atividade",esc(p.atividade||"—"))+(p.pct?C("Intermediação / administração",esc(p.pct)+"% do 1º aluguel · "+esc(p.adm||LOC_ADM)+"%"):"")}
      ${loc&&md.reside==="Não"?C("Quem vai morar (ocupante)",md.oc_nome?esc(md.oc_nome)+` <small class="lfpess">${esc([md.oc_cpf?"CPF "+md.oc_cpf:"",md.oc_rg?"RG "+md.oc_rg:"",md.oc_tel?fmtTelFicha(md.oc_tel):""].filter(Boolean).join(" · "))}</small>`:esc(md.moradores||"informar"),1):""}
-     ${p.carteira===false?C("Carteira","fora da carteira (captação nesta locação)"):""}</div></div>${trav?`<p class="note lftrav">🔒 ${loc?"Locação concluída":"Captação concluída"}: fica arquivada para o histórico e não pode ser alterada.</p>`:""}${loc&&p.status==="concluido"&&locPode()?`<div class="lfbv"><span>${p.boasVindas?`✓ Boas-vindas e pedido de avaliação enviados em ${esc(dt(p.boasVindas.em).slice(0,5))}`:"Locação concluída com sucesso! Envie as boas-vindas e peça a avaliação no Google."}</span><button class="btn sm vzap" type="button" data-lpbv="${esc(pid)}">${typeof ZAP_SVG!=="undefined"?ZAP_SVG:""}${p.boasVindas?"Enviar de novo":"Enviar boas-vindas"}</button></div>`:""}`;
+     ${p.carteira===false?C("Carteira","fora da carteira (captação nesta locação)"):""}</div></div>${loc&&!trav?locImvStBloco(pid,p):""}${trav?`<p class="note lftrav">🔒 ${loc?"Locação concluída":"Captação concluída"}: fica arquivada para o histórico e não pode ser alterada.</p>`:""}${loc&&p.status==="concluido"&&locPode()?`<div class="lfbv"><span>${p.boasVindas?`✓ Boas-vindas e pedido de avaliação enviados em ${esc(dt(p.boasVindas.em).slice(0,5))}`:"Locação concluída com sucesso! Envie as boas-vindas e peça a avaliação no Google."}</span><button class="btn sm vzap" type="button" data-lpbv="${esc(pid)}">${typeof ZAP_SVG!=="undefined"?ZAP_SVG:""}${p.boasVindas?"Enviar de novo":"Enviar boas-vindas"}</button></div>`:""}`;
   /* 2. pendências */
   const pend=locPend(p,F);
   const pendH=pend.length?`<div class="lfpend"><div class="lfpendh"><span class="lfst" style="background:#fde2dc;color:#a8321c">Falta documento</span>${pode?`<span class="note">Recebeu pelo WhatsApp? Anexe aqui e o cadastro se completa.</span>`:""}</div>
@@ -4550,12 +4584,12 @@ function locLimpaFiadores(pid){const p=S.locprocs?.get(pid);if(!p||!locPode()||l
 function locAssinar(pid,key,tipo){const p=S.locprocs?.get(pid);if(!p||!locPode()||locTravado(p))return;const im=tipo==="imob",bo=tipo==="boletos";const campo=bo?"bolChk":im?"imobCad":"assin",pk=bo?"boletos":im?"imob":"contrato";const AS={...(p[campo]||{})};
   const SG=bo?LOC_BOL_IT:locSignatarios(pid,p).filter(x=>!im||x.k!=="diretor");const x=SG.find(y=>y.k===key);if(!x)return;const auto=bo?"gerados, enviados e pagos":im?"todos cadastrados":"todos assinaram";
   if(AS[key])delete AS[key];else AS[key]={em:nowISO(),por:S.sessao?.nome||""};const todos=SG.every(y=>AS[y.k]);const ps={...(p.passos||{})};
-  if(todos&&!ps[pk])ps[pk]={em:hojeISO(),por:S.sessao?.nome||"",obs:auto};if(!todos&&ps[pk]?.obs===auto)delete ps[pk];
+  if(todos&&!ps[pk])ps[pk]={em:hojeISO(),por:S.sessao?.nome||"",obs:auto};if(!todos&&ps[pk]?.obs===auto)delete ps[pk];if(todos&&pk==="contrato")locImvAuto(pid,"alugado");
   const h=bo?"Boletos "+x.n.toLowerCase()+(AS[key]?"":" · desmarcado"):(AS[key]?(im?"Cadastrado no Simob: ":"Assinou o contrato: "):(im?"Cadastro no Simob desmarcado: ":"Assinatura desmarcada: "))+x.n;
   db.doc("locprocs/"+pid).update({[campo]:AS,passos:ps,hist:locHist(p,"passo",h+(todos?" · "+auto:"")),atualizadoEm:nowISO()});setTimeout(()=>{closeModal();locProcDialog(pid)},50)}
 function locPasso(pid,k){const p=S.locprocs?.get(pid);if(!p||!locPode()||locTravado(p))return;const L=locPassosDe(p).find(x=>x[0]===k);if(!L)return;const ps={...(p.passos||{})};
   const comValor=k==="seguro"||k==="garantia";const vAtual=k==="seguro"?p.aprov?.seguro:k==="garantia"?p.aprov?.vgar:"";
-  const salva=v=>{if(v)ps[k]=v;else delete ps[k];const stx=(p.kind==="adm"&&v&&(p.status||"aberto")==="aberto")?{status:"andamento"}:{};
+  const salva=v=>{if(v)ps[k]=v;else delete ps[k];if(v&&k==="contrato")locImvAuto(pid,"alugado");const stx=(p.kind==="adm"&&v&&(p.status||"aberto")==="aberto")?{status:"andamento"}:{};
     if(v&&v.valor>0)stx.aprov={...(p.aprov||{}),...(k==="seguro"?{seguro:v.valor,seguroSit:"Contratado"}:{vgar:v.valor})};
     if(v&&v.valor>0&&p.resumo){const fv=v.valor.toLocaleString("pt-BR",{minimumFractionDigits:2});stx.resumo={...p.resumo,...(k==="seguro"?{segTem:"Sim",seg:fv}:{vgar:fv})}}
     db.doc("locprocs/"+pid).update({...stx,passos:ps,hist:locHist(p,"passo",(v?"":"Desfeito: ")+L[1]+(v?.obs?" · "+v.obs:"")),atualizadoEm:nowISO()});closeModal();setTimeout(()=>locProcDialog(pid),50)};
@@ -4635,7 +4669,7 @@ function locFiadorAval(pid,key,st){const p=S.locprocs?.get(pid);if(!p||!locPode(
   const pap=f?.papel||f?.tipo;const nome=cj?(f?.dados?.cj_nome||"cônjuge"):(f?.dados?.nome||f?.clienteNome||"");const qual=cj?"Cônjuge":pap==="socio"?"Sócio":pap==="fiador"?"Fiador":pap==="locador"?"Proprietário":"Locatário";const av={...(p.fichaAval||{})};
   const titular=!cj&&["locpf","locpj"].includes(pap);
   const salva=(v,h)=>{if(v)av[key]=v;else delete av[key];const mv=titular&&v?.st==="ok"&&(p.status||"aberto")==="aberto"?{status:"analise"}:{}; // v183: locatário aprovado → Em andamento
-    db.doc("locprocs/"+pid).update({...mv,fichaAval:av,hist:locHist(p,mv.status||p.status,h+(mv.status?" · em andamento":"")),atualizadoEm:nowISO()});closeModal();
+    db.doc("locprocs/"+pid).update({...mv,fichaAval:av,hist:locHist(p,mv.status||p.status,h+(mv.status?" · em andamento":"")),atualizadoEm:nowISO()});if(mv.status)locImvAuto(pid,"analise");closeModal();
     setTimeout(()=>{locProcDialog(pid);if(titular&&(p.kind||"loc")==="loc"){if(v?.st==="ok")locAcao(pid,"garaprov",{env:1});else if(v?.st==="nao")locWaDialog(pid,"Cadastro não aprovado · enviar ao locatário",locMsgReprovado(p,pid),()=>db.doc("locprocs/"+pid).update({repMsg:{em:nowISO(),por:S.sessao?.nome||""},hist:locHist(S.locprocs.get(pid)||p,(S.locprocs.get(pid)||p).status,"Mensagem de reprovação enviada ao locatário")}).catch(()=>{}))}},60)};
   if(!st)return salva(null,"Análise refeita: "+qual.toLowerCase()+" "+nome);
   if(st==="ok")return salva({st:"ok",em:nowISO(),por:S.sessao?.nome||""},qual+" aprovado: "+nome);
@@ -4792,7 +4826,7 @@ function locAcao(pid,ac,ds={}){const p=S.locprocs?.get(pid);if(!p||!locPode())re
       const obs=frase($("#lg_obs").value);db.doc("locprocs/"+pid).update({garantia:g,garObs:obs,garPor:S.sessao?.nome||"",garRes:null,hist:locHist(p,p.status,"Garantia: "+g+(obs?" · "+obs:"")),atualizadoEm:nowISO()});
       closeModal();toast("Garantia definida");setTimeout(()=>{locProcDialog(pid);if(g==="Fiador"&&locFichas(pid).filter(f=>ehFiador(f)&&!["nao","des"].includes((p.fichaAval||{})[f.id]?.st)).length<locFiadNec(p))setTimeout(()=>locAddFicha(pid,"fiador"),80)},60)}});return}const upd=d=>db.doc("locprocs/"+pid).update({...d,atualizadoEm:nowISO()});
   const imv=st=>{if(p.imovelId&&S.imoveis.get(p.imovelId))db.doc("imoveis/"+p.imovelId).update({status:st,atualizadoEm:nowISO()})};
-  if(ac==="analise"){const [fk,fl]=locFase({id:pid,...p});const F_=locFichas(pid);const go=()=>{upd({status:"analise",hist:locHist(p,"analise","Análise iniciada"+(fk==="pendente"?" · pendências: "+F_.flatMap(f=>f.status==="recebida"?fichaFaltaRec(f).map(x=>x.l):[]).join(", "):""))});closeModal();setTimeout(()=>locProcDialog(pid),50);toast(fk==="pendente"?"Em análise · pendências anotadas":"Proposta em análise")};
+  if(ac==="analise"){const [fk,fl]=locFase({id:pid,...p});const F_=locFichas(pid);const go=()=>{locImvAuto(pid,"analise");upd({status:"analise",hist:locHist(p,"analise","Análise iniciada"+(fk==="pendente"?" · pendências: "+F_.flatMap(f=>f.status==="recebida"?fichaFaltaRec(f).map(x=>x.l):[]).join(", "):""))});closeModal();setTimeout(()=>locProcDialog(pid),50);toast(fk==="pendente"?"Em análise · pendências anotadas":"Proposta em análise")};
     if(fk==="aguardando"){openModal({sm:1,body:`<header><h2>Iniciar a análise?</h2></header><div class="bd"><p>A ficha do locatário ainda não foi preenchida. Pode iniciar mesmo assim, se já tiver os dados por outro meio.</p></div><footer><button class="btn" data-close-btn>Voltar</button><button class="btn pri" id="laOk">Iniciar mesmo assim</button></footer>`},()=>$("#laOk").onclick=go);return}go();return}
   if(ac==="iniciar"){upd({status:"andamento",hist:locHist(p,"andamento","Contrato de administração em andamento")});closeModal();toast("Em andamento");setTimeout(()=>locProcDialog(pid),50);return}
   if(ac==="concluir"&&(p.kind||"loc")==="loc"&&!p.resumo?.ok){openModal({sm:1,body:`<header><h2>Concluir a entrada</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd"><p>Antes de concluir, complete o <b>checklist da locação</b>: é ele que chega ao Financeiro para gerar os boletos e o pagamento dos corretores.</p>${p.resumo?.falta?.length?`<p class="note">Falta: ${esc(p.resumo.falta.join(", "))}.</p>`:""}</div><footer><button class="btn" data-close-btn>Cancelar</button><button class="btn pri" type="button" data-lpres="${esc(pid)}">Abrir o checklist</button></footer>`});return}
@@ -4802,7 +4836,8 @@ function locAcao(pid,ac,ds={}){const p=S.locprocs?.get(pid);if(!p||!locPode())re
       ${p.imovelId?`<label class="chkl" style="margin-top:8px"><input type="checkbox" id="lz_alug" checked> <span>Marcar o imóvel como <b>Alugado</b></span></label>`:""}
       <p class="note" style="margin:10px 0 0">Ao concluir, o contrato vai para o <b>Financeiro</b> (novo contrato: gerar boletos e enviar ao locatário) e entra no pagamento dos corretores. A locação fica <b>arquivada para o histórico</b> e não pode mais ser alterada.</p></div>
       <footer><button class="btn" data-close-btn>Cancelar</button>${f.length&&(p.kind||"loc")==="loc"?"":`<button class="btn pri" id="lzOk">Concluir</button>`}</footer>`},()=>{if($("#lzOk"))$("#lzOk").onclick=()=>{const em=$("#lz_em").value||new Date().toISOString().slice(0,10);
-      upd({status:"concluido",concl:{em,por:S.sessao?.nome||""},passos:{...(p.passos||{}),chaves:{em,por:S.sessao?.nome||""}},hist:locHist(p,"concluido","Chaves entregues · locação concluída em "+em.split("-").reverse().join("/"))});if($("#lz_alug")?.checked)imv("alugado");closeModal();toast("Locação concluída com sucesso");setTimeout(()=>{locProcDialog(pid);if((p.kind||"loc")==="loc")locBoasVindas(pid)},50)}});return}
+      upd({status:"concluido",concl:{em,por:S.sessao?.nome||""},passos:{...(p.passos||{}),chaves:{em,por:S.sessao?.nome||""}},hist:locHist(p,"concluido","Chaves entregues · locação concluída em "+em.split("-").reverse().join("/"))});if($("#lz_alug")?.checked)imv("alugado");if((p.kind||"loc")==="loc"&&p.imovelId&&typeof anuArqSalvar==="function")anuArqSalvar(p.imovelId,"locacao","Alugado · chaves entregues",null,{pend:pid}); // v189: sai da lista de disponíveis e vai para Anúncios › Dar baixa
+      closeModal();toast("Locação concluída com sucesso");setTimeout(()=>{locProcDialog(pid);if((p.kind||"loc")==="loc")locBoasVindas(pid)},50)}});return}
   if(ac==="chvag"){const d=$("#lp_chvAg")?.value||"";if(!d){toast("Escolha a data da entrega das chaves.");return}upd({aprov:{...(p.aprov||{}),chvAg:d},resumo:p.resumo?{...p.resumo,chvEnt:p.resumo.chvEnt||d}:p.resumo,hist:locHist(p,p.status,"Entrega das chaves agendada para "+dBR(d))});setTimeout(()=>locProcDialog(pid),80);return}
   if(ac==="reabrir"&&locTravado(p)){if(!S.full){toast("Concluído fica arquivado: só o master pode reabrir.");return}if(!confirm("Reabrir esta locação concluída? Ela sai do histórico até ser concluída de novo."))return}
   if(ac==="reabrir"){const vol=(p.kind||"loc")==="loc"?(p.status==="concluido"?"aprovado":"aberto"):(p.status==="carteira"?"andamento":"aberto");upd({status:vol,hist:locHist(p,vol,"Reaberta")});closeModal();setTimeout(()=>locProcDialog(pid),50);return}
@@ -4812,7 +4847,7 @@ function locAcao(pid,ac,ds={}){const p=S.locprocs?.get(pid);if(!p||!locPode())re
     ${p.imovelId&&(p.kind||"loc")==="loc"?`<label class="chkl"><input type="checkbox" id="lm_disp" checked> <span>Voltar o imóvel para <b>Disponível</b></span></label>`:""}<p class="err" id="lmErr"></p></div>
     <footer><button class="btn" data-close-btn>Cancelar</button><button class="btn pri" id="lmOk">Confirmar</button></footer>`},()=>{$("#lmOk").onclick=()=>{const m=$("#lm_m").value;if(!m){$("#lmErr").textContent="Escolha o motivo.";return}
       const mot=[m,frase($("#lm_o").value)].filter(Boolean).join(" · ");const st=ac==="reprovar"?"reprovado":"desistencia";upd({status:st,motivo:mot,hist:locHist(p,st,mot)});
-      if($("#lm_disp")?.checked){const outra=[...S.locprocs.entries()].some(([id,x])=>id!==pid&&x.imovelId===p.imovelId&&["aberto","analise"].includes(x.status));if(!outra&&S.imoveis.get(p.imovelId)?.status==="analise")imv("disponivel")}
+      if(!$("#lm_disp")||$("#lm_disp").checked)locImvAuto(pid,"disponivel");
       closeModal();toast(LOC_ST[st]+" registrada")}});return}
   if(ac==="aprovar"){const hoje=new Date().toISOString().slice(0,10);const O=p.orc||{},AP=p.aprov||{};const oSeg=(O.seg||[]).find(x=>x.n===O.segEsc);const oMod=AP.pgMod||(O.pag==="Vigente"?"vigente":O.pag==="Vencido"?"vencido":"");
     openModal({body:`<header><h2>Aprovar locação e gerar contrato</h2><button class="btn ghost x" data-close-btn>Fechar</button></header>
@@ -6068,10 +6103,10 @@ function anuPerguntar(id,fin,v,obs){if(typeof anuArqDe!=="function")return;const
   if(["indisponivel","alugado","vendido"].includes(v)&&!arq){const mot=v==="alugado"?"Alugado":v==="vendido"?"Vendido":(obs||"Imóvel indisponível");
     openModal({sm:1,body:`<header><h2>Dar baixa no anúncio?</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd"><p><b>${esc(rotulo(m))}</b></p>
       <p class="note">O status mudou para <b>${esc(STATUS[v]?.[0]||v)}</b>. Quer dar baixa no anúncio do portal agora? Ele vai para <b>Anúncios › Arquivados</b> com o motivo “${esc(mot)}” e dá para reativar depois.</p></div>
-      <footer><button class="btn" data-close-btn>Não, só mudar o status</button><button class="btn pri" id="anqSim">Sim, dar baixa e arquivar</button></footer>`},()=>{$("#anqSim").onclick=()=>{closeModal();anuArqSalvar(id,fin,mot)}});return}
+      <footer><button class="btn" data-close-btn>Não, só mudar o status</button><button class="btn pri" id="anqSim">Sim, dar baixa nos portais</button></footer>`},()=>{$("#anqSim").onclick=()=>{closeModal();anuPortaisDialog(rotulo(m),"baixa",pt=>anuArqSalvar(id,fin,mot,pt),"Motivo: "+mot)}});return}
   if(v==="disponivel"&&arq){openModal({sm:1,body:`<header><h2>Reativar o anúncio?</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd"><p><b>${esc(rotulo(m))}</b></p>
       <p class="note">O imóvel voltou a ficar disponível, mas o anúncio está arquivado (motivo: ${esc(arq.mot||"—")}). Quer reativar o anúncio?</p></div>
-      <footer><button class="btn" data-close-btn>Agora não</button><button class="btn pri" id="anqSim">Sim, reativar</button></footer>`},()=>{$("#anqSim").onclick=()=>{closeModal();anuArqSalvar(id,fin,null)}})}}
+      <footer><button class="btn" data-close-btn>Agora não</button><button class="btn pri" id="anqSim">Sim, reativar</button></footer>`},()=>{$("#anqSim").onclick=()=>{closeModal();anuPortaisDialog(rotulo(m),"ativacao",pt=>anuArqSalvar(id,fin,null,pt))}})}}
 function statusDialog(id,fin){
   const raw=S.imoveis.get(id);const m=vista(raw,fin||raw.finalidade)||raw;
   openModal({sm:1,body:`<header><h2>Alterar status</h2><button class="btn ghost x" data-close-btn>Fechar</button></header>
@@ -8286,30 +8321,41 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-kbpri]");i
 /* v183 · Painel de anúncios: o que BAIXAR (imóvel alugado, aguardando as chaves) e o que SUBIR (encerramentos e anúncios avulsos).
    Anúncios avulsos (imóvel fora do sistema) ficam guardados na coleção "boletos" com o prefixo "anu_" (não altera o servidor). */
 const ANU_PREF="anu_";
+/* v189: roteiro por portal. Toda baixa ou ativação de anúncio passa por aqui: em cada portal, confirmar a baixa/publicação ou marcar que não se aplica. */
+const ANU_PORTAIS=["Netimóveis","DF Imóveis","WImóveis"];
+function anuPortaisDialog(tit,acao,cb,obs){const bx=acao==="baixa";const ok=bx?"✓ Baixa feita":"✓ Publicado",na=bx?"Não estava anunciado":"Não vai publicar";
+  openModal({sm:1,body:`<header><h2>${bx?"Dar baixa nos portais":"Publicar nos portais"}</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd">
+   <p><b>${esc(tit)}</b>${obs?`<br><span class="note">${esc(obs)}</span>`:""}</p><p class="note" style="margin:0 0 8px">${bx?"Entre em cada portal, dê baixa no anúncio e confirme aqui.":"Publique o anúncio em cada portal e confirme aqui."} Se o imóvel não estava em algum portal, marque “${na}”.</p>
+   <div class="anupl">${ANU_PORTAIS.map((p,i)=>`<div class="anupr"><b>${esc(p)}</b><span class="lfgrb"><button type="button" class="lfgr ok" data-ap="${i}" data-v="ok">${ok}</button><button type="button" class="lfgr nao" data-ap="${i}" data-v="na">${na}</button></span></div>`).join("")}</div><p class="err" id="apErr"></p></div>
+   <footer><button class="btn" data-close-btn>Fazer depois</button><button class="btn pri" id="apOk" disabled>${bx?"Confirmar baixa":"Confirmar publicação"}</button></footer>`},()=>{const V={};
+   document.querySelectorAll("[data-ap]").forEach(b=>b.onclick=()=>{V[ANU_PORTAIS[+b.dataset.ap]]=b.dataset.v;const g=b.parentElement;g.classList.toggle("ok",b.dataset.v==="ok");g.classList.toggle("nao",b.dataset.v==="na");
+     g.querySelectorAll("button").forEach(x=>x.textContent=(x.dataset.v===b.dataset.v?"✓ ":"")+(x.dataset.v==="ok"?ok.replace("✓ ",""):na));$("#apOk").disabled=ANU_PORTAIS.some(p=>!V[p])});
+   $("#apOk").onclick=()=>{if(ANU_PORTAIS.some(p=>!V[p])){$("#apErr").textContent="Confirme os três portais.";return}closeModal();cb({...V})}})}
+const anuPortTxt=pt=>pt?ANU_PORTAIS.map(p=>p+(pt[p]==="ok"?" ✓":pt[p]==="na"?" (não estava)":" ?")).join(" · "):"";
 const anuPode=()=>{const c=S.corr?.get(S.sessao?.id);return !!(S.full||S.master||c?.marketing||c?.anuncios||(typeof locPode==="function"&&locPode()))}; // master, colaboradores, operação de locação e setor de marketing (Mariana)
 function anuTile(){const t=$("#tileAnun");if(t){const ok=anuPode();t.hidden=!ok;t.style.display=ok?"":"none"}}
 function anuAvulsos(){return [...(S.boletos||new Map()).entries()].filter(([k,v])=>k.startsWith(ANU_PREF)&&v?.tipo==="anuncio")}
 function anuItens(){const L=[];const hoje=hojeISO();const d30=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
   for(const [id,p] of (S.locprocs||new Map())){if((p.kind||"loc")!=="loc")continue;const st=p.status||"aberto";
     const sol=!!p.passos?.anuncio,feito=p.anBaixa;
-    if(!(st==="aprovado"||(st==="concluido"&&(sol||feito))))continue;if(feito&&String(feito.em).slice(0,10)<d30)continue;
-    const a=p.aprov||{};L.push({k:"loc:"+id,acao:"baixar",src:"loc",id,tit:p.ref||"Imóvel",sub:st==="concluido"?"Alugado · chaves entregues":"Alugado · aguardando a entrega das chaves"+(a.chvAg?" ("+dBR(a.chvAg)+")":""),
-      quando:a.chvAg||a.inicio||"",sol,feito,quem:p.cliNome||""})}
+    const d90=new Date(Date.now()-90*864e5).toISOString().slice(0,10);if(!(st==="concluido"&&(sol||feito||String(p.concl?.em||p.atualizadoEm||"").slice(0,10)>=d90||S.imoveis?.get(p.imovelId)?.anuArq?.locacao?.pend===id)))continue;if(feito&&String(feito.em).slice(0,10)<d30)continue;
+    const a=p.aprov||{};L.push({k:"loc:"+id,acao:"baixar",src:"loc",id,tit:p.ref||"Imóvel",sub:"Alugado · chaves entregues"+(p.concl?.em?" em "+dBR(p.concl.em):""),
+      quando:p.concl?.em||a.chvAg||a.inicio||"",sol,feito,quem:p.cliNome||""})}
   for(const [id,e] of (S.encerramentos||new Map())){if(!e?.saida||e.status==="cancelado")continue;if(e.acao&&!/an[uú]ncio|loca|alug/i.test(e.acao))continue;const feito=e.anPub;if(feito&&String(feito.em).slice(0,10)<d30)continue;if(!feito&&e.status==="concluido"&&e.saida<d30&&!e.anPrev)continue;
     L.push({k:"enc:"+id,acao:"subir",src:"enc",id,tit:[e.imovel,typeof blTxt==="function"?blTxt(e.bloco):e.bloco,e.empreendimento].filter(Boolean).join(" · ")||"Imóvel",sub:"Encerramento · saída "+dBR(e.saida)+(e.inquilino?" · "+e.inquilino:""),quando:e.anPrev||e.saida,prev:e.anPrev||"",feito})}
   for(const [k,v] of anuAvulsos()){const feito=v.feito;if(feito&&String(feito.em).slice(0,10)<d30)continue;
     L.push({k:"anu:"+k,acao:v.acao||"subir",src:"anu",id:k,tit:v.imovel||"Imóvel",sub:"Avulso · "+(v.fin||"locação")+(v.obs?" · "+v.obs:""),quando:v.prev||"",prev:v.prev||"",feito})}
   return L.sort((a,b)=>String(a.quando||"9").localeCompare(String(b.quando||"9")))}
-function anuArquivados(){const L=[];for(const [id,r] of (S.imoveis||new Map())){for(const [fin,a] of Object.entries(r?.anuArq||{})){if(!a)continue;const m=vista(r,fin)||r;
+function anuArquivados(){const L=[];for(const [id,r] of (S.imoveis||new Map())){for(const [fin,a] of Object.entries(r?.anuArq||{})){if(!a||(a.pend&&!a.portais))continue;const m=vista(r,fin)||r;
     L.push({id,fin,a,tit:typeof rotulo==="function"?rotulo(m):(m.unidade||m.endereco||"Imóvel"),cod:m.codigo||"",bairro:m.bairro||""})}}return L.sort((x,y)=>String(y.a.em).localeCompare(String(x.a.em)))}
 function anuArqCard(x){return `<div class="anucard arq"><span class="anutag arq">📦 Arquivado · ${x.fin==="venda"?"venda":"locação"}</span><b>${esc(x.tit)}</b><small class="s">${esc([x.cod,x.bairro].filter(Boolean).join(" · "))}</small>
-  <small class="anumot">Motivo: <b>${esc(x.a.mot||"não informado")}</b></small><small class="s">${esc(dBR(String(x.a.em).slice(0,10)))}${x.a.por?" · "+esc(String(x.a.por).split(" ")[0]):""}</small>
+  <small class="anumot">Motivo: <b>${esc(x.a.mot||"não informado")}</b></small>${x.a.portais?`<small class="anupt">${esc(anuPortTxt(x.a.portais))}</small>`:""}<small class="s">${esc(dBR(String(x.a.em).slice(0,10)))}${x.a.por?" · "+esc(String(x.a.por).split(" ")[0]):""}</small>
   ${anuPode()?`<div class="anubt"><button class="btn sm bt-okv" type="button" data-anureat="${esc(x.id)}" data-fin="${esc(x.fin)}">↺ Reativar anúncio</button></div>`:""}</div>`}
 function anuCard(x){const pode=anuPode();const atras=!x.feito&&x.quando&&x.quando<hojeISO();
   return `<div class="anucard${x.feito?" ok":""}${atras?" atras":""}"><span class="anutag ${x.acao}">${x.feito?(x.acao==="baixar"?"✓ Baixa feita":"✓ Publicado"):x.acao==="baixar"?(x.sol?"Baixa solicitada":"Dar baixa"):"Subir anúncio"}</span>
     <b>${esc(x.tit)}</b><small class="s">${esc(x.sub)}</small>
-    ${x.acao==="subir"&&!x.feito?`<label class="f anuprev"><span>Previsão de publicação</span><input class="inp" type="date" value="${esc(x.prev||"")}" data-anuprev="${esc(x.k)}" ${pode?"":"disabled"}></label>`:x.quando&&!x.feito?`<small class="anuq">${x.acao==="baixar"?"Chaves":"Previsto"}: <b>${esc(dBR(x.quando))}</b>${atras?" · atrasado":""}</small>`:""}
-    ${x.feito?`<small class="s">${esc(dBR(String(x.feito.em).slice(0,10)))} · ${esc(String(x.feito.por||"").split(" ")[0])}</small>`:""}
+    ${x.acao==="subir"&&!x.feito?`<label class="f anuprev"><span>Previsão de publicação</span><input class="inp" type="date" value="${esc(x.prev||"")}" data-anuprev="${esc(x.k)}" ${pode?"":"disabled"}></label>`:x.quando&&!x.feito?`<small class="anuq">${x.acao==="baixar"?"Chaves entregues":"Previsto"}: <b>${esc(dBR(x.quando))}</b>${atras?(x.acao==="baixar"?" · baixa pendente nos portais":" · atrasado"):""}</small>`:""}
+    ${x.feito?`<small class="s">${esc(dBR(String(x.feito.em).slice(0,10)))} · ${esc(String(x.feito.por||"").split(" ")[0])}</small>${x.feito.portais?`<small class="anupt">${esc(anuPortTxt(x.feito.portais))}</small>`:""}`:""}
     ${pode?`<div class="anubt">${x.src==="loc"?`<button class="btn sm ghost" type="button" data-anuver="${esc(x.k)}">Ver locação</button>`:x.src==="enc"?`<button class="btn sm ghost" type="button" data-anuver="${esc(x.k)}">Ver encerramento</button>`:`<button class="btn sm ghost" type="button" data-anudel="${esc(x.k)}">Excluir</button>`}<button class="btn sm${x.feito?" ghost":" bt-okv"}" type="button" data-anuok="${esc(x.k)}">${x.feito?"Desfazer":x.acao==="baixar"?"✓ Baixa feita":"✓ Publicado"}</button></div>`:""}</div>`}
 function renderAnuncios(){const box=$("#anuBox");if(!box)return;const L=anuItens();const col=(t,d,arr,c)=>`<section class="kbcol anucol c-${c}"><header><b>${t}</b><span class="kbn">${arr.length}</span><small>${d}</small></header><div class="kblist">${arr.map(anuCard).join("")||`<p class="kbvz">Nada aqui</p>`}</div></section>`;
   box.innerHTML=`<div class="kbhead"><p class="note">Imóvel <b>alugado</b> aparece aqui sozinho para <b>dar baixa</b> no anúncio. Imóvel em <b>encerramento</b> aparece para <b>subir</b> o anúncio, com a previsão de publicação. Anúncio de imóvel que não está no sistema: use <b>+ Subir anúncio</b>.</p>
@@ -8324,15 +8370,16 @@ function anuNovo(){openModal({sm:1,body:`<header><h2>Subir anúncio</h2><button 
   <footer><button class="btn" data-close-btn>Cancelar</button><button class="btn pri" id="anOk">Salvar</button></footer>`},()=>{$("#anOk").onclick=async()=>{const im=frase($("#an_im").value);if(!im){$("#anErr").textContent="Informe o imóvel.";return}
     const k=ANU_PREF+novoId();const d={tipo:"anuncio",acao:"subir",imovel:im,fin:$("#an_fin").value,prev:$("#an_prev").value||"",obs:frase($("#an_obs").value),por:S.sessao?.nome||"",em:nowISO()};
     try{await db.doc("boletos/"+k).set(d);(S.boletos=S.boletos||new Map()).set(k,d);closeModal();toast("Anúncio incluído");renderAnuncios()}catch(er){$("#anErr").textContent=er.message||String(er)}}})}
-async function anuMarcar(key){const [src,...r]=key.split(":");const id=r.join(":");const mk={em:nowISO(),por:S.sessao?.nome||""};
+async function anuMarcar(key,portais){const [src,...r]=key.split(":");const id=r.join(":");const mk={em:nowISO(),por:S.sessao?.nome||"",...(portais?{portais}:{})};
+  if(!portais){const x=anuItens().find(y=>y.k===key);if(x&&!x.feito){anuPortaisDialog(x.tit,x.acao==="baixar"?"baixa":"ativacao",pt=>anuMarcar(key,pt),x.sub);return}}
   if(src==="loc"){const p=S.locprocs?.get(id);if(!p)return;const v=p.anBaixa?null:mk;const ps={...(p.passos||{})};if(v&&!ps.anuncio)ps.anuncio={em:hojeISO(),por:mk.por};
     await db.doc("locprocs/"+id).update({anBaixa:v,passos:ps,hist:locHist(p,p.status,v?"Anúncio: baixa feita":"Anúncio: baixa desfeita"),atualizadoEm:nowISO()});
-    if(p.imovelId&&S.imoveis?.get(p.imovelId)&&typeof anuArqSalvar==="function"){const ja=S.imoveis.get(p.imovelId).anuArq?.locacao;if(v&&!ja)await anuArqSalvar(p.imovelId,"locacao","Alugado");if(!v&&ja?.mot==="Alugado")await anuArqSalvar(p.imovelId,"locacao",null)}}
+    if(p.imovelId&&S.imoveis?.get(p.imovelId)&&typeof anuArqSalvar==="function"){const ja=S.imoveis.get(p.imovelId).anuArq?.locacao;if(v)await anuArqSalvar(p.imovelId,"locacao",(ja?.mot||"Alugado").replace(/ · chaves entregues$/,"")+" · chaves entregues",portais);if(!v&&ja?.mot==="Alugado")await anuArqSalvar(p.imovelId,"locacao",null)}}
   else if(src==="enc"){const e=S.encerramentos?.get(id);if(!e)return;const v=e.anPub?null:mk;await db.doc("encerramentos/"+id).update({anPub:v,atualizadoEm:nowISO()});e.anPub=v}
   else{const a=S.boletos?.get(id);if(!a)return;const v=a.feito?null:mk;await db.doc("boletos/"+id).update({feito:v});a.feito=v}
   toast("Anúncio atualizado");renderAnuncios();try{window.__badgesRV&&window.__badgesRV()}catch(x){}}
 document.addEventListener("click",e=>{const ok=e.target.closest("[data-anuok]");if(ok){anuMarcar(ok.dataset.anuok);return}
-  const re=e.target.closest("[data-anureat]");if(re){if(confirm("Reativar este anúncio? O imóvel volta para a lista."))anuArqSalvar(re.dataset.anureat,re.dataset.fin,null);return}
+  const re=e.target.closest("[data-anureat]");if(re){const r0=S.imoveis?.get(re.dataset.anureat);const m0=r0&&(vista(r0,re.dataset.fin)||r0);anuPortaisDialog(m0?rotulo(m0):"Imóvel","ativacao",pt=>anuArqSalvar(re.dataset.anureat,re.dataset.fin,null,pt));return}
   const vr=e.target.closest("[data-anuver]");if(vr){const [src,id]=vr.dataset.anuver.split(":");if(src==="loc")locProcDialog(id);else if(typeof encDialog==="function")encDialog(id);return}
   const dl=e.target.closest("[data-anudel]");if(dl){if(!confirm("Excluir este anúncio avulso da lista?"))return;const id=dl.dataset.anudel.split(":").slice(1).join(":");db.doc("boletos/"+id).delete().then(()=>{S.boletos?.delete(id);renderAnuncios()}).catch(er=>toast(er.message||String(er)))}});
 document.addEventListener("change",e=>{const i=e.target.closest("[data-anuprev]");if(!i)return;const [src,...r]=i.dataset.anuprev.split(":");const id=r.join(":");
