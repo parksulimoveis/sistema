@@ -1052,6 +1052,9 @@ html[data-theme="dark"] #ceLista .lfcard.et-contrato,html[data-theme="dark"] #ce
 .anupl{display:grid;gap:8px}.anupr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:10px}
 .anupr b{font-size:.92rem}.anupt{font-size:.74rem;color:var(--muted)}
 @media(max-width:520px){.anupr{flex-direction:column;align-items:flex-start}}
+.anufin{justify-self:start;font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#13213a;background:#e2e8f0;border-radius:5px;padding:2px 7px}
+.anuinf{display:grid;gap:3px;padding:8px 10px;border-radius:8px;background:#f4f8ff;border:1px solid #c9dafb;font-size:.8rem}
+.anuinf span{display:flex;justify-content:space-between;gap:8px}.anuinf i{font-style:normal;color:var(--muted)}.anuinf span:first-child{display:grid}
 
 /* tema azul (escuro): botões do menu um pouco mais claros; painel de fichas em branco */
 :root[data-theme="dark"] .hgrid:not(.cgrid) .mtile:not(:first-child),:root[data-theme="dark"] #v-fvenda .fvgrid .mtile:not(.fpTile){background:#1e3255!important;border-color:#3a5179!important;box-shadow:0 10px 26px -18px rgba(0,0,0,.8)}
@@ -3143,7 +3146,7 @@ const locEtapa=p=>{const st=p.status||"aberto";if((p.kind||"loc")==="adm"&&st===
   return st==="aberto"?(locPrincipal(locFichas(p.id))?.status==="recebida"?"novos":"aguardando"):["analise","andamento"].includes(st)?"andamento":st==="aprovado"?"contrato":["concluido","carteira"].includes(st)?"concluido":st==="reprovado"?"reprovado":"encerrada"};
 // v183: conferências de "Em andamento" antes da entrega das chaves (a garantia só para seguro fiança, título de capitalização ou caução)
 const LOC_PASSOS={loc:[["imob","Cadastro de todos no Simob"],["gerar","Contrato gerado e enviado para assinatura"],["contrato","Assinaturas do contrato"],["seguro","Seguro incêndio contratado"],["garantia","Garantia contratada e enviada para assinatura"],["boletos","Boletos gerados, enviados e pagos"],["vistoria","Vistoria de entrada realizada"],["laudo","Laudo de vistoria gerado, enviado e assinado"],["anuncio","Baixa do anúncio solicitada · anúncio desativado"],["propfim","Proprietário comunicado: contrato fechado"]],
-  adm:[["docs","Documentos do proprietário conferidos"],["contrato","Contrato de administração enviado"]]};
+  adm:[["docs","Documentos do proprietário conferidos"],["anuinfo","Informações do anúncio conferidas"],["contrato","Contrato de administração enviado para assinatura"],["assinado","Contrato assinado"]]}; // v190: contrato assinado manda o imóvel para Anúncios › Subir anúncio
 const LOC_GAR_VALOR=["Seguro fiança","Título de capitalização","Caução"];
 const locGarTipo=p=>p?.aprov?.garantia||p?.garantia||"";
 const LOC_GAR_ASSIN=["Seguro fiança","Título de capitalização"]; // v183: só título e seguro fiança têm contrato próprio da garantia
@@ -4471,6 +4474,20 @@ async function locImvAuto(pid,v){try{const p=S.locprocs?.get(pid);if(!p||(p.kind
   const cli=String(locPrincipal(locFichas(pid))?.dados?.nome||p.cliNome||"").trim();const obs=v==="analise"?(cli?"Ficha de "+cli:"Ficha em análise"):v==="alugado"?(cli?"Alugado para "+cli:""):"";
   const up={status:v,statusObs:obs,prevEntrega:null};if(v==="alugado"&&m.dataAnuncio&&!m.anuncioBaixaEm)up.anuncioBaixaEm=nowISO();
   await db.doc("imoveis/"+p.imovelId).update({...patchFin(raw,"locacao",up),atualizadoEm:nowISO()});logEv("status",{...evImv(p.imovelId,m),detalhe:(STATUS[st]?.[0]||st)+" → "+STATUS[v][0]+" · automático pela ficha de locação"});toast("Imóvel atualizado: "+STATUS[v][0])}catch(e){}}
+/* v190: administração · informações do anúncio (vão para quem sobe o anúncio quando o contrato é assinado) */
+function admAnuBase(pid,p){const md=locPrincipal(locFichas(pid))?.dados||{};const m=p.imovelId&&S.imoveis?.get(p.imovelId);const v=m&&vista(m,"locacao");const f2=n=>n?Number(n).toLocaleString("pt-BR",{minimumFractionDigits:2}):"";
+  return {end:[...new Set([md.end,md.compl].filter(Boolean))].join(" · ")||(v?rotulo(v):"")||p.ref||"",valor:f2(p.anuncio||p.valor||v?.valor),iptu:md.viptu||f2(v?.vIptu),cond:md.vcond||f2(v?.vCond),capt:p.corretor||""}}
+function admAnuDialog(pid){const p=S.locprocs?.get(pid);if(!p)return;const I={...admAnuBase(pid,p),...(p.anuInfo||{})};const pode=locPode()&&!locTravado(p);
+  const F=(k,l,ph,full)=>`<label class="f"${full?' style="grid-column:1/-1"':""}>${l}<input class="inp" id="aa_${k}" value="${esc(I[k]||"")}" placeholder="${esc(ph||"")}" ${k==="end"||k==="capt"?"":'inputmode="decimal"'} ${pode?"":"disabled"}></label>`;
+  openModal({sm:1,body:`<header><h2>Informações do anúncio</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd">
+   <p class="note" style="margin:0 0 8px">Vem da ficha do proprietário. Confira e corrija se precisar: é isso que chega para quem sobe o anúncio, quando o contrato for assinado.</p>
+   <div class="grid2">${F("end","Endereço *","Ex.: Prime Residence · Bloco H · Apto 805",1)}${F("valor","Valor de locação (R$) *","Ex.: 4.200,00")}${F("iptu","IPTU (R$ · valor da cota)","0 se não tiver")}${F("cond","Condomínio ordinário (R$/mês)","0 se não tiver")}${F("capt","Captador *","Nome do corretor")}</div><p class="err" id="aaErr"></p></div>
+   <footer><button class="btn" data-close-btn>Fechar</button>${pode?`<button class="btn pri" type="button" id="aaOk">Está tudo certo · marcar feito</button>`:""}</footer>`},()=>{if(!$("#aaOk"))return;
+   $("#aaOk").onclick=async()=>{const v={};["end","valor","iptu","cond","capt"].forEach(k=>v[k]=($("#aa_"+k).value||"").trim());
+     if(!v.end||!clNum(v.valor)||!v.capt){$("#aaErr").textContent="Preencha endereço, valor de locação e captador.";return}
+     const ps={...(p.passos||{}),anuinfo:{em:hojeISO(),por:S.sessao?.nome||""}};const stx=(p.status||"aberto")==="aberto"?{status:"andamento"}:{};
+     await db.doc("locprocs/"+pid).update({anuInfo:v,passos:ps,...stx,hist:locHist(p,stx.status||p.status,"Informações do anúncio conferidas"),atualizadoEm:nowISO()});closeModal();toast("Informações do anúncio conferidas");setTimeout(()=>locProcDialog(pid),60)}})}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-admanu]");if(!b)return;e.preventDefault();e.stopPropagation();admAnuDialog(b.dataset.admanu)},true);
 function locImvPode(pid){const p=S.locprocs?.get(pid);if(!p||(p.kind||"loc")!=="loc"||(p.status||"aberto")!=="aberto")return false;if(locPode())return true;const eu=S.sessao||{};return !!(eu.nome&&p.corretor===eu.nome)||!!(eu.email&&p.corrEmail&&p.corrEmail===eu.email)}
 function locImvDialog(pid){const p=S.locprocs?.get(pid);if(!p||!locImvPode(pid))return;
   const L=[...(S.imoveis||new Map()).entries()].map(([id,r])=>{const m=vista(r,"locacao");return m&&ativoImv(r)?{id,m}:null}).filter(Boolean).filter(x=>x.id!==p.imovelId);
@@ -4546,6 +4563,10 @@ function locProcDialog(pid){const p=S.locprocs?.get(pid);if(!p)return;try{if(!S.
   const passos=(loc&&["aprovado","concluido"].includes(st))||(!loc&&(["andamento","carteira"].includes(st)||(st==="aberto"&&main?.status==="recebida")))?`<h3 class="subt">${loc?"Contrato de locação":"Contrato de administração"}</h3><div class="lfpassos">${locPassosDe(p).map(([k,l],i,A)=>locGrpHd(loc,k,i,A)+(()=>{const d=p.passos?.[k];
     const ed=pode&&!["concluido","carteira"].includes(st);const nmP=main?.dados?.nome||p.cliNome||"locatário";const d2=k==="propfim"&&!d&&p.propCom2?{em:p.propCom2.em.slice(0,10),por:p.propCom2.por}:d;
     const lab=k==="laudo"?"Laudo de vistoria enviado e assinado por "+nmP.split(" ").slice(0,2).join(" "):l;
+    if(!loc&&k==="anuinfo"){const I=p.anuInfo||admAnuBase(pid,p);
+      return `<div class="lfpasso${d?" ok":""}"><span class="lfpck" aria-hidden="true">${d?"✓":""}</span><div><b>${esc(lab)}</b><small class="s">${d?"✓ Conferido · ":"Confira antes de enviar o contrato · "}${esc([I.end,I.valor?"Locação "+brlV(clNum(I.valor)):"",I.iptu?"IPTU "+brlV(clNum(I.iptu)):"",I.cond?"Cond. "+brlV(clNum(I.cond)):"",I.capt?"Captador "+I.capt:""].filter(Boolean).join(" · "))}</small></div>
+       ${ed?`<button class="btn sm${d?" ghost":" pri"}" type="button" data-admanu="${esc(pid)}">${d?"Ver / alterar":"Conferir informações"}</button>`:""}</div>`}
+    if(!loc&&k==="assinado"&&d){return `<div class="lfpasso ok"><span class="lfpck" aria-hidden="true">✓</span><div><b>${esc(lab)}</b><small class="s">✓ Feito · ${p.anPub?"anúncio publicado nos portais":"enviado para Anúncios › Subir anúncio"}</small></div>${ed?`<button class="btn sm ghost" type="button" data-lfacao="passo" data-passo="${k}" data-lfproc2="${esc(pid)}">Desfazer</button>`:""}</div>`}
     if(loc&&k==="boletos"){const BC=p.bolChk||{};const IT=LOC_BOL_IT;const falta=IT.filter(x=>!BC[x.k]);
       return `<div class="lfpasso lfassw${d?" ok":""}"><span class="lfpck" aria-hidden="true">${d?"✓":""}</span><div class="lfassb"><b>${esc(lab)}</b><small class="s">${falta.length?"Falta: "+esc(falta.map(x=>x.n.toLowerCase()).join(", ")):"Tudo certo"}</small>
         <div class="lfassl lfbol">${IT.map(x=>{const a=BC[x.k];return `<button type="button" class="lfass${a?" on":""}" ${ed&&(x.k!=="ger"||finAdm())?`data-lfassin="${x.k}" data-tipo="boletos" data-lfproc2="${esc(pid)}"`:"disabled"}><i class="lfsq">${a?"✓":""}</i><span><b>${x.n}</b><small>${x.r}</small></span></button>`}).join("")}</div>${ed?`<div><button class="btn sm" type="button" data-lpcl="${esc(pid)}">Abrir o checklist</button></div>`:""}</div></div>`}
@@ -4588,8 +4609,9 @@ function locAssinar(pid,key,tipo){const p=S.locprocs?.get(pid);if(!p||!locPode()
   const h=bo?"Boletos "+x.n.toLowerCase()+(AS[key]?"":" · desmarcado"):(AS[key]?(im?"Cadastrado no Simob: ":"Assinou o contrato: "):(im?"Cadastro no Simob desmarcado: ":"Assinatura desmarcada: "))+x.n;
   db.doc("locprocs/"+pid).update({[campo]:AS,passos:ps,hist:locHist(p,"passo",h+(todos?" · "+auto:"")),atualizadoEm:nowISO()});setTimeout(()=>{closeModal();locProcDialog(pid)},50)}
 function locPasso(pid,k){const p=S.locprocs?.get(pid);if(!p||!locPode()||locTravado(p))return;const L=locPassosDe(p).find(x=>x[0]===k);if(!L)return;const ps={...(p.passos||{})};
+  if(p.kind==="adm"&&!ps[k]){if(k==="contrato"&&!ps.anuinfo){toast("Antes, confira as informações do anúncio");admAnuDialog(pid);return}if(k==="assinado"&&!ps.contrato){toast("Marque antes: contrato enviado para assinatura");return}}
   const comValor=k==="seguro"||k==="garantia";const vAtual=k==="seguro"?p.aprov?.seguro:k==="garantia"?p.aprov?.vgar:"";
-  const salva=v=>{if(v)ps[k]=v;else delete ps[k];if(v&&k==="contrato")locImvAuto(pid,"alugado");const stx=(p.kind==="adm"&&v&&(p.status||"aberto")==="aberto")?{status:"andamento"}:{};
+  const salva=v=>{if(v)ps[k]=v;else delete ps[k];if(v&&k==="contrato"&&(p.kind||"loc")==="loc")locImvAuto(pid,"alugado");const stx=(p.kind==="adm"&&v&&(p.status||"aberto")==="aberto")?{status:"andamento"}:{};
     if(v&&v.valor>0)stx.aprov={...(p.aprov||{}),...(k==="seguro"?{seguro:v.valor,seguroSit:"Contratado"}:{vgar:v.valor})};
     if(v&&v.valor>0&&p.resumo){const fv=v.valor.toLocaleString("pt-BR",{minimumFractionDigits:2});stx.resumo={...p.resumo,...(k==="seguro"?{segTem:"Sim",seg:fv}:{vgar:fv})}}
     db.doc("locprocs/"+pid).update({...stx,passos:ps,hist:locHist(p,"passo",(v?"":"Desfeito: ")+L[1]+(v?.obs?" · "+v.obs:"")),atualizadoEm:nowISO()});closeModal();setTimeout(()=>locProcDialog(pid),50)};
@@ -6099,6 +6121,10 @@ const MOTIVOS_IND=[
   ["desocupacao","Imóvel em desocupação"],
   ["outro","Outro motivo…"]];
 /* v183: ao marcar Indisponível, pergunta se dá baixa (arquiva) no anúncio; ao voltar para Disponível, pergunta se reativa */
+/* v190: imóvel vendido sai da lista sozinho e vai para Anúncios › Dar baixa (venda e, se tiver, locação), para a baixa nos portais */
+async function anuPendVenda(id){const r=S.imoveis?.get(id);if(!r)return;const A={...(r.anuArq||{})};const fins=["venda","locacao"].filter(f=>vista(r,f)&&!A[f]);if(!fins.length)return;
+  for(const f of fins)A[f]={em:nowISO(),por:S.sessao?.nome||"",mot:"Vendido",pend:"imv"};
+  try{await db.doc("imoveis/"+id).update({anuArq:A});r.anuArq=A;toast("Vendido · o anúncio foi para Anúncios › Dar baixa ("+(fins.length>1?"venda e locação":fins[0]==="venda"?"venda":"locação")+")");if(typeof renderAll==="function")renderAll();try{window.__badgesRV&&window.__badgesRV()}catch(x){}}catch(e){toast(e.message||String(e))}}
 function anuPerguntar(id,fin,v,obs){if(typeof anuArqDe!=="function")return;const arq=anuArqDe(id,fin);const r=S.imoveis?.get(id);if(!r)return;const m=vista(r,fin)||r;
   if(["indisponivel","alugado","vendido"].includes(v)&&!arq){const mot=v==="alugado"?"Alugado":v==="vendido"?"Vendido":(obs||"Imóvel indisponível");
     openModal({sm:1,body:`<header><h2>Dar baixa no anúncio?</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd"><p><b>${esc(rotulo(m))}</b></p>
@@ -6132,7 +6158,7 @@ function statusDialog(id,fin){
       if((v==="alugado"||v==="vendido")&&m.dataAnuncio&&!m.anuncioBaixaEm)up.anuncioBaixaEm=nowISO();
       md.querySelectorAll("button").forEach(x=>x.disabled=true);
       const {atualizadoEm,...upF}=up;
-      try{await db.doc("imoveis/"+id).update({...patchFin(raw,m.finalidade,upF),atualizadoEm});logEv("status",{...evImv(id,m),detalhe:(STATUS[m.status]?.[0]||m.status)+" → "+STATUS[v][0]+" · "+(obs||subPadrao(v,m.finalidade))});closeModal();toast("Status: "+STATUS[v][0]+" · "+(obs||subPadrao(v,m.finalidade)));setTimeout(()=>anuPerguntar(id,m.finalidade,v,obs),120)}
+      try{await db.doc("imoveis/"+id).update({...patchFin(raw,m.finalidade,upF),atualizadoEm});logEv("status",{...evImv(id,m),detalhe:(STATUS[m.status]?.[0]||m.status)+" → "+STATUS[v][0]+" · "+(obs||subPadrao(v,m.finalidade))});closeModal();toast("Status: "+STATUS[v][0]+" · "+(obs||subPadrao(v,m.finalidade)));if(v==="vendido")setTimeout(()=>anuPendVenda(id),120);else setTimeout(()=>anuPerguntar(id,m.finalidade,v,obs),120)}
       catch(err){md.querySelectorAll("button").forEach(x=>x.disabled=false);$("#sErr").textContent=writeErr(err)}};
     md.querySelectorAll(".stopt").forEach(b=>b.onclick=()=>{const v=b.dataset.st;$("#sErr").textContent="";
       md.querySelectorAll(".stopt").forEach(x=>x.setAttribute("aria-pressed",x===b));
@@ -8339,8 +8365,12 @@ function anuItens(){const L=[];const hoje=hojeISO();const d30=new Date(Date.now(
   for(const [id,p] of (S.locprocs||new Map())){if((p.kind||"loc")!=="loc")continue;const st=p.status||"aberto";
     const sol=!!p.passos?.anuncio,feito=p.anBaixa;
     const d90=new Date(Date.now()-90*864e5).toISOString().slice(0,10);if(!(st==="concluido"&&(sol||feito||String(p.concl?.em||p.atualizadoEm||"").slice(0,10)>=d90||S.imoveis?.get(p.imovelId)?.anuArq?.locacao?.pend===id)))continue;if(feito&&String(feito.em).slice(0,10)<d30)continue;
-    const a=p.aprov||{};L.push({k:"loc:"+id,acao:"baixar",src:"loc",id,tit:p.ref||"Imóvel",sub:"Alugado · chaves entregues"+(p.concl?.em?" em "+dBR(p.concl.em):""),
+    const a=p.aprov||{};L.push({k:"loc:"+id,acao:"baixar",src:"loc",fins:"Locação",id,tit:p.ref||"Imóvel",sub:"Alugado · chaves entregues"+(p.concl?.em?" em "+dBR(p.concl.em):""),
       quando:p.concl?.em||a.chvAg||a.inicio||"",sol,feito,quem:p.cliNome||""})}
+  for(const [id,r] of (S.imoveis||new Map())){const A=r?.anuArq||{};const pf=Object.keys(A).filter(f=>A[f]&&A[f].pend==="imv"&&!A[f].portais);if(!pf.length)continue;const m=vista(r,pf.includes("venda")?"venda":pf[0])||r;const a0=A[pf[0]];
+    L.push({k:"imv:"+id,acao:"baixar",src:"imv",id,pf,fins:pf.length>1?"Venda e locação":pf[0]==="venda"?"Venda":"Locação",tit:rotulo(m),sub:(a0.mot||"Baixa")+" · "+[m.codigo,m.bairro].filter(Boolean).join(" · "),quando:String(a0.em).slice(0,10),sol:true,feito:null})}
+  for(const [id,p] of (S.locprocs||new Map())){if(p.kind!=="adm"||!p.passos?.assinado)continue;const feito=p.anPub;if(feito&&String(feito.em).slice(0,10)<d30)continue;const I=p.anuInfo||(typeof admAnuBase==="function"?admAnuBase(id,p):{});
+    L.push({k:"adm:"+id,acao:"subir",src:"adm",fins:"Locação · nova administração",id,tit:p.ref||I.end||"Imóvel",sub:"Contrato de administração assinado",info:I,quando:String(p.passos.assinado.em||"").slice(0,10),feito})}
   for(const [id,e] of (S.encerramentos||new Map())){if(!e?.saida||e.status==="cancelado")continue;if(e.acao&&!/an[uú]ncio|loca|alug/i.test(e.acao))continue;const feito=e.anPub;if(feito&&String(feito.em).slice(0,10)<d30)continue;if(!feito&&e.status==="concluido"&&e.saida<d30&&!e.anPrev)continue;
     L.push({k:"enc:"+id,acao:"subir",src:"enc",id,tit:[e.imovel,typeof blTxt==="function"?blTxt(e.bloco):e.bloco,e.empreendimento].filter(Boolean).join(" · ")||"Imóvel",sub:"Encerramento · saída "+dBR(e.saida)+(e.inquilino?" · "+e.inquilino:""),quando:e.anPrev||e.saida,prev:e.anPrev||"",feito})}
   for(const [k,v] of anuAvulsos()){const feito=v.feito;if(feito&&String(feito.em).slice(0,10)<d30)continue;
@@ -8352,15 +8382,15 @@ function anuArqCard(x){return `<div class="anucard arq"><span class="anutag arq"
   <small class="anumot">Motivo: <b>${esc(x.a.mot||"não informado")}</b></small>${x.a.portais?`<small class="anupt">${esc(anuPortTxt(x.a.portais))}</small>`:""}<small class="s">${esc(dBR(String(x.a.em).slice(0,10)))}${x.a.por?" · "+esc(String(x.a.por).split(" ")[0]):""}</small>
   ${anuPode()?`<div class="anubt"><button class="btn sm bt-okv" type="button" data-anureat="${esc(x.id)}" data-fin="${esc(x.fin)}">↺ Reativar anúncio</button></div>`:""}</div>`}
 function anuCard(x){const pode=anuPode();const atras=!x.feito&&x.quando&&x.quando<hojeISO();
-  return `<div class="anucard${x.feito?" ok":""}${atras?" atras":""}"><span class="anutag ${x.acao}">${x.feito?(x.acao==="baixar"?"✓ Baixa feita":"✓ Publicado"):x.acao==="baixar"?(x.sol?"Baixa solicitada":"Dar baixa"):"Subir anúncio"}</span>
-    <b>${esc(x.tit)}</b><small class="s">${esc(x.sub)}</small>
-    ${x.acao==="subir"&&!x.feito?`<label class="f anuprev"><span>Previsão de publicação</span><input class="inp" type="date" value="${esc(x.prev||"")}" data-anuprev="${esc(x.k)}" ${pode?"":"disabled"}></label>`:x.quando&&!x.feito?`<small class="anuq">${x.acao==="baixar"?"Chaves entregues":"Previsto"}: <b>${esc(dBR(x.quando))}</b>${atras?(x.acao==="baixar"?" · baixa pendente nos portais":" · atrasado"):""}</small>`:""}
+  return `<div class="anucard${x.feito?" ok":""}${atras?" atras":""}">${x.fins?`<span class="anufin">${esc(x.fins)}</span>`:""}<span class="anutag ${x.acao}">${x.feito?(x.acao==="baixar"?"✓ Baixa feita":"✓ Publicado"):x.acao==="baixar"?(x.sol?"Baixa solicitada":"Dar baixa"):"Subir anúncio"}</span>
+    <b>${esc(x.tit)}</b><small class="s">${esc(x.sub)}</small>${x.info?`<div class="anuinf"><span><i>Endereço</i>${esc(x.info.end||"—")}</span><span><i>Valor de locação</i>${x.info.valor?esc(brlV(clNum(x.info.valor))):"—"}</span><span><i>IPTU</i>${x.info.iptu?esc(brlV(clNum(x.info.iptu))):"—"}</span><span><i>Condomínio</i>${x.info.cond?esc(brlV(clNum(x.info.cond))):"—"}</span><span><i>Captador</i>${esc(x.info.capt||"—")}</span></div>`:""}
+    ${x.acao==="subir"&&!x.feito?`<label class="f anuprev"><span>Previsão de publicação</span><input class="inp" type="date" value="${esc(x.prev||"")}" data-anuprev="${esc(x.k)}" ${pode?"":"disabled"}></label>`:x.quando&&!x.feito?`<small class="anuq">${x.acao==="baixar"?(x.src==="imv"?"Desde":"Chaves entregues"):"Previsto"}: <b>${esc(dBR(x.quando))}</b>${atras?(x.acao==="baixar"?" · baixa pendente nos portais":" · atrasado"):""}</small>`:""}
     ${x.feito?`<small class="s">${esc(dBR(String(x.feito.em).slice(0,10)))} · ${esc(String(x.feito.por||"").split(" ")[0])}</small>${x.feito.portais?`<small class="anupt">${esc(anuPortTxt(x.feito.portais))}</small>`:""}`:""}
-    ${pode?`<div class="anubt">${x.src==="loc"?`<button class="btn sm ghost" type="button" data-anuver="${esc(x.k)}">Ver locação</button>`:x.src==="enc"?`<button class="btn sm ghost" type="button" data-anuver="${esc(x.k)}">Ver encerramento</button>`:`<button class="btn sm ghost" type="button" data-anudel="${esc(x.k)}">Excluir</button>`}<button class="btn sm${x.feito?" ghost":" bt-okv"}" type="button" data-anuok="${esc(x.k)}">${x.feito?"Desfazer":x.acao==="baixar"?"✓ Baixa feita":"✓ Publicado"}</button></div>`:""}</div>`}
+    ${pode?`<div class="anubt">${x.src==="imv"?"":x.src==="adm"?`<button class="btn sm ghost" type="button" data-anuver="${esc(x.k)}">Ver contrato</button>`:x.src==="loc"?`<button class="btn sm ghost" type="button" data-anuver="${esc(x.k)}">Ver locação</button>`:x.src==="enc"?`<button class="btn sm ghost" type="button" data-anuver="${esc(x.k)}">Ver encerramento</button>`:`<button class="btn sm ghost" type="button" data-anudel="${esc(x.k)}">Excluir</button>`}<button class="btn sm${x.feito?" ghost":" bt-okv"}" type="button" data-anuok="${esc(x.k)}">${x.feito?"Desfazer":x.acao==="baixar"?"✓ Baixa feita":"✓ Publicado"}</button></div>`:""}</div>`}
 function renderAnuncios(){const box=$("#anuBox");if(!box)return;const L=anuItens();const col=(t,d,arr,c)=>`<section class="kbcol anucol c-${c}"><header><b>${t}</b><span class="kbn">${arr.length}</span><small>${d}</small></header><div class="kblist">${arr.map(anuCard).join("")||`<p class="kbvz">Nada aqui</p>`}</div></section>`;
-  box.innerHTML=`<div class="kbhead"><p class="note">Imóvel <b>alugado</b> aparece aqui sozinho para <b>dar baixa</b> no anúncio. Imóvel em <b>encerramento</b> aparece para <b>subir</b> o anúncio, com a previsão de publicação. Anúncio de imóvel que não está no sistema: use <b>+ Subir anúncio</b>.</p>
+  box.innerHTML=`<div class="kbhead"><p class="note">Imóvel <b>alugado</b> (chaves entregues) ou <b>vendido</b> aparece aqui sozinho para <b>dar baixa</b> nos portais. Imóvel em <b>encerramento</b> ou com <b>contrato de administração assinado</b> aparece para <b>subir</b> o anúncio, com a previsão de publicação. Anúncio de imóvel que não está no sistema: use <b>+ Subir anúncio</b>.</p>
     ${anuPode()?`<div class="kbfil"><button class="btn sm pri" type="button" id="anuNovo">+ Subir anúncio</button></div>`:""}</div>
-    <div class="kbcols anucols">${col("Dar baixa","imóvel alugado",L.filter(x=>x.acao==="baixar"&&!x.feito),"baixar")}${col("Subir anúncio","encerramento ou avulso",L.filter(x=>x.acao==="subir"&&!x.feito),"subir")}${col("Feitos","últimos 30 dias",L.filter(x=>x.feito),"feito")}${(()=>{const A=anuArquivados();return `<section class="kbcol anucol c-arq"><header><b>Arquivados</b><span class="kbn">${A.length}</span><small>anúncios baixados · dá para reativar</small></header><div class="kblist">${A.map(anuArqCard).join("")||`<p class="kbvz">Nenhum anúncio arquivado</p>`}</div></section>`})()}</div>`;
+    <div class="kbcols anucols">${col("Dar baixa","alugado ou vendido",L.filter(x=>x.acao==="baixar"&&!x.feito),"baixar")}${col("Subir anúncio","encerramento ou avulso",L.filter(x=>x.acao==="subir"&&!x.feito),"subir")}${col("Feitos","últimos 30 dias",L.filter(x=>x.feito),"feito")}${(()=>{const A=anuArquivados();return `<section class="kbcol anucol c-arq"><header><b>Arquivados</b><span class="kbn">${A.length}</span><small>anúncios baixados · dá para reativar</small></header><div class="kblist">${A.map(anuArqCard).join("")||`<p class="kbvz">Nenhum anúncio arquivado</p>`}</div></section>`})()}</div>`;
   if($("#anuNovo"))$("#anuNovo").onclick=anuNovo}
 function anuNovo(){openModal({sm:1,body:`<header><h2>Subir anúncio</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd">
   <p class="note" style="margin:0 0 8px">Para imóvel que ainda não está cadastrado no sistema.</p>
@@ -8375,12 +8405,14 @@ async function anuMarcar(key,portais){const [src,...r]=key.split(":");const id=r
   if(src==="loc"){const p=S.locprocs?.get(id);if(!p)return;const v=p.anBaixa?null:mk;const ps={...(p.passos||{})};if(v&&!ps.anuncio)ps.anuncio={em:hojeISO(),por:mk.por};
     await db.doc("locprocs/"+id).update({anBaixa:v,passos:ps,hist:locHist(p,p.status,v?"Anúncio: baixa feita":"Anúncio: baixa desfeita"),atualizadoEm:nowISO()});
     if(p.imovelId&&S.imoveis?.get(p.imovelId)&&typeof anuArqSalvar==="function"){const ja=S.imoveis.get(p.imovelId).anuArq?.locacao;if(v)await anuArqSalvar(p.imovelId,"locacao",(ja?.mot||"Alugado").replace(/ · chaves entregues$/,"")+" · chaves entregues",portais);if(!v&&ja?.mot==="Alugado")await anuArqSalvar(p.imovelId,"locacao",null)}}
+  else if(src==="adm"){const p=S.locprocs?.get(id);if(!p)return;const v=p.anPub?null:mk;await db.doc("locprocs/"+id).update({anPub:v,hist:locHist(p,p.status,v?"Anúncio publicado nos portais":"Publicação do anúncio desfeita"),atualizadoEm:nowISO()})}
+  else if(src==="imv"){const r=S.imoveis?.get(id);if(!r)return;const A=r.anuArq||{};for(const f of Object.keys(A).filter(f=>A[f]?.pend==="imv"))await anuArqSalvar(id,f,A[f].mot,portais)}
   else if(src==="enc"){const e=S.encerramentos?.get(id);if(!e)return;const v=e.anPub?null:mk;await db.doc("encerramentos/"+id).update({anPub:v,atualizadoEm:nowISO()});e.anPub=v}
   else{const a=S.boletos?.get(id);if(!a)return;const v=a.feito?null:mk;await db.doc("boletos/"+id).update({feito:v});a.feito=v}
   toast("Anúncio atualizado");renderAnuncios();try{window.__badgesRV&&window.__badgesRV()}catch(x){}}
 document.addEventListener("click",e=>{const ok=e.target.closest("[data-anuok]");if(ok){anuMarcar(ok.dataset.anuok);return}
   const re=e.target.closest("[data-anureat]");if(re){const r0=S.imoveis?.get(re.dataset.anureat);const m0=r0&&(vista(r0,re.dataset.fin)||r0);anuPortaisDialog(m0?rotulo(m0):"Imóvel","ativacao",pt=>anuArqSalvar(re.dataset.anureat,re.dataset.fin,null,pt));return}
-  const vr=e.target.closest("[data-anuver]");if(vr){const [src,id]=vr.dataset.anuver.split(":");if(src==="loc")locProcDialog(id);else if(typeof encDialog==="function")encDialog(id);return}
+  const vr=e.target.closest("[data-anuver]");if(vr){const [src,id]=vr.dataset.anuver.split(":");if(src==="loc"||src==="adm")locProcDialog(id);else if(typeof encDialog==="function")encDialog(id);return}
   const dl=e.target.closest("[data-anudel]");if(dl){if(!confirm("Excluir este anúncio avulso da lista?"))return;const id=dl.dataset.anudel.split(":").slice(1).join(":");db.doc("boletos/"+id).delete().then(()=>{S.boletos?.delete(id);renderAnuncios()}).catch(er=>toast(er.message||String(er)))}});
 document.addEventListener("change",e=>{const i=e.target.closest("[data-anuprev]");if(!i)return;const [src,...r]=i.dataset.anuprev.split(":");const id=r.join(":");
   if(src==="enc"){db.doc("encerramentos/"+id).update({anPrev:i.value,atualizadoEm:nowISO()});const x=S.encerramentos?.get(id);if(x)x.anPrev=i.value}else if(src==="anu"){db.doc("boletos/"+id).update({prev:i.value});const x=S.boletos?.get(id);if(x)x.prev=i.value}toast("Previsão salva")});
