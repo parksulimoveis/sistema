@@ -5992,6 +5992,9 @@ let rq=0;function schedule(){cancelAnimationFrame(rq);rq=requestAnimationFrame(r
 // v183: janela aberta de dentro de outra: "Fechar" volta para a anterior (e não para a lista)
 var MODAL_PILHA=[],MODAL_ATUAL=null,MODAL_VOLTANDO=false;
 function openModal(o,onMount){const m=$("#modal");if(m.innerHTML&&MODAL_ATUAL&&!MODAL_VOLTANDO&&!o.raiz&&!(o.reabrir&&MODAL_ATUAL.o.reabrir&&String(o.reabrir)===String(MODAL_ATUAL.o.reabrir))){MODAL_PILHA.push(MODAL_ATUAL);if(MODAL_PILHA.length>8)MODAL_PILHA.shift()}MODAL_ATUAL={o,onMount};m.innerHTML=`<div class="ov" data-close="1"><div class="dlg ${o.sm?"sm":""}" role="dialog" aria-modal="true">${o.body}</div></div>`;
+  // v187: nenhuma janela prende a pessoa. Se só tem "Voltar", ganha "Fechar"; etapas com confirmação ganham "Fazer depois" (fecha e volta para a tela de antes)
+  {const hd=m.querySelector(".dlg header"),ft=m.querySelector(".dlg footer");if(hd&&!hd.querySelector("[data-close-btn]")&&!hd.querySelector("[data-fechar-tudo]"))hd.insertAdjacentHTML("beforeend",`<button class="btn ghost x" type="button" data-fechar-tudo>Fechar</button>`);
+   if(ft&&!ft.querySelector("[data-close-btn]")&&!ft.querySelector("[data-fechar-tudo]")&&ft.querySelector(".pri")&&![...ft.querySelectorAll("button")].some(b=>/^(agora não|cancelar|fechar|voltar|‹ voltar)/i.test(b.textContent.trim())))ft.insertAdjacentHTML("afterbegin",`<button class="btn" type="button" data-fechar-tudo>Fazer depois</button>`)}
   MODAL_SUJO=false;const dlg=m.querySelector(".dlg");["input","change"].forEach(t=>dlg.addEventListener(t,e=>{if(e.isTrusted&&!e.target.closest(".sairbox"))MODAL_SUJO=true}));
   m.querySelector(".ov").addEventListener("mousedown",e=>{if(e.target.dataset.close)pedirFechar()});
   m.querySelectorAll("[data-close-btn]").forEach(b=>b.onclick=pedirFechar);
@@ -6001,6 +6004,11 @@ function openModal(o,onMount){const m=$("#modal");if(m.innerHTML&&MODAL_ATUAL&&!
   if(volta){[".ov",".dlg",".dlg .bd"].forEach((q,i)=>{const e=m.querySelector(q);if(e&&R.s[i])e.scrollTop=R.s[i]});requestAnimationFrame(()=>[".ov",".dlg",".dlg .bd"].forEach((q,i)=>{const e=m.querySelector(q);if(e&&R.s[i])e.scrollTop=R.s[i]}))}
   else{const f=m.querySelector("input:not([readonly]),select,textarea:not([readonly])");f&&f.focus({preventScroll:true})}}
 var MODAL_ROLAGEM=null;
+function fecharTudo(){const m=$("#modal");if(!m.innerHTML)return;const sai=()=>{MODAL_SUJO=false;closeModal();MODAL_ROLAGEM=null;try{if(typeof renderAll==="function")renderAll()}catch(e){}};
+  if(!MODAL_SUJO||m.dataset.limpo==="1"){sai();return}if(m.querySelector(".sairbox"))return;
+  m.insertAdjacentHTML("beforeend",`<div class="sairbox" role="alertdialog" aria-modal="true"><div class="sairc"><h3>Fechar agora?</h3><p>O que você digitou nesta tela não será salvo. Dá para voltar e finalizar esta etapa em outro momento.</p><div class="sairb"><button type="button" class="btn" data-sair="1">Fechar, faço depois</button><button type="button" class="btn pri" data-ficar="1">Continuar aqui</button></div></div></div>`);
+  const bx=m.querySelector(".sairbox");bx.querySelector("[data-ficar]").onclick=()=>bx.remove();bx.querySelector("[data-sair]").onclick=sai}
+document.addEventListener("click",e=>{if(e.target.closest("#modal [data-fechar-tudo]")){e.preventDefault();fecharTudo()}});
 function closeModal(){const mm=$("#modal");if(mm&&mm.innerHTML){const tt=(mm.querySelector(".dlg h2")?.textContent||"").trim();MODAL_ROLAGEM={t:tt,em:Date.now(),s:[".ov",".dlg",".dlg .bd"].map(q=>mm.querySelector(q)?.scrollTop||0)}}MODAL_SUJO=false;MODAL_PILHA=[];MODAL_ATUAL=null;$("#modal").innerHTML="";delete $("#modal").dataset.limpo}
 function fecharVoltando(){const ant=MODAL_PILHA.pop();const resto=MODAL_PILHA;closeModal();MODAL_ROLAGEM=null;if(!ant)return;MODAL_VOLTANDO=true;
   try{ant.o.reabrir?ant.o.reabrir():openModal(ant.o,ant.onMount)}catch(e){}finally{MODAL_VOLTANDO=false}MODAL_PILHA=resto}
@@ -6010,7 +6018,7 @@ var MODAL_SUJO=false;
 function pedirFechar(){const m=$("#modal");if(!m.innerHTML)return;
   if(!MODAL_SUJO||m.dataset.limpo==="1"){fecharVoltando();return}
   if(m.querySelector(".sairbox"))return;
-  m.insertAdjacentHTML("beforeend",`<div class="sairbox" role="alertdialog" aria-modal="true"><div class="sairc"><h3>Tem certeza que quer sair?</h3><p>Você já preencheu informações nesta tela. Se sair agora, o que foi digitado será perdido.</p><div class="sairb"><button type="button" class="btn" data-sair="1">Sair sem salvar</button><button type="button" class="btn pri" data-ficar="1">Continuar preenchendo</button></div></div></div>`);
+  m.insertAdjacentHTML("beforeend",`<div class="sairbox" role="alertdialog" aria-modal="true"><div class="sairc"><h3>Sair desta tela?</h3><p>O que você digitou aqui não será salvo. Dá para voltar e terminar esta etapa em outro momento.</p><div class="sairb"><button type="button" class="btn" data-sair="1">Sair, faço depois</button><button type="button" class="btn pri" data-ficar="1">Continuar preenchendo</button></div></div></div>`);
   const bx=m.querySelector(".sairbox");bx.querySelector("[data-ficar]").focus();
   bx.querySelector("[data-ficar]").onclick=()=>bx.remove();bx.querySelector("[data-sair]").onclick=()=>fecharVoltando()}
 document.addEventListener("keydown",e=>{if(e.key!=="Escape"||!$("#modal").innerHTML)return;const bx=$("#modal .sairbox");if(bx){bx.remove();return}pedirFechar()});
