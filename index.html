@@ -1058,6 +1058,32 @@ html[data-theme="dark"] #ceLista .lfcard.et-contrato,html[data-theme="dark"] #ce
 .encdest{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 8px}
 .anupz{display:block;padding:6px 8px;border-radius:8px;background:#fff6e5;border:1px solid #f3d08a;color:#7a4a00}.anupz.urg{background:#fdecea;border-color:#f5b5ae;color:#b42318}
 .ermots{display:grid;gap:8px;margin-bottom:8px}.ermots label{display:flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid var(--line,#e3ddd3);border-radius:8px;cursor:pointer}
+/* v194: semana de anúncios */
+.anusem{grid-template-columns:repeat(8,minmax(250px,1fr))!important;overflow-x:auto}
+.anusem .c-atras>header{background:#fdecea;border-radius:8px;padding:6px 8px}.anusem .c-atras>header b{color:#b42318}
+.anusem .c-hoje>header{background:#fff3e8;border-radius:8px;padding:6px 8px}.anusem .c-hoje>header b{color:var(--acc,#C1652F)}
+.anufila{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:6px 0 12px}
+.kbcols.anucols.anubx{display:grid!important;margin-top:18px;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media(max-width:720px){.anusem{grid-template-columns:repeat(8,82vw)!important}.anubx{grid-template-columns:1fr!important}}
+/* v194: cor do cartão pela etapa (análise azul · cadastro aprovado verde · proprietário roxo · pronto verde-escuro · contrato verde-água) */
+:is(#ceLista,body) .lfcard.lfcard[class*=" sub-"]{border-left-width:6px}
+.lfsubtx{display:block;font-size:.72rem;color:var(--muted);margin:-2px 0 4px}
+:is(#ceLista,body) .lfcard.lfcard.sub-analise,:is(#ceLista,body) .lfcard.lfcard.sub-adocs{border-left-color:#2f6fdb;background:#f4f8ff}:is(#ceLista,body) .lfcard.lfcard.sub-analise .lfst,:is(#ceLista,body) .lfcard.lfcard.sub-adocs .lfst{background:#dce8ff;color:#123d8a}
+:is(#ceLista,body) .lfcard.lfcard.sub-garantia,:is(#ceLista,body) .lfcard.lfcard.sub-aanu{border-left-color:#2fa864;background:#f3fbf6}:is(#ceLista,body) .lfcard.lfcard.sub-garantia .lfst,:is(#ceLista,body) .lfcard.lfcard.sub-aanu .lfst{background:#d9f2e3;color:#14532d}
+:is(#ceLista,body) .lfcard.lfcard.sub-prop,:is(#ceLista,body) .lfcard.lfcard.sub-aenv,:is(#ceLista,body) .lfcard.lfcard.sub-aass{border-left-color:#7a4cc2;background:#f8f4ff}:is(#ceLista,body) .lfcard.lfcard.sub-prop .lfst,:is(#ceLista,body) .lfcard.lfcard.sub-aenv .lfst,:is(#ceLista,body) .lfcard.lfcard.sub-aass .lfst{background:#ece2fb;color:#4a2384}
+:is(#ceLista,body) .lfcard.lfcard.sub-pronto,:is(#ceLista,body) .lfcard.lfcard.sub-cok,:is(#ceLista,body) .lfcard.lfcard.sub-aok{border-left-color:#0d6b3a;background:#e8f6ee}:is(#ceLista,body) .lfcard.lfcard.sub-pronto .lfst,:is(#ceLista,body) .lfcard.lfcard.sub-cok .lfst,:is(#ceLista,body) .lfcard.lfcard.sub-aok .lfst{background:#0d6b3a;color:#fff}
+:is(#ceLista,body) .lfcard.lfcard.sub-c1,:is(#ceLista,body) .lfcard.lfcard.sub-c2,:is(#ceLista,body) .lfcard.lfcard.sub-c3,:is(#ceLista,body) .lfcard.lfcard.sub-c4,:is(#ceLista,body) .lfcard.lfcard.sub-c5{border-left-color:#0f8a8a;background:#f1fafa}:is(#ceLista,body) .lfcard.lfcard[class*="sub-c"]:not(.sub-cok) .lfst{background:#d3f0ef;color:#0b4f4f}
+.cesub{grid-template-columns:repeat(var(--nc),minmax(260px,1fr))!important}
+.cesub .sc-analise>header,.cesub .sc-adocs>header{border-bottom:3px solid #2f6fdb}.cesub .sc-garantia>header,.cesub .sc-aanu>header{border-bottom:3px solid #2fa864}
+.cesub .sc-prop>header,.cesub .sc-aenv>header,.cesub .sc-aass>header{border-bottom:3px solid #7a4cc2}.cesub .sc-pronto>header,.cesub .sc-cok>header,.cesub .sc-aok>header{border-bottom:3px solid #0d6b3a}
+.cesub [class*="sc-c"]:not(.sc-cok)>header{border-bottom:3px solid #0f8a8a}
+@media(max-width:720px){.cesub{grid-template-columns:repeat(var(--nc),82vw)!important}}
+.lfcard.st-vfeita{border-left-color:#7a4cc2!important;background:#f8f4ff!important}.lfcard.st-vfeita .lfst{background:#ece2fb!important;color:#4a2384!important}
+/* v194: filtro dos arquivados */
+.arqfil{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;padding:10px 12px;margin:0 0 10px;border:1px solid var(--line,#e3ddd3);border-radius:10px;background:var(--surface,#fff)}
+.arqfil .arqt{flex:1 1 100%;font-weight:700}.arqfil .arqt small{font-weight:400;color:var(--muted)}
+.arqfil label{display:grid;gap:2px;font-size:.75rem;color:var(--muted)}.arqfil label .inp{width:150px}.arqfil .arqq{flex:1 1 220px;min-width:180px}
+.vagabox{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.vagabox #i_vaga{grid-column:1/-1}
 
 /* tema azul (escuro): botões do menu um pouco mais claros; painel de fichas em branco */
 :root[data-theme="dark"] .hgrid:not(.cgrid) .mtile:not(:first-child),:root[data-theme="dark"] #v-fvenda .fvgrid .mtile:not(.fpTile){background:#1e3255!important;border-color:#3a5179!important;box-shadow:0 10px 26px -18px rgba(0,0,0,.8)}
@@ -2354,7 +2380,10 @@ function actsCell(id,m){
 }
 const vtxt=n=>n>0?`${n} vaga${n>1?"s":""}`:"";
 const temVagaM=m=>m.temVaga!=null?!!m.temVaga:(m.vagas>0);
-const vagaTxt=m=>temVagaM(m)?(m.vaga||vtxt(m.vagas)||"Tem vaga"):"";
+// v194: vaga com quantidade e local (ao ar livre, térreo, subsolo…)
+const VAGA_LOCAIS=["Ao ar livre (descoberta)","Térreo (coberta)","1º subsolo","2º subsolo","3º subsolo","Outro (ver observação)"];
+const vagaResumo=m=>temVagaM(m)?[vtxt(m.vagaQtd||m.vagas),m.vagaLocal&&!/^Outro/.test(m.vagaLocal)?m.vagaLocal:""].filter(Boolean).join(" · "):"";
+const vagaTxt=m=>temVagaM(m)?([vagaResumo(m),m.vaga].filter(Boolean).join(" · ")||"Tem vaga"):"";
 const qtxt=(n,tipo)=>n==null?"":n===0?(["Sala","Loja","Lote","Outros"].includes(tipo)?"":"Sem quartos"):`${n} quarto${n>1?"s":""}`;
 /* ---------- Aba Locação ---------- */
 // Indisponível para devolver ao proprietário: só a gerência vê
@@ -2486,7 +2515,8 @@ function msgImoveis(fin,ids){
     const val=m.valor?brl(m.valor)+(fin==="venda"?"":"/mês"):"";
     const tax=[m.vCond>0?"Condomínio: "+brl(m.vCond)+"/mês":"",m.vIptu>0?"IPTU: "+brl(m.vIptu)+"/mês":""].filter(Boolean).join(" · ");
     const lk=/^https?:\/\//i.test((m.link||"").trim())?m.link.trim():"";
-    return `*${i+1}. ${tit} · ${fn}*${onde?"\n"+onde:""}${val?"\n"+val:""}${tax?"\n"+tax:""}${lk?"\n"+lk:""}`});
+    const vg=temVagaM(m)?"Vaga de garagem: "+(vagaResumo(m)||"sim"):m.temVaga===false?"Sem vaga de garagem":""; // v194: quantidade e local da vaga (sem o número da vaga)
+    return `*${i+1}. ${tit} · ${fn}*${onde?"\n"+onde:""}${val?"\n"+val:""}${tax?"\n"+tax:""}${vg?"\n"+vg:""}${lk?"\n"+lk:""}`});
   const n=L.length;
   return `Separei ${n===1?"esta opção":"estas "+n+" opções"} de ${fn} para você:\n\n${lin.join("\n\n")}\n\nQuer agendar uma visita? É só me dizer o número da opção.`}
 function selCopiar(fin){const ids=[...selDe(fin)].filter(id=>S.imoveis.has(id));if(!ids.length)return;
@@ -3271,6 +3301,20 @@ function locTrilha(p){const k=p.kind||"loc",T=LOC_TRILHA[k],i=locTrilhaIdx(p),st
 document.addEventListener("click",e=>{const t=e.target.closest("[data-trilha]");if(!t)return;e.preventDefault();e.stopPropagation();toast("Etapa: "+t.dataset.trilha)},true);
 // v183: vigente ou vencido em destaque (vem do checklist, do orçamento ou da aprovação)
 const pgModDe=p=>{const v=p?.resumo?.pag||p?.orc?.pag||(p?.aprov?.pgMod==="vencido"?"Vencido":p?.aprov?.pgMod==="vigente"?"Vigente":"");return v==="Vencido"||v==="Vigente"?v:""};
+/* v194: sub-etapa de "Em andamento" e "Fase de contrato" (rótulo e cor do cartão, colunas do kanban) */
+const LOC_SUB={analise:"Em análise",garantia:"Aguardando garantia",prop:"Aguardando proprietário",pronto:"Aprovado · pronto para contrato",
+  c1:"Contrato · cadastro e contrato",c2:"Contrato · seguro e garantia",c3:"Contrato · boletos",c4:"Contrato · vistoria e laudo",c5:"Contrato · finalização",cok:"Pronto para concluir",
+  adocs:"Conferir documentos",aanu:"Conferir informações do anúncio",aenv:"Enviar contrato para assinatura",aass:"Aguardando assinatura",aok:"Contrato assinado · concluir"};
+const LOC_SUB_COLS={loc:{andamento:["analise","garantia","prop","pronto"],contrato:["c1","c2","c3","c4","c5","cok"]},adm:{andamento:["adocs","aanu","aenv"],contrato:["aass","aok"]}};
+function locCadOk(p){const main=locPrincipal(locFichas(p.id));const AV=p.fichaAval||{};if(!main)return false;if(["aprovado","concluido"].includes(p.status))return true;
+  return AV[main.id]?.st==="ok"&&(!AV[main.id+":cj"]||AV[main.id+":cj"].st==="ok")&&!(main.dados&&fichaCasado(main.dados.ec)&&main.dados.cj_nome&&!AV[main.id+":cj"])}
+function locSub(p){const k=p.kind||"loc",et=locEtapa(p);
+  if(k==="adm"){const ps=p.passos||{};if(et==="andamento")return !ps.docs?"adocs":!ps.anuinfo?"aanu":"aenv";if(et==="contrato")return ps.assinado?"aok":"aass";return ""}
+  if(et==="andamento"){if(!locCadOk(p))return "analise";const AVg=p.fichaAval||{};const fOk=locFichas(p.id).filter(f=>(f.papel||f.tipo)==="fiador"&&AVg[f.id]?.st==="ok").length;const gOk=p.garRes?.st==="ok"||(p.garantia==="Fiador"&&fOk>=locFiadNec(p))||(!!p.garantia&&!LOC_GAR_VALOR.includes(p.garantia)&&p.garantia!=="Fiador");if(!gOk)return "garantia";
+    const ps=p.propSit?.st||"pendente";if(p.proposta&&!["aceita","contraok"].includes(ps))return "prop";return "pronto"}
+  if(et==="contrato"){const f=locFaltam(p);if(!f.length)return "cok";const g=(typeof LOC_GRP!=="undefined"&&LOC_GRP[f[0][0]])||"";const n=g.charAt(0);return ["1","2","3","4","5"].includes(n)?"c"+n:"c1"}
+  return ""}
+const locChegada=p=>String(locPrincipal(locFichas(p.id))?.recebidaEm||p.criadoEm||"");
 function locCard(p){const aba=p.kind||"loc";const F=locFichas(p.id);const [fk,fl]=locFase(p);const et=locEtapa(p);const main=locPrincipal(F);const AV=p.fichaAval||{};const st=p.status||"aberto";
   const pj=aba==="loc"?(p.tipoLoc==="locpj"||main?.tipo==="locpj"):(main?.dados?.pessoa==="Pessoa jurídica");
   const tit=aba==="loc"?(main?.dados?.nome||p.cliNome||"Locatário"):((pj?main?.dados?.razao:"")||main?.dados?.nome||p.cliNome||"Proprietário");
@@ -3285,7 +3329,8 @@ function locCard(p){const aba=p.kind||"loc";const F=locFichas(p.id);const [fk,fl
     if(p.proposta){const ps=p.propSit?.st||"pendente";ck.push(ch("Proposta",esc((LOC_PROP_ST[ps]||ps).replace(/^Proprietário /,"").replace(/^Aguardando o proprietário$/,"aguardando proprietário")),["aceita","contraok"].includes(ps)?"ok":["recusada","contranao"].includes(ps)?"nao":"and"))}}
   else{const f=locFaltam(p);if(st==="andamento")ck.push(ch("Contrato",f.length?"falta: "+f.length+" etapa"+(f.length>1?"s":""):"pronto","and"))}
   const pgm=pgModDe(p);
-  return `<button type="button" class="lfcard st-${fk} et-${et}" data-lfproc="${esc(p.id)}"><span class="lfst">${esc(fl)}</span>${pgm?`<span class="pgtag ${pgm==="Vencido"?"venc":"vig"}">${pgm}</span>`:""}
+  const sub=locSub(p);
+  return `<button type="button" class="lfcard st-${fk} et-${et}${sub?" sub-"+sub:""}" data-lfproc="${esc(p.id)}"><span class="lfst">${esc(sub?LOC_SUB[sub]:fl)}</span>${sub&&fk==="pendente"?`<small class="lfsubtx">${esc(fl)}</small>`:""}${pgm?`<span class="pgtag ${pgm==="Vencido"?"venc":"vig"}">${pgm}</span>`:""}
       <b>${esc(tit)} ${aba==="loc"||main?.dados?`<small class="lfpess">${pj?"Pessoa jurídica":"Pessoa física"}</small>`:""}</b><span class="lfref">${esc(p.ref||"Imóvel não informado")}</span>
       <span class="lfmeta">${[val,"Corretor: "+esc(p.corretor||"—"),main?.recebidaEm?"Ficha chegou "+d10(main.recebidaEm):"Enviada "+d10(p.criadoEm)].filter(Boolean).join(" · ")}</span>
       <span class="lfcks">${ck.join("")}</span>${st==="aprovado"&&p.aprov?.chvAg?`<span class="lfchv">Entrega das chaves: <b>${esc(dBR(p.aprov.chvAg))}</b></span>`:""}${locTrilha(p)}</button>`}
@@ -3368,6 +3413,11 @@ function encDestHtml(e,id,pode){const at=ENC_DEST.find(x=>x[2]===e.acao);const a
   return `<div class="encdest">${ENC_DEST.map(([k,l,a])=>`<button type="button" class="btn sm${e.acao===a?" pri":""}" ${pode&&e.status!=="concluido"?`data-encac="dest_${k}" data-id="${esc(id)}"`:"disabled"}>${e.acao===a?"✓ ":""}${esc(l)}</button>`).join("")}</div>
    ${an?`<div class="lfpassos"><div class="lfpasso${I?" ok":""}"><span class="lfpck">${I?"✓":""}</span><div><b>Informações do anúncio conferidas</b><small class="s">${I?esc([I.end,I.valor?(I.fin==="venda"?"Venda ":"Locação ")+brlV(clNum(I.valor)):"",I.iptu?"IPTU "+brlV(clNum(I.iptu)):"",I.cond?"Cond. "+brlV(clNum(I.cond)):"",I.capt?"Captador "+I.capt:""].filter(Boolean).join(" · "))+" · "+(e.anPub?"✓ publicado nos portais":"em Anúncios › Subir anúncio"+(pz?" · subir até "+dBR(pz):"")):"Confira para mandar para Anúncios"}</small></div>${pode?`<button class="btn sm${I?" ghost":" pri"}" type="button" data-encac="anuinfo" data-id="${esc(id)}">${I?"Ver / alterar":"Conferir informações"}</button>`:""}</div></div>`
    :at||e.acao?`<p class="note" style="margin:4px 0 0">Sem anúncio${e.retMot?" · motivo: <b>"+esc(e.retMot)+"</b>":""}. Ao concluir o encerramento, ele fica em <b>Concluídos</b> como “${esc(e.acao)}”.${pode&&e.acao===ENC_RETIRA?` <button class="btn sm ghost" type="button" data-encac="dest_retirar" data-id="${esc(id)}">Alterar motivo</button>`:""}</p>`:`<p class="note" style="margin:4px 0 0">Pergunte ao proprietário o que ele vai fazer com o imóvel depois da saída.</p>`}`}
+/* v194: kanban genérico por etapa (renovação e encerramento) */
+function kbEtapas(cols,itens,chave,card,nota){return `${nota?`<p class="note" style="margin:0 0 8px">${nota}</p>`:""}<div class="kbcols cekb cesub" style="--nc:${cols.length}">${cols.map(([c,l,cor])=>{const C=itens.filter(x=>chave(x)===c);return `<section class="kbcol cekc"><header style="border-bottom:3px solid ${cor}"><b>${esc(l)}</b><span class="kbn">${C.length}</span></header><div class="kblist">${C.map(card).join("")||`<p class="kbvz">Nada aqui</p>`}</div></section>`}).join("")}</div>`}
+const ENC_KB=[["aviso","Aviso recebido · notificar","#e0a526"],["notificado","Notificado · agendar vistoria","#C1652F"],["agendada","Vistoria agendada","#2f6fdb"],["feita","Vistoria feita · aguardando chaves","#7a4cc2"],["concluido","Concluído","#1e8a4c"]];
+const encKb=e=>e.status==="concluido"?"concluido":e.vistReal?"feita":encSit(e);
+const REN_KB=[["avencer","A vencer","#e0a526"],["negociacao","Em negociação","#2f6fdb"],["renovado","Renovado","#1e8a4c"],["naorenova","Não renova → encerramento","#b42318"]];
 const REN_ST={avencer:"A vencer",negociacao:"Em negociação",renovado:"Renovado",naorenova:"Não renova"};
 const ENC_ST={aviso:"Aviso de saída",notificado:"Notificado",agendada:"Vistoria agendada",concluido:"Concluído"};
 const dBR=x=>x?String(x).slice(0,10).split("-").reverse().join("/"):"—";
@@ -3387,11 +3437,12 @@ function renderRenov(){const box=$("#crenBox");if(!box)return;const pode=locPode
   const abertos=L.filter(r=>["avencer","negociacao"].includes(renSit(r)));const v=n=>abertos.filter(r=>{const d=diasAte(r.vigencia);return d!==null&&d<=n}).length;
   const reaj=ren.map(r=>pct(Number(r.valorAtual),Number(r.valorAcordado))).filter(x=>x!==null);const reajM=reaj.length?reaj.reduce((a,b)=>a+b,0)/reaj.length:null;
   const fil=[["avencer","A vencer"],["negociacao","Em negociação"],["renovado","Renovados"],["naorenova","Não renovam"],["todas","Todos"]];
-  const vis=L.filter(r=>f==="todas"||renSit(r)===f).sort((a,b)=>String(a.vigencia||"9").localeCompare(String(b.vigencia||"9")));
+  const RARQ=["renovado","naorenova"].includes(f);const rid="ren_"+f;ARQ_RENDER[rid]=renderRenov;const rtx=r=>[r.imovel,r.bloco,r.empreendimento,r.inquilino,r.proprietario].filter(Boolean).join(" ");
+  const vis=L.filter(r=>(f==="todas"||renSit(r)===f)&&(!RARQ||arqOk(rid,r.decididoEm||r.atualizadoEm||r.vigencia,rtx(r)))).sort((a,b)=>String(a.vigencia||"9").localeCompare(String(b.vigencia||"9")));
   box.innerHTML=`<div class="rkpis">${kpi("Vencem em 30 dias",v(30),"contratos a renovar",v(30)?"alerta":"")}${kpi("Vencem em 60 dias",v(60))}${kpi("Vencem em 90 dias",v(90))}${kpi("Renovados em "+ano,dec.filter(r=>r.status==="renovado").length,"",)}${kpi("Não renovaram em "+ano,dec.filter(r=>r.status==="naorenova").length,"foram para encerramento")}${kpi("Taxa de renovação",taxa===null?"—":taxa+"%",reajM===null?"":"reajuste médio "+reajM.toLocaleString("pt-BR",{maximumFractionDigits:1})+"%")}</div>
    <div class="placoes">${pode?`<button class="btn pri" type="button" id="renNovo">+ Contrato a renovar</button>`:""}</div>
    <div class="seg" role="group">${fil.map(([k,l])=>`<button type="button" data-renf="${k}" aria-pressed="${f===k}">${l} (${L.filter(r=>k==="todas"||renSit(r)===k).length})</button>`).join("")}</div>
-   ${vis.length?porSemana(vis,r=>r.vigencia,renCard,h=>`<div class="lflist">${h}</div>`):`<div class="empty"><b>Nada aqui</b>${f==="avencer"?"Nenhum contrato vencendo.":""}</div>`}`;
+   ${RARQ?arqFiltroHtml(rid,f==="renovado"?"Renovados":"Não renovam",vis.length):""}${vis.length?(f==="todas"?kbEtapas(REN_KB,vis,renSit,renCard,"Cada coluna é uma etapa. Dentro da coluna, o contrato que vence primeiro fica em cima."):porSemana(vis,r=>r.vigencia,renCard,h=>`<div class="lflist">${h}</div>`)):`<div class="empty"><b>Nada aqui</b>${f==="avencer"?"Nenhum contrato vencendo.":""}</div>`}`;
   if($("#renNovo"))$("#renNovo").onclick=()=>renForm()}
 function renCard(r){const st=renSit(r);const d=diasAte(r.vigencia);const p=pct(Number(r.valorAtual),Number(r.valorAcordado||r.valorProposto));
   return `<button type="button" class="lfcard rcard st-${st}" data-ren="${esc(r.id)}"><span class="lfst">${esc(REN_ST[st])}${["avencer","negociacao"].includes(st)&&d!==null?(d<0?" · venceu há "+(-d)+" dias":" · vence em "+d+" dias"):""}</span>
@@ -3523,12 +3574,13 @@ function renderEncerr(){const box=$("#cencBox");if(!box)return;const pode=locPod
   const SOLV=10,solVence=r=>{const d=new Date(r.criadoEm);d.setDate(d.getDate()+SOLV);return d},LNK=SOL.filter(x=>x.status==="link"),ATD=SOL.filter(x=>x.status==="atendida"),NOV=SOL.filter(x=>x.status!=="link"&&x.status!=="atendida");
   const fil=[["links","Link enviado"],["novas","Nova solicitação"],["atendidas","Atendidas"],["andamento","Em andamento"],["semvist","Sem vistoria agendada"],["agendada","Vistoria agendada"],["concluido","Concluídos"],["todas","Todos"]];
   const ok=(e,k)=>k==="todas"||(k==="andamento"?encSit(e)!=="concluido":k==="semvist"?encSit(e)!=="concluido"&&!vistDe(e):encSit(e)===k);
-  const vis=L.filter(e=>ok(e,f)).sort((a,b)=>String(a.saida||"9").localeCompare(String(b.saida||"9")));
+  ARQ_RENDER.enc=renderEncerr;const etx=e=>[e.imovel,e.bloco,e.empreendimento,e.inquilino,e.proprietario,e.regiao].filter(Boolean).join(" ");
+  const vis=L.filter(e=>ok(e,f)&&(f!=="concluido"||arqOk("enc",e.concluidoEm||e.saida,etx(e)))).sort((a,b)=>f==="concluido"?String(b.concluidoEm||b.saida||"").localeCompare(String(a.concluidoEm||a.saida||"")):String(a.saida||"9").localeCompare(String(b.saida||"9")));
   const atr=ab.filter(e=>{const pr=encProxNotif(e);return pr&&pr.em&&pr.em<=hojeISO()}).length;
   box.innerHTML=`<div class="rkpis">${kpi("Avisos para enviar hoje",atr,"20 e 10 dias antes da saída",atr?"alerta":"")}${kpi("Em andamento",ab.length)}${kpi("Saídas neste mês",mesS.length)}${kpi("Sem vistoria agendada",semV.length,"agendar com o vistoriador",semV.length?"alerta":"")}${kpi("Para anunciar (locação)",porA("Anúncio locação"))}${kpi("Para anunciar (venda)",porA("Anúncio venda"))}${kpi("Devolver ao proprietário",porA("Devolver imóvel"))}</div>
    <div class="placoes">${pode?`<button class="btn pri" type="button" id="encNovo">+ Novo encerramento</button><button class="btn" type="button" id="encSolNova">+ Nova solicitação</button><button class="btn" type="button" id="encLink">Link para o inquilino</button>`:""}<button class="btn" type="button" data-goto="cvis">Agenda de vistorias</button></div>
    <div class="seg" role="group">${fil.map(([k,l])=>`<button type="button" data-encf="${k}" aria-pressed="${f===k}">${l} (${k==="links"?LNK.length:k==="novas"?NOV.length:k==="atendidas"?ATD.length:L.filter(e=>ok(e,k)).length})</button>`).join("")}</div>
-   ${f==="links"?(LNK.length?`<div class="lflist">${LNK.map(solCard).join("")}</div>`:`<div class="empty"><b>Nenhum link aguardando</b>Use “Link para o inquilino” para enviar o formulário de desocupação.</div>`):f==="atendidas"?(ATD.length?`<div class="lflist">${ATD.map(solCard).join("")}</div>`:`<div class="empty"><b>Nenhuma solicitação atendida aguardando</b>Depois de notificar o inquilino, a solicitação fica aqui até o proprietário ser comunicado.</div>`):f==="novas"?(NOV.length?`<div class="lflist">${NOV.map(solCard).join("")}</div>`:`<div class="empty"><b>Nenhuma solicitação nova</b>Quando o inquilino preencher o link, o pedido aparece aqui.</div>`):vis.length?porSemana(vis,e=>e.saida,encCard,h=>`<div class="lflist">${h}</div>`):`<div class="empty"><b>Nada aqui</b></div>`}`;
+   ${f==="links"?(LNK.length?`<div class="lflist">${LNK.map(solCard).join("")}</div>`:`<div class="empty"><b>Nenhum link aguardando</b>Use “Link para o inquilino” para enviar o formulário de desocupação.</div>`):f==="atendidas"?(ATD.length?`<div class="lflist">${ATD.map(solCard).join("")}</div>`:`<div class="empty"><b>Nenhuma solicitação atendida aguardando</b>Depois de notificar o inquilino, a solicitação fica aqui até o proprietário ser comunicado.</div>`):f==="novas"?(NOV.length?`<div class="lflist">${NOV.map(solCard).join("")}</div>`:`<div class="empty"><b>Nenhuma solicitação nova</b>Quando o inquilino preencher o link, o pedido aparece aqui.</div>`):f==="concluido"?arqFiltroHtml("enc","Encerramentos concluídos",vis.length)+(vis.length?`<div class="lflist">${vis.map(encCard).join("")}</div>`:`<div class="empty"><b>Nada no período</b>Use o filtro de datas ou “Ver tudo”.</div>`):vis.length?(f==="andamento"||f==="todas"?kbEtapas(ENC_KB.filter(c=>f==="todas"||c[0]!=="concluido"),vis,encKb,encCard,"Cada coluna é uma etapa. Dentro da coluna, quem sai primeiro fica em cima."):porSemana(vis,e=>e.saida,encCard,h=>`<div class="lflist">${h}</div>`)):`<div class="empty"><b>Nada aqui</b></div>`}`;
   if($("#encNovo"))$("#encNovo").onclick=()=>encForm();if($("#encLink"))$("#encLink").onclick=encPedidoLinkDialog;box.querySelectorAll("[data-sol]").forEach(b=>b.onclick=()=>solDialog(b.dataset.sol));box.querySelectorAll("[data-solprop]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();comunicarProp({sol:b.dataset.solprop})});box.querySelectorAll("[data-solcp]").forEach(b=>b.onclick=async ev=>{ev.stopPropagation();try{await navigator.clipboard.writeText(encPedidoLink(b.dataset.solcp))}catch{}toast("Link copiado")});box.querySelectorAll("[data-soldel]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();const r=S.encsolic.get(b.dataset.soldel);db.doc("encsolic/"+b.dataset.soldel).update({status:"cancelada",hist:rhist(r,"Link cancelado")});r.status="cancelada";renderEncerr();toast("Link cancelado")});if($("#encSolNova"))$("#encSolNova").onclick=solNovaEquipe}
 // listas em fileira por semana (segunda a domingo): o que está mais perto aparece primeiro
 function porSemana(L,dataDe,card,wrap){const seg=d=>{const x=new Date(d);x.setHours(0,0,0,0);const k=(x.getDay()+6)%7;x.setDate(x.getDate()-k);return x};const s0=seg(new Date());const f=d=>d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"});
@@ -3536,7 +3588,7 @@ function porSemana(L,dataDe,card,wrap){const seg=d=>{const x=new Date(d);x.setHo
   return [...G.entries()].map(([w,itens])=>{let t,r="";if(w==="z")t="Sem data";else{const a=new Date(s0);a.setDate(a.getDate()+w*7);const b=new Date(a);b.setDate(b.getDate()+6);r=f(a)+" a "+f(b);t=w===0?"Esta semana":w===1?"Próxima semana":w===-1?"Semana passada":w>1?"Daqui a "+w+" semanas":"Há "+(-w)+" semanas"}
     return `<div class="semgrp${w===0?" hoje":w!=="z"&&w<0?" pass":""}"><b>${t}</b>${r?`<span>${r}</span>`:""}<i>${itens.length}</i></div>${wrap?wrap(itens.map(card).join("")):itens.map(card).join("")}`}).join("")}
 function encCard(e){const st=encSit(e);const d=diasAte(e.saida);
-  return `<button type="button" class="lfcard st-${st}" data-enc="${esc(e.id)}"><span class="lfst">${esc(ENC_ST[st])}${st!=="concluido"&&d!==null?(d<0?" · saiu há "+(-d)+" dias":" · sai em "+d+" dias"):""}</span>
+  return `<button type="button" class="lfcard st-${st}${st!=="concluido"&&e.vistReal?" st-vfeita":""}" data-enc="${esc(e.id)}"><span class="lfst">${esc(st!=="concluido"&&e.vistReal?"Vistoria feita · aguardando chaves":ENC_ST[st])}${st!=="concluido"&&d!==null?(d<0?" · saiu há "+(-d)+" dias":" · sai em "+d+" dias"):""}</span>
    <b>${esc(e.inquilino||"Inquilino")}</b><span class="lfref">${esc([e.imovel,blTxt(e.bloco),e.empreendimento].filter(Boolean).join(" · "))}</span>
    <span class="lfmeta">Proprietário: ${esc(e.proprietario||"—")} · saída ${dBR(e.saida)}${e.garantia?" · "+esc(e.garantia):""}</span>
    <span class="lfcks">${(()=>{const pr=encProxNotif(e);const at=pr&&pr.em&&pr.em<=hojeISO();return `<span class="lfck ${!pr?"ok":at?"nao":"and"}"><i>Avisos</i>${ENC_NOTIF.map(([d,k])=>d+"d "+(e[k]?"✓":"—")).join(" · ")}${vistDe(e)&&e.status!=="concluido"?" · pararam (vistoria agendada)":""}${pr&&pr.em?" · próximo "+dBR(pr.em)+(at?" (atrasado)":""):""}</span>`})()}
@@ -4289,12 +4341,12 @@ function vistEvDel(id){const bloq=vistEventos().filter(b=>b.id!==id);db.doc("cfg
 function renderVist(){const box=$("#cvisBox");if(!box)return;const pode=locPode();const L=vistTodas();const off=S.vistOff||0,vt=S.vistVt||VISTORIADORES[0];const f=S.vistFil||"agendar";const mes=hojeISO().slice(0,7);
   const ag=L.filter(v=>!v.quando&&!v.feita),pr=L.filter(v=>v.quando&&!v.feita),fe=L.filter(v=>v.feita);const feMes=fe.filter(v=>String(v.feita.em||"").slice(0,7)===mes||String(v.quando||"").slice(0,7)===mes);
   const ini=semanaIni(off),fim=new Date(ini);fim.setDate(fim.getDate()+4);const livres=(()=>{let n=0;for(let i=0;i<5;i++)for(const h of VIST_HORAS){const q=new Date(ini);q.setDate(q.getDate()+i);q.setHours(h,0,0,0);if(q.getTime()>Date.now()&&!vistOcupado(L,isoLocal(q),vt))n++}return n})();
-  const fil=[["agendar","Para agendar"],["proximas","Agendadas"],["feitas","Realizadas"]];const lista=f==="agendar"?ag:f==="proximas"?pr.sort((a,b)=>String(a.quando).localeCompare(String(b.quando))):fe.sort((a,b)=>String(b.quando).localeCompare(String(a.quando)));
+  const fil=[["agendar","Para agendar"],["proximas","Agendadas"],["feitas","Realizadas"]];const lista=f==="agendar"?ag:f==="proximas"?pr.sort((a,b)=>String(a.quando).localeCompare(String(b.quando))):fe.filter(v=>arqOk("vist",v.feita?.em||v.quando,[v.ref,v.pessoa,v.vistoriador].filter(Boolean).join(" "))).sort((a,b)=>String(b.quando).localeCompare(String(a.quando)));ARQ_RENDER.vist=renderVist;
   box.innerHTML=`<div class="rkpis">${kpi("Para agendar",ag.length,ag.filter(v=>v.tipo==="entrada").length+" entrada · "+ag.filter(v=>v.tipo==="saida").length+" saída",ag.length?"alerta":"")}${kpi("A confirmar",pr.filter(v=>!v.conf).length,"agendadas, falta o setor de vistoria confirmar",pr.some(v=>!v.conf)?"alerta":"")}${kpi("Confirmadas",pr.filter(v=>v.conf).length)}${kpi("Horários livres na semana",livres,"segunda a sexta, 8h às 18h")}${kpi("Realizadas no mês",feMes.length,feMes.filter(v=>v.tipo==="entrada").length+" entrada · "+feMes.filter(v=>v.tipo==="saida").length+" saída")}${kpi("Com pendência no mês",feMes.length?Math.round(feMes.filter(v=>v.pendencia==="com").length/feMes.length*100)+"%":"—",feMes.filter(v=>v.pendencia==="com").length+" vistoria(s)")}</div>
    <div class="vlay"><div class="vcal"><div class="vbar"><b>Agenda de vistoria · ${ini.toLocaleDateString("pt-BR")} a ${fim.toLocaleDateString("pt-BR")}</b><div class="placoes">${VISTORIADORES.length>1?`<select class="sel" id="vs_vt">${VISTORIADORES.map(x=>`<option ${x===vt?"selected":""}>${x}</option>`).join("")}</select>`:""}<button class="btn sm" type="button" id="vs_ant">‹</button><button class="btn sm" type="button" id="vs_hoje">Esta semana</button><button class="btn sm" type="button" id="vs_prox">›</button>${pode?`<button class="btn sm" type="button" id="vs_ev">+ Evento / bloqueio</button>`:""}</div></div>
      ${vistGrade(off,vt,"","",1)}<p class="note vleg"><i class="vl entrada"></i>Entrada (novo contrato) <i class="vl saida"></i>Saída (encerramento) <i class="vl bloq"></i>Feriado ou evento <i class="vl livre"></i>Livre: clique para encaixar uma vistoria</p>${vistEvLista(pode)}</div>
     <div class="vlist"><div class="seg" role="group">${fil.map(([k,l])=>`<button type="button" data-vistf="${k}" aria-pressed="${f===k}">${l} (${(k==="agendar"?ag:k==="proximas"?pr:fe).length})</button>`).join("")}</div>
-     ${lista.length?porSemana(lista,v=>v.quando||v.sug||"",v=>`<div class="vitem ${v.tipo} vs-${v.feita?"feita":!v.quando?"agendar":v.conf?"conf":"aconf"}"><div><span class="lfpap">${v.tipo==="entrada"?"Entrada · novo contrato de locação":"Saída · encerramento do contrato"}</span><b>${esc(v.ref||"")}</b><small class="s">${esc(v.pessoa||"")}${v.quando?" · "+esc(dt(v.quando))+" · "+esc(durTxt(v.dur))+" · "+esc(v.vistoriador||""):v.saida?" · saída "+dBR(v.saida):""}${v.feita?" · "+(v.pendencia==="com"?"com pendência":"sem pendência"):""}${v.reag?.length?" · reagendada "+v.reag.length+"x":""}${!v.quando&&v.sug?" · sugestão: "+(v.tipo==="saida"?"saída em ":"início em ")+dBR(v.sug):""}</small>${v.quando&&!v.feita?(v.conf?`<span class="vconf ok">✓ Confirmada por ${esc(v.conf.por)}</span>`:`<span class="vconf">Aguardando confirmação do setor de vistoria</span>`):""}${v.quando&&!v.feita&&new Date(v.quando)<new Date()?`<span class="nivtag" style="background:#C1652F;color:#fff">Passou da data: marque como realizada ou reagende</span>`:""}</div>
+     ${f==="feitas"?arqFiltroHtml("vist","Vistorias realizadas",lista.length):""}${lista.length?porSemana(lista,v=>v.quando||v.sug||"",v=>`<div class="vitem ${v.tipo} vs-${v.feita?"feita":!v.quando?"agendar":v.conf?"conf":"aconf"}"><div><span class="lfpap">${v.tipo==="entrada"?"Entrada · novo contrato de locação":"Saída · encerramento do contrato"}</span><b>${esc(v.ref||"")}</b><small class="s">${esc(v.pessoa||"")}${v.quando?" · "+esc(dt(v.quando))+" · "+esc(durTxt(v.dur))+" · "+esc(v.vistoriador||""):v.saida?" · saída "+dBR(v.saida):""}${v.feita?" · "+(v.pendencia==="com"?"com pendência":"sem pendência"):""}${v.reag?.length?" · reagendada "+v.reag.length+"x":""}${!v.quando&&v.sug?" · sugestão: "+(v.tipo==="saida"?"saída em ":"início em ")+dBR(v.sug):""}</small>${v.quando&&!v.feita?(v.conf?`<span class="vconf ok">✓ Confirmada por ${esc(v.conf.por)}</span>`:`<span class="vconf">Aguardando confirmação do setor de vistoria</span>`):""}${v.quando&&!v.feita&&new Date(v.quando)<new Date()?`<span class="nivtag" style="background:#C1652F;color:#fff">Passou da data: marque como realizada ou reagende</span>`:""}</div>
        <div class="placoes">${pode&&!v.feita?`${v.quando&&!v.conf?`<button class="btn sm pri" type="button" data-vcf="${esc(v.k)}">Confirmar</button>`:""}<button class="btn sm${v.quando?"":" pri"}" type="button" data-vag="${esc(v.k)}">${v.quando?"Reagendar":"Agendar"}</button>${v.quando?`<button class="btn sm" type="button" data-vre="${esc(v.k)}">Realizada</button>`:""}`:""}<button class="btn sm ghost" type="button" data-vab="${esc(v.k)}">Abrir</button></div></div>`):`<div class="empty"><b>Nada aqui</b>${f==="agendar"?"Todas as vistorias estão agendadas.":""}</div>`}</div></div>`;
   if($("#vs_ev"))$("#vs_ev").onclick=()=>vistEvento();box.querySelectorAll("[data-vevdel]").forEach(b=>b.onclick=()=>vistEvDel(b.dataset.vevdel));
   $("#vs_ant").onclick=()=>{S.vistOff=off-1;renderVist()};$("#vs_prox").onclick=()=>{S.vistOff=off+1;renderVist()};$("#vs_hoje").onclick=()=>{S.vistOff=0;renderVist()};if($("#vs_vt"))$("#vs_vt").onchange=e=>{S.vistVt=e.target.value;renderVist()};
@@ -4324,7 +4376,9 @@ document.addEventListener("click",e=>{const t=e.target;
 function renderEntrada(){const box=$("#ceBox");if(!box)return;
   const k=S.ceKind||"loc";if(k==="adm"&&S.ceFil==="reprovado")S.ceFil="novos";const f=S.ceFil||"novos";if(box.dataset.k!==k){box.innerHTML="";box.dataset.k=k}const L=locVisiveis().filter(p=>(p.kind||"loc")===k).sort((a,b)=>String(b.criadoEm).localeCompare(String(a.criadoEm)));
   const busca=semAcento(S.ceBusca||"").toLowerCase().trim();const casa=p=>!busca||semAcento([p.ref,p.cliNome,p.corretor,p.garantia,...locFichas(p.id).map(x=>x.dados?.nome||x.clienteNome)].filter(Boolean).join(" ")).toLowerCase().includes(busca);
-  const cont=e=>L.filter(p=>e==="todas"||locEtapa(p)===e).length;const vis=L.filter(p=>(f==="todas"||locEtapa(p)===f)&&casa(p));
+  const cont=e=>L.filter(p=>e==="todas"||locEtapa(p)===e).length;const ARQ=["concluido","reprovado","encerrada"].includes(f);const aid="ce_"+k+"_"+f;ARQ_RENDER[aid]=renderEntrada;
+  const dFim=p=>{const H=p.hist||[];return (H.length?H[H.length-1].em:"")||p.atualizadoEm||p.criadoEm};const txt=p=>[p.ref,p.cliNome,p.corretor,...locFichas(p.id).map(x=>x.dados?.nome||x.clienteNome)].filter(Boolean).join(" ");
+  const vis=L.filter(p=>(f==="todas"||locEtapa(p)===f)&&casa(p)&&(!ARQ||arqOk(aid,dFim(p),txt(p))));
   if(!$("#ceBusca")){box.innerHTML=`<div class="oshead"><p class="note">${k==="loc"?"Locatários (pessoa física ou empresa): cada ficha do corretor chega aqui.":"Proprietários (pessoa física ou empresa): cada ficha de captação chega aqui."} Abra o cartão e mude a situação pelos botões: <b>aguardando ficha → cadastro recebido → em andamento → fase de contrato → concluído</b>.</p>
     <div class="placoes"><button class="btn pri" type="button" id="ceNova">${k==="loc"?"+ Nova ficha do locatário":"+ Nova ficha do proprietário"}</button></div>
     <div class="seg" id="ceFiltro" role="group" aria-label="Situação">${entEt(k).map(([e,l])=>`<button type="button" data-cef="${e}"></button>`).join("")}</div></div>
@@ -4334,6 +4388,11 @@ function renderEntrada(){const box=$("#ceBox");if(!box)return;
   if(f==="todas"&&vis.length){const cols=entEt(k).filter(x=>x[0]!=="todas");const nE=e=>vis.filter(p=>locEtapa(p)===e).length;const fin=nE("concluido")+nE("contrato"),rep=nE("reprovado"),des=nE("encerrada"),dec=fin+rep+des;const pc=n=>dec?Math.round(n*100/dec)+"%":"—";
     const resumo=`<div class="cesum"><span><b>${vis.length}</b> fichas no total</span><span class="ok"><b>${fin}</b> aprovadas (${pc(fin)})</span>${k==="adm"?"":`<span class="nao"><b>${rep}</b> reprovadas (${pc(rep)})</span>`}<span class="des"><b>${des}</b> desistências (${pc(des)})</span><span><b>${nE("aguardando")+nE("novos")+nE("andamento")}</b> em aberto</span></div>`;
     $("#ceLista").innerHTML=resumo+`<div class="kbcols cekb">${cols.map(([e,l])=>{const C=vis.filter(p=>locEtapa(p)===e);return `<section class="kbcol cekc c-${e}"><header><b>${esc(l)}</b><span class="kbn">${C.length}</span></header><div class="kblist">${C.map(locCard).join("")||`<p class="kbvz">Nada aqui</p>`}</div></section>`}).join("")}</div>`;return}
+  if(ARQ){$("#ceLista").innerHTML=arqFiltroHtml(aid,ENT_ET.find(x=>x[0]===f)[1],vis.length)+(vis.length?`<div class="lflist">${vis.sort((a,b)=>String(dFim(b)).localeCompare(String(dFim(a)))).map(locCard).join("")}</div>`:`<div class="empty"><b>Nada no período</b>Use o filtro de datas ou “Ver tudo”.</div>`);return}
+  // v194: Em andamento e Fase de contrato em kanban por etapa; dentro de cada coluna, por ordem de chegada da ficha
+  const SC=(LOC_SUB_COLS[k]||{})[f];if(SC&&vis.length){const O=[...vis].sort((a,b)=>locChegada(a).localeCompare(locChegada(b)));
+    $("#ceLista").innerHTML=`<p class="note" style="margin:0 0 8px">Cada coluna é uma etapa. Dentro da coluna, a ficha que chegou primeiro fica em cima.</p><div class="kbcols cekb cesub" style="--nc:${SC.length}">${SC.map(c=>{const C=O.filter(p=>locSub(p)===c);return `<section class="kbcol cekc sc-${c}"><header><b>${esc(LOC_SUB[c].replace(/^Contrato · (.)/,(_,x)=>x.toUpperCase()))}</b><span class="kbn">${C.length}</span></header><div class="kblist">${C.map(locCard).join("")||`<p class="kbvz">Nada aqui</p>`}</div></section>`}).join("")}</div>`;return}
+  if(f==="novos"||f==="aguardando")vis.sort((a,b)=>locChegada(a).localeCompare(locChegada(b)));
   $("#ceLista").innerHTML=vis.length?`<div class="lflist">${vis.map(locCard).join("")}</div>`:`<div class="empty"><b>${busca?"Nada encontrado":"Nada aqui"}</b>${busca?"Tente o apartamento, o condomínio, o cliente ou o corretor.":f==="novos"?"Fichas que o cliente já preencheu: atenda e analise. Pode avançar mesmo com algum documento pendente.":f==="aguardando"?"O corretor enviou a ficha e o cliente ainda não preencheu.":f==="andamento"?"As fichas em análise, garantia e orçamento ficam aqui.":f==="contrato"?"Locações aprovadas: cadastro no Simob, contrato, assinaturas, vistoria, boletos e chaves.":f==="reprovado"?"Cadastros reprovados na análise.":f==="encerrada"?"Quem desistiu da locação.":f==="concluido"?(k==="loc"?"Locações com contrato, vistoria e chaves entregues.":"Imóveis que entraram na carteira de administração."):""}</div>`}
 document.addEventListener("click",e=>{const f=e.target.closest("[data-cef]");if(f){S.ceFil=f.dataset.cef;renderEntrada()}});
 document.addEventListener("click",e=>{
@@ -6344,7 +6403,9 @@ function imovelForm(id,finDefault,cautela=false){
    <div class="grid2">
     <label class="f">Tipo de imóvel<select class="sel" id="i_tipo">${TIPOS.map(t=>`<option ${t===m.tipo?"selected":""}>${t}</option>`).join("")}</select></label>
     <label class="f">Quartos<select class="sel" id="i_quartos">${[0,1,2,3,4,5,6].map(n=>`<option value="${n}" ${n===(m.quartos??0)?"selected":""}>${n===0?"Sem quartos":n}</option>`).join("")}</select></label>
-    <label class="f">Vaga de garagem<select class="sel" id="i_vagaTem"><option value="nao">Sem vaga</option><option value="sim" ${temVagaM(m)?"selected":""}>Tem vaga</option></select><input class="inp" id="i_vaga" value="${esc(m.vaga||(m.vagas>0?vtxt(m.vagas):""))}" placeholder="Ex.: mesmo número do apto, vaga 403, 2 vagas" style="margin-top:6px" ${temVagaM(m)?"":"hidden"}></label>
+    <label class="f">Vaga de garagem<select class="sel" id="i_vagaTem"><option value="nao">Sem vaga</option><option value="sim" ${temVagaM(m)?"selected":""}>Tem vaga</option></select><span id="i_vagaBox" class="vagabox" ${temVagaM(m)?"":"hidden"}><select class="sel" id="i_vagaQtd" aria-label="Quantidade de vagas"><option value="">Quantas vagas? *</option>${[1,2,3,4,5].map(n=>`<option value="${n}" ${Number(m.vagaQtd||m.vagas||0)===n?"selected":""}>${n} vaga${n>1?"s":""}</option>`).join("")}</select>
+      <select class="sel" id="i_vagaLocal" aria-label="Onde fica a vaga"><option value="">Onde fica a vaga? *</option>${VAGA_LOCAIS.map(o=>`<option ${m.vagaLocal===o?"selected":""}>${esc(o)}</option>`).join("")}</select>
+      <input class="inp" id="i_vaga" value="${esc(m.vaga||"")}" placeholder="Observação (ex.: mesmo número do apto, vaga 403)"></span></label>
     <label class="f un-ap">Bloco<input class="inp" id="i_bloco" value="${esc(pu.bloco)}" placeholder="Ex.: B"></label>
     <label class="f un-ap"><span id="lblNum">Número</span><input class="inp" id="i_num" value="${esc(pu.numero)}" placeholder="Ex.: 403"></label>
     <label class="f un-ca">Casa<input class="inp" id="i_casa" value="${esc(pu.casa)}" placeholder="Ex.: 74"></label>
@@ -6403,7 +6464,7 @@ function imovelForm(id,finDefault,cautela=false){
       const cd=condDe($("#i_endereco").value);if(cd&&(cd.email||cd.tel)){if(!$("#i_condEmail").value)$("#i_condEmail").value=cd.email||"";if(!$("#i_condTel").value)$("#i_condTel").value=cd.tel||""}
       for(const x of S.imoveis.values()){if(x!==m&&semAcento(x.endereco)===n&&(x.condEmail||x.condTel)){if(!$("#i_condEmail").value)$("#i_condEmail").value=x.condEmail||"";if(!$("#i_condTel").value)$("#i_condTel").value=x.condTel||"";break}}});
     $("#i_fin").addEventListener("change",syncClav);
-    $("#i_vagaTem").onchange=()=>{const t=$("#i_vagaTem").value==="sim";$("#i_vaga").hidden=!t;if(t)$("#i_vaga").focus()};
+    $("#i_vagaTem").onchange=()=>{const t=$("#i_vagaTem").value==="sim";$("#i_vagaBox").hidden=!t;if(t)$("#i_vagaQtd").focus()};
     if(!id&&!cautela&&!$("#i_data").value)$("#i_data").value=ymd.format(new Date());
     const syncValor=()=>{const v=$("#i_fin").value;$("#lb_alug").hidden=v==="venda";$("#lb_venda").hidden=v==="locacao"};
     $("#i_fin").addEventListener("change",syncValor);setTimeout(syncValor);
@@ -6424,7 +6485,7 @@ function imovelForm(id,finDefault,cautela=false){
           if(!souCorr&&!g("i_capt"))return falta("Selecione o corretor captador (ou Park Sul Imóveis).");
           const fv=g("i_fin");if((fv!=="venda"&&valorAlug==null)||(fv!=="locacao"&&valorVenda==null))return falta(fv==="ambos"?"Informe o valor do aluguel e o valor de venda.":fv==="venda"?"Informe o valor de venda.":"Informe o valor do aluguel.");
           if(!g("i_data"))return falta("Informe a data do anúncio.");
-          if(g("i_vagaTem")==="sim"&&!g("i_vaga"))return falta("Descreva a vaga de garagem (ex.: mesmo número do apto).");
+          if(g("i_vagaTem")==="sim"&&!g("i_vagaQtd"))return falta("Informe quantas vagas de garagem.");if(g("i_vagaTem")==="sim"&&!g("i_vagaLocal"))return falta("Informe onde fica a vaga (ao ar livre, térreo, subsolo…).");
           if(g("i_acesso")==="nao_informado")return falta("Informe como se acessa o imóvel (chave, senha…).");
         }
         if(S.admin||souCorr){const a=g("i_acesso"),ch=g("i_chave"),sn=$("#i_senha").value.trim();
@@ -6456,7 +6517,7 @@ function imovelForm(id,finDefault,cautela=false){
       if(!baixa&&(status==="alugado"||status==="vendido")&&g("i_data"))baixa=nowISO();
       if(baixa&&g("i_data")&&g("i_baixa")&&g("i_baixa")<g("i_data")){$("#iErr").textContent="A baixa do anúncio não pode ser anterior à publicação.";return}
       const finSel=g("i_fin");$("#i_dupla").checked=finSel==="ambos";
-      const data={codigo:g("i_codigo"),finalidade:finSel==="ambos"?((id&&m.finalidade)||(finDefault==="venda"?"venda":"locacao")):finSel,status,link:lk,tipo,quartos:Number(g("i_quartos")),temVaga:g("i_vagaTem")==="sim",vaga:g("i_vagaTem")==="sim"?frase(g("i_vaga")):"",vagas:null,...un,unidade,endereco:nomeLugar(g("i_endereco")),bairro:g("i_bairro"),condEmail:/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g("i_condEmail"))?g("i_condEmail").toLowerCase():"",condTel:g("i_condTel"),
+      const data={codigo:g("i_codigo"),finalidade:finSel==="ambos"?((id&&m.finalidade)||(finDefault==="venda"?"venda":"locacao")):finSel,status,link:lk,tipo,quartos:Number(g("i_quartos")),temVaga:g("i_vagaTem")==="sim",vaga:g("i_vagaTem")==="sim"?frase(g("i_vaga")):"",vagaQtd:g("i_vagaTem")==="sim"?Number(g("i_vagaQtd"))||null:null,vagaLocal:g("i_vagaTem")==="sim"?g("i_vagaLocal"):"",vagas:null,...un,unidade,endereco:nomeLugar(g("i_endereco")),bairro:g("i_bairro"),condEmail:/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g("i_condEmail"))?g("i_condEmail").toLowerCase():"",condTel:g("i_condTel"),
         captador:souCorr?meuNomePl():g("i_capt"),valor:null,dataAnuncio:g("i_data")?g("i_data")+"T12:00:00-03:00":null,anuncioBaixaEm:baixa,vCond:vCond||null,vIptu:vIptu||null,acesso:g("i_acesso"),parceiro:g("i_acesso")==="parceiro"?nomePessoa(g("i_parc")):"",obs:frase(g("i_obs")),cautela:$("#i_caut").checked,atualizadoEm:nowISO()};
       data.valor=data.finalidade==="venda"?valorVenda:valorAlug;
       if(souCorr){data.status="disponivel";data.cautela=false;data.cadastradoPor=meuNomePl()}
@@ -7503,14 +7564,14 @@ function renderOS(){
   const busca=semAcento(S.osBusca||"").trim();
   const casa=([,o])=>!busca||semAcento([osNum(o.num),String(o.num||""),o.imovel,o.bairro,o.codigo,o.abertoPor?.nome,o.abertoPor?.tel,(o.cats||[]).join(" "),o.desc,...osRepsDe(o).map(a=>[a.cat,a.txt,a.prestador].join(" "))].filter(Boolean).join(" ")).includes(busca);
   const comBusca=S.osFiltro==="todas"||S.osFiltro==="arquivadas";
-  const L=todas.filter(([,o])=>S.osFiltro==="todas"?!osArq(o):S.osFiltro==="arquivadas"?osArq(o):(o.status||"aberta")===S.osFiltro).filter(r=>!comBusca||casa(r));
+  ARQ_RENDER.os=renderOS;const L=todas.filter(([,o])=>S.osFiltro==="todas"?!osArq(o):S.osFiltro==="arquivadas"?osArq(o)&&arqOk("os",o.arqEm||o.baixaEm||o.atualizadoEm,""):(o.status||"aberta")===S.osFiltro).filter(r=>!comBusca||casa(r));
   const cont=k=>k==="todas"?todas.filter(([,o])=>!osArq(o)).length:k==="arquivadas"?todas.filter(([,o])=>osArq(o)).length:todas.filter(([,o])=>(o.status||"aberta")===k).length;
   document.querySelectorAll("#osFiltro button").forEach(b=>{const k=b.dataset.of;b.textContent=({aberta:"Abertas",andamento:"Em andamento",execucao:"Em execução",concluida:"Concluídas",todas:"Todas",arquivadas:"Arquivadas"})[k]+" ("+cont(k)+")"});
   if(["aberta","andamento","execucao"].includes(S.osFiltro)){const pr=o=>({emergencia:0,"":1,urgente:2,normal:3}[OS_PRI[o.urg]?o.urg:""]);L.sort((x,y)=>pr(x[1])-pr(y[1])||String(x[1].criadoEm).localeCompare(String(y[1].criadoEm)))}
   const lista=L.length?`<div class="oslist">${L.map(([id,o])=>osCard(id,o)).join("")}</div>`:`<div class="empty"><b>${busca?"Nenhuma O.S. encontrada":S.master?"Nenhuma O.S. aqui":"Você ainda não abriu nenhuma O.S."}</b>${busca?"Tente o número do apartamento, o condomínio, o nome do solicitante ou o nº da O.S.":S.osFiltro==="aberta"?"Quando alguém abrir uma O.S., ela aparece aqui.":S.osFiltro==="concluida"?"Quando todos os reparos de uma O.S. terminarem, ela aparece aqui para você arquivar.":S.osFiltro==="arquivadas"?"As O.S. arquivadas ficam aqui, como histórico.":""}</div>`;
   if(comBusca){if(!$("#osBusca")||$("#osBusca").dataset.f!==S.osFiltro){$("#osBox").innerHTML=`<input class="inp osbusca" id="osBusca" data-f="${S.osFiltro}" type="search" placeholder="Buscar O.S.: apartamento, condomínio, solicitante, nº da O.S.…" value="${esc(S.osBusca||"")}"><div id="osLista"></div>`;
       $("#osBusca").oninput=e=>{S.osBusca=e.target.value;renderOS()}}
-    $("#osLista").innerHTML=lista;return}
+    $("#osLista").innerHTML=(S.osFiltro==="arquivadas"?arqFiltroHtml("os","O.S. arquivadas · período",L.length).replace(/<input class="inp arqq"[^>]*>/,""):"")+lista;return}
   $("#osBox").innerHTML=lista;
 }
 /* ---------- Painel da manutenção: quantidades, problemas mais recorrentes, imóveis que mais dão problema, custos ---------- */
@@ -8394,6 +8455,21 @@ function renderOSKanban(){const box=$("#oskbBox");if(!box)return;
     return `<section class="kbcol c-${k}"><header><b>${l}</b><span class="kbn">${C.length}</span><small>${d}</small></header><div class="kblist">${C.map(([id,o])=>oskbCard(id,o)).join("")||`<p class="kbvz">Nada aqui</p>`}</div></section>`}).join("")}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-kbpri]");if(!b)return;S.oskbPri=b.dataset.kbpri||"";renderOSKanban()});
 
+/* v194: filtro dos arquivados/concluídos em todo o sistema: mostra a última semana; filtro de/até e busca por nome, condomínio ou apartamento */
+const ARQ_RENDER={};
+function arqEst(id){S.arq=S.arq||{};if(!S.arq[id]){const d=new Date();d.setDate(d.getDate()-7);S.arq[id]={de:d.toISOString().slice(0,10),ate:"",q:""}}return S.arq[id]}
+function arqOk(id,data,texto){const f=arqEst(id);const d=String(data||"").slice(0,10);if(f.de&&(!d||d<f.de))return false;if(f.ate&&d&&d>f.ate)return false;
+  const q=semAcento(f.q||"").toLowerCase().trim();if(q){const t=semAcento(String(texto||"")).toLowerCase();if(!q.split(/\s+/).every(w=>t.includes(w)))return false}return true}
+function arqFiltroHtml(id,tit,n){const f=arqEst(id);const sem=(()=>{const d=new Date();d.setDate(d.getDate()-7);return d.toISOString().slice(0,10)})();const padrao=f.de===sem&&!f.ate&&!f.q;
+  return `<div class="arqfil"><span class="arqt">${esc(tit||"Arquivados")}${n!=null?` <b>${n}</b>`:""} <small>${padrao?"· última semana":"· filtro aplicado"}</small></span>
+   <label>De<input class="inp" type="date" data-arq="${id}" data-k="de" value="${esc(f.de||"")}"></label><label>Até<input class="inp" type="date" data-arq="${id}" data-k="ate" value="${esc(f.ate||"")}"></label>
+   <input class="inp arqq" type="search" id="arqq_${id}" data-arq="${id}" data-k="q" placeholder="Nome, condomínio ou apartamento…" value="${esc(f.q||"")}">
+   ${padrao?`<button class="btn sm ghost" type="button" data-arqtudo="${id}">Ver tudo</button>`:`<button class="btn sm ghost" type="button" data-arqlimpa="${id}">Última semana</button>`}</div>`}
+function arqRe(id,foco){const fn=ARQ_RENDER[id];if(!fn)return;fn();if(foco){const i=document.getElementById("arqq_"+id);if(i){i.focus();const n=i.value.length;try{i.setSelectionRange(n,n)}catch{}}}}
+document.addEventListener("change",e=>{const i=e.target.closest("[data-arq]");if(!i||i.dataset.k==="q")return;arqEst(i.dataset.arq)[i.dataset.k]=i.value;arqRe(i.dataset.arq)});
+document.addEventListener("input",e=>{const i=e.target.closest('[data-arq][data-k="q"]');if(!i)return;arqEst(i.dataset.arq).q=i.value;clearTimeout(S.arqT);S.arqT=setTimeout(()=>arqRe(i.dataset.arq,1),300)});
+document.addEventListener("click",e=>{const a=e.target.closest("[data-arqtudo]");if(a){Object.assign(arqEst(a.dataset.arqtudo),{de:"",ate:"",q:""});arqRe(a.dataset.arqtudo);return}
+  const b=e.target.closest("[data-arqlimpa]");if(b){delete S.arq[b.dataset.arqlimpa];arqEst(b.dataset.arqlimpa);arqRe(b.dataset.arqlimpa)}});
 /* v183 · Painel de anúncios: o que BAIXAR (imóvel alugado, aguardando as chaves) e o que SUBIR (encerramentos e anúncios avulsos).
    Anúncios avulsos (imóvel fora do sistema) ficam guardados na coleção "boletos" com o prefixo "anu_" (não altera o servidor). */
 const ANU_PREF="anu_";
@@ -8411,7 +8487,7 @@ const anuPortTxt=pt=>pt?ANU_PORTAIS.map(p=>p+(pt[p]==="ok"?" ✓":pt[p]==="na"?"
 const anuPode=()=>{const c=S.corr?.get(S.sessao?.id);return !!(S.full||S.master||c?.marketing||c?.anuncios||(typeof locPode==="function"&&locPode()))}; // master, colaboradores, operação de locação e setor de marketing (Mariana)
 function anuTile(){const t=$("#tileAnun");if(t){const ok=anuPode();t.hidden=!ok;t.style.display=ok?"":"none"}}
 function anuAvulsos(){return [...(S.boletos||new Map()).entries()].filter(([k,v])=>k.startsWith(ANU_PREF)&&v?.tipo==="anuncio")}
-function anuItens(){const L=[];const hoje=hojeISO();const d30=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
+function anuItens(){const L=[];const hoje=hojeISO();const d30=new Date(Date.now()-366*864e5).toISOString().slice(0,10); // v194: feitos ficam guardados 1 ano; a tela mostra a última semana e o filtro busca o resto
   for(const [id,p] of (S.locprocs||new Map())){if((p.kind||"loc")!=="loc")continue;const st=p.status||"aberto";
     const sol=!!p.passos?.anuncio,feito=p.anBaixa;
     const d90=new Date(Date.now()-90*864e5).toISOString().slice(0,10);if(!(st==="concluido"&&(sol||feito||String(p.concl?.em||p.atualizadoEm||"").slice(0,10)>=d90||S.imoveis?.get(p.imovelId)?.anuArq?.locacao?.pend===id)))continue;if(feito&&String(feito.em).slice(0,10)<d30)continue;
@@ -8438,10 +8514,22 @@ function anuCard(x){const pode=anuPode();const atras=!x.feito&&x.quando&&(x.praz
     ${x.acao==="subir"&&!x.feito?`<label class="f anuprev"><span>Previsão de publicação</span><input class="inp" type="date" value="${esc(x.prev||"")}" data-anuprev="${esc(x.k)}" ${pode?"":"disabled"}></label>`:x.quando&&!x.feito?`<small class="anuq">${x.acao==="baixar"?(x.src==="imv"?"Desde":"Chaves entregues"):"Previsto"}: <b>${esc(dBR(x.quando))}</b>${atras?(x.acao==="baixar"?" · baixa pendente nos portais":" · atrasado"):""}</small>`:""}
     ${x.feito?`<small class="s">${esc(dBR(String(x.feito.em).slice(0,10)))} · ${esc(String(x.feito.por||"").split(" ")[0])}</small>${x.feito.portais?`<small class="anupt">${esc(anuPortTxt(x.feito.portais))}</small>`:""}`:""}
     ${pode?`<div class="anubt">${x.src==="imv"?"":x.src==="adm"?`<button class="btn sm ghost" type="button" data-anuver="${esc(x.k)}">Ver contrato</button>`:x.src==="loc"?`<button class="btn sm ghost" type="button" data-anuver="${esc(x.k)}">Ver locação</button>`:x.src==="enc"?`<button class="btn sm ghost" type="button" data-anuver="${esc(x.k)}">Ver encerramento</button>`:`<button class="btn sm ghost" type="button" data-anudel="${esc(x.k)}">Excluir</button>`}<button class="btn sm${x.feito?" ghost":" bt-okv"}" type="button" data-anuok="${esc(x.k)}">${x.feito?"Desfazer":x.acao==="baixar"?"✓ Baixa feita":"✓ Publicado"}</button></div>`:""}</div>`}
-function renderAnuncios(){const box=$("#anuBox");if(!box)return;const L=anuItens();const col=(t,d,arr,c)=>`<section class="kbcol anucol c-${c}"><header><b>${t}</b><span class="kbn">${arr.length}</span><small>${d}</small></header><div class="kblist">${arr.map(anuCard).join("")||`<p class="kbvz">Nada aqui</p>`}</div></section>`;
-  box.innerHTML=`<div class="kbhead"><p class="note">Imóvel <b>alugado</b> (chaves entregues) ou <b>vendido</b> aparece aqui sozinho para <b>dar baixa</b> nos portais. Imóvel em <b>encerramento</b> (quando o proprietário vai anunciar; subir até 1 dia antes da vistoria de saída) ou com <b>contrato de administração assinado</b> aparece para <b>subir</b> o anúncio, com a previsão de publicação. Anúncio de imóvel que não está no sistema: use <b>+ Subir anúncio</b>.</p>
+/* v194: semana em kanban (hoje + 6 dias, andando dia a dia), atrasados à esquerda e a fila do que vem depois embaixo */
+const anuDue=x=>String(x.prazo||x.prev||x.quando||"").slice(0,10);
+function anuDia(iso){const d=new Date(iso+"T12:00");return {dw:d.toLocaleDateString("pt-BR",{weekday:"short"}).replace(".",""),dm:d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})}}
+ARQ_RENDER.anu=()=>renderAnuncios();
+function renderAnuncios(){const box=$("#anuBox");if(!box)return;const L=anuItens();const hj=hojeISO();
+  const dias=[...Array(7)].map((_,i)=>{const d=new Date(hj+"T12:00");d.setDate(d.getDate()+i);return d.toISOString().slice(0,10)});const fim=dias[6];
+  const pend=L.filter(x=>!x.feito);const atr=pend.filter(x=>anuDue(x)&&anuDue(x)<hj);const semana=d=>pend.filter(x=>anuDue(x)===d);
+  const depois=pend.filter(x=>!anuDue(x)||anuDue(x)>fim);
+  const col=(t,d,arr,c)=>`<section class="kbcol anucol c-${c}"><header><b>${t}</b><span class="kbn">${arr.length}</span><small>${d}</small></header><div class="kblist">${arr.map(anuCard).join("")||`<p class="kbvz">Nada aqui</p>`}</div></section>`;
+  const fila=depois.length?(typeof porSemana==="function"?porSemana(depois,x=>anuDue(x)||"",anuCard,h=>`<div class="anufila">${h}</div>`):`<div class="anufila">${depois.map(anuCard).join("")}</div>`):`<p class="kbvz">Nada na fila depois desta semana</p>`;
+  box.innerHTML=`<div class="kbhead"><p class="note">Semana de trabalho: <b>hoje e os próximos 6 dias</b>. Cada imóvel cai no dia do prazo: <b>dar baixa</b> no dia em que as chaves foram entregues ou o imóvel foi vendido; <b>subir anúncio</b> até 1 dia antes da vistoria de saída (encerramento) ou na previsão de publicação. O que não foi feito no dia vai para <b>Atrasados</b>. O que vem depois fica na <b>fila</b>, embaixo.</p>
     ${anuPode()?`<div class="kbfil"><button class="btn sm pri" type="button" id="anuNovo">+ Subir anúncio</button></div>`:""}</div>
-    <div class="kbcols anucols">${col("Dar baixa","alugado ou vendido",L.filter(x=>x.acao==="baixar"&&!x.feito),"baixar")}${col("Subir anúncio","encerramento ou avulso",L.filter(x=>x.acao==="subir"&&!x.feito),"subir")}${col("Feitos","últimos 30 dias",L.filter(x=>x.feito),"feito")}${(()=>{const A=anuArquivados();return `<section class="kbcol anucol c-arq"><header><b>Arquivados</b><span class="kbn">${A.length}</span><small>anúncios baixados · dá para reativar</small></header><div class="kblist">${A.map(anuArqCard).join("")||`<p class="kbvz">Nenhum anúncio arquivado</p>`}</div></section>`})()}</div>`;
+    <div class="kbcols anusem">${col("⚠ Atrasados","prazo vencido",atr,"atras")}${dias.map((d,i)=>{const D=anuDia(d);return col(i===0?"Hoje":D.dw.charAt(0).toUpperCase()+D.dw.slice(1),D.dm+(i===0?" · "+D.dw:""),semana(d),i===0?"hoje":"dia")}).join("")}</div>
+    <h3 class="subt" style="margin-top:18px">Fila · depois desta semana <span class="note">${depois.length}</span></h3>${fila}
+    ${(()=>{const tx=x=>[x.tit,x.sub,x.info?.end,x.cod,x.bairro,x.a?.mot].filter(Boolean).join(" ");const FT=L.filter(x=>x.feito&&arqOk("anu",x.feito.em,tx(x)));const A=anuArquivados().filter(x=>arqOk("anu",x.a.em,tx(x)));
+      return `<div style="margin-top:18px">${arqFiltroHtml("anu","Feitos e arquivados",FT.length+A.length)}</div><div class="kbcols anucols anubx">${col("Feitos","baixas e publicações",FT,"feito")}<section class="kbcol anucol c-arq"><header><b>Arquivados</b><span class="kbn">${A.length}</span><small>anúncios baixados · dá para reativar</small></header><div class="kblist">${A.map(anuArqCard).join("")||`<p class="kbvz">Nenhum anúncio arquivado no período</p>`}</div></section></div>`})()}`;
   if($("#anuNovo"))$("#anuNovo").onclick=anuNovo}
 function anuNovo(){openModal({sm:1,body:`<header><h2>Subir anúncio</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd">
   <p class="note" style="margin:0 0 8px">Para imóvel que ainda não está cadastrado no sistema.</p>
