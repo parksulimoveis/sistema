@@ -1093,6 +1093,13 @@ html[data-theme="dark"] #ceLista .lfcard.et-contrato,html[data-theme="dark"] #ce
 .fcrow{display:grid;grid-template-columns:1fr 130px auto;gap:6px;margin:0 0 6px}.fcv{text-align:right}
 .fctot{display:flex;flex-wrap:wrap;gap:14px;justify-content:flex-end;padding:10px 12px;border-radius:10px;background:#f4f8ff;margin:6px 0 10px}.fctot .ok b{color:#14532d}.fctot .neg b{color:#b42318}
 @media(max-width:720px){.fcgrid{grid-template-columns:1fr 1fr}.fcrow{grid-template-columns:1fr 100px auto}}
+/* v197: duplicidade */
+.lfdup{display:inline-block;margin:4px 0 2px;padding:2px 8px;border-radius:999px;background:#fdecea;color:#b42318;font-size:.72rem;font-weight:700}
+.lfdupb{border:1px solid #f5b5ae;background:#fdecea;border-radius:10px;padding:10px 12px;margin:8px 0;color:#7a1d12;font-size:.85rem}
+.lfdupb .dupit,.dupbx .dupit{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:6px;padding:6px 8px;background:#fff;border-radius:8px;border:1px solid #f5b5ae;flex-wrap:wrap}
+.dupov{position:fixed;inset:0;z-index:9999;background:rgba(11,22,40,.55);display:grid;place-items:center;padding:16px}
+.dupbx{background:#fff;border-radius:14px;max-width:520px;width:100%;padding:18px 20px;box-shadow:0 10px 40px rgba(0,0,0,.3)}.dupbx h3{margin:0 0 6px;color:#b42318}
+.dupbx .dupit{display:grid;gap:2px}.dupbx .dupit small{color:var(--muted)}.dupbt{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
 
 /* tema azul (escuro): botões do menu um pouco mais claros; painel de fichas em branco */
 :root[data-theme="dark"] .hgrid:not(.cgrid) .mtile:not(:first-child),:root[data-theme="dark"] #v-fvenda .fvgrid .mtile:not(.fpTile){background:#1e3255!important;border-color:#3a5179!important;box-shadow:0 10px 26px -18px rgba(0,0,0,.8)}
@@ -2997,6 +3004,11 @@ document.addEventListener("click",async e=>{
     const ctel=$("#fv_ctel").value.replace(/\D/g,"");if(ctel.length<10||ctel.length>13){$("#fvErr").textContent="Informe o WhatsApp do cliente com DDD, para enviar o link.";$("#fv_ctel").focus();return}
     const ce=$("#fv_cemail").value.trim();if(ce&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ce)){$("#fvErr").textContent="E-mail do cliente inválido.";return}
     const im=fvRefMontar();if(im.erro){$("#fvErr").textContent=im.erro;return}
+    // v197: venda · o mesmo imóvel já tem ficha do mesmo tipo (vendedor ou comprador) com outro atendimento
+    if(!S.dupSegue&&typeof locRefChave==="function"){const tp=S.fichaTipo||"vendedor",q=locRefChave(im.ref),qt=$("#fv_ctel").value.replace(/\D/g,"").slice(-8);
+      const D=[...(S.fichas||new Map()).entries()].filter(([,r])=>!r.procId&&r.tipo===tp&&r.status!=="cancelada").map(([fid,r])=>{const k=locRefChave(r.ref);const why=[];if(q.n&&q.n===k.n&&q.b===k.b&&[...q.w].some(w=>k.w.has(w)))why.push("mesmo imóvel");
+        return why.length?{id:fid,venda:1,why,p:{corretor:r.corretor,cliNome:r.clienteNome||r.dados?.nome,ref:r.ref,criadoEm:r.criadaEm||r.criadoEm,tipo:tp}}:null}).filter(Boolean);
+      if(D.length)return locDupAviso("venda",D,()=>{S.dupSegue=1;$("#fvLink").click()})}S.dupSegue=0;
     const b=e.target.closest("#fvLink");b.disabled=true;try{const r=await api("fichaLink",{tipo:S.fichaTipo||"vendedor",ref:im.ref,imovel:im.imovel,corrEmail:em,corretor:S.sessao?.nome||"",clienteNome:$("#fv_cnome").value.trim(),clienteEmail:ce,clienteTel:$("#fv_ctel").value.trim()});
       fichaGuardar(r.id,r.data);fvRefLimpar();["#fv_cnome","#fv_cemail","#fv_ctel"].forEach(x=>$(x).value="");fichaLinkDialog(r.data,r.id)}catch(er){$("#fvErr").textContent=er.message}finally{b.disabled=false}return}
   const l=e.target.closest("[data-fvlink]");if(l){const r=S.fichas?.get(l.dataset.fvlink);if(r)fichaLinkDialog(r,l.dataset.fvlink);return}
@@ -3324,6 +3336,23 @@ function locSub(p){const k=p.kind||"loc",et=locEtapa(p);
   if(et==="contrato"){const f=locFaltam(p);if(!f.length)return "cok";const g=(typeof LOC_GRP!=="undefined"&&LOC_GRP[f[0][0]])||"";const n=g.charAt(0);return ["1","2","3","4","5"].includes(n)?"c"+n:"c1"}
   return ""}
 const locChegada=p=>String(locPrincipal(locFichas(p.id))?.recebidaEm||p.criadoEm||"");
+/* v197: duplicidade · o mesmo imóvel já em atendimento (administração, locação ou venda), para não gerar dois contratos do mesmo imóvel */
+const DUP_ATIVOS=["aberto","analise","andamento","aprovado"];const DUP_STOP=new Set(["apartamento","apto","bloco","quadra","lote","conjunto","conj","park","parque","residencial","edificio","casa","sala","loja","norte","lado","setor","area","rua","avenida","brasilia","cidade"]);
+function locRefChave(ref,imovelId){const m=imovelId&&S.imoveis?.get(imovelId);const t=semAcento(String(m?((m.unidade||"")+" bloco "+(m.bloco||"")+" "+(m.empreendimento||m.condominio||"")+" "+(ref||"")):ref||"")).toLowerCase();
+  const b=(t.match(/bloco\s*([a-z0-9]+)/)||[])[1]||"";const t2=t.replace(/bloco\s*[a-z0-9]+/g," ");const n=(t2.match(/(?:apto|apartamento|ap|casa|sala|loja|unidade|un)\.?\s*n?[ºo]?\s*(\d+)/)||[])[1]||(t2.match(/\d+/)||[])[0]||"";const w=new Set((t.match(/[a-z]{4,}/g)||[]).filter(x=>!DUP_STOP.has(x)));return {n,b,w}}
+function locDupChaves(id,p){const F=locFichas(id);const m=locPrincipal(F);const d=m?.dados||{};const tel=[p.cliTel,d.tel,d.rep_tel].map(x=>String(x||"").replace(/\D/g,"").slice(-8)).filter(x=>x.length===8);
+  const doc=[d.cpf,d.cnpj].map(x=>String(x||"").replace(/\D/g,"")).filter(x=>x.length>=11);return {tel:new Set(tel),doc:new Set(doc),imv:p.imovelId||"",ref:locRefChave(p.ref,p.imovelId)}}
+function locDupBusca(kind,q,excl){const out=[];const ativo=p=>kind==="adm"?!["desistencia","reprovado"].includes(p.status||"aberto"):DUP_ATIVOS.includes(p.status||"aberto");
+  const qt=String(q.tel||"").replace(/\D/g,"").slice(-8),qd=String(q.doc||"").replace(/\D/g,""),qr=locRefChave(q.ref,q.imovelId);
+  for(const [id,p] of (S.locprocs||new Map())){if(id===excl||(p.kind||"loc")!==kind||!ativo(p))continue;const K=q.K&&q.K.get(id)||locDupChaves(id,p);const why=[];
+    // a identificação é o imóvel (não o contato): o mesmo cliente pode ter mais de um imóvel
+    if(((q.imovelId&&q.imovelId===K.imv)||(qr.n&&qr.n===K.ref.n&&qr.b===K.ref.b&&[...qr.w].some(x=>K.ref.w.has(x)))))why.push("mesmo imóvel");
+    if(why.length)out.push({id,p,why})}return out}
+function locDupMapa(){if(S.dupCache&&Date.now()-S.dupCache.t<3000)return S.dupCache.m;const K=new Map();for(const [id,p] of (S.locprocs||new Map()))K.set(id,locDupChaves(id,p));const m=new Map();
+  for(const [id,p] of (S.locprocs||new Map())){if(["desistencia","reprovado"].includes(p.status||""))continue;const k=K.get(id);const d=locPrincipal(locFichas(id))?.dados||{};
+    const D=locDupBusca(p.kind||"loc",{tel:[...k.tel][0]||"",doc:[...k.doc][0]||"",imovelId:p.imovelId,ref:p.ref,K},id).filter(x=>!(p.dupIgn||[]).includes(x.id));if(D.length)m.set(id,D)}S.dupCache={t:Date.now(),m};return m}
+const locDupDe=id=>locDupMapa().get(id)||[];
+const locDupTxt=x=>x.venda?`${x.p.corretor||"corretor não informado"} · ${x.p.cliNome||""}${x.p.criadoEm?" · desde "+dBR(String(x.p.criadoEm).slice(0,10)):""} · ficha ${x.p.tipo||""} (${x.why.join(", ")})`:`${x.p.corretor||"corretor não informado"} · ${x.p.cliNome||""}${x.p.criadoEm?" · desde "+dBR(String(x.p.criadoEm).slice(0,10)):""} · ${((ENT_ET.find(e=>e[0]===locEtapa(x.p))||[])[1]||x.p.status||"").toLowerCase()} (${x.why.join(", ")})`;
 function locCard(p){const aba=p.kind||"loc";const F=locFichas(p.id);const [fk,fl]=locFase(p);const et=locEtapa(p);const main=locPrincipal(F);const AV=p.fichaAval||{};const st=p.status||"aberto";
   const pj=aba==="loc"?(p.tipoLoc==="locpj"||main?.tipo==="locpj"):(main?.dados?.pessoa==="Pessoa jurídica");
   const tit=aba==="loc"?(main?.dados?.nome||p.cliNome||"Locatário"):((pj?main?.dados?.razao:"")||main?.dados?.nome||p.cliNome||"Proprietário");
@@ -3339,7 +3368,7 @@ function locCard(p){const aba=p.kind||"loc";const F=locFichas(p.id);const [fk,fl
   else{const f=locFaltam(p);if(st==="andamento")ck.push(ch("Contrato",f.length?"falta: "+f.length+" etapa"+(f.length>1?"s":""):"pronto","and"))}
   const pgm=pgModDe(p);
   const sub=locSub(p);
-  return `<button type="button" class="lfcard st-${fk} et-${et}${sub?" sub-"+sub:""}" data-lfproc="${esc(p.id)}"><span class="lfst">${esc(sub?LOC_SUB[sub]:fl)}</span>${sub&&fk==="pendente"?`<small class="lfsubtx">${esc(fl)}</small>`:""}${pgm?`<span class="pgtag ${pgm==="Vencido"?"venc":"vig"}">${pgm}</span>`:""}
+  return `<button type="button" class="lfcard st-${fk} et-${et}${sub?" sub-"+sub:""}" data-lfproc="${esc(p.id)}"><span class="lfst">${esc(sub?LOC_SUB[sub]:fl)}</span>${(()=>{const D=locDupDe(p.id);return D.length?`<span class="lfdup" title="${esc(D.map(locDupTxt).join(" | "))}">⚠ Duplicidade · ${esc(D[0].p.corretor||"outro corretor")}</span>`:""})()}${sub&&fk==="pendente"?`<small class="lfsubtx">${esc(fl)}</small>`:""}${pgm?`<span class="pgtag ${pgm==="Vencido"?"venc":"vig"}">${pgm}</span>`:""}
       <b>${esc(tit)} ${aba==="loc"||main?.dados?`<small class="lfpess">${pj?"Pessoa jurídica":"Pessoa física"}</small>`:""}</b><span class="lfref">${esc(p.ref||"Imóvel não informado")}</span>
       <span class="lfmeta">${[val,"Corretor: "+esc(p.corretor||"—"),main?.recebidaEm?"Ficha chegou "+d10(main.recebidaEm):"Enviada "+d10(p.criadoEm)].filter(Boolean).join(" · ")}</span>
       <span class="lfcks">${ck.join("")}</span>${st==="aprovado"&&p.aprov?.chvAg?`<span class="lfchv">Entrega das chaves: <b>${esc(dBR(p.aprov.chvAg))}</b></span>`:""}${locTrilha(p)}</button>`}
@@ -4580,8 +4609,9 @@ function locNovaProposta(){openModal({body:`<header><h2>Nova proposta de locaç�
     $("#np_gar").onchange=()=>$("#np_nfia").hidden=$("#np_gar").value!=="Fiador";
     $("#npOk").onclick=async()=>{const b=locLerBase("np");if(b.erro){$("#npErr").textContent=b.erro;return}const v=numBR($("#np_valor").value);if(!(v>0)){$("#npErr").textContent="Informe o valor proposto do aluguel.";return}
       const gar=$("#np_gar").value;if(!gar){$("#npErr").textContent="Escolha a garantia pretendida.";return}const tipo=$("#np_tp").value;
+      {const D=locDupBusca("loc",{tel:b.tel,imovelId:b.imovelId,ref:b.ref});if(D.length&&!S.dupSegue){return locDupAviso("loc",D,()=>{S.dupSegue=1;$("#npOk").click()})}S.dupSegue=0;b.dup=D.map(x=>x.id)}
       const bt=$("#npOk");bt.disabled=true;bt.textContent="Criando…";
-      try{const ref=db.collection("locprocs").doc();const p={kind:"loc",ref:b.ref,imovelId:b.imovelId,valor:v,garantia:gar,tipoLoc:tipo,corretor:b.corretor,corrEmail:b.corrEmail,cliNome:b.nome,cliTel:b.tel,cliEmail:b.em,status:"aberto",criadoEm:nowISO(),por:S.uid||"",porNome:S.sessao?.nome||"",hist:locHist(null,"aberto","Proposta criada")};
+      try{const ref=db.collection("locprocs").doc();const p={kind:"loc",ref:b.ref,imovelId:b.imovelId,valor:v,garantia:gar,tipoLoc:tipo,corretor:b.corretor,corrEmail:b.corrEmail,cliNome:b.nome,cliTel:b.tel,cliEmail:b.em,status:"aberto",criadoEm:nowISO(),por:S.uid||"",porNome:S.sessao?.nome||"",...(b.dup?.length?{dupDe:b.dup}:{}),hist:locHist(null,"aberto","Proposta criada"+(b.dup?.length?" · criada mesmo com aviso de duplicidade":""))};
         await ref.set(p);const r=await locCriarFicha(ref.id,tipo,tipo,b);
         if($("#np_anal").checked&&b.imovelId){const m=S.imoveis.get(b.imovelId);if(m&&m.status==="disponivel"&&S.master)db.doc("imoveis/"+b.imovelId).update({status:"analise",atualizadoEm:nowISO()})}
         closeModal();fichaLinkDialog({...r.data,papel:tipo},r.id)}catch(er){$("#npErr").textContent=er.message;bt.disabled=false;bt.textContent="Criar e enviar o link"}}})}
@@ -4596,10 +4626,17 @@ function locNovaCaptacao(){openModal({body:`<header><h2>Nova captação · ficha
     const nota=()=>{const n=Math.round(numBR($("#nc_pct").value));$("#nc_nota").textContent=locCondTxt(n>=1&&n<=100?n:100)};$("#nc_pct").oninput=nota;nota();
     $("#ncOk").onclick=async()=>{const b=locLerBase("nc");if(b.erro){$("#ncErr").textContent=b.erro;return}const v=numBR($("#nc_valor").value);if(!(v>0)){$("#ncErr").textContent="Informe o valor de anúncio.";return}
       const pct=Math.round(numBR($("#nc_pct").value));if(!(pct>=1&&pct<=100)){$("#ncErr").textContent="A intermediação vai de 1% a 100% do primeiro aluguel.";return}
+      {const D=locDupBusca("adm",{tel:b.tel,imovelId:b.imovelId,ref:b.ref});if(D.length&&!S.dupSegue){return locDupAviso("adm",D,()=>{S.dupSegue=1;$("#ncOk").click()})}S.dupSegue=0;b.dup=D.map(x=>x.id)}
       const bt=$("#ncOk");bt.disabled=true;bt.textContent="Criando…";
-      try{const ref=db.collection("locprocs").doc();const p={kind:"adm",ref:b.ref,imovelId:b.imovelId,valor:v,atividade:$("#nc_at").value,pct,adm:LOC_ADM,corretor:b.corretor,corrEmail:b.corrEmail,cliNome:b.nome,cliTel:b.tel,cliEmail:b.em,status:"aberto",criadoEm:nowISO(),por:S.uid||"",porNome:S.sessao?.nome||"",hist:locHist(null,"aberto","Captação criada")};
+      try{const ref=db.collection("locprocs").doc();const p={kind:"adm",ref:b.ref,imovelId:b.imovelId,valor:v,atividade:$("#nc_at").value,pct,adm:LOC_ADM,corretor:b.corretor,corrEmail:b.corrEmail,cliNome:b.nome,cliTel:b.tel,cliEmail:b.em,status:"aberto",criadoEm:nowISO(),por:S.uid||"",porNome:S.sessao?.nome||"",...(b.dup?.length?{dupDe:b.dup}:{}),hist:locHist(null,"aberto","Captação criada"+(b.dup?.length?" · criada mesmo com aviso de duplicidade":""))};
         await ref.set(p);const r=await locCriarFicha(ref.id,"locador","locador",b,{nota:locCondTxt(pct)});closeModal();fichaLinkDialog({...r.data,papel:"locador"},r.id)}
       catch(er){$("#ncErr").textContent=er.message;bt.disabled=false;bt.textContent="Criar e enviar o link"}}})}
+/* v197: aviso de duplicidade · mostra quem já está atendendo e deixa voltar ou seguir assim mesmo */
+function locDupAviso(kind,D,segue){const box=document.createElement("div");box.className="dupov";box.innerHTML=`<div class="dupbx" role="alertdialog" aria-modal="true"><h3>⚠ Possível duplicidade</h3>
+   <p>Este imóvel já está sendo atendido:</p>${D.map(x=>`<div class="dupit"><b>${esc(x.p.corretor||"Corretor não informado")}</b><span>${esc([x.p.cliNome,x.p.ref].filter(Boolean).join(" · "))}</span><small>${esc(locDupTxt(x))}</small></div>`).join("")}
+   <p class="note">Confira com o corretor e com a gestão antes de seguir, para não fazer dois contratos do mesmo imóvel.</p>
+   <div class="dupbt"><button class="btn" type="button" data-dv="0">Voltar</button><button class="btn" type="button" data-dv="1" style="border-color:#b42318;color:#b42318">Seguir mesmo assim</button></div></div>`;
+  document.body.appendChild(box);box.querySelectorAll("[data-dv]").forEach(b=>b.onclick=()=>{box.remove();if(b.dataset.dv==="1")segue()})}
 function locAddFicha(pid,tipo){const p=S.locprocs?.get(pid);if(!p)return;const quem=tipo==="fiador"?"fiador":"sócio ou administrador";
   const AVn=p.fichaAval||{};const nf=locFichas(pid).filter(f=>f.tipo==="fiador"&&!["nao","des"].includes(AVn[f.id]?.st)).length+1;openModal({sm:1,body:`<header><h2>${tipo==="fiador"?"Ficha do fiador "+nf+(nf<=locFiadNec(p)?" de "+locFiadNec(p):""):"Ficha de sócio ou administrador"}</h2><button class="btn ghost x" data-close-btn>Fechar</button></header>
   <div class="bd"><p class="note" style="margin:0 0 8px">${esc(p.ref||"")}${tipo!=="fiador"?" · preenche a ficha de pessoa física, ligada a esta proposta.":""}</p><div class="grid2">${locCliCampos("na",quem)}</div><p class="err" id="naErr"></p></div>
@@ -4746,6 +4783,15 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-lpcapt]");
 // v183: concluído = arquivado para o histórico (base dos indicadores): ninguém altera; só o master reabre, com confirmação
 const locTravado=p=>["concluido","carteira"].includes(p?.status||"");
 // v196: administração que entrou na carteira antes de o contrato ser assinado continua com o contrato editável e as etapas de envio/assinatura liberadas
+/* v197: alterar o valor de anúncio da administração (e o aluguel da carteira) mesmo depois de concluída · pede o motivo e fica no histórico */
+function admValDialog(pid){const p=S.locprocs?.get(pid);if(!p)return;const at=Number(p.anuncio||p.valor||p.cart?.valor||0);
+  openModal({sm:1,body:`<header><h2>Alterar valor de anúncio</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd"><p class="note" style="margin:0 0 8px">Valor atual: <b>${at?esc(brlV(at)):"—"}</b>. O novo valor vale para o anúncio${p.status==="carteira"?" e para o aluguel na carteira":""}.</p>
+   <label class="f">Novo valor (R$) *<input class="inp" id="av_v" inputmode="decimal" placeholder="Ex.: 7.500,00"></label><label class="f">Motivo *<input class="inp" id="av_m" value="Valor alterado no contrato"></label><p class="err" id="avErr"></p></div>
+   <footer><button class="btn" data-close-btn>Cancelar</button><button class="btn pri" id="avOk">Salvar</button></footer>`},()=>{$("#avOk").onclick=async()=>{const v=clNum($("#av_v").value),m=frase($("#av_m").value);if(!v){$("#avErr").textContent="Informe o novo valor.";return}if(!m){$("#avErr").textContent="Informe o motivo.";return}
+     const up={anuncio:v,valor:v,hist:locHist(p,p.status,`Valor de anúncio alterado de ${at?brlV(at):"—"} para ${brlV(v)} · ${m}`),atualizadoEm:nowISO()};if(p.cart)up.cart={...p.cart,valor:v};
+     if(p.anuInfo)up.anuInfo={...p.anuInfo,valor:v.toLocaleString("pt-BR",{minimumFractionDigits:2})};
+     await db.doc("locprocs/"+pid).update(up);Object.assign(p,up);closeModal();toast("Valor de anúncio alterado");setTimeout(()=>locProcDialog(pid),60)}})}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-admval]");if(!b)return;e.preventDefault();e.stopPropagation();closeModal();setTimeout(()=>admValDialog(b.dataset.admval),60)},true);
 const admCtrAberto=p=>p?.kind==="adm"&&locTravado(p)&&!p.passos?.assinado;
 function locProcDialog(pid){const p=S.locprocs?.get(pid);if(!p)return;try{if(!S.fiaLimpo?.[pid]){(S.fiaLimpo=S.fiaLimpo||{})[pid]=1;locLimpaFiadores(pid)}}catch(x){}S.lfDocsCtx=null;const P={id:pid,...p};const [fk,fl]=locFase(P);const F=locFichas(pid);const loc=(p.kind||"loc")==="loc";const trav=locTravado(p);const pode=locPode()&&!trav;
   const fiads=F.filter(f=>(f.papel||f.tipo)==="fiador"),socs=F.filter(f=>(f.papel||f.tipo)==="socio");const AV=p.fichaAval||{};const DA=p.docAval||{};const main=locPrincipal(F);const md=main?.dados||{};
@@ -4761,9 +4807,9 @@ function locProcDialog(pid){const p=S.locprocs?.get(pid);if(!p)return;try{if(!S.
      ${(()=>{const bt=locImvPode(pid)?` <button type="button" class="btn sm ghost" data-lpimv="${esc(pid)}">✎ Alterar imóvel</button>`:"";return m?C("Unidade",esc(m.numero?(UN_LABEL[m.tipo]||"Unid.")+" "+m.numero:(m.unidade||unidadeTxt(m)||"—"))+bt)+C("Condomínio",esc(m.endereco||"—"))+C("Bloco",esc(m.bloco||"—")):C("Imóvel",esc(p.ref||"—")+bt,1)})()}
      ${loc?(()=>{const cp=locCaptador(p,pid);return C("Corretor captador",(cp.nome?esc(cp.nome)+` <small class="lfpess">${esc(cp.origem)}</small>`:`<span style="color:#b42318">a definir</span>`)+(pode?` <button type="button" class="btn sm ghost" data-lpcapt="${esc(pid)}">✎ Editar</button>`:""))+C("Responsável pela locação",esc(p.corretor||"—"))})():""}
      ${loc?C("Valor de anúncio",an?esc(brlV(an)):"—")+C("Valor da proposta",p.proposta?esc(brlV(vp)):"sem proposta")+(p.proposta&&an?C("Desconto sobre o anúncio",desc>0?esc(desc.toLocaleString("pt-BR",{maximumFractionDigits:1}))+"% · "+esc(brlV(an-vp)):desc<0?"acima do anúncio":"sem desconto"):"")
-       :C("Valor de anúncio",an?esc(brlV(an)):"—")+C("Atividade",esc(p.atividade||"—"))+(p.pct?C("Intermediação / administração",esc(p.pct)+"% do 1º aluguel · "+esc(p.adm||LOC_ADM)+"%"):"")}
+       :C("Valor de anúncio",(an?esc(brlV(an)):"—")+(locPode()?` <button class="btn sm ghost" type="button" data-admval="${esc(pid)}">Alterar valor</button>`:""))+C("Atividade",esc(p.atividade||"—"))+(p.pct?C("Intermediação / administração",esc(p.pct)+"% do 1º aluguel · "+esc(p.adm||LOC_ADM)+"%"):"")}
      ${loc&&md.reside==="Não"?C("Quem vai morar (ocupante)",md.oc_nome?esc(md.oc_nome)+` <small class="lfpess">${esc([md.oc_cpf?"CPF "+md.oc_cpf:"",md.oc_rg?"RG "+md.oc_rg:"",md.oc_tel?fmtTelFicha(md.oc_tel):""].filter(Boolean).join(" · "))}</small>`:esc(md.moradores||"informar"),1):""}
-     ${p.carteira===false?C("Carteira","fora da carteira (captação nesta locação)"):""}</div></div>${loc&&!trav?locImvStBloco(pid,p):""}${trav?`<p class="note lftrav">🔒 ${loc?"Locação concluída":"Captação concluída"}: fica arquivada para o histórico e não pode ser alterada.${admCtrAberto(p)?" O contrato ainda não foi assinado: dá para editar o contrato e marcar o envio e a assinatura.":p.kind==="adm"?" O contrato de administração continua editável para adendos e correções.":""}</p>`:""}${loc&&p.status==="concluido"&&locPode()?`<div class="lfbv"><span>${p.boasVindas?`✓ Boas-vindas e pedido de avaliação enviados em ${esc(dt(p.boasVindas.em).slice(0,5))}`:"Locação concluída com sucesso! Envie as boas-vindas e peça a avaliação no Google."}</span><button class="btn sm vzap" type="button" data-lpbv="${esc(pid)}">${typeof ZAP_SVG!=="undefined"?ZAP_SVG:""}${p.boasVindas?"Enviar de novo":"Enviar boas-vindas"}</button></div>`:""}`;
+     ${p.carteira===false?C("Carteira","fora da carteira (captação nesta locação)"):""}</div></div>${loc&&!trav?locImvStBloco(pid,p):""}${(()=>{const D=locDupDe(pid);return D.length?`<div class="lfdupb"><b>⚠ Possível duplicidade</b> · o mesmo imóvel já está em atendimento:${D.map(x=>`<div class="dupit"><span>${esc(locDupTxt(x))}</span><span><button class="btn sm" type="button" data-dupab="${esc(x.id)}">Abrir</button>${locPode()?` <button class="btn sm ghost" type="button" data-dupign="${esc(x.id)}" data-pid="${esc(pid)}">Não é duplicidade</button>`:""}</span></div>`).join("")}</div>`:""})()}${trav?`<p class="note lftrav">🔒 ${loc?"Locação concluída":"Captação concluída"}: fica arquivada para o histórico e não pode ser alterada.${admCtrAberto(p)?" O contrato ainda não foi assinado: dá para editar o contrato e marcar o envio e a assinatura.":p.kind==="adm"?" O contrato de administração continua editável para adendos e correções.":""}</p>`:""}${loc&&p.status==="concluido"&&locPode()?`<div class="lfbv"><span>${p.boasVindas?`✓ Boas-vindas e pedido de avaliação enviados em ${esc(dt(p.boasVindas.em).slice(0,5))}`:"Locação concluída com sucesso! Envie as boas-vindas e peça a avaliação no Google."}</span><button class="btn sm vzap" type="button" data-lpbv="${esc(pid)}">${typeof ZAP_SVG!=="undefined"?ZAP_SVG:""}${p.boasVindas?"Enviar de novo":"Enviar boas-vindas"}</button></div>`:""}`;
   /* 2. pendências */
   const pend=locPend(p,F);
   const pendH=pend.length?`<div class="lfpend"><div class="lfpendh"><span class="lfst" style="background:#fde2dc;color:#a8321c">Falta documento</span>${locPode()?`<span class="note">Recebeu pelo WhatsApp? Anexe aqui e o cadastro se completa.</span>`:""}</div>
@@ -5229,6 +5275,10 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-lfor
   await db.doc("locprocs/"+pid).update({orc:o,resumo:r,hist:locHist(p,p.status,"Orçamento aprovado pelo locatário · início "+ent.split("-").reverse().join("/")+(sn?" · seguro "+sn:"")+(fn?" · seguro fiança "+fn:"")),atualizadoEm:nowISO()});
   toast("Orçamento aprovado");closeModal();locProcDialog(pid)},true);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-lporc]");if(!b)return;e.preventDefault();e.stopPropagation();orcDialog(b.dataset.lporc)},true);
+
+document.addEventListener("click",async e=>{const a=e.target.closest("[data-dupab]");if(a){e.preventDefault();e.stopPropagation();closeModal();setTimeout(()=>locProcDialog(a.dataset.dupab),60);return}
+  const g=e.target.closest("[data-dupign]");if(g){e.preventDefault();e.stopPropagation();const pid=g.dataset.pid,o=g.dataset.dupign;const p=S.locprocs?.get(pid);if(!p)return;const ig=[...new Set([...(p.dupIgn||[]),o])];
+    await db.doc("locprocs/"+pid).update({dupIgn:ig,hist:locHist(p,p.status,"Marcado como não duplicidade"),atualizadoEm:nowISO()});p.dupIgn=ig;const q=S.locprocs?.get(o);if(q){const iq=[...new Set([...(q.dupIgn||[]),pid])];db.doc("locprocs/"+o).update({dupIgn:iq});q.dupIgn=iq}S.dupCache=null;closeModal();setTimeout(()=>locProcDialog(pid),60)}},true);
 
 /* ---------- Indicadores de captação ---------- */
 S.indFin="locacao";
@@ -6632,6 +6682,11 @@ function imovelForm(id,finDefault,cautela=false){
         if(dup){const [did,dm]=dup;
           if(dm.arquivado){$("#iErr").innerHTML=`Esse código já está cadastrado em Baixados (${esc(rotulo(dm))}). <button class="btn sm pri" type="button" id="btnReatDup">Reativar esse imóvel com o histórico</button>`;$("#btnReatDup").onclick=()=>{closeModal();reativarImv(did)};return}
           $("#iErr").textContent=`Já existe um imóvel ativo com esse código (${rotulo(dm)}). Use “Editar” nele em vez de cadastrar de novo.`;return}}
+      // v197: o mesmo imóvel (unidade + bloco + condomínio/endereço) não entra duas vezes na carteira
+      if(!id&&!S.imvDupOk){const nk=x=>semAcento(String(x||"")).toLowerCase().replace(/[^a-z0-9]/g,"");const pal=x=>new Set((semAcento(String(x||"")).toLowerCase().match(/[a-z]{4,}/g)||[]).filter(w=>!DUP_STOP.has(w)));const pe=pal(g("i_endereco"));
+        const dupI=[...S.imoveis.entries()].find(([,x])=>!x.arquivado&&(un.numero?nk(x.numero)===nk(un.numero)&&nk(x.bloco)===nk(un.bloco):un.casa&&nk(x.casa)===nk(un.casa)&&nk(x.lote)===nk(un.lote))&&[...pal(x.endereco)].some(w=>pe.has(w)));
+        if(dupI){const [did,dm]=dupI;$("#iErr").innerHTML=`⚠ Esse imóvel já está na carteira: <b>${esc(rotulo(dm))}</b>${dm.codigo?" · cód. "+esc(dm.codigo):""}${dm.captador?" · captador "+esc(dm.captador):""}. Use “Editar” nele em vez de cadastrar de novo. <button class="btn sm" type="button" id="btnDupSegue">É outro imóvel · cadastrar mesmo assim</button>`;$("#btnDupSegue").onclick=()=>{S.imvDupOk=1;$("#btnSave").click()};return}}
+      S.imvDupOk=0;
       const num=x=>{const t=(x||"").replace(/[R$\s]/g,"").replace(/\./g,"").replace(",",".");return t?Number(t):null};
       const valorVenda=num(g("i_valor")),valorAlug=num(g("i_valorAlug")),vCond=num(g("i_vcond")),vIptu=num(g("i_viptu"));
       if([vCond,vIptu].some(x=>x!=null&&!isFinite(x))){$("#iErr").textContent="Condomínio e IPTU: digite só o valor, por exemplo 850 ou 850,00.";return}
