@@ -1109,6 +1109,8 @@ html[data-theme="dark"] #ceLista .lfcard.et-contrato,html[data-theme="dark"] #ce
 .finseg .ftn{display:inline-block;min-width:18px;padding:0 5px;border-radius:999px;background:#b42318;color:#fff;font-size:.72rem;line-height:18px;margin-left:4px;text-align:center}
 .finseg button[aria-pressed="true"] .ftn{background:#fff;color:var(--c)}
 .fkgo{all:unset;cursor:pointer;display:block}.fkgo>*{height:100%}
+/* v201: botão de enviar pelo WhatsApp */
+.btn.zap{background:#25D366!important;border-color:#25D366!important;color:#fff!important}.btn.zap:hover{background:#1ebe5a!important;border-color:#1ebe5a!important}
 
 /* tema azul (escuro): botões do menu um pouco mais claros; painel de fichas em branco */
 :root[data-theme="dark"] .hgrid:not(.cgrid) .mtile:not(:first-child),:root[data-theme="dark"] #v-fvenda .fvgrid .mtile:not(.fpTile){background:#1e3255!important;border-color:#3a5179!important;box-shadow:0 10px 26px -18px rgba(0,0,0,.8)}
@@ -1832,7 +1834,7 @@ input[type=radio]:disabled{opacity:.5;cursor:default}
         <label class="f">E-mail do cliente<input class="inp" id="fv_cemail" type="email" inputmode="email" placeholder="Para enviar o link por e-mail"></label>
         <label class="f">WhatsApp do cliente *<input class="inp" id="fv_ctel" inputmode="tel" placeholder="(61) 90000-0000"></label></div>
         <div class="autescolha">
-          <button type="button" class="btn pri autbig" id="fvLink">Enviar para o vendedor preencher</button>
+          <button type="button" class="btn zap autbig" id="fvLink">Enviar para o vendedor preencher</button>
           <span class="note" id="fvNota"></span>
           <button type="button" class="autjunto" id="fvJunto">Preencher junto com o vendedor agora</button>
         </div>
@@ -3265,17 +3267,17 @@ function locMenu(box){const L=locVisiveis();const n=k=>L.filter(p=>locFase({...p
 function locFichaTela(box,tipo){const esc0=tipo==="loc";if(esc0)tipo="locpf";const I=FICHA_INFO[tipo],quem=I.quem;const loc=tipo==="locpf"||tipo==="locpj";
   box.innerHTML=`<div class="autf"><p class="count">${esc(I.intro)}</p>
   ${S.lfCapt?`<div class="lfaviso"><div><b>Falta a captação</b><span>${esc(S.lfCapt.ref)} não está na carteira: envie a ficha do proprietário para a Park Sul administrar.</span></div><button type="button" class="btn sm pri" id="ltCapt">Ficha do proprietário</button></div>`:""}
-  <fieldset class="autsec"><legend>Corretor, imóvel e valor <small class="s">· o corretor preenche e depois envia ao ${esc(quem)}</small></legend>
-   ${loc?`<div class="grid2">${lfQ("lt_pess","O locatário é pessoa física ou jurídica?",[["locpf","Pessoa física"],["locpj","Pessoa jurídica","empresa"]],esc0?"":tipo)}</div>`:""}<div class="lfresto" ${loc&&esc0?"hidden":""}><div class="grid2">
+  <fieldset class="autsec"><legend>Corretor, imóvel e valor <small class="s">· o corretor preenche os dados e depois envia ao ${esc(quem)}, para ele concluir com os dados dele</small></legend>
+   ${loc?`<div class="grid2">${lfQ("lt_pess","Qual tipo de pessoa?",[["locpf","Pessoa física"],["locpj","Pessoa jurídica","empresa"]],esc0?"":tipo)}</div>`:""}<div class="lfresto" ${loc&&esc0?"hidden":""}><div class="grid2">
    ${locCorrCampo("lt")}<span class="lfgap"></span>
    ${tipo==="locador"?locNovoImovelHtml("lt"):locBuscaHtml("lt")}
-   ${loc?`${lfQ("lt_prop","Teve proposta ou é o valor de anúncio?",[["nao","Não","pelo valor de anúncio"],["sim","Sim","o cliente propôs outro valor"]],"")}
+   ${loc?`${lfQ("lt_prop","Houve proposta?",[["nao","Não","é o valor de anúncio"],["sim","Sim","o cliente propôs outro valor"]],"")}
      <div class="lfvals" id="lt_valW" style="grid-column:1/-1" hidden><div class="grid2"><label class="f">Valor de anúncio (R$) *<input class="inp" id="lt_anun" inputmode="decimal" placeholder="Ex.: 3.500"></label>
      <label class="f" id="lt_vpW" hidden>Valor da proposta (R$) *<input class="inp" id="lt_vprop" inputmode="decimal" placeholder="Ex.: 3.200"></label></div>
      <div class="lfdif" id="lt_dif" hidden></div></div>`:""}
    ${tipo==="locador"?`<label class="f">Atividade *<select class="sel" id="lt_at"><option>Locação</option><option>Venda e locação</option></select></label><label class="f">Valor de anúncio (R$) *<input class="inp" id="lt_anun" inputmode="decimal" placeholder="Ex.: 4.000"></label><label class="f">Intermediação (% do 1º aluguel) *<input class="inp" id="lt_pct" inputmode="numeric" value="100"></label><p class="note lfcond" style="grid-column:1/-1" id="lt_nota"></p>`:""}
    </div>
-   <div class="autescolha"><button type="button" class="btn pri autbig" id="ltLink">Enviar para o ${esc(quem)} preencher</button><span class="note">O ${esc(quem)} recebe o link no WhatsApp (vale ${LINK_DIAS} dias), preenche os dados, anexa os documentos e envia. A ficha chega aqui no sistema, em PDF.</span>
+   <div class="autescolha"><button type="button" class="btn zap autbig" id="ltLink">Enviar para o ${esc(quem)} preencher</button><span class="note">O ${esc(quem)} recebe o link no WhatsApp (vale ${LINK_DIAS} dias), preenche os dados, anexa os documentos e envia. A ficha chega aqui no sistema, em PDF.</span>
    <button type="button" class="autjunto" id="ltJunto">Preencher junto com o ${esc(quem)} agora</button></div></div></fieldset>
   <div id="ltForm" hidden></div><p class="err" id="ltErr"></p><div class="autacts" id="ltActs" hidden><button type="button" class="btn pri" id="ltEnviar">Salvar e enviar a ficha</button></div></div><div id="ltLista"></div>`;
   tipoLigar("lt_ntipo");locBuscaLigar("lt",m=>{if(m&&m.valor&&$("#lt_anun")&&!$("#lt_anun").value){$("#lt_anun").value=Number(m.valor).toLocaleString("pt-BR");dif()}});
@@ -4607,22 +4609,23 @@ function locLerNovoImovel(pre){const v=k=>frase($(`#${pre}_${k}`)?.value||"");co
   if(LOC_COND_TIPOS.includes(tipo)&&!un)return {erro:"Informe a unidade do imóvel ("+tipo.toLowerCase()+")."};if(!cond&&!end)return {erro:"Informe o condomínio ou o endereço do imóvel."};
   const ref=[un?tipo+" "+un:tipo,bl?"Bloco "+bl.replace(/^bloco\s*/i,""):"",cond,end,reg].filter(Boolean).join(" · ");
   return {ref,imovelId:"",carteira:false,novo:{tipo,reg,cond,bloco:bl,unidade:un,end}}}
-function locBuscaHtml(pre,o={}){return `${lfQ(pre+"_cart","O imóvel está na carteira da Park Sul?",[["sim","Sim","está no sistema"],["nao","Não","vou descrever o imóvel"]],o.nao?"nao":"")}
+function locBuscaHtml(pre,o={}){return `${lfQ(pre+"_cart","O imóvel está no sistema?",[["sim","Sim · está anunciado","busco pelo código"],["entrega","Sim, mas ainda não está anunciado","em desocupação / vai ser entregue"],["nao","Não","vou preencher os dados do imóvel"]],o.nao?"nao":"")}
   <div id="${pre}_simW" style="grid-column:1/-1" hidden><label class="f">Buscar o imóvel *<span class="lfsrch">${LUPA}<input class="inp" id="${pre}_q" autocomplete="off" placeholder="Ex.: 203 Prime, código ou endereço"></span></label><input type="hidden" id="${pre}_id"><div class="lfres" id="${pre}_res"></div><div class="lfsel" id="${pre}_sel" hidden></div></div>
-  <div id="${pre}_naoW" style="grid-column:1/-1" ${o.nao?"":"hidden"}><label class="f">Descreva o imóvel (residencial, bloco, unidade e endereço) *<input class="inp" id="${pre}_end" placeholder="Ex.: Prime Residence · Bloco I · Apto 203 · SQPS 101"></label>
-   ${o.capt===false?"":`<label class="chkl" style="margin-top:8px"><input type="checkbox" id="${pre}_capt" checked> <span><b>Fazer a captação também</b>: depois desta ficha, enviar a ficha do proprietário, para a Park Sul administrar o imóvel.</span></label>`}</div>`}
+  <div id="${pre}_naoW" style="grid-column:1/-1" ${o.nao?"":"hidden"}><p class="note" style="margin:0 0 6px"><b>Dados do imóvel</b></p><div class="grid2">${locNovoImovelHtml(pre)}</div>
+   ${o.capt===false?"":`<label class="chkl" id="${pre}_captW" style="margin-top:8px"><input type="checkbox" id="${pre}_capt" checked> <span><b>Fazer a captação também</b>: depois desta ficha, enviar a ficha do proprietário, para a Park Sul administrar o imóvel.</span></label>`}</div>`}
 function locBuscaLigar(pre,onSel){const cart=$(`#${pre}_cart`);if(!cart)return;const q=$(`#${pre}_q`),res=$(`#${pre}_res`),sel=$(`#${pre}_sel`);
-  lfQligar(pre+"_cart",v=>{const nao=v==="nao";$(`#${pre}_simW`).hidden=nao;$(`#${pre}_naoW`).hidden=!nao;onSel&&onSel(null,v);setTimeout(()=>(nao?$(`#${pre}_end`):($(`#${pre}_id`).value?null:q))?.focus(),30)});
+  lfQligar(pre+"_cart",v=>{const nao=v==="nao"||v==="entrega";$(`#${pre}_simW`).hidden=nao;$(`#${pre}_naoW`).hidden=!nao;if($(`#${pre}_captW`))$(`#${pre}_captW`).hidden=v==="entrega";onSel&&onSel(null,v);setTimeout(()=>(nao?$(`#${pre}_ntipo`):($(`#${pre}_id`).value?null:q))?.focus(),30)});
   const L=locImovelOpts().map(o=>({...o,hay:semAcento([o.m.codigo,unidadeTxt(o.m),o.m.unidade,o.m.bloco?"bloco "+o.m.bloco:"",o.m.numero,o.m.endereco,o.m.bairro,o.m.tipo].filter(Boolean).join(" ")).toLowerCase()}));
   const mostra=()=>{const t=semAcento(q.value).toLowerCase().split(/\s+/).filter(Boolean);if(!t.length){res.innerHTML="";return}
     const R=L.filter(o=>t.every(w=>o.hay.includes(w))).slice(0,8);
-    res.innerHTML=R.length?R.map(o=>`<button type="button" class="lfopt" data-id="${esc(o.id)}"><b>${esc(rotulo(o.m))}</b><span>${esc([o.m.codigo?"cód. "+o.m.codigo:"",o.m.bairro,STATUS[o.m.status]?.[0],o.m.valor?brlV(Number(o.m.valor)):""].filter(Boolean).join(" · "))}</span></button>`).join(""):`<p class="note" style="margin:6px 0">Nenhum imóvel encontrado. Se ele não está na carteira, responda “Não” em “está na carteira”.</p>`};
+    res.innerHTML=R.length?R.map(o=>`<button type="button" class="lfopt" data-id="${esc(o.id)}"><b>${esc(rotulo(o.m))}</b><span>${esc([o.m.codigo?"cód. "+o.m.codigo:"",o.m.bairro,STATUS[o.m.status]?.[0],o.m.valor?brlV(Number(o.m.valor)):""].filter(Boolean).join(" · "))}</span></button>`).join(""):`<p class="note" style="margin:6px 0">Nenhum imóvel encontrado. Se ele não está na carteira, responda “Não” em “O imóvel está no sistema?”.</p>`};
   q.oninput=mostra;res.onclick=e=>{const b=e.target.closest("[data-id]");if(!b)return;const m=S.imoveis.get(b.dataset.id);$(`#${pre}_id`).value=b.dataset.id;res.innerHTML="";q.parentElement.parentElement.hidden=true;
     sel.hidden=false;sel.innerHTML=`<div><b>${esc(rotulo(m))}</b><span class="note">${esc([m.codigo?"cód. "+m.codigo:"",m.bairro,m.valor?"anúncio "+brlV(Number(m.valor)):""].filter(Boolean).join(" · "))}</span></div><button type="button" class="btn sm ghost">Trocar</button>`;onSel&&onSel(m,"sim")};
   sel.onclick=e=>{if(!e.target.closest("button"))return;$(`#${pre}_id`).value="";sel.hidden=true;q.parentElement.parentElement.hidden=false;q.value="";q.focus();onSel&&onSel(null,"sim")}}
-function locLerImovel(pre){if($(`#${pre}_ntipo`))return locLerNovoImovel(pre);const cv=lfQval(pre+"_cart");if(!cv)return {erro:"Responda se o imóvel está na carteira da Park Sul."};const nao=cv==="nao";
-  if(nao){const end=frase($(`#${pre}_end`).value);if(!end)return {erro:"Descreva o imóvel (residencial, bloco, unidade e endereço)."};return {ref:end,imovelId:"",carteira:false,capt:!!$(`#${pre}_capt`)?.checked}}
-  const id=$(`#${pre}_id`).value;if(!id)return {erro:"Busque e escolha o imóvel na lista (ou responda “Não” em “está na carteira”)."};const m=S.imoveis.get(id);return {ref:rotulo(m)+(m.codigo?" · cód. "+m.codigo:""),imovelId:id,carteira:true,m}}
+function locLerImovel(pre){if(!$(`#${pre}_cart`)&&$(`#${pre}_ntipo`))return locLerNovoImovel(pre);const cv=lfQval(pre+"_cart");if(!cv)return {erro:"Responda se o imóvel está no sistema."};const nao=cv==="nao";
+  if(cv==="entrega"){const n=locLerNovoImovel(pre);if(n.erro)return n;return {...n,ref:n.ref+" · da carteira, ainda não anunciado",carteira:true,entrega:true,capt:false}}
+  if(nao){const n=locLerNovoImovel(pre);if(n.erro)return n;return {...n,capt:!!$(`#${pre}_capt`)?.checked}}
+  const id=$(`#${pre}_id`).value;if(!id)return {erro:"Busque e escolha o imóvel na lista (ou responda “Não” em “O imóvel está no sistema?”)."};const m=S.imoveis.get(id);return {ref:rotulo(m)+(m.codigo?" · cód. "+m.codigo:""),imovelId:id,carteira:true,m}}
 function locLerBase(pre){const imv=$(`#${pre}_imv`).value.trim();if(!imv)return {erro:"Informe o imóvel."};const o=locImovelOpts().find(x=>x.lb===imv);
   const tel=$(`#${pre}_ctel`).value.replace(/\D/g,"");if(tel.length<10||tel.length>13)return {erro:"Informe o WhatsApp com DDD, para enviar o link."};
   const em=$(`#${pre}_cemail`).value.trim();if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return {erro:"E-mail inválido."};
@@ -4639,7 +4642,7 @@ function locNovaProposta(){openModal({body:`<header><h2>Nova proposta de locaç�
    ${locCliCampos("np","locatário")}</div>
    <label class="chkl" style="margin-top:10px"><input type="checkbox" id="np_anal" checked> <span>Marcar o imóvel como <b>Em análise</b> no sistema</span></label>
    <p class="note" id="np_nfia" hidden>Depois de criar, use “+ Fiador” na proposta para mandar a ficha de cada fiador.</p><p class="err" id="npErr"></p></div>
-  <footer><button class="btn" data-close-btn>Cancelar</button><button class="btn pri" id="npOk">Criar e enviar o link</button></footer>`},()=>{
+  <footer><button class="btn" data-close-btn>Cancelar</button><button class="btn zap" id="npOk">Criar e enviar o link</button></footer>`},()=>{
     $("#np_gar").onchange=()=>$("#np_nfia").hidden=$("#np_gar").value!=="Fiador";
     $("#npOk").onclick=async()=>{const b=locLerBase("np");if(b.erro){$("#npErr").textContent=b.erro;return}const v=numBR($("#np_valor").value);if(!(v>0)){$("#npErr").textContent="Informe o valor proposto do aluguel.";return}
       const gar=$("#np_gar").value;if(!gar){$("#npErr").textContent="Escolha a garantia pretendida.";return}const tipo=$("#np_tp").value;
@@ -4656,7 +4659,7 @@ function locNovaCaptacao(){openModal({body:`<header><h2>Nova captação · ficha
    <label class="f">Intermediação (% do 1º aluguel) *<input class="inp" id="nc_pct" inputmode="numeric" value="100"></label>${locCorrCampo("nc")}
    <p class="note lfcond" style="grid-column:1/-1" id="nc_nota"></p>
    ${locCliCampos("nc","proprietário")}</div><p class="err" id="ncErr"></p></div>
-  <footer><button class="btn" data-close-btn>Cancelar</button><button class="btn pri" id="ncOk">Criar e enviar o link</button></footer>`},()=>{
+  <footer><button class="btn" data-close-btn>Cancelar</button><button class="btn zap" id="ncOk">Criar e enviar o link</button></footer>`},()=>{
     const nota=()=>{const n=Math.round(numBR($("#nc_pct").value));$("#nc_nota").textContent=locCondTxt(n>=1&&n<=100?n:100)};$("#nc_pct").oninput=nota;nota();
     $("#ncOk").onclick=async()=>{const b=locLerBase("nc");if(b.erro){$("#ncErr").textContent=b.erro;return}const v=numBR($("#nc_valor").value);if(!(v>0)){$("#ncErr").textContent="Informe o valor de anúncio.";return}
       const pct=Math.round(numBR($("#nc_pct").value));if(!(pct>=1&&pct<=100)){$("#ncErr").textContent="A intermediação vai de 1% a 100% do primeiro aluguel.";return}
@@ -5324,6 +5327,13 @@ document.addEventListener("click",async e=>{const a=e.target.closest("[data-dupa
     await db.doc("locprocs/"+pid).update({status:"desistencia",motivo:mot,hist:locHist(p,"desistencia",mot),atualizadoEm:nowISO()});p.status="desistencia";p.motivo=mot;S.dupCache=null;closeModal();toast("Cadastro arquivado como duplicado");try{renderEntrada()}catch(x){}return}
   const g=e.target.closest("[data-dupign]");if(g){e.preventDefault();e.stopPropagation();const pid=g.dataset.pid,o=g.dataset.dupign;const p=S.locprocs?.get(pid);if(!p)return;const ig=[...new Set([...(p.dupIgn||[]),o])];
     await db.doc("locprocs/"+pid).update({dupIgn:ig,hist:locHist(p,p.status,"Marcado como não duplicidade"),atualizadoEm:nowISO()});p.dupIgn=ig;const q=S.locprocs?.get(o);if(q){const iq=[...new Set([...(q.dupIgn||[]),pid])];db.doc("locprocs/"+o).update({dupIgn:iq});q.dupIgn=iq}S.dupCache=null;closeModal();setTimeout(()=>locProcDialog(pid),60)}},true);
+
+/* v201: aviso ao corretor antes de enviar o link da ficha ao cliente (prazo de 10 dias) */
+document.addEventListener("click",e=>{const b=e.target.closest("#ltLink,#npOk,#ncOk,#fvLink");if(!b||(S.linkAvisoAte||0)>Date.now())return;e.preventDefault();e.stopImmediatePropagation();
+  const box=document.createElement("div");box.className="dupov";box.innerHTML=`<div class="dupbx info" role="alertdialog" aria-modal="true"><h3>Corretor, você está enviando a ficha para o seu cliente</h3>
+   <p>O link da ficha vale <b>${typeof LINK_DIAS!=="undefined"?LINK_DIAS:10} dias</b>. Se o cliente não concluir o cadastro nesse prazo, o link expira e será preciso gerar um novo.</p><p class="note">Combine com ele para preencher e enviar logo.</p>
+   <div class="dupbt"><button class="btn" type="button" data-la="0">Voltar</button><button class="btn zap" type="button" data-la="1">Entendi · enviar</button></div></div>`;
+  document.body.appendChild(box);box.querySelectorAll("[data-la]").forEach(x=>x.onclick=()=>{box.remove();if(x.dataset.la==="1"){S.linkAvisoAte=Date.now()+60000;b.click()}})},true);
 
 /* ---------- Indicadores de captação ---------- */
 S.indFin="locacao";
