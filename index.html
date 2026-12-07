@@ -1100,6 +1100,7 @@ html[data-theme="dark"] #ceLista .lfcard.et-contrato,html[data-theme="dark"] #ce
 .dupov{position:fixed;inset:0;z-index:9999;background:rgba(11,22,40,.55);display:grid;place-items:center;padding:16px}
 .dupbx{background:#fff;border-radius:14px;max-width:520px;width:100%;padding:18px 20px;box-shadow:0 10px 40px rgba(0,0,0,.3)}.dupbx h3{margin:0 0 6px;color:#b42318}
 .dupbx .dupit{display:grid;gap:2px}.dupbx .dupit small{color:var(--muted)}.dupbt{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.dupbx.info h3{color:#0B1628}.dupbx.info .dupit{border-color:#c9dafb;background:#f4f8ff}
 
 /* tema azul (escuro): botões do menu um pouco mais claros; painel de fichas em branco */
 :root[data-theme="dark"] .hgrid:not(.cgrid) .mtile:not(:first-child),:root[data-theme="dark"] #v-fvenda .fvgrid .mtile:not(.fpTile){background:#1e3255!important;border-color:#3a5179!important;box-shadow:0 10px 26px -18px rgba(0,0,0,.8)}
@@ -3349,7 +3350,7 @@ function locDupBusca(kind,q,excl){const out=[];const ativo=p=>kind==="adm"?!["de
     if(((q.imovelId&&q.imovelId===K.imv)||(qr.n&&qr.n===K.ref.n&&qr.b===K.ref.b&&[...qr.w].some(x=>K.ref.w.has(x)))))why.push("mesmo imóvel");
     if(why.length)out.push({id,p,why})}return out}
 function locDupMapa(){if(S.dupCache&&Date.now()-S.dupCache.t<3000)return S.dupCache.m;const K=new Map();for(const [id,p] of (S.locprocs||new Map()))K.set(id,locDupChaves(id,p));const m=new Map();
-  for(const [id,p] of (S.locprocs||new Map())){if(["desistencia","reprovado"].includes(p.status||""))continue;const k=K.get(id);const d=locPrincipal(locFichas(id))?.dados||{};
+  for(const [id,p] of (S.locprocs||new Map())){if((p.kind||"loc")!=="adm"||["desistencia","reprovado"].includes(p.status||""))continue;const k=K.get(id); // v199: etiqueta e faixa de duplicidade só na administraçãoconst d=locPrincipal(locFichas(id))?.dados||{};
     const D=locDupBusca(p.kind||"loc",{tel:[...k.tel][0]||"",doc:[...k.doc][0]||"",imovelId:p.imovelId,ref:p.ref,K},id).filter(x=>!(p.dupIgn||[]).includes(x.id));if(D.length)m.set(id,D)}S.dupCache={t:Date.now(),m};return m}
 const locDupDe=id=>locDupMapa().get(id)||[];
 const locDupTxt=x=>x.venda?`${x.p.corretor||"corretor não informado"} · ${x.p.cliNome||""}${x.p.criadoEm?" · desde "+dBR(String(x.p.criadoEm).slice(0,10)):""} · ficha ${x.p.tipo||""} (${x.why.join(", ")})`:`${x.p.corretor||"corretor não informado"} · ${x.p.cliNome||""}${x.p.criadoEm?" · desde "+dBR(String(x.p.criadoEm).slice(0,10)):""} · ${((ENT_ET.find(e=>e[0]===locEtapa(x.p))||[])[1]||x.p.status||"").toLowerCase()} (${x.why.join(", ")})`;
@@ -4611,7 +4612,7 @@ function locNovaProposta(){openModal({body:`<header><h2>Nova proposta de locaç�
       const gar=$("#np_gar").value;if(!gar){$("#npErr").textContent="Escolha a garantia pretendida.";return}const tipo=$("#np_tp").value;
       {const D=locDupBusca("loc",{tel:b.tel,imovelId:b.imovelId,ref:b.ref});if(D.length&&!S.dupSegue){return locDupAviso("loc",D,()=>{S.dupSegue=1;$("#npOk").click()})}S.dupSegue=0;b.dup=D.map(x=>x.id)}
       const bt=$("#npOk");bt.disabled=true;bt.textContent="Criando…";
-      try{const ref=db.collection("locprocs").doc();const p={kind:"loc",ref:b.ref,imovelId:b.imovelId,valor:v,garantia:gar,tipoLoc:tipo,corretor:b.corretor,corrEmail:b.corrEmail,cliNome:b.nome,cliTel:b.tel,cliEmail:b.em,status:"aberto",criadoEm:nowISO(),por:S.uid||"",porNome:S.sessao?.nome||"",...(b.dup?.length?{dupDe:b.dup}:{}),hist:locHist(null,"aberto","Proposta criada"+(b.dup?.length?" · criada mesmo com aviso de duplicidade":""))};
+      try{const ref=db.collection("locprocs").doc();const p={kind:"loc",ref:b.ref,imovelId:b.imovelId,valor:v,garantia:gar,tipoLoc:tipo,corretor:b.corretor,corrEmail:b.corrEmail,cliNome:b.nome,cliTel:b.tel,cliEmail:b.em,status:"aberto",criadoEm:nowISO(),por:S.uid||"",porNome:S.sessao?.nome||"",...(b.dup?.length?{dupDe:b.dup}:{}),hist:locHist(null,"aberto","Proposta criada"+(b.dup?.length?" · o imóvel já tinha outra ficha em análise (corretor avisado)":""))};
         await ref.set(p);const r=await locCriarFicha(ref.id,tipo,tipo,b);
         if($("#np_anal").checked&&b.imovelId){const m=S.imoveis.get(b.imovelId);if(m&&m.status==="disponivel"&&S.master)db.doc("imoveis/"+b.imovelId).update({status:"analise",atualizadoEm:nowISO()})}
         closeModal();fichaLinkDialog({...r.data,papel:tipo},r.id)}catch(er){$("#npErr").textContent=er.message;bt.disabled=false;bt.textContent="Criar e enviar o link"}}})}
@@ -4632,7 +4633,14 @@ function locNovaCaptacao(){openModal({body:`<header><h2>Nova captação · ficha
         await ref.set(p);const r=await locCriarFicha(ref.id,"locador","locador",b,{nota:locCondTxt(pct)});closeModal();fichaLinkDialog({...r.data,papel:"locador"},r.id)}
       catch(er){$("#ncErr").textContent=er.message;bt.disabled=false;bt.textContent="Criar e enviar o link"}}})}
 /* v197: aviso de duplicidade · mostra quem já está atendendo e deixa voltar ou seguir assim mesmo */
-function locDupAviso(kind,D,segue){const box=document.createElement("div");box.className="dupov";box.innerHTML=`<div class="dupbx" role="alertdialog" aria-modal="true"><h3>⚠ Possível duplicidade</h3>
+function locDupAviso(kind,D,segue){
+  // v199: na locação (e na venda) é só um comunicado ao corretor: o imóvel já tem ficha em análise; ele confere a disponibilidade e pode enviar a ficha
+  if(kind!=="adm"){const box=document.createElement("div");box.className="dupov";box.innerHTML=`<div class="dupbx info" role="alertdialog" aria-modal="true"><h3>Atenção · este imóvel já tem ficha em análise</h3>
+   ${D.map(x=>`<div class="dupit"><b>${esc(x.p.corretor||"Corretor não informado")}</b><span>${esc([x.p.cliNome,x.p.ref].filter(Boolean).join(" · "))}</span><small>${esc(locDupTxt(x).replace(/ \(mesmo imóvel\)$/,""))}</small></div>`).join("")}
+   <p class="note">Verifique se o imóvel ainda está disponível antes de seguir. Você pode enviar a ficha de cadastro normalmente.</p>
+   <div class="dupbt"><button class="btn" type="button" data-dv="0">Voltar</button><button class="btn pri" type="button" data-dv="1">Entendi · enviar a ficha</button></div></div>`;
+   document.body.appendChild(box);box.querySelectorAll("[data-dv]").forEach(b=>b.onclick=()=>{box.remove();if(b.dataset.dv==="1")segue()});return}
+  const box=document.createElement("div");box.className="dupov";box.innerHTML=`<div class="dupbx" role="alertdialog" aria-modal="true"><h3>⚠ Possível duplicidade</h3>
    <p>Este imóvel já está sendo atendido:</p>${D.map(x=>`<div class="dupit"><b>${esc(x.p.corretor||"Corretor não informado")}</b><span>${esc([x.p.cliNome,x.p.ref].filter(Boolean).join(" · "))}</span><small>${esc(locDupTxt(x))}</small></div>`).join("")}
    <p class="note">Confira com o corretor e com a gestão antes de seguir, para não fazer dois contratos do mesmo imóvel.</p>
    <div class="dupbt"><button class="btn" type="button" data-dv="0">Voltar</button><button class="btn" type="button" data-dv="1" style="border-color:#b42318;color:#b42318">Seguir mesmo assim</button></div></div>`;
