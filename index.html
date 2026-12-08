@@ -1112,6 +1112,11 @@ html[data-theme="dark"] #ceLista .lfcard.et-contrato,html[data-theme="dark"] #ce
 /* v201: botão de enviar pelo WhatsApp */
 .btn.zap{background:#25D366!important;border-color:#25D366!important;color:#fff!important}.btn.zap:hover{background:#1ebe5a!important;border-color:#1ebe5a!important}
 
+/* v202: Subir anúncio separado em Locação e Venda (5 colunas) */
+.kbcols.anucols:not(.anubx){grid-template-columns:repeat(5,minmax(0,1fr))!important}@media(max-width:1200px){.kbcols.anucols:not(.anubx){grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:640px){.kbcols.anucols:not(.anubx){grid-template-columns:1fr!important}}
+.anucol.c-subirv>header{border-top-color:#1e6fd9}
+.anupubav{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--terracota) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--terracota) 35%,var(--line));font-size:.9rem;line-height:1.45}
+
 /* tema azul (escuro): botões do menu um pouco mais claros; painel de fichas em branco */
 :root[data-theme="dark"] .hgrid:not(.cgrid) .mtile:not(:first-child),:root[data-theme="dark"] #v-fvenda .fvgrid .mtile:not(.fpTile){background:#1e3255!important;border-color:#3a5179!important;box-shadow:0 10px 26px -18px rgba(0,0,0,.8)}
 :root[data-theme="dark"] .hgrid:not(.cgrid) .mtile:not(:first-child):hover,:root[data-theme="dark"] #v-fvenda .fvgrid .mtile:not(.fpTile):hover{background:#263d66!important;border-color:#e08a52!important}
@@ -1678,6 +1683,217 @@ input[type=radio]:checked{background:var(--acc,#C1652F);border-color:var(--acc,#
 input[type=radio]:checked::after{content:"✓";color:#fff;font-size:11px;font-weight:800;line-height:1}
 input[type=radio]:disabled{opacity:.5;cursor:default}
 .lfpck{border-radius:7px!important}
+/* v202 · botões do menu: todos iguais (sem o primeiro escuro); ao tocar/passar o mouse só ganham borda terracota e sombra leve */
+html body .mtile.mtile,html body .hgrid .mtile.mtile:first-child,html body .gtile.gtile{background:var(--surface)!important;color:var(--fg)!important;border-color:var(--line)!important}
+html body .mtile.mtile .mk,html body .mtile.mtile .mic,html body .hgrid .mtile.mtile:first-child .mk,html body .hgrid .mtile.mtile:first-child .mic{color:var(--terracota)!important}
+html body .hgrid .mtile.mtile:first-child .md{color:var(--muted)!important}
+html body .mtile.mtile:not(:disabled):is(:hover,:focus-visible,:active),html body .hgrid .mtile.mtile:first-child:not(:disabled):is(:hover,:focus-visible,:active),html body .gtile.gtile:is(:hover,:focus-visible,:active){background:var(--surface)!important;color:var(--fg)!important;border-color:var(--terracota)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--terracota) 25%,transparent),0 12px 26px -18px rgba(11,22,40,.55)!important}
+html body .mtile.mtile:not(:disabled):is(:hover,:focus-visible,:active) :is(.mk,.mic){color:var(--terracota)!important}
+:root[data-theme="dark"] body .mtile.mtile,:root[data-theme="dark"] body .hgrid .mtile.mtile:first-child,:root[data-theme="dark"] body .gtile.gtile{background:#1e3255!important;color:#f8f8f6!important;border-color:#3a5179!important}
+:root[data-theme="dark"] body .mtile.mtile:not(:disabled):is(:hover,:focus-visible,:active),:root[data-theme="dark"] body .hgrid .mtile.mtile:first-child:not(:disabled):is(:hover,:focus-visible,:active),:root[data-theme="dark"] body .gtile.gtile:is(:hover,:focus-visible,:active){background:#1e3255!important;color:#f8f8f6!important;border-color:#e08a52!important}
+:root[data-theme="dark"] body .mtile.mtile :is(.mk,.mic){color:#e08a52!important}
+/* v202 · celular: datas não estouram a coluna e os itens do boleto ficam organizados */
+@media(max-width:640px){
+ input[type=date].inp,input[type=datetime-local].inp,input[type=time].inp{min-width:0;max-width:100%;width:100%;-webkit-appearance:none;appearance:none;text-align:left;display:block}
+ input[type=date]::-webkit-date-and-time-value,input[type=datetime-local]::-webkit-date-and-time-value{text-align:left}
+ .bolit2{padding:12px;gap:10px}
+ .bolh{flex-wrap:wrap;align-items:flex-start;row-gap:4px}.bolh b{flex:1;min-width:0;font-size:1rem}
+ .bolval{flex-basis:100%;margin-left:26px;text-align:left;font-size:.85rem;line-height:1.35}
+ .bolf{grid-template-columns:1fr 1fr!important;gap:10px}.bolf .f{min-width:0}.bolf .f>span{font-size:.75rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .bolf .inp,.bolf .sel{height:44px;min-height:44px;font-size:16px;padding:0 10px}
+ .bolbt{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.bolbt .btn.ghost{border:1px solid var(--line);background:var(--surface)}.bolbt .btn{min-height:44px;justify-content:center;width:100%}
+ .bolsr{grid-template-columns:1fr 1fr!important}.bolsr>*{min-width:0}
+}
+/* v203 · cartões no estilo "faixa lateral": fundo branco, faixa colorida à esquerda (cor da etapa), rótulo pequeno em cima,
+   imóvel em destaque, linhas divisórias e detalhes em duas colunas. Colunas do kanban no bege da paleta para os cartões saltarem. */
+html body .kbcol{background:var(--surface-2)!important;border-color:transparent!important}
+:root[data-theme="dark"] body .kbcol{background:#0e1b30!important;border-color:var(--line)!important}
+html body .lfcard.lfcard{background:var(--surface)!important;border:1px solid color-mix(in srgb,var(--line) 85%,transparent);border-left-width:6px!important;border-radius:14px!important;padding:14px 16px 14px 18px!important;gap:5px!important;align-content:start!important;box-shadow:0 1px 2px rgba(11,22,40,.06),0 6px 18px -12px rgba(11,22,40,.35)!important;transition:box-shadow .15s,transform .15s}
+html body .lfcard.lfcard:hover{box-shadow:0 2px 4px rgba(11,22,40,.08),0 12px 26px -14px rgba(11,22,40,.45)!important;transform:translateY(-1px)}
+:root[data-theme="dark"] body .lfcard.lfcard{background:var(--surface)!important;box-shadow:0 8px 20px -14px rgba(0,0,0,.8)!important}
+html body .lfcard.lfcard .lfst{order:0;background:transparent!important;padding:0!important;border-radius:0!important;font-size:.7rem!important;font-weight:800!important;letter-spacing:.09em!important}
+html body .lfcard.lfcard:not([class*="st-"]):not([class*="et-"]) .lfst{color:var(--terracota)!important}
+html body #ceLista .lfcard.lfcard.et-novos .lfst{color:#a24f1f!important}
+html body .lfcard.lfcard:is(.sub-pronto,.sub-cok,.sub-aok) .lfst{color:#0d6b3a!important}
+:root[data-theme="dark"] body .lfcard.lfcard .lfst{filter:brightness(1.9) saturate(.8)}
+html body .lfcard.lfcard :is(.lfdup,.pgtag,.lfsubtx){order:0}
+html body .lfcard.lfcard .lfref{order:1;font-size:1.04rem!important;font-weight:800;color:var(--fg);line-height:1.3}
+html body .lfcard.lfcard>b{order:2;font-size:.95rem!important;font-weight:700;color:var(--terracota);line-height:1.3}
+:root[data-theme="dark"] body .lfcard.lfcard>b{color:#e08a52}
+html body .lfcard.lfcard .lfpess{border:0!important;padding:0!important;font-size:.66rem!important;color:var(--muted)!important;margin-left:4px}
+html body .lfcard.lfcard .lfmeta{order:3;font-size:.8rem;color:var(--muted);line-height:1.45}
+html body .lfcard.lfcard :is(.lfcks,.lfchips){order:4;border-top:1px solid var(--line)!important;padding-top:9px!important;margin-top:6px!important}
+html body .lfcard.lfcard .lfcks{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px!important}
+html body .lfcard.lfcard .lfck{display:grid!important;grid-template-columns:1fr!important;gap:1px!important}
+html body .lfcard.lfcard .lfck i{font-size:.68rem!important;letter-spacing:.05em}
+html body .lfcard.lfcard .lfck{font-size:.86rem;font-weight:700}
+html body .lfcard.lfcard .lftr{order:5;margin-top:8px}
+html body .lfcard.lfcard>*{order:6}
+html body .lfcard.lfcard>:is(.lfst,.lfdup,.pgtag,.lfsubtx){order:0}html body .lfcard.lfcard>.lfref{order:1}html body .lfcard.lfcard>b{order:2}html body .lfcard.lfcard>.lfmeta{order:3}html body .lfcard.lfcard>:is(.lfcks,.lfchips){order:4}html body .lfcard.lfcard>.lftr{order:5}
+/* vitrine de imóveis: mesmo acabamento */
+html body .vcard{border-radius:14px!important;box-shadow:0 1px 2px rgba(11,22,40,.06),0 8px 22px -14px rgba(11,22,40,.4)!important;border-left-width:6px!important}
+:root[data-theme="dark"] body .vcard{box-shadow:0 8px 22px -14px rgba(0,0,0,.85)!important}
+html body .vcard .vcapt{background:transparent!important;border:0!important;padding:0!important;display:grid!important;gap:0}
+html body .vcard .vcapt span{font-size:.66rem!important;letter-spacing:.09em;color:var(--terracota)!important;font-weight:800}
+html body .vcard .vcapt b{font-size:.92rem}
+html body .vcard .vval{color:var(--fg)}
+html body .vcard .vtit{margin-top:6px!important}
+html body .vcard .vmeta{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+html body .list.vitr{gap:16px!important}
+/* v203 · cartões de Anúncios no mesmo estilo */
+html body .anucard{background:var(--surface)!important;border:1px solid color-mix(in srgb,var(--line) 85%,transparent)!important;border-left:6px solid #2f6fdb!important;border-radius:14px!important;padding:13px 15px 13px 16px!important;gap:6px!important;box-shadow:0 1px 2px rgba(11,22,40,.06),0 6px 18px -12px rgba(11,22,40,.35)}
+html body .anucard:has(.anutag.baixar){border-left-color:#b42318!important}
+html body .anucard.ok{border-left-color:#1e8a4c!important}html body .anucard.arq{border-left-color:#e0a526!important}
+html body .anucard.atras{border-color:#f0b8aa!important;border-left-color:#b42318!important}
+html body .anucard .anufin{background:transparent!important;padding:0!important;color:var(--terracota)!important;font-size:.68rem!important;letter-spacing:.09em!important}
+html body .anucard .anuinf{background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding:9px 0 0!important;margin-top:4px}
+:root[data-theme="dark"] body .anucard{box-shadow:0 8px 20px -14px rgba(0,0,0,.8)}
+/* v204 · Dashboards e Meu desempenho */
+.dsbox{display:grid;gap:16px}
+.dshead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+.dshead h2{margin:2px 0 0;font-size:1.5rem;color:var(--fg)}.dskick{font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--terracota)}
+.dsfil{display:flex;flex-wrap:wrap;gap:10px}.dsper{margin:0;min-width:180px}
+.dskpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.dsk{position:relative;display:grid;gap:2px;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--k);border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(11,22,40,.06),0 8px 22px -16px rgba(11,22,40,.45);opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}
+.dson .dsk{opacity:1;transform:none}.dson .dsk:nth-child(2){transition-delay:.06s}.dson .dsk:nth-child(3){transition-delay:.12s}.dson .dsk:nth-child(4){transition-delay:.18s}
+.dskt{font-size:.68rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.dskn{font-size:2rem;line-height:1.1;color:var(--fg);font-variant-numeric:tabular-nums}
+.dskv{font-size:1rem;font-weight:800;color:var(--k);font-variant-numeric:tabular-nums}
+:root[data-theme="dark"] .dskv{filter:brightness(1.8)}
+.dsk small{font-size:.74rem;color:var(--muted)}
+.dsp{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 1px 2px rgba(11,22,40,.05),0 10px 26px -20px rgba(11,22,40,.5)}
+.dsp>header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.dsp h3{margin:0;font-size:1rem}.dsp>header p{margin:0;font-size:.8rem;color:var(--muted)}
+.dsgrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.dsbars{display:flex;align-items:flex-end;gap:8px;height:190px;overflow-x:auto;padding-top:14px}
+.dsbcol{flex:1 0 34px;display:grid;grid-template-rows:1fr auto;height:100%;gap:6px}
+.dsbst{display:flex;align-items:flex-end;justify-content:center;gap:3px;height:100%}
+.dsbst i{position:relative;flex:1;max-width:16px;height:0;background:var(--c);border-radius:5px 5px 2px 2px;transition:height .8s cubic-bezier(.2,.8,.2,1) var(--d)}
+.dson .dsbst i{height:var(--h)}
+.dsbst i em{position:absolute;top:-15px;left:50%;transform:translateX(-50%);font-style:normal;font-size:.62rem;font-weight:700;color:var(--muted)}
+.dsbcol>span{font-size:.68rem;text-align:center;color:var(--muted);white-space:nowrap}
+.dsleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:.78rem;color:var(--muted)}.dsleg b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.dsdon{display:grid;grid-template-columns:170px minmax(0,1fr);gap:18px;align-items:center}
+.dsdon svg{width:170px;height:170px}.dsdon circle{transition:stroke-dasharray .9s cubic-bezier(.2,.8,.2,1) var(--d),opacity .4s var(--d);opacity:0}
+.dson .dsdon circle{opacity:1}
+.dsdt{font-size:15px;font-weight:800;fill:var(--fg)}.dsds{font-size:9px;fill:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.dsdon ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.dsdon li{display:grid;grid-template-columns:12px minmax(0,1fr) auto auto;gap:8px;align-items:center;font-size:.84rem}
+.dsdon li b{width:12px;height:12px;border-radius:4px}.dsdon li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dsdon li strong{font-variant-numeric:tabular-nums}.dsdon li small{color:var(--muted);font-variant-numeric:tabular-nums;min-width:58px;text-align:right}
+.dsrank{display:grid;gap:8px}
+.dsrk{display:grid;grid-template-columns:22px minmax(90px,170px) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:.85rem}
+.dsrn{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.7rem;font-weight:800;background:var(--surface-2);color:var(--fg)}
+.dsrk:nth-child(-n+3) .dsrn{background:var(--terracota);color:#fff}
+.dsrl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dsrb{height:10px;background:var(--surface-2);border-radius:999px;overflow:hidden}.dsrb i{display:block;height:100%;width:0;background:var(--c);border-radius:999px;transition:width .9s cubic-bezier(.2,.8,.2,1) var(--d)}.dson .dsrb i{width:var(--w)}
+.dsrk>b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dstabs{display:flex;gap:6px;flex-wrap:wrap}.dstabs button{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
+.dstabs button[aria-selected="true"]{background:var(--fg);color:var(--surface);border-color:var(--fg)}
+.dsseg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}.dsseg button{border:0;background:var(--surface);color:var(--muted);padding:6px 12px;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer}.dsseg button[aria-pressed="true"]{background:var(--terracota);color:#fff}
+.dseqs{display:grid;gap:10px}
+.dseq{border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;background:var(--surface)}
+.dseq summary{display:grid;grid-template-columns:minmax(90px,160px) minmax(0,1fr) auto auto auto;gap:10px;align-items:center;padding:12px 14px;cursor:pointer;list-style:none;font-size:.88rem}
+.dseq summary::-webkit-details-marker{display:none}.dseqn{font-weight:800}.dseq summary small{color:var(--muted);min-width:36px;text-align:right}
+.dseqb{height:10px;background:var(--surface-2);border-radius:999px;overflow:hidden}.dseqb i{display:block;height:100%;width:0;background:var(--c);transition:width .9s cubic-bezier(.2,.8,.2,1)}.dson .dseqb i{width:var(--w)}
+.dseqt{width:100%;border-collapse:collapse;font-size:.84rem}.dseqt th,.dseqt td{padding:8px 14px;border-top:1px solid var(--line);text-align:left}.dseqt th{font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.dseqt .n{text-align:right;font-variant-numeric:tabular-nums}
+.dseqt tfoot td{font-weight:800;background:var(--surface-2)}
+.dseqtot{display:grid;grid-template-columns:1fr auto auto;gap:16px;align-items:center;padding:14px 16px;border-radius:12px;background:var(--fg);color:var(--surface);font-weight:800}
+.dsfoot{display:flex;justify-content:center}
+.meugrid,.dshub{margin-top:4px}
+@media(max-width:900px){.dskpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dsgrid2{grid-template-columns:1fr}}
+@media(max-width:560px){.dskn{font-size:1.6rem}.dsdon{grid-template-columns:1fr;justify-items:center}.dsdon ul{width:100%}.dsrk{grid-template-columns:22px minmax(0,1fr) auto}.dsrk .dsrb{grid-column:2/4}
+ .dseq summary{grid-template-columns:minmax(0,1fr) auto auto;}.dseq summary .dseqb{grid-column:1/-1;grid-row:2}.dseq summary small{display:none}.dseqt th,.dseqt td{padding:7px 10px}.dsper{min-width:0;flex:1}}
+@media(prefers-reduced-motion:reduce){.dsk,.dsbst i,.dsrb i,.dseqb i,.dsdon circle{transition:none!important}}
+.meugrid>.mtile:first-child,.dshub>.mtile:first-child{grid-column:auto!important}
+.dsbox,.dsbox>*,.dsp,.dsgrid2>*,.dskpis>*{min-width:0}.dsbox{max-width:100%;overflow-x:hidden}
+.dseq,.dseqs,.dseqtot{min-width:0;max-width:100%}.dseqt{table-layout:fixed}.dseqt td:first-child,.dseqt th:first-child{width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:560px){.dseqt th:nth-child(4),.dseqt td:nth-child(4){display:none}.dseqt td:first-child,.dseqt th:first-child{width:50%}.dseq summary{grid-template-columns:minmax(0,1fr) auto auto!important}.dseqtot{grid-template-columns:1fr auto auto;gap:10px;font-size:.9rem}.dsp{padding:14px}}
+.dseq table.dseqt{min-width:0!important;width:100%!important;max-width:100%!important;display:table!important}
+.dseqt .n{white-space:nowrap}@media(max-width:560px){.dseqt td:first-child,.dseqt th:first-child{width:44%}.dseqt th:nth-child(2),.dseqt td:nth-child(2){width:16%}.dseqt{font-size:.8rem}}
+/* v205 · participação na venda */
+.vprows{display:grid;gap:8px;margin-bottom:8px}
+.vprow{display:grid;grid-template-columns:110px 100px minmax(0,1fr) 70px 120px 34px;gap:6px;align-items:center}
+.vprow .vpExt:not([hidden])+.vpImob:not([hidden]){grid-column:auto}
+.vprow:has(.vpExt:not([hidden])){grid-template-columns:110px 100px minmax(0,1fr) minmax(0,1fr) 70px 120px 34px}
+.vpVal{font-size:.82rem;font-weight:700;display:grid;line-height:1.2}.vpVal small{font-weight:500;color:var(--muted);font-size:.72rem}
+@media(max-width:640px){.vprow,.vprow:has(.vpExt:not([hidden])){grid-template-columns:1fr 1fr;padding:10px;border:1px solid var(--line);border-radius:10px}.vprow .vpNome,.vprow .vpExt,.vprow .vpImob{grid-column:1/-1}.vprow .vpDel{justify-self:end}}
+@media(min-width:641px){.vprow:has(.vpExt:not([hidden])){grid-template-columns:110px 100px minmax(0,1fr) 70px 120px 34px!important}.vprow .vpImob:not([hidden]){grid-row:2;grid-column:3}}
+/* v205 · Integrações */
+.igintro{max-width:880px;line-height:1.55}
+.iggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.igc{display:grid;gap:10px;align-content:start;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(11,22,40,.06),0 8px 22px -16px rgba(11,22,40,.45)}
+.igc header{display:flex;justify-content:space-between;gap:8px;align-items:center}.igcat{font-size:.68rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--c)}
+:root[data-theme="dark"] .igcat{filter:brightness(1.8)}
+.igst{font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--surface-2);color:var(--muted)}.igst.pend{background:#fff1cc;color:#6b4a00}
+.igc h3{margin:0;font-size:1.05rem}.igc ul{margin:0;padding-left:18px;font-size:.84rem;color:var(--fg);display:grid;gap:3px}
+.igkey{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-top:1px solid var(--line);padding-top:9px;font-size:.74rem;color:var(--muted)}.igkey code{font-size:.78rem;background:var(--surface-2);padding:2px 7px;border-radius:6px;color:var(--fg)}
+.igfs{display:grid;gap:8px}.igfs .f{margin:0}
+.igc footer{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+/* v205 · Painel de gestão e Dashboards em destaque: azul-marinho no modo claro, terracota no modo escuro */
+html body .mtile.mtile.mind,html body .mtile.mtile.mind:not(:disabled):is(:hover,:focus-visible,:active){background:#0B1628!important;border-color:#0B1628!important;color:#fff!important}
+html body .mtile.mtile.mind :is(b,.md,span:not(.mbadge):not(.mic)){color:#fff!important}
+html body .mtile.mtile.mind .mk,html body .mtile.mtile.mind .mic,html body .mtile.mtile.mind .mic svg{color:#E7A77C!important}
+html body .mtile.mtile.mind .md{color:#c9d3e6!important}
+html body .mtile.mtile.mind:not(:disabled):is(:hover,:focus-visible,:active){box-shadow:0 0 0 2px #C1652F,0 12px 26px -18px rgba(11,22,40,.6)!important}
+:root[data-theme="dark"] body .mtile.mtile.mind,:root[data-theme="dark"] body .mtile.mtile.mind:not(:disabled):is(:hover,:focus-visible,:active){background:#C1652F!important;border-color:#C1652F!important}
+:root[data-theme="dark"] body .mtile.mtile.mind :is(b,.mk,.mic,.mic svg,span:not(.mbadge)){color:#fff!important}
+:root[data-theme="dark"] body .mtile.mtile.mind .md{color:#fde7d8!important}
+:root[data-theme="dark"] body .mtile.mtile.mind:not(:disabled):is(:hover,:focus-visible,:active){box-shadow:0 0 0 2px #f8f8f6!important}
+html body .mtile.mtile.mind .mbadge{background:#C1652F!important;color:#fff!important}:root[data-theme="dark"] body .mtile.mtile.mind .mbadge{background:#0B1628!important}
+/* v206 · início: aniversariantes e plantão lado a lado; turnos com shape de fundo; comunicados automáticos */
+.hduo.hduo2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:stretch!important;margin-bottom:18px}
+.hduo.hduo2:has(#hAniv:empty){grid-template-columns:1fr!important}
+.hduo2>#hPlantao>.hpl,.hduo2>#hAniv>.hanv{height:100%!important;box-sizing:border-box;margin:0!important}
+.hduo2 .hpl{padding:16px 18px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.hduo2 .hplg{grid-template-columns:1fr!important;gap:10px;margin-top:10px}
+.hduo2 .hanv .ppl{grid-template-columns:1fr!important}
+.hplc{position:relative;overflow:hidden;isolation:isolate}
+.hplc::before{content:"";position:absolute;z-index:-1;right:-28px;top:-38px;width:120px;height:120px;border-radius:50%;opacity:.9}
+.hplc::after{content:"";position:absolute;z-index:-1;right:46px;bottom:-46px;width:80px;height:80px;border-radius:50%;opacity:.55}
+.hplc.tm{background:linear-gradient(135deg,#fbf1df,#f3dcb8)!important;color:#3a2a14}.hplc.tm::before{background:#f2c27b}.hplc.tm::after{background:#fff3dc}.hplc.tm .s{color:#7a5a2c!important}
+.hplc.tv{background:linear-gradient(135deg,#1b2b47,#0B1628)!important;color:#f8f8f6}.hplc.tv::before{background:#C1652F}.hplc.tv::after{background:#3D5A80}.hplc.tv .s{color:#c9d3e6!important}.hplc.tv b{color:#fff}
+.hplc.tv .hpln .pp{background:#f8f8f6!important;color:#0B1628!important}
+.hplc.tm .hpln .pp{background:#0B1628!important;color:#f8f8f6!important}
+:root[data-theme="dark"] .hplc.tm{background:linear-gradient(135deg,#5a4120,#3a2a14)!important;color:#fbf1df}:root[data-theme="dark"] .hplc.tm::before{background:#c98a3a}:root[data-theme="dark"] .hplc.tm::after{background:#7a5a2c}:root[data-theme="dark"] .hplc.tm .s{color:#f3dcb8!important}:root[data-theme="dark"] .hplc.tm .hpln .pp{background:#fbf1df!important;color:#3a2a14!important}
+:root[data-theme="dark"] .hplc.tv{background:linear-gradient(135deg,#C1652F,#8e4520)!important}:root[data-theme="dark"] .hplc.tv::before{background:#0B1628}:root[data-theme="dark"] .hplc.tv::after{background:#e7a77c}:root[data-theme="dark"] .hplc.tv .s{color:#fde7d8!important}
+.hmural2{margin:0 0 22px;padding:16px 18px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.hmural2 .avlist{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.avc.avauto{position:relative;border-left:6px solid var(--terracota)!important}
+.avc.avauto.fer{border-left-color:#b42318!important}.avc.avauto.semp{border-left-color:#e0a526!important}.avc.avauto.ev{border-left-color:#1e8a4c!important}
+.avtag{position:absolute;top:10px;right:12px;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:640px){.hduo.hduo2{gap:10px}.hduo2 .hpl,.hduo2 .hanv{padding:12px!important;border-radius:14px}
+ .hduo2 .hanv .ttl svg{display:none}.hduo2 .hanv .ttl b{font-size:.95rem}.hduo2 .hanv .ttl .sub{display:none}.hduo2 .hanv .pp{font-size:.78rem;padding:5px 8px}
+ .hduo2 .hplt{flex-wrap:wrap;gap:4px}.hduo2 .hplt .hsec{font-size:.62rem}.hduo2 .hplt .btn{padding:0;font-size:.74rem}
+ .hduo2 .hplc{padding:9px 10px}.hduo2 .hplc b{font-size:.9rem}.hduo2 .hplc .s{font-size:.72rem}.hduo2 .hpln .pp{font-size:.72rem;padding:4px 8px}.hplc::before{width:80px;height:80px;right:-24px;top:-30px}}
+/* v206b · plantão: sem fundo; cada turno é um cartão branco separado. Pílulas azuis no cartão branco; no modo escuro, cartão azul e pílulas brancas */
+html body .hduo2 .hpl{background:transparent!important;border:0!important;padding:0!important}
+html body .hduo2 .hplt{padding:2px 4px 0}
+html body .hplc.hplc{background:var(--surface)!important;color:var(--fg)!important;border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(11,22,40,.06),0 8px 20px -14px rgba(11,22,40,.4)}
+html body .hplc.hplc::before,html body .hplc.hplc::after{display:none!important}
+html body .hplc.hplc b{color:var(--fg)!important}html body .hplc.hplc .s{color:var(--muted)!important}
+html body .hplc.hplc .hpln .pp{background:#0B1628!important;color:#fff!important}
+:root[data-theme="dark"] body .hplc.hplc{background:#132139!important;border-color:var(--line)}
+:root[data-theme="dark"] body .hplc.hplc .hpln .pp{background:#f8f8f6!important;color:#0B1628!important}
+.avc.avauto.fer{background:color-mix(in srgb,#b42318 6%,var(--surface))!important}
+.avfer{justify-self:start;display:inline-block;background:#b42318;color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:6px}
+.avferd{display:block;font-size:1.5rem;font-weight:800;color:#b42318;line-height:1.1;margin-top:6px;font-variant-numeric:tabular-nums}
+:root[data-theme="dark"] .avferd{color:#ff8a80}
+.avc.avauto.fer b{font-size:1.05rem}
+/* v206c · comunicados automáticos compactos (data em bloco + título) */
+.avautos{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-bottom:10px}
+.avrow{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.avd{display:grid;place-items:center;line-height:1;border-radius:10px;padding:6px 0;background:var(--surface-2);color:var(--fg)}
+.avd b{font-size:1.15rem;font-weight:800}.avd span{font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+.avi{display:grid;min-width:0}.avi b{font-size:.9rem;line-height:1.25}.avi small{font-size:.74rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.avrow.fer .avd{background:#b42318;color:#fff}.avrow.fer .avi small{color:#b42318;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.66rem}
+.avrow.semp .avd{background:#fbefd0;color:#6b4a00}.avrow.ev .avd{background:#0B1628;color:#fff}
+:root[data-theme="dark"] .avrow.fer .avi small{color:#ff8a80}:root[data-theme="dark"] .avrow.semp .avd{background:#4a3a14;color:#fbefd0}:root[data-theme="dark"] .avrow.ev .avd{background:#C1652F}
+.avmap{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--terracota);color:#fff}
+@media(max-width:560px){.avautos{grid-template-columns:1fr 1fr;gap:6px}.avrow{grid-template-columns:40px minmax(0,1fr) auto;padding:7px 8px;gap:8px}.avd b{font-size:1rem}.avi b{font-size:.8rem}.avmap{width:28px;height:28px}}
+.avautos>*{min-width:0}.hmural2,.hmural2 #hAvisos{min-width:0;max-width:100%}@media(max-width:560px){.avautos{grid-template-columns:minmax(0,1fr)!important}.avi b{font-size:.86rem}}
+.hgrid>*{min-width:0}.hgrid .mtile .mk{white-space:normal;overflow-wrap:anywhere}
+.lfcanc{display:flex;justify-content:flex-end;margin:-4px 0 8px}
+.lfum1{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:8px 0;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--terracota) 8%,var(--surface));border:1px dashed color-mix(in srgb,var(--terracota) 55%,var(--line))}
+.lfum1 b{display:block;font-size:.9rem}.lfgst.lfum{background:#d9f2e3!important;color:#14532d!important;font-weight:800}
 </style>
 </head>
 <body>
@@ -1752,22 +1968,18 @@ input[type=radio]:disabled{opacity:.5;cursor:default}
   <section id="v-home" hidden>
     <div class="hhead"><div><p class="hdata" id="hData"></p><h2 class="hola" id="hOla">Olá!</h2></div></div>
     <div id="hCheckin"></div>
-    <div class="hduo"><div id="hAniv"></div>
-    <div class="hmural"><div class="hmtop"><p class="hsec" style="margin:0">Avisos</p><button class="btn sm ghost hnovo" type="button" id="btnNovoAviso">+ Novo aviso</button></div><div id="hAvisos"></div></div></div>
-    <div id="hPlantao"></div>
+    <div class="hduo hduo2"><div id="hAniv"></div><div id="hPlantao"></div></div>
+    <div class="hmural hmural2"><div class="hmtop"><p class="hsec" style="margin:0">Avisos e comunicados</p><button class="btn sm ghost hnovo" type="button" id="btnNovoAviso">+ Novo aviso</button></div><div id="hAvisos"></div></div>
     <p class="hsec">Menu</p>
     <div class="hgrid">
       <button class="mtile" type="button" data-goto="loc"><span class="mbadge" id="hbImv"></span><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg></span><span class="mk">Venda e locação</span><b>Imóveis disponíveis</b><span class="md">Status, chaves, senhas e captador de cada imóvel.</span></button>
       <button class="mtile secVenda" type="button" data-goto="fvenda"><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 17 1.5-1.5L15 11l1.5 1.5L12 17l-3 .5z"/></svg></span><span class="mk">Fichas</span><b>Venda</b><span class="md">Autorização de venda, ficha do comprador e ficha do vendedor.</span></button>
       <button class="mtile locTile" type="button" data-goto="locfic"><span class="mbadge" id="hbLoc"></span><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><span class="mk">Fichas</span><b>Locação</b><span class="md">Fichas de inquilinos, fiadores e proprietários.</span></button>
       <button class="mtile mincl" type="button" id="btnInclHome"><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M12 11v6M9 14h6"/></svg></span><span class="mk">Locação · Venda</span><b>Incluir imóvel</b><span class="md">Cadastre um imóvel captado para locação, venda ou os dois.</span></button>
-      <button class="mtile" type="button" data-goto="agenda"><span class="mbadge" id="hbAg"></span><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18M8 15h3"/></svg></span><span class="mk">Reservas · Visitas</span><b>Agenda de visitas</b><span class="md">Reservas de chave, liberação de acesso e chaves fora.</span></button>
       <button class="mtile" type="button" data-goto="plantao"><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.7.8 2.7 2.5 3 5.2"/></svg></span><span class="mk">Corretores</span><b>Plantão</b><span class="md">Escala da semana: escolha os seus plantões.</span></button>
-      <button class="mtile" type="button" data-goto="pres"><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8l1.5 1.5L12 7M8 14l1.5 1.5L12 13M14 8.5h3M14 14.5h3"/></svg></span><span class="mk">Corretores · Bolsão</span><b>Check-in de presença</b><span class="md">Presença diária na imobiliária.</span></button>
+      <button class="mtile" type="button" data-goto="meu"><span class="mbadge" id="meuBadge" hidden></span><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></span><span class="mk">Desempenho · financeiro · agenda</span><b>Meu painel</b><span class="md">Seu desempenho, recebíveis, check-in e agenda num lugar só.</span></button>
       <button class="mtile" type="button" data-goto="com"><span class="mbadge" id="hbMkt"></span><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></span><span class="mk">Fotos · vídeos</span><b>Marketing</b><span class="md">Agenda de fotos e vídeos dos imóveis, e-mail marketing e comunicados.</span></button>
       <button class="mtile" type="button" data-goto="os"><span class="mbadge" id="hbOs"></span><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><span class="mk">Manutenção</span><b>O.S. · Ordem de serviço</b><span class="md">Abrir chamado de manutenção do imóvel.</span></button>
-      <button class="mtile" type="button" data-goto="painel"><span class="mbadge" id="hbPainel"></span><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></span><span class="mk">Meu desempenho</span><b>Meu painel</b><span class="md">Tudo o que é seu: imóveis captados (venda e locação), contratos, chaves e reservas.</span></button>
-      <button class="mtile" type="button" data-goto="fin" data-finmodo="meu"><span class="mbadge" id="hbFin"></span><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.6"/><path d="M6 10v5M18 10v5"/></svg></span><span class="mk">Meus recebíveis</span><b>Financeiro</b><span class="md">As suas comissões: valores, imposto, próximos pagamentos e pagamentos recebidos.</span></button>
       
     </div>
     <button class="mtile mind secContr gstile" type="button" data-goto="gestor"><span class="mbadge" id="hbGs"></span><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span><span><b>Painel de gestão</b></span></button>
@@ -1782,8 +1994,8 @@ input[type=radio]:disabled{opacity:.5;cursor:default}
       <button class="mtile ctile" type="button" data-goto="oskb"><span class="mbadge" id="hbOsKb"></span><span class="mic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg></span><span class="mk">Manutenção</span><b>Painel das O.S.</b><span class="md">Acompanhar as ordens de serviço por etapa.</span></button>
       <button class="mtile ctile" type="button" data-goto="anun" id="tileAnun"><span class="mbadge" id="hbAnun"></span><span class="mic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a2 2 0 0 0 2 2h2l5 4V5L7 9H5a2 2 0 0 0-2 2z"/><path d="M16 8a5 5 0 0 1 0 8"/><path d="M19 5a9 9 0 0 1 0 14"/></svg></span><span class="mk">Anúncios</span><b>Baixa e ativação</b><span class="md">Imóvel alugado para dar baixa e encerramento para subir o anúncio.</span></button>
     </div>
-    <p class="hsec secInd">Indicadores</p>
-    <button class="mtile mind secInd" type="button" data-goto="indloc"><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><span><span class="mk">Locação · administração</span><b>Indicadores de locação</b><span class="md">Captações, locações, VGL, fechamentos, vistorias, renovações, rankings e equipes.</span></span></button>
+    <p class="hsec secInd">Dashboards</p>
+    <button class="mtile mind secInd" type="button" data-goto="dash"><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><span><span class="mk">Locação · vendas</span><b>Dashboards</b><span class="md">Volumes, VGL, VGV, performance dos corretores, equipes e regiões.</span></span></button>
     <div class="hmaster">
       <p class="hsec">Gestão</p>
       <div class="ggrid">
@@ -1793,6 +2005,7 @@ input[type=radio]:disabled{opacity:.5;cursor:default}
         <button class="gtile" type="button" data-goto="hist"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><span>Histórico</span></button>
         <button class="gtile" type="button" data-goto="arq"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"/></svg><span>Baixados</span></button>
         <button class="gtile" type="button" data-goto="caut"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Chaves em cautela</span></button>
+        <button class="gtile" type="button" data-goto="integ"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V3M15 7V3"/><path d="M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v4"/></svg><span>Integrações · APIs</span></button>
       </div>
     </div>
   </section>
@@ -1809,6 +2022,19 @@ input[type=radio]:disabled{opacity:.5;cursor:default}
   <section id="v-cren" hidden><p class="count">Contratos ativos perto do fim da vigência. Quem não renova vai automaticamente para Encerramento.</p><div id="crenBox"></div></section>
   <section id="v-cenc" hidden><p class="count">Saída do inquilino: notificações, vistoria de saída e devolução das chaves.</p><div id="cencBox"></div></section>
   <section id="v-com" hidden><div id="comBox"></div></section>
+  <section id="v-meu" hidden><div class="hgrid meugrid">
+      <button class="mtile" type="button" data-goto="mdes"><span class="mbadge" id="hbPainel"></span><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></span><span class="mk">Dashboard</span><b>Meu desempenho</b><span class="md">Captações, locações, vendas, VGL, VGV e regiões.</span></button>
+      <button class="mtile" type="button" data-goto="agenda"><span class="mbadge" id="hbAg"></span><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18M8 15h3"/></svg></span><span class="mk">Reservas · Visitas</span><b>Agenda de visitas</b><span class="md">Reservas de chave, liberação de acesso e chaves fora.</span></button>
+      <button class="mtile" type="button" data-goto="fin" data-finmodo="meu"><span class="mbadge" id="hbFin"></span><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.6"/><path d="M6 10v5M18 10v5"/></svg></span><span class="mk">Meus recebíveis</span><b>Financeiro</b><span class="md">As suas comissões: valores, imposto, próximos pagamentos e pagamentos recebidos.</span></button>
+      <button class="mtile" type="button" data-goto="pres"><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8l1.5 1.5L12 7M8 14l1.5 1.5L12 13M14 8.5h3M14 14.5h3"/></svg></span><span class="mk">Corretores · Bolsão</span><b>Check-in de presença</b><span class="md">Presença diária na imobiliária.</span></button>
+  </div></section>
+  <section id="v-mdes" hidden><div id="mdBox" class="dsbox"></div></section>
+  <section id="v-dash" hidden><div class="hgrid dshub">
+      <button class="mtile" type="button" data-dstipo="loc"><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span class="mk">Dashboard</span><b>Locação</b><span class="md">Captações, locações efetivadas, VGL, corretores, equipes e regiões.</span></button>
+      <button class="mtile" type="button" data-dstipo="ven"><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><span class="mk">Dashboard</span><b>Vendas</b><span class="md">Captações de venda, vendas efetivadas, VGV, corretores, equipes e regiões.</span></button>
+  </div></section>
+  <section id="v-dashv" hidden><div id="dsBox" class="dsbox"></div></section>
+  <section id="v-integ" hidden><div id="igBox" class="dsbox"></div></section>
   <section id="v-painel" hidden><div id="pnBox"></div></section>
   <section id="v-gestor" hidden><div id="gsBox"></div></section>
   <section id="v-fin" hidden><p class="count">Boletos dos contratos de locação, fechamento dos encerramentos, renovações, pagamento dos corretores e impostos.</p><div id="finBox"></div></section>
@@ -2712,11 +2938,11 @@ function signatarios(a){const L=[];(a.props||[]).forEach((p,i)=>{L.push(["p"+i,"
 // gera o PDF da autorização (biblioteca carregada só nesta hora)
 const H2P="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js";
 function gerarPdfAut(a){return gerarPdfHtml(docAut(a))}
-function gerarPdfHtml(html){return new Promise((ok,er)=>{const f=document.createElement("iframe");f.style.cssText="position:fixed;left:-10000px;top:0;width:820px;height:1200px;border:0";document.body.appendChild(f);
+function gerarPdfHtml(html,op={}){return new Promise((ok,er)=>{const f=document.createElement("iframe");f.style.cssText="position:fixed;left:-10000px;top:0;width:820px;height:1200px;border:0";document.body.appendChild(f);
   const d=f.contentDocument;d.open();d.write(html.replace("</body>",`<script src="${H2P}"><\/script></body>`));d.close();
   const fim=e=>{f.remove();e?er(e):0};let n=0;
   const t=setInterval(()=>{const w=f.contentWindow;if(w&&w.html2pdf){clearInterval(t);const el=d.querySelector(".pg");d.querySelector(".bar")?.remove();d.body.style.background="#fff";el.style.cssText+=";margin:0;padding:0 2mm;box-shadow:none;max-width:none;width:190mm";
-      w.html2pdf().set(w.JSON.parse(JSON.stringify({margin:[10,10,12,10],filename:"autorizacao.pdf",image:{type:"jpeg",quality:.92},html2canvas:{scale:2,backgroundColor:"#ffffff"},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:["css","legacy"],avoid:[".ass",".bx",".cond"]}}))).from(el).outputPdf("datauristring")
+      w.html2pdf().set(w.JSON.parse(JSON.stringify({margin:[10,10,12,10],filename:"autorizacao.pdf",image:{type:"jpeg",quality:op.leve?.72:.92},html2canvas:{scale:op.leve?1.35:2,backgroundColor:"#ffffff"},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:["css","legacy"],avoid:[".ass",".bx",".cond"]}}))).from(el).outputPdf("datauristring")
         .then(u=>{f.remove();ok(u)}).catch(fim)}
     else if(++n>150){clearInterval(t);fim(new Error("Não foi possível gerar o PDF. Verifique a internet e tente de novo."))}},100)})}
 function baixarPdf(u,nome){const b=atob(u.split(",")[1]);const arr=new Uint8Array(b.length);for(let i=0;i<b.length;i++)arr[i]=b.charCodeAt(i);
@@ -2948,21 +3174,25 @@ async function locPdfUnico(pid){const pr0=S.locprocs?.get(pid);if(!pr0)return;co
   const st=t=>{const e=$("#fpuSt");if(e)e.innerHTML="<b>"+esc(t)+"</b>"},pr=n=>{const e=$("#fpuPr");if(e)e.style.width=Math.max(4,Math.min(100,n))+"%"};
   try{await carregarJs(PDFLIB);const {PDFDocument,StandardFonts,rgb}=window.PDFLib;const out=await PDFDocument.create();const font=await out.embedFont(StandardFonts.HelveticaBold);
     const asc=t=>String(t).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^\x20-\x7E]/g," ");const fora=[];
-    if(loc&&pr0.resumo){st("Checklist da locação…");const h=clPdf(pid,null,true);if(h){const u=await gerarPdfHtml(h);await pdfJuntar(out,b64Bytes(u.split(",")[1]))}}pr(8);
+    const fontR=await out.embedFont(StandardFonts.Helvetica);
+    if(loc&&pr0.resumo){st("Checklist da locação…");const h=clPdf(pid,null,true);if(h){const u=await gerarPdfHtml(h,{leve:1});await pdfJuntar(out,b64Bytes(u.split(",")[1]))}}pr(6);
+    if(loc&&pr0.orc){st("Orçamento…");try{const txt=pr0.orc.msg||(typeof orcMsg==="function"?orcMsg(pr0,pid,pr0.orc):"");if(txt)pdfTexto(out,"Orçamento enviado ao locatário"+(pr0.orc.env?.em?" em "+dt(pr0.orc.env.em).slice(0,10):""),txt,fontR,font,rgb)}catch(e){fora.push("Orçamento ("+(e.message||"não gerou")+")")}}pr(8);
     const tot=Math.max(1,F.length);
     for(let n=0;n<F.length;n++){const r=F[n];const id=r.id;const pap=LOC_PAPEL[r.papel||r.tipo]||"Ficha";const sch=fichaSchema(r.tipo||"vendedor")||[];const base=8+90*n/tot,passo=90/tot;
       st(`${pap}: ficha de ${(r.dados?.nome||"").split(" ")[0]||"cliente"}`);
-      try{const u=await gerarPdfHtml(fichaDoc({...r,id}));await pdfJuntar(out,b64Bytes(u.split(",")[1]))}catch(e){fora.push(pap+" · ficha ("+(e.message||"não gerou")+")")}
+      try{const u=await gerarPdfHtml(fichaDoc({...r,id}),{leve:1});await pdfJuntar(out,b64Bytes(u.split(",")[1]))}catch(e){fora.push(pap+" · ficha ("+(e.message||"não gerou")+")")}
       let L=[];try{L=(await api("fichaArqs",{id})).lista||[]}catch(e){fora.push(pap+" · lista de documentos ("+(e.message||"falhou")+")")}
       const ordem=[...sch.filter(f=>f.t==="file").map(f=>f.k),"ax_ufc"];L=[...L].sort((a,b)=>{const x=ordem.indexOf(a.campo),y=ordem.indexOf(b.campo);return (x<0?99:x)-(y<0?99:y)||a.i-b.i});
-      for(let k=0;k<L.length;k++){const d=L[k];const rot=pap+" · "+(d.campo==="ax_ufc"?"Análise de crédito (FC)":(d.rotulo||sch.find(f=>f.k===d.campo)?.l||d.campo));st(rot);pr(base+passo*(k+1)/Math.max(1,L.length));
-        try{const a=await api("fichaArqs",{id,i:d.i});if(a.grande){fora.push(rot+" · "+d.nome+" (arquivo muito grande)");continue}const by=b64Bytes(a.b64),tp=String(a.tipo||"").toLowerCase();
+      st(`${pap}: baixando ${L.length} documento${L.length===1?"":"s"}…`);let feitos=0;
+      const ARQ=await pdfPool(L,4,d=>api("fichaArqs",{id,i:d.i}).then(a=>a,e=>({erro:e})).finally(()=>{feitos++;pr(base+passo*0.8*feitos/Math.max(1,L.length))})); // v207: baixa 4 de cada vez
+      for(let k=0;k<L.length;k++){const d=L[k];const rot=pap+" · "+(d.campo==="ax_ufc"?"Análise de crédito (FC)":(d.rotulo||sch.find(f=>f.k===d.campo)?.l||d.campo));st(rot);pr(base+passo*(0.8+0.2*(k+1)/Math.max(1,L.length)));
+        try{const a=ARQ[k];if(a.erro)throw a.erro;if(a.grande){fora.push(rot+" · "+d.nome+" (arquivo muito grande)");continue}let by=b64Bytes(a.b64),tp=String(a.tipo||"").toLowerCase();
           if(tp.includes("pdf"))await pdfJuntar(out,by);
-          else if(/jpe?g|png/.test(tp)){const img=tp.includes("png")?await out.embedPng(by):await out.embedJpg(by);const W=595.28,H=841.89,M=28,T=22;const pg=out.addPage([W,H]);pg.drawText(asc(rot).slice(0,90),{x:M,y:H-M-10,size:10,font,color:rgb(.04,.09,.16)});
+          else if(/jpe?g|png|webp|heic/.test(tp)){const lv=await imgLeve(by,tp);if(lv){by=lv;tp="image/jpeg"}const img=tp.includes("png")?await out.embedPng(by):await out.embedJpg(by);const W=595.28,H=841.89,M=28,T=22;const pg=out.addPage([W,H]);pg.drawText(asc(rot).slice(0,90),{x:M,y:H-M-10,size:10,font,color:rgb(.04,.09,.16)});
             const sc=Math.min((W-2*M)/img.width,(H-2*M-T)/img.height);pg.drawImage(img,{x:(W-img.width*sc)/2,y:H-M-T-img.height*sc,width:img.width*sc,height:img.height*sc})}
           else fora.push(rot+" · "+d.nome+" (formato "+(tp||"desconhecido")+")")}catch(e){fora.push(rot+" · "+d.nome+" ("+(e.message||"não abriu")+")")}}}
     if(fora.length){const pg=out.addPage([595.28,841.89]);let y=790;pg.drawText("Documentos que nao entraram neste PDF (abra pelo sistema):",{x:40,y,size:11,font});fora.forEach(t=>{y-=18;if(y>40)pg.drawText(asc("- "+t).slice(0,100),{x:40,y,size:9,font})})}
-    pr(100);st("Salvando o PDF…");const bytes=await out.save();const nome=((loc?"Locacao":"Administracao")+" - "+String(pr0.ref||"").slice(0,50)+" - "+((locPrincipal(F)?.dados?.nome)||pr0.cliNome||"")).replace(/·/g,"-").replace(/[\\/:*?"<>|]+/g," ").replace(/\s+/g," ").trim()+".pdf";
+    pr(100);st("Salvando o PDF…");const bytes=await out.save({useObjectStreams:true});const nome=((loc?"Locacao":"Administracao")+" - "+String(pr0.ref||"").slice(0,50)+" - "+((locPrincipal(F)?.dados?.nome)||pr0.cliNome||"")).replace(/·/g,"-").replace(/[\\/:*?"<>|]+/g," ").replace(/\s+/g," ").trim()+".pdf";
     const url=URL.createObjectURL(new Blob([bytes],{type:"application/pdf"}));const a=document.createElement("a");a.href=url;a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
     window.__pdfu={paginas:out.getPageCount(),fora,nome};st(`Pronto: ${out.getPageCount()} páginas${fora.length?" · "+fora.length+" documento(s) ficaram de fora (listados na última página)":""}. O arquivo foi baixado.`)}
   catch(e){const x=$("#fpuErr");if(x)x.textContent="Não foi possível montar o PDF: "+(e.message||e)}}
@@ -3086,6 +3316,16 @@ async function fichaPublicaTela(t){
   f.onsubmit=async ev=>{ev.preventDefault();await fichaSubmeter({tipo,root:f,btn:$("#fpOk"),lbl:"Enviar ficha ao corretor",err:$("#fpErr"),acao:"fichaEnviar",ref:info.ref,corretor:info.corretor,prop:info.prop||null,payload:{t},
     ok:(res,rec,r)=>fim("Ficha enviada ao corretor",`<p>Obrigado! Os seus dados e documentos foram enviados para <b>${esc(info.corretor||"o seu corretor")}</b>, da Park Sul Imóveis. Você também vai receber uma cópia da ficha em PDF no seu e-mail.</p>${r.falta.length?`<p class="note">Ficou faltando: ${esc(r.falta.map(x=>x.l).join(", "))}. Quando tiver, abra este mesmo link para enviar.</p>`:""}`)})}}
 
+
+/* v207 · PDF único mais leve: fotos reduzidas (até 1600 px, JPEG 72%), páginas do sistema em resolução menor, orçamento em texto e downloads em paralelo */
+async function pdfPool(L,n,fn){const out=new Array(L.length);let i=0;const w=async()=>{while(i<L.length){const k=i++;out[k]=await fn(L[k],k)}};await Promise.all(Array.from({length:Math.min(n,L.length)},w));return out}
+async function imgLeve(bytes,tp,max=1600,q=.72){try{const bmp=await createImageBitmap(new Blob([bytes],{type:tp||"image/jpeg"}));const sc=Math.min(1,max/Math.max(bmp.width,bmp.height));
+  if(sc===1&&/jpe?g/.test(tp)&&bytes.length<450000)return null;const c=document.createElement("canvas");c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(bmp,0,0,c.width,c.height);
+  const b=await new Promise(r=>c.toBlob(r,"image/jpeg",q));if(!b)return null;const nb=new Uint8Array(await b.arrayBuffer());return nb.length<bytes.length||!/jpe?g|png/.test(tp)?nb:null}catch(e){return null}}
+function pdfTexto(out,titulo,texto,fontR,fontB,rgb){const W=595.28,H=841.89,M=48,sz=10.5,lh=15;const lat=t=>String(t).replace(/[^\x09\x0A\x0D\x20-\x7E\xA0-\xFF]/g,"").replace(/\u2022/g,"-");
+  const linhas=[];lat(texto).split("\n").forEach(par=>{if(!par.trim()){linhas.push("");return}let l="";par.split(/\s+/).forEach(w=>{const t=l?l+" "+w:w;if(fontR.widthOfTextAtSize(t,sz)>W-2*M){linhas.push(l);l=w}else l=t});if(l)linhas.push(l)});
+  let pg=out.addPage([W,H]),y=H-M;pg.drawText(lat(titulo),{x:M,y,size:13,font:fontB,color:rgb(.04,.09,.16)});y-=26;
+  linhas.forEach(l=>{if(y<M){pg=out.addPage([W,H]);y=H-M}if(l)pg.drawText(l,{x:M,y,size:sz,font:fontR,color:rgb(.1,.12,.16)});y-=lh})}
 
 /* ===================== MÓDULO DE LOCAÇÃO (beta) =====================
    Fichas: proprietário (captação), locatário PF e PJ, fiador — mesmo motor das fichas de venda.
@@ -3228,7 +3468,7 @@ const ENT_ET=[["aguardando","Aguardando ficha"],["novos","Cadastro recebido"],["
 const locEtapa=p=>{const st=p.status||"aberto";if((p.kind||"loc")==="adm"&&st==="andamento")return p.passos?.contrato?"contrato":"andamento"; // adm: contrato de administração enviado = fase de contrato
   return st==="aberto"?(locPrincipal(locFichas(p.id))?.status==="recebida"?"novos":"aguardando"):["analise","andamento"].includes(st)?"andamento":st==="aprovado"?"contrato":["concluido","carteira"].includes(st)?"concluido":st==="reprovado"?"reprovado":"encerrada"};
 // v183: conferências de "Em andamento" antes da entrega das chaves (a garantia só para seguro fiança, título de capitalização ou caução)
-const LOC_PASSOS={loc:[["imob","Cadastro de todos no Simob"],["gerar","Contrato gerado e enviado para assinatura"],["contrato","Assinaturas do contrato"],["seguro","Seguro incêndio contratado"],["garantia","Garantia contratada e enviada para assinatura"],["boletos","Boletos gerados, enviados e pagos"],["vistoria","Vistoria de entrada realizada"],["laudo","Laudo de vistoria gerado, enviado e assinado"],["anuncio","Baixa do anúncio solicitada · anúncio desativado"],["propfim","Proprietário comunicado: contrato fechado"]],
+const LOC_PASSOS={loc:[["imob","Cadastro de todos no Simob"],["gerar","Contrato gerado e enviado para assinatura"],["contrato","Assinatura do contrato pelo locatário"],["seguro","Seguro incêndio contratado"],["garantia","Garantia contratada e enviada para assinatura"],["boletos","Boletos gerados, enviados e pagos"],["vistoria","Vistoria de entrada realizada"],["laudo","Laudo de vistoria gerado, enviado e assinado"],["anuncio","Baixa do anúncio solicitada · anúncio desativado"],["propfim","Proprietário comunicado: contrato fechado"]],
   adm:[["docs","Documentos do proprietário conferidos"],["anuinfo","Informações do anúncio conferidas"],["contrato","Contrato de administração enviado para assinatura"],["assinado","Contrato assinado"]]}; // v190: contrato assinado manda o imóvel para Anúncios › Subir anúncio
 const LOC_GAR_VALOR=["Seguro fiança","Título de capitalização","Caução"];
 const locGarTipo=p=>p?.aprov?.garantia||p?.garantia||"";
@@ -3268,12 +3508,12 @@ function locFichaTela(box,tipo){const esc0=tipo==="loc";if(esc0)tipo="locpf";con
   box.innerHTML=`<div class="autf"><p class="count">${esc(I.intro)}</p>
   ${S.lfCapt?`<div class="lfaviso"><div><b>Falta a captação</b><span>${esc(S.lfCapt.ref)} não está na carteira: envie a ficha do proprietário para a Park Sul administrar.</span></div><button type="button" class="btn sm pri" id="ltCapt">Ficha do proprietário</button></div>`:""}
   <fieldset class="autsec"><legend>Corretor, imóvel e valor <small class="s">· o corretor preenche os dados e depois envia ao ${esc(quem)}, para ele concluir com os dados dele</small></legend>
-   ${loc?`<div class="grid2">${lfQ("lt_pess","Qual tipo de pessoa?",[["locpf","Pessoa física"],["locpj","Pessoa jurídica","empresa"]],esc0?"":tipo)}</div>`:""}<div class="lfresto" ${loc&&esc0?"hidden":""}><div class="grid2">
+   ${loc?`<div class="grid2">${lfQ("lt_pess","Qual tipo de pessoa?",[["locpf","Pessoa física"],["locpj","Pessoa jurídica"]],esc0?"":tipo)}</div>`:""}<div class="lfresto" ${loc&&esc0?"hidden":""}><div class="grid2">
    ${locCorrCampo("lt")}<span class="lfgap"></span>
    ${tipo==="locador"?locNovoImovelHtml("lt"):locBuscaHtml("lt")}
-   ${loc?`${lfQ("lt_prop","Houve proposta?",[["nao","Não","é o valor de anúncio"],["sim","Sim","o cliente propôs outro valor"]],"")}
+   ${loc?`${lfQ("lt_prop","Houve proposta?",[["nao","Não"],["sim","Sim"]],"")}
      <div class="lfvals" id="lt_valW" style="grid-column:1/-1" hidden><div class="grid2"><label class="f">Valor de anúncio (R$) *<input class="inp" id="lt_anun" inputmode="decimal" placeholder="Ex.: 3.500"></label>
-     <label class="f" id="lt_vpW" hidden>Valor da proposta (R$) *<input class="inp" id="lt_vprop" inputmode="decimal" placeholder="Ex.: 3.200"></label></div>
+     <label class="f" id="lt_vpW" hidden>Qual o valor da proposta? (R$) *<input class="inp" id="lt_vprop" inputmode="decimal" placeholder="Ex.: 3.200"></label></div>
      <div class="lfdif" id="lt_dif" hidden></div></div>`:""}
    ${tipo==="locador"?`<label class="f">Atividade *<select class="sel" id="lt_at"><option>Locação</option><option>Venda e locação</option></select></label><label class="f">Valor de anúncio (R$) *<input class="inp" id="lt_anun" inputmode="decimal" placeholder="Ex.: 4.000"></label><label class="f">Intermediação (% do 1º aluguel) *<input class="inp" id="lt_pct" inputmode="numeric" value="100"></label><p class="note lfcond" style="grid-column:1/-1" id="lt_nota"></p>`:""}
    </div>
@@ -3335,16 +3575,16 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-trilha]");
 const pgModDe=p=>{const v=p?.resumo?.pag||p?.orc?.pag||(p?.aprov?.pgMod==="vencido"?"Vencido":p?.aprov?.pgMod==="vigente"?"Vigente":"");return v==="Vencido"||v==="Vigente"?v:""};
 /* v194: sub-etapa de "Em andamento" e "Fase de contrato" (rótulo e cor do cartão, colunas do kanban) */
 const LOC_SUB={analise:"Em análise",garantia:"Aguardando garantia",prop:"Aguardando proprietário",pronto:"Aprovado · pronto para contrato",
-  c1:"Contrato · cadastro e contrato",c2:"Contrato · seguro e garantia",c3:"Contrato · boletos",c4:"Contrato · vistoria e laudo",c5:"Contrato · finalização",cok:"Pronto para concluir",
+  c1:"Contrato · cadastro e contrato",c1s:"Contrato · assinatura do contrato",c2:"Contrato · seguro e garantia",c3:"Contrato · boletos",c4:"Contrato · vistoria e laudo",c5:"Contrato · finalização documental",cok:"Agendar entrega da chave",
   adocs:"Conferir documentos",aanu:"Conferir informações do anúncio",aenv:"Enviar contrato para assinatura",aass:"Aguardando assinatura",aok:"Contrato assinado · concluir"};
-const LOC_SUB_COLS={loc:{andamento:["analise","garantia","prop","pronto"],contrato:["c1","c2","c3","c4","c5","cok"]},adm:{andamento:["adocs","aanu","aenv"],contrato:["aass","aok"]}};
+const LOC_SUB_COLS={loc:{andamento:["analise","garantia","pronto"],contrato:["c1","c2","c3","c4","c5","cok"]},adm:{andamento:["adocs","aanu","aenv"],contrato:["aass","aok"]}};
 function locCadOk(p){const main=locPrincipal(locFichas(p.id));const AV=p.fichaAval||{};if(!main)return false;if(["aprovado","concluido"].includes(p.status))return true;
   return AV[main.id]?.st==="ok"&&(!AV[main.id+":cj"]||AV[main.id+":cj"].st==="ok")&&!(main.dados&&fichaCasado(main.dados.ec)&&main.dados.cj_nome&&!AV[main.id+":cj"])}
 function locSub(p){const k=p.kind||"loc",et=locEtapa(p);
   if(k==="adm"){const ps=p.passos||{};if(et==="andamento")return !ps.docs?"adocs":!ps.anuinfo&&p.carteira!==false?"aanu":"aenv";if(et==="contrato")return ps.assinado?"aok":"aass";return ""}
   if(et==="andamento"){if(!locCadOk(p))return "analise";const AVg=p.fichaAval||{};const fOk=locFichas(p.id).filter(f=>(f.papel||f.tipo)==="fiador"&&AVg[f.id]?.st==="ok").length;const gOk=p.garRes?.st==="ok"||(p.garantia==="Fiador"&&fOk>=locFiadNec(p))||(!!p.garantia&&!LOC_GAR_VALOR.includes(p.garantia)&&p.garantia!=="Fiador");if(!gOk)return "garantia";
-    const ps=p.propSit?.st||"pendente";if(p.proposta&&!["aceita","contraok"].includes(ps))return "prop";return "pronto"}
-  if(et==="contrato"){const f=locFaltam(p);if(!f.length)return "cok";const g=(typeof LOC_GRP!=="undefined"&&LOC_GRP[f[0][0]])||"";const n=g.charAt(0);return ["1","2","3","4","5"].includes(n)?"c"+n:"c1"}
+    return "pronto"} // v207: a aprovação do proprietário fica só dentro da ficha (sem coluna)
+  if(et==="contrato"){const f=locFaltam(p);if(!f.length)return "cok";const g=(typeof LOC_GRP!=="undefined"&&LOC_GRP[f[0][0]])||"";const n=g.charAt(0);return f[0][0]==="contrato"?"c1s":["1","2","3","4","5"].includes(n)?"c"+n:"c1"}
   return ""}
 const locChegada=p=>String(locPrincipal(locFichas(p.id))?.recebidaEm||p.criadoEm||"");
 /* v197: duplicidade · o mesmo imóvel já em atendimento (administração, locação ou venda), para não gerar dois contratos do mesmo imóvel */
@@ -4343,10 +4583,10 @@ function bolGerar(pid,key,campos){const p=S.locprocs?.get(pid);if(!p)return;cons
 const bolLer=(k)=>{const v={};document.querySelectorAll(`[data-bf="${k}"]`).forEach(e=>{v[e.dataset.c]=e.value;if(e.dataset.c==="prop"&&e.dataset.ed)v.propEd="1"});const it=[...document.querySelectorAll(`[data-bfs="${k}"]`)].map(r=>({d:frase(r.querySelector(".bsd").value),v:r.querySelector(".bsv").value,r:r.querySelector(".bsr")?.value||"Locatário"})).filter(x=>x.d||clNum(x.v));if(it.length)v.itens=it;return v};
 function bolServRow(k,x={},dis){return `<div class="bolsr" data-bfs="${k}"><input class="inp bsd" placeholder="Ex.: faxina pós-obra" value="${esc(x.d||"")}" ${dis}><input class="inp bsv" inputmode="decimal" placeholder="R$" value="${esc(x.v||"")}" ${dis}><select class="sel bsr" aria-label="Responsável" ${dis}>${["Locatário","Proprietário"].map(o=>`<option ${(x.r||"Locatário")===o?"selected":""}>${o}</option>`).join("")}</select>${dis?"":`<button type="button" class="btn sm ghost" data-bsdel>×</button>`}</div>`}
 function bolCard(x){return `<div class="lfcard st-${x.feito?"concluido":"novasol"}" data-bol="${esc(x.k)}" role="button" tabindex="0"><span class="lfst">${x.tipo==="loc"?"Novo contrato de locação · gerar boletos":"Encerramento · boletos finais"}${x.feito?(" · gerados"):""}</span>${x.tipo==="loc"&&pgModDe(S.locprocs?.get(x.src))?`<span class="pgtag ${pgModDe(S.locprocs.get(x.src))==="Vencido"?"venc":"vig"}">${pgModDe(S.locprocs.get(x.src))}</span>`:""}<b>${esc(x.tit)}</b><span class="s">Inquilino: ${esc(x.quem||"—")}${x.prop?" · proprietário "+esc(x.prop):""}</span>${x.aluguel?`<span class="lfck and"><i>Aluguel</i>${esc(brlV(x.aluguel))}</span>`:""}${x.info?`<span class="lfck and"><i>Dados</i>${esc(x.info)}</span>`:""}${x.feito?`<span class="lfck ok"><i>${x.tipo==="loc"?"Finalizado":"Gerados"}</i>${esc(dBR(x.feito.em))} · ${esc(x.feito.por||"")}${x.feito.obs?" · "+esc(x.feito.obs):""}</span>`:`<span class="lfck nao"><i>Situação</i>${x.tipo==="loc"?(x.r?.ok?"Checklist completo: gerar os boletos":"Checklist incompleto: conferir com o contrato de locação"):"Gerar os boletos finais"}</span>`}</div>`}
-function bolDialog(k){const x=bolPendentes().find(z=>z.k===k);if(!x)return;const pode=finAdm()||S.full;
+function bolDialog(k){const x=bolPendentes().find(z=>z.k===k);if(!x)return;const pode=finAdm()||S.full||(x.tipo==="loc"&&typeof locPode==="function"&&locPode()); // v207: a Locação (ex.: Aline) também aprova o boleto
   const r=x.r||{};const BL=n=>n>0?brlV(Math.round(n*100)/100):"";const G=(l,v)=>v?`<div class="c"><span>${l}</span><b>${esc(v)}</b></div>`:"";
   const det=x.tipo!=="loc"?"":`
-    ${(()=>{const p=S.locprocs?.get(x.src);if(x.tipo!=="loc"||!p)return "";const F=p.bolFin||{};const IT=bolItens(p);const pode2=finAdm()||S.full;const c=bolCalc(p);const BL2=v=>brlV(Math.round(v*100)/100);const d=dBR;
+    ${(()=>{const p=S.locprocs?.get(x.src);if(x.tipo!=="loc"||!p)return "";const F=p.bolFin||{};const IT=bolItens(p);const pode2=finAdm()||S.full||(typeof locPode==="function"&&locPode());const c=bolCalc(p);const BL2=v=>brlV(Math.round(v*100)/100);const d=dBR;
       const lin=(l,v,sub)=>`<div class="bolcl"><span>${l}${sub?`<small>${sub}</small>`:""}</span><b>${v}</b></div>`;
       return `<h3 class="subt">1. Resumo</h3><div class="bolcalc">
         ${lin("Entrada / início do contrato",c.ini?d(c.ini):"—",c.mod==="vencido"?"VENCIDO · paga depois do uso":"VIGENTE · paga na entrada")}
@@ -4377,8 +4617,8 @@ function bolDialog(k){const x=bolPendentes().find(z=>z.k===k);if(!x)return;const
     $("#boVer").onclick=()=>{closeModal();setTimeout(()=>x.tipo==="loc"?locProcDialog(x.src):encDialog(x.src),60)};
     if($("#boOk"))$("#boOk").onclick=async()=>{const d={tipo:x.tipo,src:x.src,ref:x.tit,inquilino:x.quem,em:$("#bo_em").value||hojeISO(),obs:frase($("#bo_obs").value),por:S.sessao?.nome||"",registradoEm:nowISO()};
       try{await db.doc("boletos/"+x.k).set(d);(S.boletos=S.boletos||new Map()).set(x.k,d);
-        const h=x.tipo==="loc"?S.locprocs?.get(x.src):S.encerramentos?.get(x.src);if(x.tipo==="loc"){const hp=S.locprocs?.get(x.src);if(hp)await db.doc("locprocs/"+x.src).update({bolChk:{...(hp.bolChk||{}),ger:{em:d.em,por:(S.sessao?.nome||"")+" (Financeiro)"}}}).catch(()=>{})}
-        const txt=(x.tipo==="loc"?"Financeiro: boletos do novo contrato gerados · a locação envia ao locatário":"Financeiro: boletos finais gerados")+" em "+dBR(d.em)+(d.obs?" · "+d.obs:"");
+        const h=x.tipo==="loc"?S.locprocs?.get(x.src):S.encerramentos?.get(x.src);if(x.tipo==="loc"){const hp=S.locprocs?.get(x.src);if(hp)await db.doc("locprocs/"+x.src).update({bolChk:{...(hp.bolChk||{}),ger:{em:d.em,por:(S.sessao?.nome||"")+(finAdm()?" (Financeiro)":" (Locação)")}}}).catch(()=>{})}
+        const txt=(x.tipo==="loc"?"Boletos do novo contrato aprovados por "+(S.sessao?.nome||"")+(finAdm()?" (Financeiro)":" (Locação)")+" · a locação envia ao locatário":"Financeiro: boletos finais gerados por "+(S.sessao?.nome||""))+" em "+dBR(d.em)+(d.obs?" · "+d.obs:"");
         if(h){if(x.tipo==="loc")db.doc("locprocs/"+x.src).update({hist:locHist(h,h.status,txt),atualizadoEm:nowISO()}).catch(()=>{});else db.doc("encerramentos/"+x.src).update({hist:rhist(h,txt),atualizadoEm:nowISO()}).catch(()=>{})}
         closeModal();if(x.tipo==="loc"){toast("Boletos gerados · a locação foi avisada para enviar");if(!finRecs().some(r=>r.procId===x.src))setTimeout(()=>finLancar(x.src),120)}else toast("Boletos registrados");renderFin()}catch(er){$("#boErr").textContent=er.message||String(er)}}})}
 
@@ -4569,7 +4809,7 @@ function renderEntrada(){const box=$("#ceBox");if(!box)return;
   if(ARQ){$("#ceLista").innerHTML=arqFiltroHtml(aid,ENT_ET.find(x=>x[0]===f)[1],vis.length)+(vis.length?`<div class="lflist">${vis.sort((a,b)=>String(dFim(b)).localeCompare(String(dFim(a)))).map(locCard).join("")}</div>`:`<div class="empty"><b>Nada no período</b>Use o filtro de datas ou “Ver tudo”.</div>`);return}
   // v194: Em andamento e Fase de contrato em kanban por etapa; dentro de cada coluna, por ordem de chegada da ficha
   const SC=(LOC_SUB_COLS[k]||{})[f];if(SC&&vis.length){const O=[...vis].sort((a,b)=>locChegada(a).localeCompare(locChegada(b)));
-    $("#ceLista").innerHTML=`<p class="note" style="margin:0 0 8px">Cada coluna é uma etapa. Dentro da coluna, a ficha que chegou primeiro fica em cima.</p><div class="kbcols cekb cesub" style="--nc:${SC.length}">${SC.map(c=>{const C=O.filter(p=>locSub(p)===c);return `<section class="kbcol cekc sc-${c}"><header><b>${esc(LOC_SUB[c].replace(/^Contrato · (.)/,(_,x)=>x.toUpperCase()))}</b><span class="kbn">${C.length}</span></header><div class="kblist">${C.map(locCard).join("")||`<p class="kbvz">Nada aqui</p>`}</div></section>`}).join("")}</div>`;return}
+    $("#ceLista").innerHTML=`<p class="note" style="margin:0 0 8px">Cada coluna é uma etapa. Dentro da coluna, a ficha que chegou primeiro fica em cima.</p><div class="kbcols cekb cesub" style="--nc:${SC.length}">${SC.map(c=>{const C=O.filter(p=>locSub(p)===c||(c==="c1"&&locSub(p)==="c1s"));return `<section class="kbcol cekc sc-${c}"><header><b>${esc(LOC_SUB[c].replace(/^Contrato · (.)/,(_,x)=>x.toUpperCase()))}</b><span class="kbn">${C.length}</span></header><div class="kblist">${C.map(locCard).join("")||`<p class="kbvz">Nada aqui</p>`}</div></section>`}).join("")}</div>`;return}
   if(f==="novos"||f==="aguardando")vis.sort((a,b)=>locChegada(a).localeCompare(locChegada(b)));
   $("#ceLista").innerHTML=vis.length?`<div class="lflist">${vis.map(locCard).join("")}</div>`:`<div class="empty"><b>${busca?"Nada encontrado":"Nada aqui"}</b>${busca?"Tente o apartamento, o condomínio, o cliente ou o corretor.":f==="novos"?"Fichas que o cliente já preencheu: atenda e analise. Pode avançar mesmo com algum documento pendente.":f==="aguardando"?"O corretor enviou a ficha e o cliente ainda não preencheu.":f==="andamento"?"As fichas em análise, garantia e orçamento ficam aqui.":f==="contrato"?"Locações aprovadas: cadastro no Simob, contrato, assinaturas, vistoria, boletos e chaves.":f==="reprovado"?"Cadastros reprovados na análise.":f==="encerrada"?"Quem desistiu da locação.":f==="concluido"?(k==="loc"?"Locações com contrato, vistoria e chaves entregues.":"Imóveis que entraram na carteira de administração."):""}</div>`}
 document.addEventListener("click",e=>{const f=e.target.closest("[data-cef]");if(f){S.ceFil=f.dataset.cef;renderEntrada()}});
@@ -4609,12 +4849,12 @@ function locLerNovoImovel(pre){const v=k=>frase($(`#${pre}_${k}`)?.value||"");co
   if(LOC_COND_TIPOS.includes(tipo)&&!un)return {erro:"Informe a unidade do imóvel ("+tipo.toLowerCase()+")."};if(!cond&&!end)return {erro:"Informe o condomínio ou o endereço do imóvel."};
   const ref=[un?tipo+" "+un:tipo,bl?"Bloco "+bl.replace(/^bloco\s*/i,""):"",cond,end,reg].filter(Boolean).join(" · ");
   return {ref,imovelId:"",carteira:false,novo:{tipo,reg,cond,bloco:bl,unidade:un,end}}}
-function locBuscaHtml(pre,o={}){return `${lfQ(pre+"_cart","O imóvel está no sistema?",[["sim","Sim · está anunciado","busco pelo código"],["entrega","Sim, mas ainda não está anunciado","em desocupação / vai ser entregue"],["nao","Não","vou preencher os dados do imóvel"]],o.nao?"nao":"")}
+function locBuscaHtml(pre,o={}){return `${lfQ(pre+"_cart","O imóvel está no sistema?",[["sim","Sim"],["nao","Não"]],o.nao?"nao":"")}
   <div id="${pre}_simW" style="grid-column:1/-1" hidden><label class="f">Buscar o imóvel *<span class="lfsrch">${LUPA}<input class="inp" id="${pre}_q" autocomplete="off" placeholder="Ex.: 203 Prime, código ou endereço"></span></label><input type="hidden" id="${pre}_id"><div class="lfres" id="${pre}_res"></div><div class="lfsel" id="${pre}_sel" hidden></div></div>
   <div id="${pre}_naoW" style="grid-column:1/-1" ${o.nao?"":"hidden"}><p class="note" style="margin:0 0 6px"><b>Dados do imóvel</b></p><div class="grid2">${locNovoImovelHtml(pre)}</div>
-   ${o.capt===false?"":`<label class="chkl" id="${pre}_captW" style="margin-top:8px"><input type="checkbox" id="${pre}_capt" checked> <span><b>Fazer a captação também</b>: depois desta ficha, enviar a ficha do proprietário, para a Park Sul administrar o imóvel.</span></label>`}</div>`}
+   ${o.capt===false?"":`<label class="chkl" id="${pre}_captW" style="margin-top:8px"><input type="checkbox" id="${pre}_capt"> <span><b>Fazer a captação também</b> (opcional)</span></label><div class="note" id="${pre}_captAv" style="margin-top:6px;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--terracota) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--terracota) 35%,var(--line))" hidden>Se o imóvel não tem ficha do proprietário, envie o link em <b>Ficha do proprietário</b>.</div>`}</div>`}
 function locBuscaLigar(pre,onSel){const cart=$(`#${pre}_cart`);if(!cart)return;const q=$(`#${pre}_q`),res=$(`#${pre}_res`),sel=$(`#${pre}_sel`);
-  lfQligar(pre+"_cart",v=>{const nao=v==="nao"||v==="entrega";$(`#${pre}_simW`).hidden=nao;$(`#${pre}_naoW`).hidden=!nao;if($(`#${pre}_captW`))$(`#${pre}_captW`).hidden=v==="entrega";onSel&&onSel(null,v);setTimeout(()=>(nao?$(`#${pre}_ntipo`):($(`#${pre}_id`).value?null:q))?.focus(),30)});
+  {const ck=$(`#${pre}_capt`);if(ck)ck.onchange=()=>{const av=$(`#${pre}_captAv`);if(av)av.hidden=!ck.checked}}lfQligar(pre+"_cart",v=>{const nao=v==="nao"||v==="entrega";$(`#${pre}_simW`).hidden=nao;$(`#${pre}_naoW`).hidden=!nao;onSel&&onSel(null,v);setTimeout(()=>(nao?$(`#${pre}_ntipo`):($(`#${pre}_id`).value?null:q))?.focus(),30)});
   const L=locImovelOpts().map(o=>({...o,hay:semAcento([o.m.codigo,unidadeTxt(o.m),o.m.unidade,o.m.bloco?"bloco "+o.m.bloco:"",o.m.numero,o.m.endereco,o.m.bairro,o.m.tipo].filter(Boolean).join(" ")).toLowerCase()}));
   const mostra=()=>{const t=semAcento(q.value).toLowerCase().split(/\s+/).filter(Boolean);if(!t.length){res.innerHTML="";return}
     const R=L.filter(o=>t.every(w=>o.hay.includes(w))).slice(0,8);
@@ -4838,7 +5078,7 @@ function admValDialog(pid){const p=S.locprocs?.get(pid);if(!p)return;const at=Nu
 document.addEventListener("click",e=>{const b=e.target.closest("[data-admval]");if(!b)return;e.preventDefault();e.stopPropagation();closeModal();setTimeout(()=>admValDialog(b.dataset.admval),60)},true);
 const admCtrAberto=p=>p?.kind==="adm"&&locTravado(p)&&!p.passos?.assinado;
 function locProcDialog(pid){const p=S.locprocs?.get(pid);if(!p)return;try{if(!S.fiaLimpo?.[pid]){(S.fiaLimpo=S.fiaLimpo||{})[pid]=1;locLimpaFiadores(pid)}}catch(x){}S.lfDocsCtx=null;const P={id:pid,...p};const [fk,fl]=locFase(P);const F=locFichas(pid);const loc=(p.kind||"loc")==="loc";const trav=locTravado(p);const pode=locPode()&&!trav;
-  const fiads=F.filter(f=>(f.papel||f.tipo)==="fiador"),socs=F.filter(f=>(f.papel||f.tipo)==="socio");const AV=p.fichaAval||{};const DA=p.docAval||{};const main=locPrincipal(F);const md=main?.dados||{};
+  const fiads=F.filter(f=>(f.papel||f.tipo)==="fiador"&&f.status!=="cancelada"),socs=F.filter(f=>(f.papel||f.tipo)==="socio");const AV=p.fichaAval||{};const DA=p.docAval||{};const main=locPrincipal(F);const md=main?.dados||{};
   const ab=["aberto","analise","andamento"].includes(p.status||"aberto");const ap=p.aprov||{};const ct=p.cart||{};const st=p.status||"aberto";const faltam=locFaltam(p);
   const B=(ac,l,pri)=>`<button class="btn${pri?" pri":""}" type="button" data-lfacao="${ac}" data-lfproc2="${esc(pid)}">${l}</button>`;
   const pj=loc?(p.tipoLoc==="locpj"||main?.tipo==="locpj"):md.pessoa==="Pessoa jurídica";const d10=x=>x?esc(dt(x).slice(0,10)):"—";
@@ -4874,8 +5114,9 @@ function locProcDialog(pid){const p=S.locprocs?.get(pid);if(!p)return;try{if(!S.
   const fOk=fiads.filter(f=>!["nao","des"].includes(AV[f.id]?.st)),okF=fiads.filter(f=>AV[f.id]?.st==="ok").length;
   const fiaPend=fiads.filter(f=>f.status!=="recebida"&&!["nao","des"].includes(AV[f.id]?.st)).length;
   const fNec=locFiadNec(p),fRep=fiads.filter(f=>["nao","des"].includes(AV[f.id]?.st));
-  const fiaIn=loc&&p.garantia==="Fiador"?`${fOk.map((f,i)=>pessoa(f,"Fiador "+(i+1))).join("")||`<div class="lfprow"><small class="s">Nenhuma ficha de fiador ainda.</small></div>`}${fRep.map(f=>`<div class="lfgrep">${avRow("Fiador reprovado",f.dados?.nome||f.clienteNome||"—",f.id,"",f.status==="recebida"?f:null,"tit",null)}</div>`).join("")}`
-    +`<div class="lfgfoot"><span class="lfgst${okF>=fNec?" ok":""}">${okF} de ${fNec} ${fNec>1?"fiadores aprovados":"fiador aprovado"}</span>${fiaPend?`<span class="lfgst pen">${fiaPend} aguardando ficha</span>`:""}${p.fiadUm?`<span class="lfgst">Contrato com 1 fiador</span>`:""}
+  const fiaIn=loc&&p.garantia==="Fiador"?`${fOk.map((f,i)=>pessoa(f,"Fiador "+(i+1))+(i===1&&pode&&ab&&!p.fiadUm&&AV[f.id]?.st!=="ok"?`<div class="lfcanc"><button class="btn sm bt-nao" type="button" data-lfacao="fiadcanc" data-lfproc2="${esc(pid)}">Cancelar segundo fiador</button></div>`:"")).join("")||`<div class="lfprow"><small class="s">Nenhuma ficha de fiador ainda.</small></div>`}${fRep.map(f=>`<div class="lfgrep">${avRow("Fiador reprovado",f.dados?.nome||f.clienteNome||"—",f.id,"",f.status==="recebida"?f:null,"tit",null)}</div>`).join("")}`
+    +(pode&&ab&&!p.fiadUm&&p.garantia==="Fiador"?`<div class="lfum1"><div><b>O locatário vai seguir com um fiador só?</b><small class="s">O link do Fiador 2 é desativado e o contrato avança com 1 fiador.</small></div><button class="btn sm pri" type="button" data-lfacao="fiadcanc" data-lfproc2="${esc(pid)}">Contrato somente com 1 fiador</button></div>`:"")
+    +`<div class="lfgfoot"><span class="lfgst${okF>=fNec?" ok":""}">${okF} de ${fNec} ${fNec>1?"fiadores aprovados":"fiador aprovado"}</span>${fiaPend?`<span class="lfgst pen">${fiaPend} aguardando ficha</span>`:""}${p.fiadUm?`<span class="lfgst lfum">✓ Contrato somente com 1 fiador · sem segundo fiador</span>`:""}
     ${pode&&ab?`<span class="lfgfb">${fiaPend?B("fialinks","Enviar links dos fiadores",0).replace('class="btn','class="btn sm vzap').replace('">Enviar links','">'+(typeof ZAP_SVG!=="undefined"?ZAP_SVG:"")+'Enviar links'):""}${!fiaPend&&fOk.length<fNec&&!fRep.length?`<button class="btn sm pri" type="button" data-lfadd="${esc(pid)}" data-tipo="fiador">+ Gerar ficha de fiador</button>`:""}${p.fiadUm?`<button class="btn sm ghost" type="button" data-lfacao="fiadum" data-lfproc2="${esc(pid)}">Voltar a exigir ${LOC_FIADORES} fiadores</button>`:""}</span>`:""}</div>`
     +(pode&&ab&&fRep.length&&fOk.length<LOC_FIADORES&&!p.fiadUm&&!fiaPend?`<div class="lfgfoot lfgrepq"><b>${fRep.length>1?"Fiadores reprovados":"Um fiador foi reprovado"}. Como seguir?</b><span class="lfgfb"><button class="btn sm pri" type="button" data-lfadd="${esc(pid)}" data-tipo="fiador">+ Link para outro fiador</button>${fOk.length===1?`<button class="btn sm" type="button" data-lfacao="fiadum" data-lfproc2="${esc(pid)}">Seguir com 1 fiador só</button>`:""}</span></div>`:""):"";
   const acoes=!pode?"":loc?(st==="aberto"?B("atender",p.atend?"Atender de novo":"Atender · WhatsApp",!p.atend)+B("analise","Iniciar análise",!!p.atend)+B("desistencia","Desistência"):st==="analise"?B("aprovar","Aprovar locação e gerar contrato",1)+B("reprovar","Reprovar locação")+B("desistencia","Desistência"):st==="aprovado"?B("concluir","Concluir locação",!faltam.length&&!!p.resumo?.ok)+B("desistencia","Desistência"):"")
@@ -4890,7 +5131,7 @@ function locProcDialog(pid){const p=S.locprocs?.get(pid);if(!p)return;try{if(!S.
     if(!loc&&k==="assinado"&&d){return `<div class="lfpasso ok"><span class="lfpck" aria-hidden="true">✓</span><div><b>${esc(lab)}</b><small class="s">✓ Feito · ${p.carteira===false?"imóvel alugado nesta locação: não vai para anúncio":p.anPub?"anúncio publicado nos portais":"enviado para Anúncios › Subir anúncio"}</small></div>${ed?`<button class="btn sm ghost" type="button" data-lfacao="passo" data-passo="${k}" data-lfproc2="${esc(pid)}">Desfazer</button>`:""}</div>`}
     if(loc&&k==="boletos"){const BC=p.bolChk||{};const IT=LOC_BOL_IT;const falta=IT.filter(x=>!BC[x.k]);
       return `<div class="lfpasso lfassw${d?" ok":""}"><span class="lfpck" aria-hidden="true">${d?"✓":""}</span><div class="lfassb"><b>${esc(lab)}</b><small class="s">${falta.length?"Falta: "+esc(falta.map(x=>x.n.toLowerCase()).join(", ")):"Tudo certo"}</small>
-        <div class="lfassl lfbol">${IT.map(x=>{const a=BC[x.k];return `<button type="button" class="lfass${a?" on":""}" ${ed&&(x.k!=="ger"||finAdm())?`data-lfassin="${x.k}" data-tipo="boletos" data-lfproc2="${esc(pid)}"`:"disabled"}><i class="lfsq">${a?"✓":""}</i><span><b>${x.n}</b><small>${x.r}</small></span></button>`}).join("")}</div>${ed?`<div><button class="btn sm" type="button" data-lpcl="${esc(pid)}">Abrir o checklist</button></div>`:""}</div></div>`}
+        <div class="lfassl lfbol">${IT.map(x=>{const a=BC[x.k];return `<button type="button" class="lfass${a?" on":""}" ${ed?`data-lfassin="${x.k}" data-tipo="boletos" data-lfproc2="${esc(pid)}"`:"disabled"}><i class="lfsq">${a?"✓":""}</i><span><b>${x.n}</b><small>${a?.por?"por "+esc(String(a.por).split(" ")[0])+" · "+esc(dt(a.em).slice(0,5)):x.r}</small></span></button>`}).join("")}</div>${ed?`<div class="placoes"><button class="btn sm" type="button" data-lpcl="${esc(pid)}">Abrir o checklist</button>${!BC.ger&&typeof bolPendentes==="function"&&bolPendentes().some(z=>z.k==="loc_"+pid)?`<button class="btn sm pri" type="button" data-bolabrir="loc_${esc(pid)}">Aprovar boletos</button>`:""}</div>`:""}</div></div>`}
     if(loc&&(k==="contrato"||k==="imob")){const im=k==="imob";const SG=locSignatarios(pid,p).filter(x=>!im||x.k!=="diretor"),AS=(im?p.imobCad:p.assin)||{};const falta=SG.filter(x=>!AS[x.k]);
       return `<div class="lfpasso lfassw${d?" ok":""}"><span class="lfpck" aria-hidden="true">${d?"✓":""}</span><div class="lfassb"><b>${esc(lab)}</b><small class="s">${falta.length?(im?"Falta cadastrar: ":"Falta assinar: ")+esc(falta.map(x=>x.n.split(" ")[0]).join(", ")):(im?"Todos cadastrados":"Todos assinaram")}</small>
         <div class="lfassl">${SG.map(x=>{const a=AS[x.k];return `<button type="button" class="lfass${a?" on":""}" ${ed?`data-lfassin="${esc(x.k)}" data-tipo="${k}" data-lfproc2="${esc(pid)}"`:"disabled"}><i class="lfsq">${a?"✓":""}</i><span><b>${esc(x.n)}</b><small>${esc(x.r)}${a?(im?" · cadastrado":" · assinou"):""}</small></span></button>`}).join("")}</div></div></div>`}
@@ -4909,6 +5150,7 @@ function locProcDialog(pid){const p=S.locprocs?.get(pid);if(!p)return;try{if(!S.
    ${F.some(f=>f.status==="recebida")?`<div class="placoes lfpdfu"><button type="button" class="btn sm" data-lppdfu="${esc(pid)}" title="${loc?"Checklist, fichas e todos os documentos (inclusive o FC)":"Fichas e todos os documentos do proprietário"} num PDF só">⬇ Baixar tudo num PDF único</button></div>`:""}
    ${p.status==="carteira"?`<div class="lfaprov"><b>Na carteira desde ${esc(ct.em?ct.em.split("-").reverse().join("/"):"—")}</b><span>Aluguel ${ct.valor?esc(brlV(Number(ct.valor))):"—"} · região ${esc(ct.reg||"—")} · vistoria de entrada: ${esc(ct.vist||"—")}</span></div>`:""}
    ${["reprovado","desistencia"].includes(p.status)&&p.motivo?`<div class="lfaprov rep"><b>${esc(LOC_ST[p.status])}</b><span>${esc(p.motivo)}</span></div>`:""}
+   ${loc&&locEtapa({...p,id:pid})==="novos"?locGateHtml(pid,p,pode):""}
    ${passos}
    ${loc&&["aprovado","concluido"].includes(st)?(()=>{const okP=!faltam.length,ag=ap.chvAg||"",ent=p.passos?.chaves||(st==="concluido"?{em:p.concl?.em}:null);
      return `<h3 class="subt">6. Agendamento e entrega das chaves</h3><div class="lfpassos"><div class="lfpasso${ent?" ok":""}"><span class="lfpck" aria-hidden="true">${ent?"✓":""}</span><div><b>${ent?"Chaves entregues":"Agendar a entrega das chaves"}</b><small class="s">${ent?"Em "+esc(dBR(ent.em)):ag?"Agendada para "+esc(dBR(ag))+(okP?"":" · antes, conclua as conferências acima"):okP?"Conferências feitas: escolha a data da entrega":"Depois das conferências acima"}</small></div>
@@ -4916,7 +5158,7 @@ function locProcDialog(pid){const p=S.locprocs?.get(pid);if(!p)return;try{if(!S.
    ${acoes||reabrir?`<div class="placoes lfacoes" style="margin-top:14px">${acoes}${reabrir}</div>`:""}
    ${(()=>{const H=[...(p.hist||[])].reverse();const li=h=>`<li><span class="lfhd2">${esc(dt(h.em))} · ${esc(h.por||"")}</span>${esc(h.obs||LOC_ST[h.st]||h.st)}</li>`;return `<details class="lfhistd"><summary><b>Histórico</b> <span class="note">${H.length} registro${H.length>1?"s":""}${H[0]?" · último: "+esc((H[0].obs||LOC_ST[H[0].st]||"").slice(0,60))+" · "+esc(dt(H[0].em).slice(0,10)):""}</span></summary><ol class="lfhist">${H.map(li).join("")}</ol></details>`})()}</div>
   <footer><button class="btn pri" data-close-btn>Fechar</button></footer>`})}
-const LOC_BOL_IT=[{k:"ger",n:"Gerados",r:"confirmado pelo Financeiro"},{k:"env",n:"Enviados",r:"a locação envia ao locatário"},{k:"pago",n:"Pagos",r:"boleto de entrada pago"}];
+const LOC_BOL_IT=[{k:"ger",n:"Gerados",r:"Financeiro ou Locação aprova"},{k:"env",n:"Enviados",r:"a locação envia ao locatário"},{k:"pago",n:"Pagos",r:"boleto de entrada pago"}];
 /* v184: limpa links de fiador duplicados (ficam só Fiador 1 e 2). As fichas não são apagadas: ficam ocultas na locação (p.fiaOcultos). */
 function locLimpaFiadores(pid){const p=S.locprocs?.get(pid);if(!p||!locPode()||locTravado(p))return false;const AV=p.fichaAval||{};
   const fs=locFichas(pid).filter(ehFiador);const val=fs.filter(f=>!["nao","des"].includes(AV[f.id]?.st));const nec=locFiadNec(p);if(val.length<=nec)return false;
@@ -4951,7 +5193,7 @@ function locSituacao(pid){const p=S.locprocs?.get(pid);if(!p)return;const loc=(p
   <footer><button class="btn" data-close-btn>Cancelar</button></footer>`})}
 const LOC_GAR_DICA={"Fiador":"Dois fiadores, cada um preenche a própria ficha.","Título de capitalização":"Título contratado pelo locatário.","Caução":"Depósito em dinheiro, normalmente até 3 aluguéis.","Seguro fiança":"A seguradora aprova e emite a apólice.","Garantia enxoval (aluguel à vista)":"O locatário paga o aluguel à vista."};
 const SGTXT=(p,pid)=>{const n=locSignatarios(pid,p).length-1;return n>1?" e mais "+(n-1)+" envolvido"+(n>2?"s":""):""};
-const LOC_GRP={imob:"1. Cadastro e contrato",gerar:"1. Cadastro e contrato",contrato:"1. Cadastro e contrato",seguro:"2. Seguro incêndio e garantia",garantia:"2. Seguro incêndio e garantia",boletos:"3. Boletos",vistoria:"4. Vistoria e laudo",laudo:"4. Vistoria e laudo",anuncio:"5. Finalização",propfim:"5. Finalização"};
+const LOC_GRP={imob:"1. Cadastro e contrato",gerar:"1. Cadastro e contrato",contrato:"1. Cadastro e contrato",seguro:"2. Seguro incêndio e garantia",garantia:"2. Seguro incêndio e garantia",boletos:"3. Boletos",vistoria:"4. Vistoria e laudo",laudo:"4. Vistoria e laudo",anuncio:"5. Finalização documental",propfim:"5. Finalização documental"};
 const locGrpHd=(loc,k,i,A)=>{const g=loc&&LOC_GRP[k];return g&&(i===0||LOC_GRP[A[i-1][0]]!==g)?`<div class="lfpgh">${g}</div>`:""};
 const LOC_DIRETOR={k:"diretor",n:"Júlio César",r:"Diretor · Park Sul"};
 function locSignatarios(pid,p){const F=locFichas(pid).filter(f=>f.status==="recebida");const AV=p.fichaAval||{};const L=[];const add=(k,n,r)=>{if(n)L.push({k,n,r})};
@@ -5012,7 +5254,7 @@ const LOC_MOT_UFC=["Renda insuficiente","Comprometimento de renda alto","Restri�
 function locFiadorAval(pid,key,st){const p=S.locprocs?.get(pid);if(!p||!locPode())return;const F=locFichas(pid);const cj=key.endsWith(":cj");const fid=cj?key.slice(0,-3):key;const f=F.find(x=>x.id===fid);
   const pap=f?.papel||f?.tipo;const nome=cj?(f?.dados?.cj_nome||"cônjuge"):(f?.dados?.nome||f?.clienteNome||"");const qual=cj?"Cônjuge":pap==="socio"?"Sócio":pap==="fiador"?"Fiador":pap==="locador"?"Proprietário":"Locatário";const av={...(p.fichaAval||{})};
   const titular=!cj&&["locpf","locpj"].includes(pap);
-  const salva=(v,h)=>{if(v)av[key]=v;else delete av[key];const mv=titular&&v?.st==="ok"&&(p.status||"aberto")==="aberto"?{status:"analise"}:{}; // v183: locatário aprovado → Em andamento
+  const salva=(v,h)=>{if(v)av[key]=v;else delete av[key];const mv=titular&&v?.st==="ok"&&(p.status||"aberto")==="aberto"&&((p.kind||"loc")!=="loc"||locGateOk(p))?{status:"analise"}:{}; // v183: locatário aprovado → Em andamento
     db.doc("locprocs/"+pid).update({...mv,fichaAval:av,hist:locHist(p,mv.status||p.status,h+(mv.status?" · em andamento":"")),atualizadoEm:nowISO()});if(mv.status)locImvAuto(pid,"analise");closeModal();
     setTimeout(()=>{locProcDialog(pid);if(titular&&(p.kind||"loc")==="loc"){if(v?.st==="ok")locAcao(pid,"garaprov",{env:1});else if(v?.st==="nao")locWaDialog(pid,"Cadastro não aprovado · enviar ao locatário",locMsgReprovado(p,pid),()=>db.doc("locprocs/"+pid).update({repMsg:{em:nowISO(),por:S.sessao?.nome||""},hist:locHist(S.locprocs.get(pid)||p,(S.locprocs.get(pid)||p).status,"Mensagem de reprovação enviada ao locatário")}).catch(()=>{}))}},60)};
   if(!st)return salva(null,"Análise refeita: "+qual.toLowerCase()+" "+nome);
@@ -5041,11 +5283,11 @@ function locPropAcao(pid,k){const p=S.locprocs?.get(pid);if(!p||!locPode())retur
 const locNome1=p=>{const F=locFichas(p.id||"");const n=p.cliNome||F.find(f=>f.tipo==="locpf"||f.tipo==="locpj")?.dados?.nome||"";return n.split(" ")[0]||""};
 const locTel=p=>{const F=locFichas(p.id||"");const t=String(p.cliTel||F.find(f=>f.tipo==="locpf"||f.tipo==="locpj")?.dados?.tel||"").replace(/\D/g,"");return t?(t.length<=11?"55":"")+t:""};
 // v183: mensagens padrão ao locatário depois da análise FC
-const LOC_GAR_MSG={"Caução":["Caução","Depósito de 3 aluguéis, somados ao IPTU/TLP e ao condomínio","Você recebe o valor de volta no fim do contrato, corrigido pelo índice da caderneta de poupança"],
-  "Seguro fiança":["Seguro fiança","A seguradora faz uma análise antes de aprovar","Custa de 10% a 18% do valor do aluguel, e esse valor não volta"],
-  "Título de capitalização":["Título de capitalização","Aplicação de 6 aluguéis, somados ao IPTU/TLP e ao condomínio","Você recebe o valor de volta no fim do contrato, corrigido pela TR (Taxa Referencial)"],
-  "Fiador":["Fiadores","Dois fiadores com renda de 4 vezes o aluguel mais os encargos","Os dois precisam ter imóvel próprio e quitado"],
-  "Garantia enxoval (aluguel à vista)":["Garantia enxoval (aluguel à vista)","Pagamento antecipado dos aluguéis do contrato"]};
+const LOC_GAR_MSG={"Caução":["Caução","Depósito equivalente a 3 aluguéis, somado aos valores de IPTU/TLP e condomínio.","O valor é reembolsável ao final do contrato, corrigido pelo índice da caderneta de poupança."],
+ "Seguro fiança":["Seguro-fiança","A análise cadastral é realizada junto à seguradora, e a contratação está sujeita à aprovação.","O custo varia entre 10% e 18% do valor do aluguel, cobrado mensalmente como uma taxa fixa.","Esse valor não é reembolsável."],
+ "Título de capitalização":["Título de capitalização","Aplicação a partir de 6 aluguéis, somados aos valores de IPTU/TLP e condomínio, conforme aprovação da instituição responsável pelo título.","O valor é reembolsável ao final da locação, corrigido pela Taxa Referencial (TR).","O prazo para devolução é de até 20 dias.","Contratação anual (12 meses), com deságio proporcional em caso de rescisão antecipada. Consulte a tabela de valores na proposta."],
+ "Fiador":["Fiadores","São necessários 2 fiadores, cada um com renda superior a 4 vezes o valor do aluguel.","Ambos devem possuir imóvel próprio, quitado e registrado em seu nome."],
+ "Garantia enxoval (aluguel à vista)":["Garantia enxoval (aluguel à vista)","Pagamento antecipado dos aluguéis do contrato."]};
 const LOC_NUM=["1️⃣","2️⃣","3️⃣","4️⃣","5️⃣","6️⃣","7️⃣"];
 /* v183: mensagens ao proprietário (1ª: cadastro recebido + autorização 36 meses; 2ª: contrato fechado) */
 const LOC_REPASSE_DIAS=5;
@@ -5067,9 +5309,11 @@ const locVencApos=(iso,venc)=>{if(!iso||!venc)return "";const v=Number(venc);con
 const locPg2=(ini,mod,pg1,venc)=>{const base=mod==="vencido"?(pg1||ini):ini;return locVencApos(clMais1Mes(base),venc)};
 function locMsgNome(p,pid){const m=locPrincipal(locFichas(pid));return String(m?.dados?.nome||p.cliNome||"").trim().split(/\s+/)[0]||""}
 function locMsgImovel(p){const m=p.imovelId&&S.imoveis?.get(p.imovelId);const r=String(p.ref||"");const pelo=/\b(apto|apartamento)\b/i.test(r)?"apartamento":/\bsala\b/i.test(r)?"sala":/\bloja\b/i.test(r)?"loja":/\bcasa\b/i.test(r)?"casa":"imóvel";const t=String(m?.tipo||p.novo?.tipo||pelo).toLowerCase();const art=/^(sala|loja|casa|kitnet|cobertura)/.test(t)?"a":"o";return art+" "+t+" "+String(p.ref||"").replace(/^(apartamento|apto|sala|loja|casa)\s+/i,"")}
+function locMsgImovelCartao(p){const m=p.imovelId&&S.imoveis?.get(p.imovelId);const v=m&&(vista(m,"locacao")||m);if(!v){const r=String(p.ref||"").trim();if(!r)return "imóvel";const seg=r.split(/\s*·\s*/).filter(Boolean);const un=seg.find(x=>/^(apto|apartamento|sala|loja|casa|lote)\b/i.test(x));const bl=seg.find(x=>/^bloco\b/i.test(x));const cod=seg.find(x=>/^c[óo]d\.?/i.test(x));const resto=seg.filter(x=>x!==un&&x!==bl&&x!==cod);return [un?un.replace(/^apto\.?\s*/i,"apartamento ").replace(/^(Sala|Loja|Casa|Lote)/,m=>m.toLowerCase()):"",bl||"",...resto,cod?cod.replace(/^c[óo]d\.?\s*/i,"Cód. "):""].filter(Boolean).join(" · ")}const u=partesUnidade(v);const tp=String(v.tipo||"imóvel").toLowerCase();
+  const un=u.casa?"casa "+u.casa:u.lote?"lote "+u.lote:tp+(u.numero?" "+u.numero:"");return [un,u.bloco?"Bloco "+u.bloco:"",v.endereco||"",v.codigo?"Cód. "+v.codigo:""].filter(Boolean).join(" · ")}
 function locMsgAprovado(p,pid,A){const ord=["Caução","Seguro fiança","Título de capitalização","Fiador"];const L=[...A].sort((a,b)=>(ord.indexOf(a)<0?9:ord.indexOf(a))-(ord.indexOf(b)<0?9:ord.indexOf(b)));const n=locMsgNome(p,pid);
-  const bl=L.map((g,i)=>{const d=LOC_GAR_MSG[g]||[g];return `${LOC_NUM[i]||i+1+"."} ${d[0]}${d.slice(1).map(x=>"\n• "+x).join("")}`}).join("\n\n");
-  return `Olá${n?", "+n:""}! Que notícia boa: seu cadastro para ${locMsgImovel(p)} foi aprovado. 🎉\n\nPara seguirmos com o contrato, falta você escolher a garantia da locação. ${L.length>1?"São "+["","uma","duas","três","quatro","cinco"][L.length]+" opções":"A opção aprovada é"}:\n\n${bl}\n\n${L.length>1?"Para escolher, é só responder esta mensagem com o número da opção de garantia.":"Para seguirmos, é só responder esta mensagem confirmando."}\n\nQue bom ter você com a gente! Fico aguardando.`}
+  const bl=L.map((g,i)=>{const d=LOC_GAR_MSG[g]||[g];return `${LOC_NUM[i]||i+1+"."} ${d[0]}${d.slice(1).map(x=>"\n• "+x).join("")}`}).join("\n");const qt=["","uma","duas","três","quatro","cinco"][L.length]||L.length;
+  return `Olá${n?", "+n:""}! Que notícia boa! Seu cadastro para o ${locMsgImovelCartao(p)} foi aprovado. 🎉\nPara darmos continuidade ao contrato, precisamos definir a modalidade de garantia da locação. ${L.length>1?"Você pode escolher entre "+qt+" opções:":"A opção disponível é:"}\n${bl}\n${L.length>1?"Para escolher, basta responder a esta mensagem informando o número da opção desejada.":"Para seguirmos, basta responder a esta mensagem confirmando."}\nSerá um prazer ter você com a gente! 😊`}
 function locMsgReprovado(p,pid){const n=locMsgNome(p,pid);return `Olá${n?", "+n:""}, espero que esteja bem!\n\nEstamos retornando com o resultado da análise do seu cadastro. Neste momento, o seu cadastro não foi aprovado.\n\nA análise de crédito é feita por um sistema que avalia diversos critérios por meio de um algoritmo. O resultado vem do conjunto desses critérios, e nenhum deles decide sozinho. Desta vez, o sistema não retornou a aprovação.\n\nDesejamos boa sorte e esperamos que você encontre o imóvel ideal. Seguimos à disposição e esperamos ter um bom relacionamento com você no futuro.`}
 // v183: Orçamento ao locatário (depois que ele escolhe a garantia). Os valores seguem para o checklist da locação (Financeiro).
 // seguradoras fixas do seguro incêndio: preenche só o valor das que cotaram; as sem valor não entram na mensagem
@@ -5133,6 +5377,12 @@ function locWaDialog(pid,titulo,msg,onEnv){const p=S.locprocs?.get(pid);const te
     if($("#lwWa")){const at=()=>$("#lwWa").href="https://wa.me/"+tel+"?text="+encodeURIComponent(m());at();$("#lw_msg").oninput=at;$("#lwWa").onclick=()=>{ok();setTimeout(()=>{closeModal();locProcDialog(pid)},300)}}})}
 function locAcao(pid,ac,ds={}){const p=S.locprocs?.get(pid);if(!p||!locPode())return;if(ac==="situacao")return locSituacao(pid);
   const eu=(S.sessao?.nome||"").split(" ")[0];const n1=locNome1({id:pid,...p});const salvo=(d,h)=>db.doc("locprocs/"+pid).update({...d,hist:locHist(p,p.status,h),atualizadoEm:nowISO()});
+  if(ac==="fiadcanc"){const AVc=p.fichaAval||{};const FI=locFichas(pid).filter(x=>(x.papel||x.tipo)==="fiador"&&x.status!=="cancelada"&&!["nao","des"].includes(AVc[x.id]?.st));
+    const alvo=FI.length>1?([...FI].reverse().find(x=>AVc[x.id]?.st!=="ok"&&x.status!=="recebida")||[...FI].reverse().find(x=>AVc[x.id]?.st!=="ok")||FI[FI.length-1]):null;const fid=alvo?.id||"";const f=alvo;const nm=f?.dados?.nome||f?.clienteNome||"Fiador 2";
+    openModal({sm:1,body:`<header><h2>Contrato somente com 1 fiador</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd"><p>O contrato segue com <b>1 fiador</b>.${fid?` O link do <b>Fiador 2</b>${f?.dados?.nome?" ("+esc(nm)+")":""} é desativado.`:""} A garantia passa a contar <b>1 de 1</b> fiador.</p><label class="f">Motivo<input class="inp" id="fcMot" value="Locatário decidiu seguir somente com um fiador"></label></div><footer><button class="btn" data-close-btn>Voltar</button><button class="btn pri" id="fcOk">Confirmar · sem segundo fiador</button></footer>`},()=>{$("#fcOk").onclick=async()=>{const mot=$("#fcMot").value.trim()||"Locatário decidiu seguir somente com um fiador";const em=nowISO(),por=S.sessao?.nome||"";$("#fcOk").disabled=true;
+      try{if(fid){await db.doc("fichas/"+fid).update({status:"cancelada",expira:em,cancelada:{em,por,motivo:mot}});if(typeof fichaGuardar==="function")fichaGuardar(fid,{status:"cancelada",expira:em})}
+        await db.doc("locprocs/"+pid).update({fiadUm:true,hist:locHist(p,p.status,"Contrato somente com 1 fiador · "+mot+(fid?" · link do Fiador 2 desativado":"")),atualizadoEm:em});closeModal();toast("Contrato com 1 fiador · link do Fiador 2 desativado");setTimeout(()=>locProcDialog(pid),80)}
+      catch(e){$("#fcOk").disabled=false;toast(typeof writeErr==="function"?writeErr(e):e.message)}}});return}
   if(ac==="fiadum"){const v=!p.fiadUm;db.doc("locprocs/"+pid).update({fiadUm:v,hist:locHist(p,p.status,v?"Seguir com 1 fiador só (contratual)":"Voltar a exigir "+LOC_FIADORES+" fiadores"),atualizadoEm:nowISO()});toast(v?"Seguindo com 1 fiador":"Exigindo "+LOC_FIADORES+" fiadores de novo");setTimeout(()=>{closeModal();locProcDialog(pid)},60);return}
   if(ac==="garesc"){const g=ds.g;if(!g)return;db.doc("locprocs/"+pid).update({garantia:g,garObs:"",garPor:S.sessao?.nome||"",garRes:null,hist:locHist(p,p.status,"Locatário escolheu a garantia: "+g),atualizadoEm:nowISO()});
     if(g==="Fiador"){(async()=>{S.fiaLock=S.fiaLock||{};if(S.fiaLock[pid])return;S.fiaLock[pid]=1;try{const AVx=p.fichaAval||{};const val=locFichas(pid).filter(f=>ehFiador(f)&&!["nao","des"].includes(AVx[f.id]?.st));
@@ -5144,7 +5394,8 @@ function locAcao(pid,ac,ds={}){const p=S.locprocs?.get(pid);if(!p||!locPode())re
     return locWaDialog(pid,"Links das fichas dos fiadores",msg,()=>salvo({fiaEnv:{em:nowISO(),por:S.sessao?.nome||""}},"Links das fichas dos fiadores enviados ao locatário"))}
   if(ac==="propcom")return locWaDialog(pid,"1ª comunicação ao proprietário",locMsgProp1(p,pid,eu),()=>salvo({propCom:{em:nowISO(),por:S.sessao?.nome||""}},"Proprietário comunicado: cadastro recebido e pedido de autorização (36 meses)"));
   if(ac==="propcom2")return locWaDialog(pid,"2ª comunicação ao proprietário",locMsgProp2(p,pid,eu),()=>salvo({propCom2:{em:nowISO(),por:S.sessao?.nome||""}},"Proprietário comunicado: contrato fechado"));
-  if(ac==="propaut"){const v=ds.v===p.propAut?.st?null:ds.v;salvo({propAut:v?{st:v,em:nowISO(),por:S.sessao?.nome||""}:null},v==="ok"?"Proprietário autorizou o contrato de 36 meses":v==="nao"?"Proprietário não autorizou":"Resposta do proprietário desfeita");setTimeout(()=>{closeModal();locProcDialog(pid)},60);return}
+  if(ac==="docconf"){const v=p.docConf?null:{em:nowISO(),por:S.sessao?.nome||""};const mv=v&&locGateOk({...p,docConf:v})&&(p.status||"aberto")==="aberto"?{status:"analise"}:{};salvo({docConf:v,...mv},v?"Documentação do locatário conferida"+(mv.status?" · em andamento":""):"Conferência da documentação desfeita");if(mv.status)locImvAuto(pid,"analise");setTimeout(()=>{closeModal();locProcDialog(pid)},60);return}
+  if(ac==="propaut"){const v=ds.v===p.propAut?.st?null:ds.v;const mvA=v==="ok"&&locGateOk({...p,propAut:{st:"ok"}})&&(p.status||"aberto")==="aberto"&&(p.kind||"loc")==="loc";if(mvA)locImvAuto(pid,"analise");salvo({propAut:v?{st:v,em:nowISO(),por:S.sessao?.nome||""}:null,...(mvA?{status:"analise"}:{})},v==="ok"?"Proprietário autorizou o contrato de 36 meses":v==="nao"?"Proprietário não autorizou":"Resposta do proprietário desfeita");setTimeout(()=>{closeModal();locProcDialog(pid)},60);return}
   if(ac==="garok"){salvo({garRes:{st:"ok",em:nowISO(),por:S.sessao?.nome||""}},"Garantia aprovada: "+p.garantia);toast("Garantia aprovada");setTimeout(()=>{closeModal();locProcDialog(pid)},60);return}
   if(ac==="garnao"){openModal({sm:1,body:`<header><h2>${esc(p.garantia)} não passou</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd"><p class="note" style="margin:0 0 8px">A garantia volta para “a definir”. Ofereça ao locatário outra das garantias aprovadas.</p>
       <label class="f">Motivo<input class="inp" id="gn_obs" placeholder="${p.garantia==="Seguro fiança"?"Ex.: seguradora não aprovou o cadastro":"Ex.: fiador reprovado na análise"}"></label></div>
@@ -5170,10 +5421,12 @@ function locAcao(pid,ac,ds={}){const p=S.locprocs?.get(pid);if(!p||!locPode())re
       const obs=frase($("#lg_obs").value);db.doc("locprocs/"+pid).update({garantia:g,garObs:obs,garPor:S.sessao?.nome||"",garRes:null,hist:locHist(p,p.status,"Garantia: "+g+(obs?" · "+obs:"")),atualizadoEm:nowISO()});
       closeModal();toast("Garantia definida");setTimeout(()=>{locProcDialog(pid);if(g==="Fiador"&&locFichas(pid).filter(f=>ehFiador(f)&&!["nao","des"].includes((p.fichaAval||{})[f.id]?.st)).length<locFiadNec(p))setTimeout(()=>locAddFicha(pid,"fiador"),80)},60)}});return}const upd=d=>db.doc("locprocs/"+pid).update({...d,atualizadoEm:nowISO()});
   const imv=st=>{if(p.imovelId&&S.imoveis.get(p.imovelId))db.doc("imoveis/"+p.imovelId).update({status:st,atualizadoEm:nowISO()})};
+  if(ac==="analise"&&(p.kind||"loc")==="loc"&&!locGateOk(p)){openModal({sm:1,body:`<header><h2>Ainda não dá para avançar</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd"><p>A ficha só vai para <b>Em andamento</b> depois de:</p><ul><li>${p.docConf?"✓":"☐"} Documentação do locatário conferida</li><li>${p.propAut?.st==="ok"?"✓":"☐"} Proprietário autorizou este cadastro</li></ul></div><footer><button class="btn pri" data-close-btn>Entendi</button></footer>`});return}
   if(ac==="analise"){const [fk,fl]=locFase({id:pid,...p});const F_=locFichas(pid);const go=()=>{locImvAuto(pid,"analise");upd({status:"analise",hist:locHist(p,"analise","Análise iniciada"+(fk==="pendente"?" · pendências: "+F_.flatMap(f=>f.status==="recebida"?fichaFaltaRec(f).map(x=>x.l):[]).join(", "):""))});closeModal();setTimeout(()=>locProcDialog(pid),50);toast(fk==="pendente"?"Em análise · pendências anotadas":"Proposta em análise")};
     if(fk==="aguardando"){openModal({sm:1,body:`<header><h2>Iniciar a análise?</h2></header><div class="bd"><p>A ficha do locatário ainda não foi preenchida. Pode iniciar mesmo assim, se já tiver os dados por outro meio.</p></div><footer><button class="btn" data-close-btn>Voltar</button><button class="btn pri" id="laOk">Iniciar mesmo assim</button></footer>`},()=>$("#laOk").onclick=go);return}go();return}
   if(ac==="iniciar"){upd({status:"andamento",hist:locHist(p,"andamento","Contrato de administração em andamento")});closeModal();toast("Em andamento");setTimeout(()=>locProcDialog(pid),50);return}
   if(ac==="concluir"&&(p.kind||"loc")==="loc"&&!p.resumo?.ok){openModal({sm:1,body:`<header><h2>Concluir a entrada</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd"><p>Antes de concluir, complete o <b>checklist da locação</b>: é ele que chega ao Financeiro para gerar os boletos e o pagamento dos corretores.</p>${p.resumo?.falta?.length?`<p class="note">Falta: ${esc(p.resumo.falta.join(", "))}.</p>`:""}</div><footer><button class="btn" data-close-btn>Cancelar</button><button class="btn pri" type="button" data-lpres="${esc(pid)}">Abrir o checklist</button></footer>`});return}
+  if(ac==="concluir"&&(p.kind||"loc")==="loc"&&!p.aprov?.chvAg){openModal({sm:1,body:`<header><h2>Agende a entrega da chave</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd"><p>A locação só vai para <b>Concluído</b> depois que a entrega da chave estiver <b>agendada e feita</b>. Agende a data em “Agendar entrega da chave”, na própria ficha.</p></div><footer><button class="btn pri" data-close-btn>Entendi</button></footer>`});return}
   if(ac==="concluir"){const f=locFaltam(p);openModal({sm:1,body:`<header><h2>Concluir a entrada</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd">
       ${f.length?`<p class="note" style="margin:0 0 8px;color:#a8321c">Ainda falta: <b>${esc(f.map(x=>x[1]).join(", "))}</b>. Marque todas as etapas antes de concluir.</p>`:`<p class="note" style="margin:0 0 8px">Conferências feitas: contrato, laudo de vistoria, boletos, seguro${LOC_GAR_VALOR.includes(locGarTipo(p))?" e garantia":""}.</p>`}
       <label class="f">Chaves entregues em<input class="inp" id="lz_em" type="date" value="${esc(p.aprov?.chvAg&&p.aprov.chvAg<=hojeISO()?p.aprov.chvAg:hojeISO())}"></label>
@@ -5334,6 +5587,16 @@ document.addEventListener("click",e=>{const b=e.target.closest("#ltLink,#npOk,#n
    <p>O link da ficha vale <b>${typeof LINK_DIAS!=="undefined"?LINK_DIAS:10} dias</b>. Se o cliente não concluir o cadastro nesse prazo, o link expira e será preciso gerar um novo.</p><p class="note">Combine com ele para preencher e enviar logo.</p>
    <div class="dupbt"><button class="btn" type="button" data-la="0">Voltar</button><button class="btn zap" type="button" data-la="1">Entendi · enviar</button></div></div>`;
   document.body.appendChild(box);box.querySelectorAll("[data-la]").forEach(x=>x.onclick=()=>{box.remove();if(x.dataset.la==="1"){S.linkAvisoAte=Date.now()+60000;b.click()}})},true);
+
+/* v207 · Cadastro recebido: valida a documentação do locatário e a autorização do proprietário. Só com as duas a ficha vai para Em andamento. */
+const locGateOk=p=>!!p.docConf&&p.propAut?.st==="ok";
+function locGateHtml(pid,p,pode){const d=p.docConf,a=p.propAut;const it=(ok,tit,sub,btn)=>`<div class="lfpasso${ok?" ok":""}"><span class="lfpck" aria-hidden="true">${ok?"✓":""}</span><div><b>${tit}</b><small class="s">${sub}</small></div>${btn||""}</div>`;
+  return `<h3 class="subt">Para avançar para Em andamento</h3><div class="lfpassos lfgate">
+   ${it(!!d,"Documentação do locatário conferida",d?"Por "+esc(String(d.por||"").split(" ")[0])+" em "+esc(dt(d.em).slice(0,10)):"Confira os documentos e a ficha de cadastro",pode?`<button class="btn sm${d?" ghost":" pri"}" type="button" data-lfacao="docconf" data-lfproc2="${esc(pid)}">${d?"Desfazer":"Conferi a documentação"}</button>`:"")}
+   ${it(a?.st==="ok","Proprietário autorizou este cadastro",a?.st==="ok"?"Por "+esc(String(a.por||"").split(" ")[0])+" em "+esc(dt(a.em).slice(0,10)):a?.st==="nao"?"O proprietário não autorizou":p.propCom?"Pedido enviado · marque a resposta no bloco Proprietário":"Envie a 1ª comunicação no bloco Proprietário, acima","")}
+   <p class="note" style="margin:6px 2px 0">${locGateOk(p)?"Tudo confirmado: a ficha já pode seguir para Em andamento.":"Com as duas confirmações, a ficha vai sozinha para <b>Em andamento</b> (análise)."}</p></div>`}
+
+document.addEventListener("click",e=>{const b=e.target.closest("[data-bolabrir]");if(!b)return;e.preventDefault();closeModal();setTimeout(()=>bolDialog(b.dataset.bolabrir),60)});
 
 /* ---------- Indicadores de captação ---------- */
 S.indFin="locacao";
@@ -5898,8 +6161,9 @@ async function mktSairTela(tok){document.documentElement.classList.add("ospub");
 
 function renderIndLoc(){const box=$("#ilBox");if(!box)return;
   if(S.locErro){box.innerHTML=`<div class="ilerro"><b>Não consegui ler a planilha.</b><p>${esc(S.locErro)}</p><button class="btn" type="button" id="ilTentar">Tentar de novo</button></div>`;$("#ilTentar").onclick=()=>carregarLoc(true);return}
-  const soSis=S.ilFonte!=="planilha";const H=soSis?null:ilHistDB();if(!soSis&&!H&&!S.loc){carregarLoc();return}
-  const D=soSis?(()=>{const x=ilSis();x.nSis=["adm","loc","fec","vis","ren","an"].reduce((t,k)=>t+x[k].length,0);return x})():ilMesclar(H||S.loc),F=S.ilF||(S.ilF={aba:"rank",ano:new Date().getFullYear(),mes:0,corr:"",time:"",reg:""});
+  /* v204: só o sistema (histórico importado + o que é lançado aqui); a planilha não é mais lida, só na importação */
+  const soSis=true;const H=ilHistDB();
+  const D=ilMesclar(H||{adm:[],loc:[],fec:[],vis:[],ren:[],rea:[],an:[]}),F=S.ilF||(S.ilF={aba:"rank",ano:new Date().getFullYear(),mes:0,corr:"",time:"",reg:""});
   const anos=[...new Set([...D.adm,...D.loc,...D.fec].map(r=>r.ano).filter(Boolean))].sort();
   const todosCorr=new Map();[...D.adm,...D.loc].forEach(r=>{const c=corrLoc(r.corr);if(c.id)todosCorr.set(c.id,c)});
   const regs=[...new Set([...D.adm,...D.loc,...D.fec,...D.vis,...D.ren].map(r=>chaveNome(r.reg)).filter(Boolean))].sort();
@@ -5924,7 +6188,6 @@ function renderIndLoc(){const box=$("#ilBox");if(!box)return;
     <label class="f">Equipe<select class="sel" data-ilf="time"><option value="">Todas</option>${TIMES_LOC.map(t=>`<option ${F.time===t?"selected":""}>${t}</option>`).join("")}</select></label>
     <label class="f">Corretor<select class="sel" data-ilf="corr"><option value="">Todos</option>${[...todosCorr.values()].sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR")).map(c=>`<option value="${esc(c.id)}" ${F.corr===c.id?"selected":""}>${esc(c.nome)}${c.ativo?"":" (inativo)"}</option>`).join("")}</select></label>
     <label class="f">Região<select class="sel" data-ilf="reg"><option value="">Todas</option>${regs.map(r=>`<option value="${esc(r)}" ${F.reg===r?"selected":""}>${esc(regNome(r))}</option>`).join("")}</select></label>
-    <label class="f">Fonte dos dados<select class="sel" id="ilFonte"><option value="sistema" ${soSis?"selected":""}>Só o sistema</option><option value="planilha" ${soSis?"":"selected"}>Sistema + planilhas antigas</option></select></label>
     ${H||soSis?"":`<button class="btn" type="button" id="ilAtual" title="Ler a planilha de novo">Atualizar</button>`}</div>
   <div class="iltabs" role="tablist">${abas.map(([k,t])=>`<button type="button" role="tab" data-ilaba="${k}" aria-selected="${F.aba===k}">${t}</button>`).join("")}</div>
   <p class="note ilsub">Período: <b>${esc(per)}</b> · ${soSis?`dados do próprio sistema (captações = imóveis anunciados para locação + contratos de administração; locações = contratos de locação aprovados)`:H?`histórico importado em ${esc(dt(H.lidoEm))}`:`dados lidos da planilha Locações em ${esc(dt(D.lidoEm))} (histórico ainda não importado)`}${D.nSis?` · <b>${D.nSis}</b> ${D.nSis===1?"registro":"registros"} do sistema somados`:""}</p>`;
@@ -6055,10 +6318,12 @@ function renderMural(hj){
   // quem está de plantão hoje
   const iso=ymd.format(hj);const dias=S.plantao?diasDaSemana(0):[];const dHoje=dias.find(d=>d.iso===iso);
   const doc=S.plantao?semanaDoc(0).doc:null;
-  $("#hPlantao").innerHTML=`<div class="hpl"><div class="hplt"><span class="hsec" style="margin:0">De plantão hoje</span><button class="btn sm ghost" type="button" data-goto="plantao">Ver escala</button></div>${dHoje?`<div class="hplg">${dHoje.turnos.map(t=>{const ns=(doc?.dias?.[t.k]||[]).map(x=>x.nome);return `<div class="hplc"><b>${esc(t.nome)}</b><span class="s">${esc(t.h)}</span><div class="hpln">${ns.length?ns.map(n=>`<span class="pp">${esc(n)}</span>`).join(""):'<span class="s">Vaga livre</span>'}</div></div>`}).join("")}</div>`:'<p class="s" style="margin:6px 0 0">Sem plantão hoje.</p>'}</div>`;
+  $("#hPlantao").innerHTML=`<div class="hpl"><div class="hplt"><span class="hsec" style="margin:0">De plantão hoje</span><button class="btn sm ghost" type="button" data-goto="plantao">Ver escala</button></div>${dHoje?`<div class="hplg">${dHoje.turnos.map(t=>{const ns=(doc?.dias?.[t.k]||[]).map(x=>x.nome);return `<div class="hplc ${/matut|manh/i.test(t.nome)?"tm":/vesp|tarde/i.test(t.nome)?"tv":"tn"}"><b>${esc(t.nome)}</b><span class="s">${esc(t.h)}</span><div class="hpln">${ns.length?ns.map(n=>`<span class="pp">${esc(n)}</span>`).join(""):'<span class="s">Vaga livre</span>'}</div></div>`}).join("")}</div>`:'<p class="s" style="margin:6px 0 0">Sem plantão hoje.</p>'}</div>`;
   const agora=ymd.format(hj);
   const av=(S.avisos||[]).filter(a=>!a.ate||a.ate>=agora).sort((a,b)=>String(a.data||a.criadoEm||"").localeCompare(String(b.data||b.criadoEm||"")));
-  $("#hAvisos").innerHTML=av.length?`<div class="avlist">${av.map(a=>`<div class="avc">${a.data?`<span class="ad">${esc(a.data.split("-").reverse().join("/"))}</span>`:""}<b>${esc(a.titulo||"")}</b>${a.foto?.url?`<a class="avimg${a.foto.enq?.inteira?" inteira":""}" href="${esc(a.foto.grande||a.foto.url)}" target="_blank" rel="noopener"><img src="${esc(a.foto.grande||a.foto.url)}" alt="" loading="lazy" style="${avEnqCss(a.foto.enq)}"></a>`:""}${a.texto?`<p class="avtx${a.texto.length>220?" longo":""}">${avLinks(a.texto)}</p>${a.texto.length>220?`<button type="button" class="avmais" onclick="this.previousElementSibling.classList.toggle('aberto');this.textContent=this.previousElementSibling.classList.contains('aberto')?'Ver menos':'Ver mais'">Ver mais</button>`:""}`:""}${a.link?`<a class="btn pri sm avbtn" href="${esc(avUrl(a.link))}" target="_blank" rel="noopener">${esc(a.linkTxt||"Abrir link")}</a>`:""}<span class="avacs"><button class="btn sm ghost avedit" type="button" data-avedit="${esc(a.id)}">Editar</button><button class="btn sm ghost avdel" type="button" data-avdel="${esc(a.id)}" aria-label="Apagar aviso">Apagar</button></span></div>`).join("")}</div>`:`<div class="avvazio">Nenhum aviso no momento.</div>`;
+  const AU=avAuto(agora);const MA=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];const auH=AU.length?`<div class="avautos">${AU.map(x=>{const d=x.ord;const sub=x.cl==="fer"?(x.quando.includes(" e ")?"Feriado · "+x.quando:"Feriado"):x.cl==="semp"?x.quando.split(" · ")[1]||"":x.sub||"";return `<div class="avrow ${x.cl}"><div class="avd"><b>${d.slice(8,10)}</b><span>${MA[+d.slice(5,7)-1]}</span></div><div class="avi"><b>${esc(x.titulo)}</b>${sub?`<small>${esc(sub)}</small>`:""}</div>${x.link?`<a class="avmap" href="${esc(x.link)}" target="_blank" rel="noopener" title="${esc(x.linkTxt)}" aria-label="${esc(x.linkTxt)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></a>`:""}</div>`}).join("")}</div>`:"";
+  $("#hAvisos").innerHTML=(AU.length||av.length)?`${auH}<div class="avlist">${av.map(a=>`<div class="avc">${a.data?`<span class="ad">${esc(a.data.split("-").reverse().join("/"))}</span>`:""}<b>${esc(a.titulo||"")}</b>${a.foto?.url?`<a class="avimg${a.foto.enq?.inteira?" inteira":""}" href="${esc(a.foto.grande||a.foto.url)}" target="_blank" rel="noopener"><img src="${esc(a.foto.grande||a.foto.url)}" alt="" loading="lazy" style="${avEnqCss(a.foto.enq)}"></a>`:""}${a.texto?`<p class="avtx${a.texto.length>220?" longo":""}">${avLinks(a.texto)}</p>${a.texto.length>220?`<button type="button" class="avmais" onclick="this.previousElementSibling.classList.toggle('aberto');this.textContent=this.previousElementSibling.classList.contains('aberto')?'Ver menos':'Ver mais'">Ver mais</button>`:""}`:""}${a.link?`<a class="btn pri sm avbtn" href="${esc(avUrl(a.link))}" target="_blank" rel="noopener">${esc(a.linkTxt||"Abrir link")}</a>`:""}<span class="avacs"><button class="btn sm ghost avedit" type="button" data-avedit="${esc(a.id)}">Editar</button><button class="btn sm ghost avdel" type="button" data-avdel="${esc(a.id)}" aria-label="Apagar aviso">Apagar</button></span></div>`).join("")}</div>`:`<div class="avvazio">Nenhum aviso no momento.</div>`;
+  if(!av.length&&AU.length)$("#hAvisos").innerHTML=auH;
 }
 // v180: endereços no texto do aviso viram link clicável (abre em outra aba)
 function avLinks(t){return esc(t).replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)\]]|(?<![\w\/])www\.[^\s<]+[^\s<.,;:!?)\]])/g,u=>`<a class="avlink" href="${u.startsWith("www.")?"https://"+u:u}" target="_blank" rel="noopener">${u}</a>`)}
@@ -6116,7 +6381,7 @@ function homeCheckin(){const el=$("#hCheckin");if(!el)return;
 function selos(id,novos,andam,novoTxt,andTxt){const el=$("#"+id);if(!el)return;const P=(n,s,p)=>n+" "+(n>1?p:s);
   el.innerHTML=(novos?`<span class="sbn" title="Precisa de atenção"><i></i>${esc(P(novos,...(novoTxt||["novo","novos"])))}</span>`:"")+(andam?`<span class="sba">${esc(P(andam,...(andTxt||["em andamento","em andamento"])))}</span>`:"");el.classList.toggle("mselos",!!(novos||andam))}
 function selosFin(){if(!finAdm())return;selos("hbFinAdm",finPendentes().length,finRecs().filter(r=>!r.ps&&r.status!=="pago").length,["para lançar","para lançar"],["a pagar","a pagar"])}
-function renderHome(){homeCheckin();try{anuTile()}catch(x){}try{document.querySelectorAll(".finAdmTile").forEach(t=>t.hidden=!finAdm());selosFin()}catch(x){}
+function renderHome(){homeCheckin();setTimeout(()=>{try{renderMeu()}catch(x){}},0);try{anuTile()}catch(x){}try{document.querySelectorAll(".finAdmTile").forEach(t=>t.hidden=!finAdm());selosFin()}catch(x){}
   if(!S.ready)return;const hj=new Date();
   const dia=new Intl.DateTimeFormat("pt-BR",{timeZone:TZ,weekday:"long",day:"numeric",month:"long"}).format(hj);
   const h=Number(new Intl.DateTimeFormat("pt-BR",{timeZone:TZ,hour:"numeric",hour12:false}).format(hj));
@@ -6175,6 +6440,19 @@ function renderFora(){
   $("#foraBox").innerHTML=resHtml+`<div class="tblwrap"><table><thead><tr><th>Corretor</th><th>Imóvel</th><th>Retirada da chave</th><th>Devolução da chave prevista</th><th>Situação</th><th></th></tr></thead><tbody>${fora.map(([id,m])=>{const r=m.retirada;
     return `<tr><td>${quemHtml(r.corretor,r.vinculo)}</td><td>${esc(rotulo(m))}<div class="s">${esc(m.codigo||"")} · ${esc(FIN[m.finalidade]||"")} · ${esc(m.bairro||"")}</div></td><td>${esc(dt(r.em))}</td><td>${esc(dt(prevDe(r).toISOString()))}</td><td>${atrasada(r)?`<span class="late">atrasada</span>${S.canWrite?`<div><a class="btn sm cobrar" href="${esc(cobrarUrl(m,r))}" target="_blank" rel="noopener" title="Solicitar a chave ao corretor pelo WhatsApp">${ZAP_SVG}Solicitar chave</a></div>`:""}`:'<span class="s">no prazo</span>'}<div class="s">fora há ${esc(dur(r.em))}</div></td><td>${S.canWrite?`<button class="btn sm brass" data-act="devolver" data-id="${esc(id)}">Devolução da chave</button>`:""}</td></tr>`}).join("")}</tbody></table></div>`;
 }
+/* v206 · avisos automáticos: feriados (nacionais e do DF), dias sem atendimento presencial e a confraternização.
+   Aparecem do dia 1º do mês até o dia da data; no dia seguinte somem sozinhos. */
+function pascoa(a){const b=a%19,c=Math.floor(a/100),d=a%100,e=Math.floor(c/4),f=c%4,g=Math.floor((c+8)/25),h=Math.floor((c-g+1)/3),i=(19*b+c-e-h+15)%30,k=Math.floor(d/4),l=d%4,m=(32+2*f+2*k-i-l)%7,n=Math.floor((b+11*i+22*m)/451),mes=Math.floor((i+m-7*n+114)/31),dia=((i+m-7*n+114)%31)+1;return new Date(a,mes-1,dia)}
+function feriadosDF(a){const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");const p=pascoa(a);const mais=n=>{const d=new Date(p);d.setDate(d.getDate()+n);return iso(d)};
+  return [[a+"-01-01","Ano Novo"],[mais(-48),"Carnaval"],[mais(-47),"Carnaval"],[mais(-2),"Sexta-feira Santa"],[a+"-04-21","Tiradentes e Aniversário de Brasília"],[a+"-05-01","Dia do Trabalho"],[mais(60),"Corpus Christi"],[a+"-09-07","Independência do Brasil"],[a+"-10-12","Nossa Senhora Aparecida"],[a+"-11-02","Finados"],[a+"-11-15","Proclamação da República"],[a+"-11-20","Dia da Consciência Negra"],[a+"-11-30","Dia do Evangélico (feriado no DF)"],[a+"-12-25","Natal"]].sort((x,y)=>x[0].localeCompare(y[0]))}
+const AV_EVENTOS=[{data:"2026-12-10",titulo:"Confraternização Park Sul",sub:"12h30 · Steak Bull (Setor de Clubes Sul)",quando:"10/12 · 12h30",texto:"Nossa confraternização de fim de ano é no dia 10/12, às 12h30, no Steak Bull Churrascaria (Setor de Clubes Sul, Trecho 2).",link:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("Steak Bull Churrascaria, SCES Trecho 2, Setor de Clubes Sul, Brasília - DF"),linkTxt:"Ver no mapa",cl:"ev"}];
+function avAuto(hoje){const a=+hoje.slice(0,4),mes=hoje.slice(0,7);const dm=d=>d.slice(8,10)+"/"+d.slice(5,7);const out=[];
+  const F=[...feriadosDF(a),...(mes.slice(5)==="12"?[[(a+1)+"-01-01","Ano Novo"]]:[])].filter(([d])=>(d.slice(0,7)===mes||(mes.slice(5)==="12"&&d===(a+1)+"-01-01"))&&d>=hoje);const g=new Map();F.forEach(([d,n])=>{(g.get(n)||g.set(n,[]).get(n)).push(d)});
+  for(const [n,ds] of g)out.push({ord:ds[0],quando:ds.map(dm).join(" e "),titulo:n,texto:"",cl:"fer"});
+  [[a+"-12-24","Véspera de Natal"],[a+"-12-31","Véspera de Ano Novo"]].forEach(([d,n])=>{if(d.slice(0,7)===mes&&d>=hoje)out.push({ord:d,quando:dm(d)+" · "+n,titulo:"Sem atendimento presencial",texto:"Dia "+dm(d)+" não teremos atendimento presencial na imobiliária.",cl:"semp"})});
+  AV_EVENTOS.forEach(e=>{if(e.data.slice(0,7)===mes&&e.data>=hoje)out.push({...e,ord:e.data})});
+  return out.sort((x,y)=>x.ord.localeCompare(y.ord))}
+
 /* ---------- Histórico ---------- */
 function renderHist(){
   document.querySelectorAll("#hModo button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.h===S.hmodo));
@@ -6475,14 +6753,16 @@ function anuPerguntar(id,fin,v,obs){if(typeof anuArqDe!=="function")return;const
       <footer><button class="btn" data-close-btn>Agora não</button><button class="btn pri" id="anqSim">Sim, reativar</button></footer>`},()=>{$("#anqSim").onclick=()=>{closeModal();anuPortaisDialog(rotulo(m),"ativacao",pt=>anuArqSalvar(id,fin,null,pt))}})}}
 function statusDialog(id,fin){
   const raw=S.imoveis.get(id);const m=vista(raw,fin||raw.finalidade)||raw;
-  openModal({sm:1,body:`<header><h2>Alterar status</h2><button class="btn ghost x" data-close-btn>Fechar</button></header>
+  openModal({sm:m.finalidade==="venda"?0:1,body:`<header><h2>Alterar status</h2><button class="btn ghost x" data-close-btn>Fechar</button></header>
   <div class="bd"><p><b>${esc(rotulo(m))}</b><br><span class="note">${esc([m.codigo,m.bairro].filter(Boolean).join(" · "))}</span></p>
   <div class="stgrid">${stOpts(m).map(x=>`<button class="stopt" style="--c:var(${STATUS[x][1]})" data-st="${x}" aria-pressed="${x===m.status}">${STATUS[x][0]}${x!=="indisponivel"?`<small class="stsub">${esc(subPadrao(x,m.finalidade))}</small>`:`<small class="stsub">escolha o motivo</small>`}</button>`).join("")}
   ${m.finalidade==="locacao"?`<button class="stopt" style="--c:var(--st-disp)" data-st="disp_ocupado" aria-pressed="${m.status==="disponivel"&&!!m.prevEntrega}">Disponível, ainda ocupado<small class="stsub">Anunciado, aguardando o inquilino atual devolver</small></button>`:""}</div>
   <div id="vendBox" hidden><div class="grid2"><label class="f">Vendido para (nome do comprador)<input class="inp" id="vendNome" value="${esc(m.comprador||"")}" placeholder="Ex.: Maria Souza"></label>
-   <label class="f">Corretor que vendeu<select class="sel" id="vendCorr">${[...new Set([m.vendaCorr,m.captador,...[...(S.corr||new Map()).values()].filter(c=>c.ativo!==false&&!["colaborador","diretor","diretora"].includes(c.tipo||"")).map(c=>c.nome).sort((a,b)=>a.localeCompare(b,"pt-BR"))].filter(Boolean))].map(n=>`<option ${n===(m.vendaCorr||m.captador)?"selected":""}>${esc(n)}</option>`).join("")}</select></label>
    <label class="f">Valor da venda (R$)<input class="inp" id="vendValor" inputmode="decimal" value="${m.vendaValor||m.valor?Number(m.vendaValor||m.valor).toLocaleString("pt-BR"):""}"></label>
-   <label class="f">Data da venda<input class="inp" id="vendEm" type="date" value="${esc(m.vendaEm||hojeISO())}"></label></div></div>
+   <label class="f">Data da venda<input class="inp" id="vendEm" type="date" value="${esc(m.vendaEm||hojeISO())}"></label>
+   <label class="f">Comissão total da venda (%)<input class="inp" id="vendCom" inputmode="decimal" placeholder="Ex.: 6" value="${m.vendaComPct!=null?String(m.vendaComPct).replace(".",","):""}"></label></div>
+   <p class="sec" style="margin:12px 0 6px">Participação na venda</p><p class="note" style="margin:0 0 8px">Corretor captador, corretor vendedor e parceiros (da Park Sul ou de outra imobiliária). A soma das participações precisa dar 100%.</p>
+   <div id="vpRows" class="vprows"></div><button class="btn sm ghost" type="button" id="vpAdd">+ Parceiro</button><p class="note" id="vpTot" style="margin-top:6px"></p></div>
   <div id="ocupBox" hidden><label class="f">Previsão de entrega pelo inquilino atual<input class="inp" id="ocupData" type="date" value="${esc(m.prevEntrega||"")}"></label></div>
   <div id="stIndBox" hidden>
     <p class="sec" style="margin:4px 0 8px">Motivo da indisponibilidade</p>
@@ -6493,6 +6773,19 @@ function statusDialog(id,fin){
   <p class="err" id="sErr"></p></div>
   <footer id="stFoot" hidden><button class="btn" data-close-btn>Cancelar</button><button class="btn pri" id="stOk">Salvar status</button></footer>`},md=>{
     let alvo=null;
+    // v205: participação na venda (captador, vendedor e parceiros internos ou externos)
+    const vpNomes=[...new Set([...(S.corr||new Map()).values()].filter(c=>c.ativo!==false&&!["colaborador","diretor","diretora"].includes(c.tipo||"")).map(c=>c.nome).sort((a,b)=>a.localeCompare(b,"pt-BR")))];
+    const vpIni=(m.vendaPart&&m.vendaPart.length)?m.vendaPart:[{papel:"captador",tipo:"ps",nome:m.captador||"",pct:50},{papel:"vendedor",tipo:"ps",nome:m.vendaCorr||"",pct:50}];
+    const vpRow=(x={})=>{const ext=x.tipo==="ext";return `<div class="vprow"><select class="sel vpPap">${[["captador","Captador"],["vendedor","Vendedor"],["parceiro","Parceiro"]].map(([k,n])=>`<option value="${k}" ${x.papel===k?"selected":""}>${n}</option>`).join("")}</select>
+      <select class="sel vpTipo"><option value="ps" ${!ext?"selected":""}>Park Sul</option><option value="ext" ${ext?"selected":""}>Externo</option></select>
+      <select class="sel vpNome" ${ext?"hidden":""}><option value="">Escolha o corretor…</option>${[...new Set([x.tipo!=="ext"?x.nome:"",...vpNomes].filter(Boolean))].map(n=>`<option ${n===x.nome?"selected":""}>${esc(n)}</option>`).join("")}</select>
+      <input class="inp vpExt" placeholder="Nome do corretor" value="${esc(ext?x.nome||"":"")}" ${ext?"":"hidden"}><input class="inp vpImob" placeholder="Imobiliária" value="${esc(x.imob||"")}" ${ext?"":"hidden"}>
+      <input class="inp vpPct" inputmode="decimal" placeholder="%" value="${x.pct!=null?String(x.pct).replace(".",","):""}"><span class="vpVal"></span><button type="button" class="btn sm ghost vpDel" aria-label="Remover">✕</button></div>`};
+    const vpLer=()=>[...md.querySelectorAll(".vprow")].map(r=>{const ext=r.querySelector(".vpTipo").value==="ext";const pc=numBR(r.querySelector(".vpPct").value);return {papel:r.querySelector(".vpPap").value,tipo:ext?"ext":"ps",nome:nomePessoa(ext?r.querySelector(".vpExt").value:r.querySelector(".vpNome").value),imob:ext?r.querySelector(".vpImob").value.trim():"",pct:isFinite(pc)?pc:0}});
+    const vpCalc=()=>{const vv=numBR($("#vendValor").value)||0,cp=numBR($("#vendCom").value)||0;let t=0;md.querySelectorAll(".vprow").forEach(r=>{const pc=numBR(r.querySelector(".vpPct").value)||0;t+=pc;const vl=vv*pc/100;r.querySelector(".vpVal").innerHTML=vv?`${brl(vl)}${cp?`<small>comissão ${brl(vv*cp/100*pc/100)}</small>`:""}`:""});
+      const ok=Math.abs(t-100)<0.01;$("#vpTot").innerHTML=`Total: <b style="color:${ok?"#1f7a3f":"#b42318"}">${t.toLocaleString("pt-BR")}%</b>${cp&&vv?` · comissão total ${brl(vv*cp/100)}`:""}`;return ok};
+    const vpLig=()=>{md.querySelectorAll(".vprow").forEach(r=>{r.querySelector(".vpTipo").onchange=e=>{const ext=e.target.value==="ext";r.querySelector(".vpNome").hidden=ext;r.querySelector(".vpExt").hidden=!ext;r.querySelector(".vpImob").hidden=!ext};r.querySelector(".vpDel").onclick=()=>{r.remove();vpCalc()};r.querySelector(".vpPct").oninput=vpCalc})};
+    if($("#vpRows")){$("#vpRows").innerHTML=vpIni.map(vpRow).join("");vpLig();vpCalc();$("#vpAdd").onclick=()=>{$("#vpRows").insertAdjacentHTML("beforeend",vpRow({papel:"parceiro",tipo:"ext",pct:0}));vpLig();vpCalc()};$("#vendValor").addEventListener("input",vpCalc);$("#vendCom").addEventListener("input",vpCalc)}
     const salvar=async(v,obs,prevEntrega=null,comprador=null,extra={})=>{
       const up={status:v,statusObs:obs||"",prevEntrega,...extra,atualizadoEm:nowISO()};if(m.finalidade==="venda")up.comprador=comprador;
       if((v==="alugado"||v==="vendido")&&m.dataAnuncio&&!m.anuncioBaixaEm)up.anuncioBaixaEm=nowISO();
@@ -6510,7 +6803,14 @@ function statusDialog(id,fin){
     md.querySelectorAll('input[name="mot"]').forEach(r=>r.onchange=()=>{$("#motDataL").hidden=r.value!=="devolver"||!r.checked;$("#motOutroL").hidden=r.value!=="outro"||!r.checked;if(r.value==="outro")$("#motOutro").focus()});
     $("#stOk").onclick=()=>{
       if(alvo==="vendido"){const n=nomePessoa($("#vendNome").value);if(!n){$("#sErr").textContent="Informe para quem foi vendido.";return}
-        const vv=numBR($("#vendValor").value);salvar("vendido","Vendido para "+n,null,n,{vendaCorr:$("#vendCorr").value||"",vendaValor:isFinite(vv)&&vv>0?vv:null,vendaEm:$("#vendEm").value||hojeISO()});return}
+        const vv=numBR($("#vendValor").value);const P=vpLer();
+        if(!P.length){$("#sErr").textContent="Inclua o corretor captador e o vendedor.";return}
+        if(P.some(x=>!x.nome)){$("#sErr").textContent="Informe o nome de todos os participantes.";return}
+        if(!P.some(x=>x.papel==="vendedor")){$("#sErr").textContent="Informe o corretor vendedor.";return}
+        if(!vpCalc()){$("#sErr").textContent="A soma das participações precisa dar 100%.";return}
+        const cp=numBR($("#vendCom").value);const vend=P.find(x=>x.papel==="vendedor"),capt=P.find(x=>x.papel==="captador");
+        const parts=P.map(x=>({...x,valor:isFinite(vv)?Math.round(vv*x.pct)/100:null,com:isFinite(vv)&&isFinite(cp)&&cp>0?Math.round(vv*cp/100*x.pct)/100:null}));
+        salvar("vendido","Vendido para "+n,null,n,{vendaCorr:vend.nome+(vend.tipo==="ext"?" ("+(vend.imob||"externo")+")":""),vendaCapt:capt?capt.nome:"",vendaPart:parts,vendaComPct:isFinite(cp)&&cp>0?cp:null,vendaParceria:P.some(x=>x.tipo==="ext"),vendaValor:isFinite(vv)&&vv>0?vv:null,vendaEm:$("#vendEm").value||hojeISO()});return}
       if(alvo==="disp_ocupado"){const d=$("#ocupData").value;if(!d){$("#sErr").textContent="Informe a previsão de entrega pelo inquilino.";return}
         salvar("disponivel","Ocupado · inquilino entrega em "+d.split("-").reverse().join("/"),d);return}
       const sel=md.querySelector('input[name="mot"]:checked');
@@ -6607,8 +6907,15 @@ function reativarImv(id,fin){
   if(Date.now()<statusLiberadoAte){go();return}
   pinDialog("Voltar imóvel para a lista",()=>{statusLiberadoAte=Date.now()+5*6e4;go()},"pinStatus");
 }
-function imovelForm(id,finDefault,cautela=false){
-  const m=id?S.imoveis.get(id):{finalidade:finDefault||"locacao",status:cautela?"indisponivel":"disponivel",acesso:"chave",tipo:cautela?"Outros":"Apartamento",cautela};
+function imovelForm(id,finDefault,cautela=false,pre=null){
+  let m=id?S.imoveis.get(id):{finalidade:finDefault||"locacao",status:cautela?"indisponivel":"disponivel",acesso:"chave",tipo:cautela?"Outros":"Apartamento",cautela};
+  // v202: anúncio publicado (Anúncios › Subir anúncio) → já vem preenchido com o que o sistema tem (imóvel, proprietário, captador, valores)
+  if(pre){const m0=m,P=pre.m||{};const pf=pre.fin==="ambos"?["locacao","venda"]:[pre.fin==="venda"?"venda":"locacao"];
+    const fins=new Set([...(id?[m0.finalidade,m0.outra?.finalidade]:[]),...pf].filter(Boolean));const prim=id?m0.finalidade:pf[0];const oF=prim==="venda"?"locacao":"venda";
+    const vDe=f=>f==="venda"?(pre.vVenda??null):(pre.vAlug??null);const vAnt=f=>{const w=id&&vista(m0,f);return w?w.valor:null};
+    m={...m0};for(const [k,v] of Object.entries(P))if(v!==""&&v!=null&&(!id||!m0[k]||["link","codigo","captador","vCond","vIptu","proprietario"].includes(k)))m[k]=v;
+    m.finalidade=prim;m.valor=vDe(prim)??vAnt(prim);m.dataAnuncio=hojeISO()+"T12:00:00-03:00";m.anuncioBaixaEm=null;
+    m.outra=fins.has(oF)?{...(m0.outra&&m0.outra.finalidade===oF?m0.outra:{statusObs:"",ordem:Math.max(0,...[...S.imoveis.values()].map(x=>vista(x,oF)?.ordem||0))+1}),status:"disponivel",finalidade:oF,valor:vDe(oF)??vAnt(oF),dataAnuncio:pf.includes(oF)?m.dataAnuncio:(m0.outra?.dataAnuncio??null),anuncioBaixaEm:null}:null}
   const sec=id?(S.seg.get(id)||{}):{};
   const pu=partesUnidade(m);
   // valor e data do anúncio de venda ficam em "outra" quando o cadastro principal é de locação
@@ -6620,10 +6927,11 @@ function imovelForm(id,finDefault,cautela=false){
   const souCorr=!S.master&&souCorretorPl();
   const capt=[...new Set([...captadoresAtivos(),m.captador].filter(Boolean))].sort(cmp);
   const stSel=f=>(f==="locacao"?ST_LOC:ST_VEN).map(s=>`<option value="${s}" ${s===m.status?"selected":""}>${STATUS[s][0]}</option>`).join("");
-  openModal({body:`<header><h2>${id?"Editar imóvel":`Novo imóvel <span class="fintag" id="finTag">${finDefault==="venda"?"Venda":"Locação"}</span>`}</h2><button class="btn ghost x" data-close-btn>Fechar</button></header>
+  openModal({body:`<header><h2>${pre?`Publicar anúncio <span class="fintag">${pre.fin==="ambos"?"Venda e locação":pre.fin==="venda"?"Venda":"Locação"}</span>`:id?"Editar imóvel":`Novo imóvel <span class="fintag" id="finTag">${finDefault==="venda"?"Venda":"Locação"}</span>`}</h2><button class="btn ghost x" data-close-btn>Fechar</button></header>
   <form class="bd" id="fImv" autocomplete="off">
+   ${pre?`<div class="anupubav"><b>Vai para Imóveis disponíveis.</b> O sistema já preencheu o que tinha${pre.origem?" ("+esc(pre.origem)+")":""}. Cole o <b>link do anúncio no Netimóveis</b>, confira o valor e complete o resto.${id?` <br>Este imóvel já estava na lista: ele volta como <b>disponível</b>.`:""}</div>`:""}
    ${id?"":`<div class="finpick" hidden role="radiogroup" aria-label="Finalidade"><span class="finpick-t">Este imóvel é para</span><div class="finpick-b">${[["locacao","Locação"],["venda","Venda"],["ambos","Venda e locação"]].map(([k,v])=>`<button type="button" class="fp fp-${k}" data-fp="${k}" role="radio" aria-checked="false">${v}</button>`).join("")}</div></div>`}
-   <label class="f">Link do anúncio (cole aqui e o código é preenchido sozinho)<input class="inp" id="i_link" type="url" inputmode="url" placeholder="https://www.parksulimoveis.com/imovel/…/1191594/" value="${esc(m.link)}"></label>
+   <label class="f">Link do anúncio${pre?" no Netimóveis *":""} (cole aqui e o código é preenchido sozinho)<input class="inp" id="i_link" type="url" inputmode="url" placeholder="${pre?"https://www.netimoveis.com/imovel/…":"https://www.parksulimoveis.com/imovel/…/1191594/"}" value="${esc(m.link)}"></label>
    <div class="grid2">
     <label class="f">Código do imóvel/anúncio *<input class="inp" id="i_codigo" value="${esc(m.codigo)}"></label>
     <label class="f" ${id?"":"hidden"}>Finalidade<select class="sel" id="i_fin">${[["locacao","Locação"],["venda","Venda"],["ambos","Venda/Locação"]].map(([k,v])=>`<option value="${k}" ${(m.outra?"ambos":m.finalidade)===k?"selected":""}>${v}</option>`).join("")}</select></label>
@@ -6649,7 +6957,7 @@ function imovelForm(id,finDefault,cautela=false){
    </div>
    <div class="sec">Anúncio</div>
    <div class="grid2">
-    ${souCorr?`<label class="f">Corretor captador<input class="inp" value="${esc(meuNomePl())}" disabled></label>`:""}<label class="f" ${souCorr?"hidden":""}>Corretor captador *<select class="sel" id="i_capt"><option value="">— não informado</option><option ${m.captador===PSI_CAPT?"selected":""}>${PSI_CAPT}</option>${capt.filter(n=>n!==PSI_CAPT).map(n=>`<option ${n===m.captador?"selected":""}>${esc(n)}</option>`).join("")}</select></label>
+    ${pre||m.proprietario?`<label class="f">Proprietário<input class="inp" id="i_prop" value="${esc(m.proprietario||"")}" placeholder="Nome do proprietário"></label>`:""}${souCorr?`<label class="f">Corretor captador<input class="inp" value="${esc(meuNomePl())}" disabled></label>`:""}<label class="f" ${souCorr?"hidden":""}>Corretor captador *<select class="sel" id="i_capt"><option value="">— não informado</option><option ${m.captador===PSI_CAPT?"selected":""}>${PSI_CAPT}</option>${capt.filter(n=>n!==PSI_CAPT).map(n=>`<option ${n===m.captador?"selected":""}>${esc(n)}</option>`).join("")}</select></label>
     <label class="f" id="lb_alug">Valor do aluguel (R$) *<input class="inp" id="i_valorAlug" inputmode="decimal" placeholder="Ex.: 3.500,00" value="${fmtV(vAlug)}"></label>
     <label class="f" id="lb_venda">Valor de venda (R$) *<input class="inp" id="i_valor" inputmode="decimal" placeholder="Ex.: 650.000,00" value="${fmtV(vVenda)}"></label>
     <label class="f">Condomínio (R$ por mês)<input class="inp" id="i_vcond" inputmode="decimal" placeholder="Deixe em branco se não tiver" value="${fmtV(m.vCond)}"></label>
@@ -6732,15 +7040,16 @@ function imovelForm(id,finDefault,cautela=false){
       const un=casa?{bloco:"",numero:"",casa:g("i_casa").toUpperCase(),lote:g("i_lote").toUpperCase()}:{bloco:g("i_bloco").toUpperCase(),numero:g("i_num").toUpperCase(),casa:"",lote:""};
       const unidade=unidadeTxt({...un,tipo});
       if(!unidade&&!g("i_endereco")){$("#iErr").textContent="Informe a unidade ou o edifício do imóvel.";return}
-      const lk=g("i_link");if(lk&&!/^https?:\/\//i.test(lk)){$("#iErr").textContent="O link do anúncio deve começar com https://";return}
+      const lk=g("i_link");if(pre&&!lk){$("#iErr").textContent="Cole o link do anúncio no Netimóveis.";$("#i_link").focus();return}if(lk&&!/^https?:\/\//i.test(lk)){$("#iErr").textContent="O link do anúncio deve começar com https://";return}
       if(!id&&g("i_codigo")){const dup=[...S.imoveis.entries()].find(([,x])=>(x.codigo||"").trim()===g("i_codigo"));
         if(dup){const [did,dm]=dup;
           if(dm.arquivado){$("#iErr").innerHTML=`Esse código já está cadastrado em Baixados (${esc(rotulo(dm))}). <button class="btn sm pri" type="button" id="btnReatDup">Reativar esse imóvel com o histórico</button>`;$("#btnReatDup").onclick=()=>{closeModal();reativarImv(did)};return}
+          if(pre){$("#iErr").innerHTML=`Esse código já está na lista: <b>${esc(rotulo(dm))}</b>. <button class="btn sm pri" type="button" id="btnDupUsa2">Usar esse imóvel · deixar disponível</button>`;$("#btnDupUsa2").onclick=()=>{const lk2=g("i_link");closeModal();setTimeout(()=>imovelForm(did,null,false,{...pre,m:{...(pre.m||{}),link:lk2||pre.m?.link}}),60)};return}
           $("#iErr").textContent=`Já existe um imóvel ativo com esse código (${rotulo(dm)}). Use “Editar” nele em vez de cadastrar de novo.`;return}}
       // v197: o mesmo imóvel (unidade + bloco + condomínio/endereço) não entra duas vezes na carteira
       if(!id&&!S.imvDupOk){const nk=x=>semAcento(String(x||"")).toLowerCase().replace(/[^a-z0-9]/g,"");const pal=x=>new Set((semAcento(String(x||"")).toLowerCase().match(/[a-z]{4,}/g)||[]).filter(w=>!DUP_STOP.has(w)));const pe=pal(g("i_endereco"));
         const dupI=[...S.imoveis.entries()].find(([,x])=>!x.arquivado&&(un.numero?nk(x.numero)===nk(un.numero)&&nk(x.bloco)===nk(un.bloco):un.casa&&nk(x.casa)===nk(un.casa)&&nk(x.lote)===nk(un.lote))&&[...pal(x.endereco)].some(w=>pe.has(w)));
-        if(dupI){const [did,dm]=dupI;$("#iErr").innerHTML=`⚠ Esse imóvel já está na carteira: <b>${esc(rotulo(dm))}</b>${dm.codigo?" · cód. "+esc(dm.codigo):""}${dm.captador?" · captador "+esc(dm.captador):""}. Use “Editar” nele em vez de cadastrar de novo. <button class="btn sm" type="button" id="btnDupSegue">É outro imóvel · cadastrar mesmo assim</button>`;$("#btnDupSegue").onclick=()=>{S.imvDupOk=1;$("#btnSave").click()};return}}
+        if(dupI){const [did,dm]=dupI;$("#iErr").innerHTML=`⚠ Esse imóvel já está na carteira: <b>${esc(rotulo(dm))}</b>${dm.codigo?" · cód. "+esc(dm.codigo):""}${dm.captador?" · captador "+esc(dm.captador):""}. ${pre?"":"Use “Editar” nele em vez de cadastrar de novo. "}${pre?`<button class="btn sm pri" type="button" id="btnDupUsa">Usar esse imóvel · deixar disponível</button> `:""}<button class="btn sm" type="button" id="btnDupSegue">É outro imóvel · cadastrar mesmo assim</button>`;$("#btnDupSegue").onclick=()=>{S.imvDupOk=1;$("#btnSave").click()};if($("#btnDupUsa"))$("#btnDupUsa").onclick=()=>{const lk2=g("i_link"),cd2=g("i_codigo"),va=g("i_valorAlug"),vv=g("i_valor");closeModal();setTimeout(()=>imovelForm(did,null,false,{...pre,m:{...(pre.m||{}),link:lk2||pre.m?.link,codigo:cd2||pre.m?.codigo}}),60)};return}}
       S.imvDupOk=0;
       const num=x=>{const t=(x||"").replace(/[R$\s]/g,"").replace(/\./g,"").replace(",",".");return t?Number(t):null};
       const valorVenda=num(g("i_valor")),valorAlug=num(g("i_valorAlug")),vCond=num(g("i_vcond")),vIptu=num(g("i_viptu"));
@@ -6756,12 +7065,14 @@ function imovelForm(id,finDefault,cautela=false){
       const data={codigo:g("i_codigo"),finalidade:finSel==="ambos"?((id&&m.finalidade)||(finDefault==="venda"?"venda":"locacao")):finSel,status,link:lk,tipo,quartos:Number(g("i_quartos")),temVaga:g("i_vagaTem")==="sim",vaga:g("i_vagaTem")==="sim"?frase(g("i_vaga")):"",vagaQtd:g("i_vagaTem")==="sim"?Number(g("i_vagaQtd"))||null:null,vagaLocal:g("i_vagaTem")==="sim"?g("i_vagaLocal"):"",vagas:null,...un,unidade,endereco:nomeLugar(g("i_endereco")),bairro:g("i_bairro"),condEmail:/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g("i_condEmail"))?g("i_condEmail").toLowerCase():"",condTel:g("i_condTel"),
         captador:souCorr?meuNomePl():g("i_capt"),valor:null,dataAnuncio:g("i_data")?g("i_data")+"T12:00:00-03:00":null,anuncioBaixaEm:baixa,vCond:vCond||null,vIptu:vIptu||null,acesso:g("i_acesso"),parceiro:g("i_acesso")==="parceiro"?nomePessoa(g("i_parc")):"",obs:frase(g("i_obs")),cautela:$("#i_caut").checked,atualizadoEm:nowISO()};
       data.valor=data.finalidade==="venda"?valorVenda:valorAlug;
+      if($("#i_prop"))data.proprietario=nomePessoa?nomePessoa($("#i_prop").value):$("#i_prop").value.trim();
+      if(pre){data.status="disponivel";data.statusObs="";data.cautela=false;data.anuncioBaixaEm=null}
       if(souCorr){data.status="disponivel";data.cautela=false;data.cadastradoPor=meuNomePl()}
       // anunciado nas duas finalidades
       const oF=outraFin(data.finalidade);
       if($("#i_dupla").checked&&!data.cautela){
         const base=(m.outra&&m.outra.finalidade===oF)?m.outra:{status:"disponivel",statusObs:"",ordem:Math.max(0,...[...S.imoveis.values()].map(x=>vista(x,oF)?.ordem||0))+1};
-        data.outra={...base,finalidade:oF};
+        data.outra={...base,finalidade:oF};if(pre){data.outra.status="disponivel";data.outra.anuncioBaixaEm=null}
         data.outra.valor=oF==="venda"?valorVenda:valorAlug;
         if(data.finalidade==="locacao"){data.outra.dataAnuncio=data.dataAnuncio;data.outra.anuncioBaixaEm=data.anuncioBaixaEm;data.dataAnuncio=null;data.anuncioBaixaEm=null}
       }else data.outra=null;
@@ -6773,7 +7084,8 @@ function imovelForm(id,finDefault,cautela=false){
         if(S.admin||(souCorr&&!id)){const a=g("i_acesso"),loc=localAc(a);const v=g("i_chave");const ch=loc==="clav"?v:"",cx=loc==="caixa"?v:"",sn=temSenhaAc(a)?$("#i_senha").value.trim():"";const old=S.seg.get(ref.id)||{};
           if(ch!==(old.chave||"")||sn!==(old.senha||"")||cx!==(old.caixa||""))await db.doc("seg/"+ref.id).set({chave:ch,senha:sn,caixa:cx})}
         closeModal();
-        if(!id){const destino=data.finalidade==="venda"?"ven":"loc";if(document.documentElement.dataset.fin!==destino)setView(destino);toast(`Imóvel cadastrado em ${finSel==="ambos"?"venda e locação":data.finalidade==="venda"?"venda":"locação"}`)}else toast("Imóvel atualizado");
+        if(pre){toast("Anúncio publicado · imóvel em Imóveis disponíveis");try{await pre.onSaved(ref.id,finSel)}catch(x){console.warn(x)}}
+        else if(!id){const destino=data.finalidade==="venda"?"ven":"loc";if(document.documentElement.dataset.fin!==destino)setView(destino);toast(`Imóvel cadastrado em ${finSel==="ambos"?"venda e locação":data.finalidade==="venda"?"venda":"locação"}`)}else toast("Imóvel atualizado");
       }catch(e){$("#btnSave").disabled=false;$("#iErr").textContent=writeErr(e)}
     };
     const del=$("#btnDel");if(del)del.onclick=()=>{if(del.dataset.c){(async()=>{try{const mm=S.imoveis.get(id);await db.doc("imoveis/"+id).delete();await db.doc("seg/"+id).delete();logEv("exclusao",evImv(id,mm));closeModal();toast("Imóvel excluído")}catch(e){$("#iErr").textContent=writeErr(e)}})()}else{del.dataset.c=1;del.textContent="Confirmar exclusão"}};
@@ -7057,7 +7369,10 @@ $("#gForm").onsubmit=async e=>{if(window.__lgSalvar){window.__lgSalvar=false;ret
   $("#gOk").disabled=true;const tx=$("#gOk").textContent;$("#gOk").textContent="Entrando…";
   try{const j=await api("login",{usuario:us,senha:sn,cap});
     if(j.sessao?.trocar){API.tk=j.tk;T_USU=us;regraSenha(j.sessao.full);$("#gSenha").value="";$("#tNova").value=$("#tNova2").value="";$("#tErr").textContent="";$("#tMsg").textContent="Olá, "+j.sessao.nome.split(" ")[0]+"! Por segurança, crie uma senha só sua antes de entrar.";mostra("tForm");setTimeout(()=>$("#tNova").focus(),50);return}
-    window.__lgSalvar=true;try{$("#gForm").requestSubmit?$("#gForm").requestSubmit():(window.__lgSalvar=false)}catch{window.__lgSalvar=false}
+    const snDig=$("#gSenha").value;window.__lgSalvar=true;try{$("#gForm").requestSubmit?$("#gForm").requestSubmit():(window.__lgSalvar=false)}catch{window.__lgSalvar=false}
+    // v207: pede ao navegador para guardar usuário e senha (Chrome/Android/Edge); no iPhone o envio do formulário acima já oferece salvar
+    try{if(window.PasswordCredential&&navigator.credentials?.store)navigator.credentials.store(new PasswordCredential({id:us,password:snDig,name:j.sessao?.nome||us})).catch(()=>{})}catch{}
+    await new Promise(r=>setTimeout(r,350)); // dá tempo do gerenciador de senhas ler o formulário antes de esconder a tela de entrada
     await loginOk(j);pkOferecer(us)}
   catch(x){$("#gErr").textContent=x.message;if(/senha/i.test(x.message))$("#gSenha").select()}
   finally{capReset();$("#gOk").disabled=false;$("#gOk").textContent=tx}};
@@ -7213,6 +7528,9 @@ function aplicarPerfil(){
   if(S.ready)schedule();
 }
 try{localStorage.removeItem("qc_previa_usuario")}catch{}
+
+// v207: preenche usuário e senha guardados no navegador (quando o navegador permite), sem entrar sozinho
+(async()=>{try{if(!window.PasswordCredential||!navigator.credentials?.get)return;const c=await navigator.credentials.get({password:true,mediation:"optional"});if(c&&c.password&&$("#gNome")&&$("#gSenha")&&!$("#gSenha").value){$("#gNome").value=c.id||$("#gNome").value;$("#gSenha").value=c.password}}catch{}})();
 
 /* ---------- Quadros do topo filtram a lista ---------- */
 const QK={loc:{disp:["disponivel",""],anal:["analise",""],alug:["alugado",""],indi:["indisponivel",""],fora:["","fora"],total:["",""]},
@@ -8519,12 +8837,12 @@ $("#hCorr").addEventListener("change",renderHist);$("#aq").addEventListener("inp
 document.querySelectorAll("#pfSit button").forEach(b=>b.onclick=()=>{const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);if(![...document.querySelectorAll("#pfSit [aria-pressed=true]")].length)document.querySelector('#pfSit [data-sit="ativo"]').setAttribute("aria-pressed","true");renderCorr()});$("#hq").addEventListener("input",renderHist);
 $("#btnPin").onclick=()=>changePin("pin");$("#btnPinSt").onclick=()=>changePin("pinStatus");
 $("#btnAddCorr").onclick=()=>pessoaDialog(null);
-const SUBT={oskb:"Manutenção · Painel das O.S.",anun:"Anúncios · baixa e ativação",gestor:"Painel de gestão",painel:"Meu painel",fin:"Financeiro",com:"Marketing",cren:"Contratos · Renovação",cenc:"Contratos · Encerramento",cvis:"Vistoria · entrada e saída",centr:"Contratos · Locação",locfic:"Fichas · Locação",indloc:"Indicadores de locação",fpainel:"Painel de fichas",fvend:"Ficha do vendedor",fvenda:"Fichas · Venda",os:"O.S. · Ordem de serviço",pres:"Check-in de presença",aut:"Autorização de venda",ind:"Indicadores de locação",agenda:"Agenda de visitas",plantao:"Plantão de corretores",cad:"Cadastros de acesso",fora:"Chaves fora",hist:"Histórico",corr:"Equipe e usuários",caut:"Chaves em cautela",arq:"Baixados"};
-function setView(v){if(v==="oskb"&&S.sessao&&!S.master)v="os";if(v==="cloc"||v==="cadm"){S.ceKind=v==="cloc"?"loc":"adm";S.ceFil=S.ceFil||"novos";v="centr"}if(v==="centr")SUBT.centr=S.ceKind==="adm"?"Contratos · Administração":"Contratos · Locação";if(S.sessao&&!S.full&&["ind","indloc","fora","hist","corr","arq","caut","cad"].includes(v))v="home";if(S.sessao&&S.master&&!S.full&&!S.sessao.fichas&&["fvenda","fvend","aut","fpainel"].includes(v))v="home";if(v!=="plantao"&&S.plPrev){S.plPrev=false;S.plantao=S.plantaoReal||S.plantao}const sub=!!SUBT[v];document.documentElement.classList.toggle("subtela",sub);$("#subTitulo").textContent=SUBT[v]||"";document.documentElement.classList.toggle("inicio",v==="home");// v195: ao voltar para o início (ou para o menu das fichas), volta para o ponto onde a pessoa estava, sem precisar rolar de novo
+const SUBT={integ:"Integrações · APIs",meu:"Meu painel",mdes:"Meu desempenho",dash:"Dashboards",dashv:"Dashboard",oskb:"Manutenção · Painel das O.S.",anun:"Anúncios · baixa e ativação",gestor:"Painel de gestão",painel:"Meu painel",fin:"Financeiro",com:"Marketing",cren:"Contratos · Renovação",cenc:"Contratos · Encerramento",cvis:"Vistoria · entrada e saída",centr:"Contratos · Locação",locfic:"Fichas · Locação",indloc:"Indicadores de locação",fpainel:"Painel de fichas",fvend:"Ficha do vendedor",fvenda:"Fichas · Venda",os:"O.S. · Ordem de serviço",pres:"Check-in de presença",aut:"Autorização de venda",ind:"Indicadores de locação",agenda:"Agenda de visitas",plantao:"Plantão de corretores",cad:"Cadastros de acesso",fora:"Chaves fora",hist:"Histórico",corr:"Equipe e usuários",caut:"Chaves em cautela",arq:"Baixados"};
+function setView(v){if(v==="oskb"&&S.sessao&&!S.master)v="os";if(v==="cloc"||v==="cadm"){S.ceKind=v==="cloc"?"loc":"adm";S.ceFil=S.ceFil||"novos";v="centr"}if(v==="centr")SUBT.centr=S.ceKind==="adm"?"Contratos · Administração":"Contratos · Locação";if(S.sessao&&!S.full&&["dash","dashv","ind","indloc","fora","hist","corr","arq","caut","cad"].includes(v))v="home";if(S.sessao&&S.master&&!S.full&&!S.sessao.fichas&&["fvenda","fvend","aut","fpainel"].includes(v))v="home";if(v!=="plantao"&&S.plPrev){S.plPrev=false;S.plantao=S.plantaoReal||S.plantao}const sub=!!SUBT[v];document.documentElement.classList.toggle("subtela",sub);$("#subTitulo").textContent=SUBT[v]||"";document.documentElement.classList.toggle("inicio",v==="home");// v195: ao voltar para o início (ou para o menu das fichas), volta para o ponto onde a pessoa estava, sem precisar rolar de novo
   S.rolDe=S.rolDe||{};if(S.viewAtual&&S.viewAtual!==v)S.rolDe[S.viewAtual]=window.scrollY;const volta=(v==="home"||v==="fvenda")&&S.viewAtual&&S.viewAtual!==v&&S.rolDe[v]!=null?S.rolDe[v]:null;
-  if((sub||v==="home")&&S.viewAtual!==v)window.scrollTo({top:0});S.viewAtual=v;if(volta!=null){const y=volta;requestAnimationFrame(()=>requestAnimationFrame(()=>window.scrollTo({top:y})));setTimeout(()=>{if(Math.abs(window.scrollY-y)>40)window.scrollTo({top:y})},250)}if(v==="home"&&S.ready)renderHome();if(v==="agenda"&&S.ready)renderAgenda();if(v==="pres"&&S.ready)renderPres();if(v==="fpainel"&&!podePainelFichas())v="home";if(v==="locfic"&&document.documentElement.classList.contains("secvenda"))v="home";if(v==="locfic"){if(!S.lfManter)S.lfTela="menu";renderLocFic()}if(v==="centr"&&document.documentElement.classList.contains("secvenda"))v="home";if(v==="centr"){if($("#ceBusca"))$("#ceBox").innerHTML="";renderEntrada()}if(["cren","cenc","cvis"].includes(v)&&document.documentElement.classList.contains("secvenda"))v="home";if(v==="cren")renderRenov();if(v==="cenc")renderEncerr();if(v==="cvis")renderVist();if(v==="gestor"&&S.sessao&&!S.full)v="home";if(v==="gestor"){SUBT.gestor="Painel de gestão";$("#subTitulo").textContent=SUBT.gestor;if(S.ready)renderGestor()}if(v==="painel"&&S.ready)renderPainel();if(v==="fin"&&S.ready){SUBT.fin=S.finModo==="adm"?"Financeiro · pagamentos aos corretores":"Financeiro · meus recebíveis";$("#subTitulo").textContent=SUBT.fin;renderFin()}if(v==="com"&&S.ready){S.comTela=mktPode()?(S.comTela||"menu"):"agenda";renderCom()}if(v==="fvend")prepFicha();if(v==="fpainel")renderFPainel();if(v==="os"&&S.ready)renderOS();if(v==="ind"&&S.ready)renderInd();if(v==="indloc"&&S.ready)renderIndLoc();if(v==="aut")prepAut();
+  if((sub||v==="home")&&S.viewAtual!==v)window.scrollTo({top:0});S.viewAtual=v;if(volta!=null){const y=volta;requestAnimationFrame(()=>requestAnimationFrame(()=>window.scrollTo({top:y})));setTimeout(()=>{if(Math.abs(window.scrollY-y)>40)window.scrollTo({top:y})},250)}if(v==="home"&&S.ready){renderHome();setTimeout(()=>{try{renderMeu()}catch(x){}},0)}if(v==="agenda"&&S.ready)renderAgenda();if(v==="pres"&&S.ready)renderPres();if(v==="fpainel"&&!podePainelFichas())v="home";if(v==="locfic"&&document.documentElement.classList.contains("secvenda"))v="home";if(v==="locfic"){if(!S.lfManter)S.lfTela="menu";renderLocFic()}if(v==="centr"&&document.documentElement.classList.contains("secvenda"))v="home";if(v==="centr"){if($("#ceBusca"))$("#ceBox").innerHTML="";renderEntrada()}if(["cren","cenc","cvis"].includes(v)&&document.documentElement.classList.contains("secvenda"))v="home";if(v==="cren")renderRenov();if(v==="cenc")renderEncerr();if(v==="cvis")renderVist();if(v==="gestor"&&S.sessao&&!S.full)v="home";if(v==="gestor"){SUBT.gestor="Painel de gestão";$("#subTitulo").textContent=SUBT.gestor;if(S.ready)renderGestor()}if(v==="painel"&&S.ready)renderPainel();if(v==="fin"&&S.ready){SUBT.fin=S.finModo==="adm"?"Financeiro · pagamentos aos corretores":"Financeiro · meus recebíveis";$("#subTitulo").textContent=SUBT.fin;renderFin()}if(v==="com"&&S.ready){S.comTela=mktPode()?(S.comTela||"menu"):"agenda";renderCom()}if(v==="fvend")prepFicha();if(v==="fpainel")renderFPainel();if(v==="os"&&S.ready)renderOS();if(v==="ind"&&S.ready)renderInd();if(v==="indloc"&&S.ready)renderIndLoc();if(v==="aut")prepAut();
   if(v==="loc"||v==="ven"){document.documentElement.dataset.fin=v;$("#btnNovoTop").dataset.new=v==="ven"?"venda":"locacao";if(S.ready)renderStats()}document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.v===v));
-  ["home","aut","ind","indloc","agenda","loc","ven","fora","hist","corr","arq","caut","cad","plantao","pres","os","fvenda","fvend","fpainel","locfic","centr","cren","cenc","cvis","com","fin","painel","gestor","oskb","anun"].forEach(x=>$("#v-"+x).hidden=x!==v);if(v==="oskb"&&S.ready)renderOSKanban();if(v==="anun"&&S.ready)renderAnuncios();document.querySelectorAll(".indtab").forEach(b=>b.setAttribute("aria-selected",b.dataset.it===v));try{localStorage.setItem("qc_view2",v)}catch{}try{selFab()}catch{}}
+  ["integ","meu","mdes","dash","dashv","home","aut","ind","indloc","agenda","loc","ven","fora","hist","corr","arq","caut","cad","plantao","pres","os","fvenda","fvend","fpainel","locfic","centr","cren","cenc","cvis","com","fin","painel","gestor","oskb","anun"].forEach(x=>$("#v-"+x).hidden=x!==v);if(v==="oskb"&&S.ready)renderOSKanban();if(v==="integ"){if(S.sessao&&!S.master){v="home";$("#v-integ").hidden=true;$("#v-home").hidden=false}else integCarregar()}if(v==="meu")renderMeu();if(v==="mdes"&&S.ready)renderMeuDes();if(v==="dashv"&&S.ready){SUBT.dashv="Dashboard · "+(S.dsTipo==="ven"?"Vendas":"Locação");$("#subTitulo").textContent=SUBT.dashv;renderDash()}if(v==="anun"&&S.ready)renderAnuncios();document.querySelectorAll(".indtab").forEach(b=>b.setAttribute("aria-selected",b.dataset.it===v));try{localStorage.setItem("qc_view2",v)}catch{}try{selFab()}catch{}}
 try{const v=localStorage.getItem("qc_view2");if((v==="loc"||v==="ven")&&!(SO_LOCACAO&&v==="ven"))document.documentElement.dataset.fin=v}catch{}
 (function(){let t="light";try{t=localStorage.getItem("qc_tema")||"light"}catch{}document.documentElement.dataset.theme=t;
   const b=$("#btnTema");const upd=()=>b&&b.setAttribute("aria-label",document.documentElement.dataset.theme==="dark"?"Mudar para o modo claro":"Mudar para o modo escuro");upd();
@@ -8738,6 +9056,10 @@ function anuItens(){const L=[];const hoje=hojeISO();const d30=new Date(Date.now(
   // v193: encerramento só vem para cá quando o proprietário decidiu anunciar e as informações do anúncio foram conferidas; prazo = 1 dia antes da vistoria de saída
   for(const [id,e] of (S.encerramentos||new Map())){if(!e?.saida||e.status==="cancelado"||!encAnuncia(e)||!e.anuInfo)continue;const feito=e.anPub;if(feito&&String(feito.em).slice(0,10)<d30)continue;const pz=encAnuPrazo(e);
     L.push({k:"enc:"+id,acao:"subir",src:"enc",fins:(e.acao===ENC_ANU_AMBOS?"Venda e locação":e.acao===ENC_ANU_VENDA?"Venda":"Locação")+" · encerramento",id,tit:[e.imovel,typeof blTxt==="function"?blTxt(e.bloco):e.bloco,e.empreendimento].filter(Boolean).join(" · ")||"Imóvel",sub:"Encerramento · saída "+dBR(e.saida)+(vistDe(e)?" · vistoria de saída "+dBR(vistDe(e).slice(0,10)):"")+(e.inquilino?" · "+e.inquilino:""),info:e.anuInfo,prazo:pz,pzVist:!!vistDe(e),quando:pz,prev:e.anPrev||"",feito})}
+  // v202: autorização de venda assinada pelo proprietário → anúncio novo de venda (só as assinadas a partir de 30/11/2026; as antigas entram pelo "＋ Subir anúncio")
+  for(const [id,r] of (S.autz||new Map())){if(r?.status!=="assinada")continue;const em=String(r.assinadaEm||r.preenchidaEm||r.criadoEm||"").slice(0,10);if(!em||em<"2026-11-30")continue;const feito=r.anPub;if(feito&&String(feito.em).slice(0,10)<d30)continue;
+    const d=r.dados||{},pp=(d.props||[])[0]||{};const end=[d.tipo,d.res,d.bloco?"Bloco "+d.bloco:"",d.un,d.end].filter(Boolean).join(" · ");
+    L.push({k:"aut:"+id,acao:"subir",src:"aut",fins:"Venda · autorização",fin:"venda",id,tit:end||"Imóvel",sub:"Autorização de venda assinada"+(pp.nome?" · "+pp.nome:"")+(r.cond?.corretor?" · corretor "+r.cond.corretor:""),info:{end:end||"—",fin:"venda",valor:r.cond?.valor||"",capt:r.cond?.corretor||""},quando:em,feito})}
   for(const [k,v] of anuAvulsos()){const feito=v.feito;if(feito&&String(feito.em).slice(0,10)<d30)continue;
     L.push({k:"anu:"+k,acao:v.acao||"subir",src:"anu",id:k,tit:v.imovel||"Imóvel",sub:"Avulso · "+(v.fin||"locação")+(v.obs?" · "+v.obs:""),quando:v.prev||"",prev:v.prev||"",feito})}
   return L.sort((a,b)=>String(a.quando||"9").localeCompare(String(b.quando||"9")))}
@@ -8751,12 +9073,15 @@ function anuCard(x){const pode=anuPode();const atras=!x.feito&&x.quando&&(x.praz
     <b>${esc(x.tit)}</b><small class="s">${esc(x.sub)}</small>${x.info?`<div class="anuinf"><span><i>Endereço</i>${esc(x.info.end||"—")}</span><span><i>${x.info.fin==="venda"?"Valor de venda":"Valor de locação"}</i>${x.info.valor?esc(brlV(clNum(x.info.valor))):"—"}</span>${x.info.fin==="ambos"?`<span><i>Valor de venda</i>${x.info.valorVenda?esc(brlV(clNum(x.info.valorVenda))):"—"}</span>`:""}<span><i>IPTU</i>${x.info.iptu?esc(brlV(clNum(x.info.iptu))):"—"}</span><span><i>Condomínio</i>${x.info.cond?esc(brlV(clNum(x.info.cond))):"—"}</span><span><i>Captador</i>${esc(x.info.capt||"—")}</span></div>`:""}${x.prazo&&!x.feito?`<small class="anupz${x.prazo<=hojeISO()?" urg":""}">Subir até <b>${esc(dBR(x.prazo))}</b> · 1 dia antes da ${x.pzVist===false?"saída (vistoria ainda não agendada)":"vistoria de saída"}${x.prazo<hojeISO()?" · atrasado":x.prazo===hojeISO()?" · é hoje":""}</small>`:""}
     ${x.acao==="subir"&&!x.feito?`<label class="f anuprev"><span>Previsão de publicação</span><input class="inp" type="date" value="${esc(x.prev||"")}" data-anuprev="${esc(x.k)}" ${pode?"":"disabled"}></label>`:x.quando&&!x.feito?`<small class="anuq">${x.acao==="baixar"?(x.src==="imv"?"Desde":"Chaves entregues"):"Previsto"}: <b>${esc(dBR(x.quando))}</b>${atras?(x.acao==="baixar"?" · baixa pendente nos portais":" · atrasado"):""}</small>`:""}
     ${x.feito?`<small class="s">${esc(dBR(String(x.feito.em).slice(0,10)))} · ${esc(String(x.feito.por||"").split(" ")[0])}</small>${x.feito.portais?`<small class="anupt">${esc(anuPortTxt(x.feito.portais))}</small>`:""}`:""}
-    ${pode?`<div class="anubt">${x.src==="imv"?"":x.src==="adm"?`<button class="btn sm ghost" type="button" data-anuver="${esc(x.k)}">Ver contrato</button>`:x.src==="loc"?`<button class="btn sm ghost" type="button" data-anuver="${esc(x.k)}">Ver locação</button>`:x.src==="enc"?`<button class="btn sm ghost" type="button" data-anuver="${esc(x.k)}">Ver encerramento</button>`:`<button class="btn sm ghost" type="button" data-anudel="${esc(x.k)}">Excluir</button>`}<button class="btn sm${x.feito?" ghost":" bt-okv"}" type="button" data-anuok="${esc(x.k)}">${x.feito?"Desfazer":x.acao==="baixar"?"✓ Baixa feita":"✓ Publicado"}</button></div>`:""}</div>`}
+    ${pode?`<div class="anubt">${x.src==="imv"?"":x.src==="adm"?`<button class="btn sm ghost" type="button" data-anuver="${esc(x.k)}">Ver contrato</button>`:x.src==="loc"?`<button class="btn sm ghost" type="button" data-anuver="${esc(x.k)}">Ver locação</button>`:x.src==="enc"?`<button class="btn sm ghost" type="button" data-anuver="${esc(x.k)}">Ver encerramento</button>`:x.src==="aut"?"":`<button class="btn sm ghost" type="button" data-anudel="${esc(x.k)}">Excluir</button>`}<button class="btn sm${x.feito?" ghost":" bt-okv"}" type="button" data-anuok="${esc(x.k)}">${x.feito?"Desfazer":x.acao==="baixar"?"✓ Baixa feita":"✓ Publicado"}</button></div>`:""}</div>`}
 /* v194: semana em kanban (hoje + 6 dias, andando dia a dia), atrasados à esquerda e a fila do que vem depois embaixo */
 const anuUtil=iso=>{if(!iso)return "";const d=new Date(iso+"T12:00");const w=d.getDay();if(w===6)d.setDate(d.getDate()-1);if(w===0)d.setDate(d.getDate()-2);return d.toISOString().slice(0,10)}; // v195: sem trabalho no fim de semana
 const anuDue=x=>anuUtil(String(x.prazo||x.prev||x.quando||"").slice(0,10));
 function anuDia(iso){const d=new Date(iso+"T12:00");return {dw:d.toLocaleDateString("pt-BR",{weekday:"short"}).replace(".",""),dm:d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})}}
 ARQ_RENDER.anu=()=>renderAnuncios();
+const anuFinTxt=x=>semAcento(String(x.fin||x.info?.fin||"")+" "+String(x.fins||"")+" "+(x.src==="anu"?x.sub:"")).toLowerCase();
+const anuEhVenda=x=>/venda|ambos/.test(anuFinTxt(x));
+const anuEhLoc=x=>!anuEhVenda(x)||/locacao|ambos/.test(anuFinTxt(x));
 function renderAnuncios(){const box=$("#anuBox");if(!box)return;const L=anuItens();const hj=hojeISO();
   const dias=[];{const d=new Date(hj+"T12:00");while(dias.length<5){const w=d.getDay();if(w!==0&&w!==6)dias.push(d.toISOString().slice(0,10));d.setDate(d.getDate()+1)}} // 5 dias úteis a partir de hoje
   const pend=L.filter(x=>!x.feito);const atr=pend.filter(x=>anuDue(x)&&anuDue(x)<hj);const semana=d=>pend.filter(x=>anuDue(x)===d);
@@ -8767,7 +9092,7 @@ function renderAnuncios(){const box=$("#anuBox");if(!box)return;const L=anuItens
     ${anuPode()?`<button class="btn pri anunovo" type="button" id="anuNovo">＋ Subir anúncio</button>`:""}</div>
     <div class="kbcols anusem">${col("⚠ Atrasados","prazo vencido",atr,"atras")}${dias.map((d,i)=>{const D=anuDia(d);return col(d===hj?"Hoje":D.dw.charAt(0).toUpperCase()+D.dw.slice(1),D.dm+(d===hj?" · "+D.dw:""),semana(d),d===hj?"hoje":"dia")}).join("")}</div>
     <h3 class="subt" style="margin-top:20px">Todos os anúncios</h3>${arqFiltroHtml("anu","Feitos e arquivados",FT.length+A.length)}
-    <div class="kbcols anucols">${col("Dar baixa","alugado ou vendido",ord(pend.filter(x=>x.acao==="baixar")),"baixar")}${col("Subir anúncio","locação, venda, encerramento",ord(pend.filter(x=>x.acao==="subir")),"subir")}${col("Feitos","baixas e publicações",FT,"feito")}<section class="kbcol anucol c-arq"><header><b>Arquivados</b><span class="kbn">${A.length}</span><small>anúncios baixados · dá para reativar</small></header><div class="kblist">${A.map(anuArqCard).join("")||`<p class="kbvz">Nenhum anúncio arquivado no período</p>`}</div></section></div>`;
+    <div class="kbcols anucols">${col("Dar baixa","alugado ou vendido",ord(pend.filter(x=>x.acao==="baixar")),"baixar")}${col("Subir anúncio · Locação","nova administração, encerramento, avulso",ord(pend.filter(x=>x.acao==="subir"&&anuEhLoc(x))),"subir")}${col("Subir anúncio · Venda","autorização de venda, encerramento, avulso",ord(pend.filter(x=>x.acao==="subir"&&anuEhVenda(x))),"subirv")}${col("Feitos","baixas e publicações",FT,"feito")}<section class="kbcol anucol c-arq"><header><b>Arquivados</b><span class="kbn">${A.length}</span><small>anúncios baixados · dá para reativar</small></header><div class="kblist">${A.map(anuArqCard).join("")||`<p class="kbvz">Nenhum anúncio arquivado no período</p>`}</div></section></div>`;
   if($("#anuNovo"))$("#anuNovo").onclick=anuNovo}
 function anuNovo(){openModal({sm:1,body:`<header><h2>Subir anúncio</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd">
   <p class="note" style="margin:0 0 8px">Para imóvel que ainda não está cadastrado no sistema.</p>
@@ -8777,13 +9102,31 @@ function anuNovo(){openModal({sm:1,body:`<header><h2>Subir anúncio</h2><button 
   <footer><button class="btn" data-close-btn>Cancelar</button><button class="btn pri" id="anOk">Salvar</button></footer>`},()=>{$("#anOk").onclick=async()=>{const im=frase($("#an_im").value);if(!im){$("#anErr").textContent="Informe o imóvel.";return}
     const k=ANU_PREF+novoId();const d={tipo:"anuncio",acao:"subir",imovel:im,fin:$("#an_fin").value,prev:$("#an_prev").value||"",obs:frase($("#an_obs").value),por:S.sessao?.nome||"",em:nowISO()};
     try{await db.doc("boletos/"+k).set(d);(S.boletos=S.boletos||new Map()).set(k,d);closeModal();toast("Anúncio incluído");renderAnuncios()}catch(er){$("#anErr").textContent=er.message||String(er)}}})}
-async function anuMarcar(key,portais){const [src,...r]=key.split(":");const id=r.join(":");const mk={em:nowISO(),por:S.sessao?.nome||"",...(portais?{portais}:{})};
-  if(!portais){const x=anuItens().find(y=>y.k===key);if(x&&!x.feito){anuPortaisDialog(x.tit,x.acao==="baixar"?"baixa":"ativacao",pt=>anuMarcar(key,pt),x.sub);return}}
+/* v202: publicar (subir anúncio) → cadastra/atualiza o imóvel em Imóveis disponíveis, com link do Netimóveis e o que o sistema já sabe */
+function anuPre(x){const [src,...r]=x.k.split(":");const id=r.join(":");const I=x.info||{};const num=v=>{const n=typeof clNum==="function"?clNum(v):Number(String(v||"").replace(/\./g,"").replace(",","."));return n>0?n:null};
+  const ft=semAcento(String(x.fins||"")+" "+String(x.fin||I.fin||"")).toLowerCase();const fin=/ambos|venda e loca/.test(ft)?"ambos":/venda/.test(ft)?"venda":"locacao";
+  const P={captador:I.capt||"",vCond:num(I.cond),vIptu:num(I.iptu)};let imvId=null,origem="";const nk=t=>semAcento(String(t||"")).toLowerCase().trim();
+  if(src==="adm"){const p=S.locprocs?.get(id)||{};const md=(typeof locFichas==="function"&&locPrincipal(locFichas(id))?.dados)||{};const nv=p.imovel||{};P.proprietario=md.nome||p.cliNome||"";
+    if(p.imovelId&&S.imoveis?.get(p.imovelId))imvId=p.imovelId;Object.assign(P,{tipo:nv.tipo,bloco:nv.bloco,numero:nv.unidade,endereco:nv.cond||nv.end,bairro:nv.reg});origem="contrato de administração"}
+  else if(src==="enc"){const e=S.encerramentos?.get(id)||{};P.proprietario=e.proprietario||"";for(const [k,m] of (S.imoveis||new Map())){const w=vista(m,"locacao")||vista(m,"venda");if(w&&e.imovel&&nk(tituloCurto(w))===nk(e.imovel)){imvId=k;break}}
+    Object.assign(P,{endereco:e.empreendimento||e.imovel,bloco:e.bloco,numero:(String(e.imovel||"").match(/\d{1,4}\s*$/)||[""])[0].trim()});origem="encerramento"}
+  else if(src==="aut"){const a=S.autz?.get(id)||{};const d=a.dados||{};P.proprietario=(d.props||[])[0]?.nome||"";Object.assign(P,{tipo:d.tipo,endereco:d.res||d.end,bloco:d.bloco,numero:d.un});origem="autorização de venda"}
+  else if(src==="anu"){const v=S.boletos?.get(id)||{};P.endereco=v.imovel||"";origem="anúncio avulso"}
+  if(P.tipo){const t=TIPOS.find(t=>nk(P.tipo).startsWith(nk(t).slice(0,4)));P.tipo=t||"Outros"}if(P.bairro&&!REGIOES.includes(P.bairro))P.bairro=REGIOES.find(r=>nk(r)===nk(P.bairro))||"";
+  if(P.bloco)P.bloco=String(P.bloco).replace(/^bloco\s*/i,"").toUpperCase();
+  return {fin,origem,imvId,m:P,vAlug:fin==="venda"?null:num(I.valor),vVenda:fin==="venda"?num(I.valor):fin==="ambos"?num(I.valorVenda):null}}
+function anuPublicar(x){const pr=anuPre(x);
+  imovelForm(pr.imvId,pr.fin==="venda"?"venda":"locacao",false,{...pr,onSaved:(imvId,finSel)=>anuPortaisDialog(x.tit,"ativacao",async pt=>{
+    const r=S.imoveis?.get(imvId);const fins=pr.fin==="ambos"?["locacao","venda"]:[pr.fin];if(r&&typeof anuArqSalvar==="function")for(const f of fins)if(r.anuArq?.[f])await anuArqSalvar(imvId,f,null,pt);
+    await anuMarcar(x.k,pt,imvId)},x.sub)})}
+async function anuMarcar(key,portais,imvId){const [src,...r]=key.split(":");const id=r.join(":");const mk={em:nowISO(),por:S.sessao?.nome||"",...(portais?{portais}:{}),...(imvId?{imovelId:imvId}:{})};
+  if(!portais){const x=anuItens().find(y=>y.k===key);if(x&&!x.feito){if(x.acao==="subir"){anuPublicar(x);return}anuPortaisDialog(x.tit,x.acao==="baixar"?"baixa":"ativacao",pt=>anuMarcar(key,pt),x.sub);return}}
   if(src==="loc"){const p=S.locprocs?.get(id);if(!p)return;const v=p.anBaixa?null:mk;const ps={...(p.passos||{})};if(v&&!ps.anuncio)ps.anuncio={em:hojeISO(),por:mk.por};
     await db.doc("locprocs/"+id).update({anBaixa:v,passos:ps,hist:locHist(p,p.status,v?"Anúncio: baixa feita":"Anúncio: baixa desfeita"),atualizadoEm:nowISO()});
     if(p.imovelId&&S.imoveis?.get(p.imovelId)&&typeof anuArqSalvar==="function"){const ja=S.imoveis.get(p.imovelId).anuArq?.locacao;if(v)await anuArqSalvar(p.imovelId,"locacao",(ja?.mot||"Alugado").replace(/ · chaves entregues$/,"")+" · chaves entregues",portais);if(!v&&ja?.mot==="Alugado")await anuArqSalvar(p.imovelId,"locacao",null)}}
   else if(src==="adm"){const p=S.locprocs?.get(id);if(!p)return;const v=p.anPub?null:mk;await db.doc("locprocs/"+id).update({anPub:v,hist:locHist(p,p.status,v?"Anúncio publicado nos portais":"Publicação do anúncio desfeita"),atualizadoEm:nowISO()})}
   else if(src==="imv"){const r=S.imoveis?.get(id);if(!r)return;const A=r.anuArq||{};for(const f of Object.keys(A).filter(f=>A[f]?.pend==="imv"))await anuArqSalvar(id,f,A[f].mot,portais)}
+  else if(src==="aut"){const r=S.autz?.get(id);if(!r)return;const v=r.anPub?null:mk;await db.doc("autorizacoes/"+id).update({anPub:v});r.anPub=v}
   else if(src==="enc"){const e=S.encerramentos?.get(id);if(!e)return;const v=e.anPub?null:mk;await db.doc("encerramentos/"+id).update({anPub:v,atualizadoEm:nowISO()});e.anPub=v}
   else{const a=S.boletos?.get(id);if(!a)return;const v=a.feito?null:mk;await db.doc("boletos/"+id).update({feito:v});a.feito=v}
   toast("Anúncio atualizado");renderAnuncios();try{window.__badgesRV&&window.__badgesRV()}catch(x){}}
@@ -8801,6 +9144,124 @@ function anuInfoDialog(tit,I,nota,salvar){const dois=/venda e loca/i.test(tit);c
    <footer><button class="btn" data-close-btn>Fechar</button><button class="btn pri" type="button" id="aaOk">Está tudo certo · mandar para Anúncios</button></footer>`},()=>{
    $("#aaOk").onclick=async()=>{const v={};["end","valor","iptu","cond","capt",...(dois?["valorVenda"]:[])].forEach(k=>v[k]=($("#aa_"+k).value||"").trim());
      if(!v.end||!clNum(v.valor)||!v.capt||(dois&&!clNum(v.valorVenda))){$("#aaErr").textContent="Preencha endereço, valor e captador.";return}$("#aaOk").disabled=true;await salvar(v)}})}
+
+/* v204 · Meu painel (corretor) e Dashboards (gestão): tudo lido do próprio sistema
+   (histórico importado da planilha + o que é lançado aqui). Nada lê a planilha. */
+const DS_COR=["#0B1628","#C1652F","#6B7A99","#D9C4A3","#6F4E37","#3D5A80","#E7A77C","#8E9BB5"];
+const DS_PER=[["mes","Este mês"],["sem","Este semestre"],["semAnt","Semestre anterior"],["ano","Este ano"],["anoAnt","Ano passado"],["tudo","Todo o período"]];
+function dsFaixa(per){const d=new Date(),a=d.getFullYear(),m=d.getMonth()+1,s1=m<=6;
+  if(per==="mes")return [a*100+m,a*100+m];if(per==="sem")return s1?[a*100+1,a*100+6]:[a*100+7,a*100+12];
+  if(per==="semAnt")return s1?[(a-1)*100+7,(a-1)*100+12]:[a*100+1,a*100+6];if(per==="ano")return [a*100+1,a*100+12];if(per==="anoAnt")return [(a-1)*100+1,(a-1)*100+12];return [0,999999]}
+const dsYm=r=>(r.ano||0)*100+(r.mes||0);
+const dsNum=v=>Number(v)||0;
+const dsBRL=v=>"R$ "+Math.round(v||0).toLocaleString("pt-BR");
+const dsBRLc=v=>{v=Math.round(v||0);return v>=1e6?"R$ "+(v/1e6).toLocaleString("pt-BR",{maximumFractionDigits:1})+" mi":v>=1e4?"R$ "+(v/1e3).toLocaleString("pt-BR",{maximumFractionDigits:0})+" mil":dsBRL(v)};
+// base única: captações de locação e de venda, locações e vendas efetivadas
+function dsBase(){const H=typeof ilHistDB==="function"?ilHistDB():null;const D=typeof ilMesclar==="function"?ilMesclar(H||{adm:[],loc:[],fec:[],vis:[],ren:[],rea:[],an:[]}):{adm:[],loc:[]};
+  const reg=r=>String(r.reg||"").trim()||"Não informada";
+  const capL=(D.adm||[]).filter(r=>r.ano).map(r=>({ano:r.ano,mes:r.mes,reg:reg(r),val:dsNum(r.val),corr:r.corr||"",ref:r.end||""}));
+  const loc=(D.loc||[]).filter(r=>r.ano).map(r=>({ano:r.ano,mes:r.mes,reg:reg(r),val:dsNum(r.val),corr:r.corr||"",ref:r.end||""}));
+  const capV=[],ven=[];
+  for(const [,m] of (S.imoveis||new Map())){const v=typeof vista==="function"?vista(m,"venda"):null;if(!v||v.cautela||m.cautela)continue;const rg=String(v.bairro||m.bairro||"").trim()||"Não informada";const ref=(typeof tituloCurto==="function"?tituloCurto(v):"")||v.endereco||"";
+    const d=v.dataAnuncio||m.criadoEm;const y=ymOf(d);if(y.ano)capV.push({...y,reg:rg,val:dsNum(v.valor),corr:v.captador||m.captador||"",ref});
+    if(v.status==="vendido"){const y2=ymOf(v.vendaEm||v.anuncioBaixaEm||v.atualizadoEm);if(y2.ano){const P=(v.vendaPart||[]).filter(x=>x.tipo!=="ext"&&x.nome&&x.pct>0);ven.push({...y2,reg:rg,val:dsNum(v.vendaValor||v.valor),corr:v.vendaCorr||v.captador||m.captador||"",ref,parts:P.length?P.map(x=>({corr:x.nome,pct:x.pct})):[{corr:v.vendaCorr||v.captador||m.captador||"",pct:100}],parceria:!!v.vendaParceria})}}}
+  return {capL,loc,capV,ven}}
+const dsCorr=nome=>typeof corrLoc==="function"?corrLoc(nome):{id:"",nome:nome||"Sem corretor",time:""};
+function dsFiltra(L,per,fn){const [a,b]=dsFaixa(per);return L.filter(r=>{const k=dsYm(r);return k>=a&&k<=b&&(!fn||fn(r))})}
+const dsSoma=L=>L.reduce((t,r)=>t+r.val,0);
+// venda dividida: cada corretor da Park Sul recebe a parte dele (participação %) no VGV; parceiros externos ficam fora
+const dsCotas=L=>L.flatMap(r=>r.parts?r.parts.map(p=>({...r,corr:p.corr,val:r.val*p.pct/100,pct:p.pct})):[r]);
+function dsMeses(per){const [a,b]=dsFaixa(per);let ini=a,fim=b;if(per==="tudo"){const d=new Date();fim=d.getFullYear()*100+d.getMonth()+1;let y=Math.floor(fim/100),m=fim%100-11;if(m<1){m+=12;y--}ini=y*100+m}
+  const out=[];let y=Math.floor(ini/100),m=ini%100;while(y*100+m<=fim&&out.length<24){out.push({a:y,m});m++;if(m>12){m=1;y++}}return out}
+/* ---------- peças visuais (animadas) ---------- */
+function dsKpi(t,n,v,cor,sub){if(n==null)return `<div class="dsk" style="--k:${cor}"><span class="dskt">${esc(t)}</span><b class="dskn" data-cntv="${Math.round(v||0)}">R$ 0</b>${sub?`<small>${sub}</small>`:""}</div>`;return `<div class="dsk" style="--k:${cor}"><span class="dskt">${esc(t)}</span><b class="dskn" data-cnt="${n}">0</b>${v!=null?`<span class="dskv" data-cntv="${Math.round(v)}">R$ 0</span>`:""}${sub?`<small>${sub}</small>`:""}</div>`}
+function dsBarras(series,meses){const mx=Math.max(1,...series.flatMap(s=>s.vals));
+  return `<div class="dsbars">${meses.map((x,i)=>`<div class="dsbcol"><div class="dsbst">${series.map(s=>`<i style="--h:${(s.vals[i]/mx*100).toFixed(1)}%;--c:${s.cor};--d:${i*40}ms" title="${esc(s.nome)}: ${s.vals[i]}"><em>${s.vals[i]||""}</em></i>`).join("")}</div><span>${MESES_ABR[x.m-1]}${meses.length>12||x.m===1?"/"+String(x.a).slice(2):""}</span></div>`).join("")}</div>
+   <div class="dsleg">${series.map(s=>`<span><b style="background:${s.cor}"></b>${esc(s.nome)}</span>`).join("")}</div>`}
+function dsDonut(pares,fmt){const tot=pares.reduce((t,p)=>t+p[1],0);if(!tot)return `<p class="note">Sem dados no período.</p>`;
+  const top=pares.slice(0,6);const resto=pares.slice(6).reduce((t,p)=>t+p[1],0);if(resto)top.push(["Outras regiões",resto]);
+  const R=54,C=2*Math.PI*R;let acc=0;
+  const arcs=top.map((p,i)=>{const f=p[1]/tot;const a=`<circle r="${R}" cx="70" cy="70" fill="none" stroke="${DS_COR[i%DS_COR.length]}" stroke-width="22" stroke-dasharray="${(f*C).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-acc*C).toFixed(2)}" style="--d:${i*90}ms"><title>${esc(p[0])}: ${Math.round(f*100)}%</title></circle>`;acc+=f;return a}).join("");
+  return `<div class="dsdon"><svg viewBox="0 0 140 140" role="img" aria-label="Participação por região"><g transform="rotate(-90 70 70)">${arcs}</g><text x="70" y="66" text-anchor="middle" class="dsdt">${fmt?fmt(tot):tot}</text><text x="70" y="84" text-anchor="middle" class="dsds">total</text></svg>
+   <ul>${top.map((p,i)=>`<li><b style="background:${DS_COR[i%DS_COR.length]}"></b><span>${esc(p[0])}</span><strong>${Math.round(p[1]/tot*100)}%</strong><small>${fmt?fmt(p[1]):p[1]}</small></li>`).join("")}</ul></div>`}
+function dsRank(pares,fmt,cor){const mx=Math.max(1,...pares.map(p=>p[1]));if(!pares.length)return `<p class="note">Sem dados no período.</p>`;
+  return `<div class="dsrank">${pares.map((p,i)=>`<div class="dsrk"><span class="dsrn">${i+1}</span><span class="dsrl">${esc(p[0])}</span><div class="dsrb"><i style="--w:${(p[1]/mx*100).toFixed(1)}%;--c:${cor};--d:${i*50}ms"></i></div><b>${fmt?fmt(p[1]):p[1]}</b></div>`).join("")}</div>`}
+const dsPan=(t,sub,html,cl)=>`<section class="dsp ${cl||""}"><header><h3>${esc(t)}</h3>${sub?`<p>${sub}</p>`:""}</header>${html}</section>`;
+const porChave=(L,f,v)=>{const m=new Map();L.forEach(r=>{const k=f(r);m.set(k,(m.get(k)||0)+(v?v(r):1))});return [...m].sort((a,b)=>b[1]-a[1])};
+function dsAnimar(box){requestAnimationFrame(()=>{box.classList.add("dson");
+  box.querySelectorAll("[data-cnt]").forEach(el=>dsConta(el,+el.dataset.cnt,x=>Math.round(x).toLocaleString("pt-BR")));
+  box.querySelectorAll("[data-cntv]").forEach(el=>dsConta(el,+el.dataset.cntv,x=>dsBRL(x)))})}
+function dsConta(el,alvo,fmt){const t0=performance.now(),dur=900;const passo=t=>{const p=Math.min(1,(t-t0)/dur);const e=1-Math.pow(1-p,3);el.textContent=fmt(alvo*e);if(p<1)requestAnimationFrame(passo)};requestAnimationFrame(passo)}
+function dsPerSel(id,per){return `<label class="f dsper">Período<select class="sel" id="${id}">${DS_PER.map(([k,n])=>`<option value="${k}" ${k===per?"selected":""}>${n}</option>`).join("")}</select></label>`}
+/* ---------- Meu painel: o hub do corretor ---------- */
+function renderMeu(){const b=$("#meuBadge");if(!b)return;const n=[$("#hbAg")?.textContent,$("#hbFin")?.textContent].filter(x=>x&&x.trim()).join(" · ");b.textContent=n;b.hidden=!n}
+/* ---------- Meu desempenho (cada corretor vê só o dele; o master escolhe o corretor) ---------- */
+function renderMeuDes(){const box=$("#mdBox");if(!box)return;const per=S.mdPer||"sem";const B=dsBase();
+  const corrs=[...(S.corr||new Map())].filter(([,c])=>c.ativo!==false).sort((a,b)=>a[1].nome.localeCompare(b[1].nome,"pt-BR"));
+  const meuId=S.full&&S.mdCorr?S.mdCorr:(S.sessao?.id||"");const meuNome=S.corr?.get(meuId)?.nome||meuNomePl()||S.sessao?.nome||"";const kn=chaveNome(meuNome);
+  const eu=r=>{const c=dsCorr(r.corr);return (c.id&&c.id===meuId)||chaveNome(r.corr)===kn};
+  const cL=dsFiltra(B.capL,per,eu),cV=dsFiltra(B.capV,per,eu),lo=dsFiltra(B.loc,per,eu),ve=dsFiltra(dsCotas(B.ven),per,eu);
+  const meses=dsMeses(per);const pm=(L)=>meses.map(x=>L.filter(r=>r.ano===x.a&&r.mes===x.m).length);
+  const modo=S.mdReg||"cap";const RL=modo==="cap"?[...cL,...cV]:[...lo,...ve];
+  box.innerHTML=`<div class="dshead"><div><span class="dskick">Meu desempenho</span><h2>${esc(meuNome||"Corretor")}</h2></div><div class="dsfil">${S.full?`<label class="f dsper">Corretor<select class="sel" id="mdCorr">${corrs.map(([id,c])=>`<option value="${esc(id)}" ${id===meuId?"selected":""}>${esc(c.nome)}</option>`).join("")}</select></label>`:""}${dsPerSel("mdPer",per)}</div></div>
+   <div class="dskpis">${dsKpi("Captações · venda",cV.length,dsSoma(cV),"#C1652F","valor captado")}${dsKpi("Captações · locação",cL.length,dsSoma(cL),"#0B1628","valor dos aluguéis")}${dsKpi("Locações efetivadas",lo.length,dsSoma(lo),"#3D5A80","VGL")}${dsKpi("Vendas efetivadas",ve.length,dsSoma(ve),"#6F4E37",ve.some(r=>r.pct<100)?"VGV · minha participação":"VGV")}</div>
+   ${dsPan("Evolução no período","Quantidade por mês",dsBarras([{nome:"Captações venda",cor:"#C1652F",vals:pm(cV)},{nome:"Captações locação",cor:"#0B1628",vals:pm(cL)},{nome:"Locações",cor:"#6B7A99",vals:pm(lo)},{nome:"Vendas",cor:"#D9C4A3",vals:pm(ve)}],meses))}
+   ${dsPan("Performance por região",`<span class="dsseg"><button type="button" data-mdreg="cap" aria-pressed="${modo==="cap"}">Captações</button><button type="button" data-mdreg="fec" aria-pressed="${modo==="fec"}">Locações e vendas</button></span>`,dsDonut(porChave(RL,r=>r.reg)))}
+   <div class="dsfoot"><button class="btn" type="button" data-goto="painel">Meus imóveis e processos</button></div>`;
+  $("#mdPer").onchange=e=>{S.mdPer=e.target.value;renderMeuDes()};if($("#mdCorr"))$("#mdCorr").onchange=e=>{S.mdCorr=e.target.value;renderMeuDes()};
+  box.querySelectorAll("[data-mdreg]").forEach(b=>b.onclick=()=>{S.mdReg=b.dataset.mdreg;renderMeuDes()});dsAnimar(box)}
+/* ---------- Dashboards (gestão): Locação e Vendas ---------- */
+function dsEquipes(L){// volume pessoal (cada corretor), da equipe e total geral
+  const g=new Map();L.forEach(r=>{const c=dsCorr(r.corr);const t=c.time||"Sem equipe";const n=c.nome||"Sem corretor";const e=g.get(t)||g.set(t,new Map()).get(t);const x=e.get(n)||{q:0,v:0};x.q++;x.v+=r.val;e.set(n,x)});
+  const eqs=[...g].map(([t,m])=>({t,rows:[...m].sort((a,b)=>b[1].v-a[1].v||b[1].q-a[1].q),q:[...m.values()].reduce((s,x)=>s+x.q,0),v:[...m.values()].reduce((s,x)=>s+x.v,0)})).sort((a,b)=>b.v-a.v||b.q-a.q);
+  const tq=eqs.reduce((s,e)=>s+e.q,0),tv=eqs.reduce((s,e)=>s+e.v,0);return {eqs,tq,tv}}
+function dsEqHtml(L,rot){const {eqs,tq,tv}=dsEquipes(L);if(!tq)return `<p class="note">Sem dados no período.</p>`;
+  return `<div class="dseqs">${eqs.map((e,i)=>`<details class="dseq" ${i<2?"open":""} style="--c:${DS_COR[i%DS_COR.length]}"><summary><span class="dseqn">${esc(e.t)}</span><span class="dseqb"><i style="--w:${(e.v/(tv||1)*100||e.q/tq*100).toFixed(1)}%"></i></span><b>${e.q}</b><b>${dsBRLc(e.v)}</b><small>${Math.round((tv?e.v/tv:e.q/tq)*100)}%</small></summary>
+    <table class="dseqt"><thead><tr><th>Corretor (pessoal)</th><th class="n">Qtd.</th><th class="n">${esc(rot)}</th><th class="n">% da equipe</th></tr></thead><tbody>${e.rows.map(([n,x])=>`<tr><td>${esc(n)}</td><td class="n">${x.q}</td><td class="n">${dsBRL(x.v)}</td><td class="n">${Math.round((e.v?x.v/e.v:x.q/e.q)*100)}%</td></tr>`).join("")}</tbody>
+    <tfoot><tr><td>Volume da equipe</td><td class="n">${e.q}</td><td class="n">${dsBRL(e.v)}</td><td class="n">100%</td></tr></tfoot></table></details>`).join("")}
+   <div class="dseqtot"><span>Volume total</span><b>${tq}</b><b>${dsBRL(tv)}</b></div></div>`}
+function renderDash(){const box=$("#dsBox");if(!box)return;if(S.viewAtual==="dashv"&&$("#subTitulo"))$("#subTitulo").textContent="Dashboard · "+(S.dsTipo==="ven"?"Vendas":"Locação");const tipo=S.dsTipo||"loc",per=S.dsPer||"sem";const B=dsBase();const loc=tipo==="loc";
+  const cap=dsFiltra(loc?B.capL:B.capV,per),fec=dsFiltra(loc?B.loc:B.ven,per),fecC=loc?fec:dsCotas(fec);const capO=dsFiltra(loc?B.capV:B.capL,per);
+  const meses=dsMeses(per);const pm=L=>meses.map(x=>L.filter(r=>r.ano===x.a&&r.mes===x.m).length);
+  const V=loc?"VGL":"VGV",nf=loc?"Locações efetivadas":"Vendas efetivadas",tk=fec.length?dsSoma(fec)/fec.length:0;
+  const aba=S.dsAba||"geral";const fv=x=>dsBRLc(x);
+  const corPri=loc?"#0B1628":"#C1652F",corSec=loc?"#6B7A99":"#D9C4A3";
+  let corpo="";
+  if(aba==="geral")corpo=`<div class="dskpis">${dsKpi(loc?"Captações · locação":"Captações · venda",cap.length,dsSoma(cap),corPri,loc?"valor dos aluguéis":"valor captado")}${dsKpi(nf,fec.length,dsSoma(fec),corSec,V)}${dsKpi("Ticket médio",null,tk,"#6F4E37",loc?"aluguel médio por locação":"valor médio por venda")}${loc?dsKpi("Captações gerais",cap.length+capO.length,null,"#3D5A80",`${cap.length} locação · ${capO.length} venda`):dsKpi("Vendas em parceria",fec.filter(r=>r.parceria).length,null,"#3D5A80","com corretor ou imobiliária de fora")}</div>
+     ${dsPan("Evolução no período","Quantidade por mês",dsBarras([{nome:loc?"Captações":"Captações de venda",cor:corPri,vals:pm(cap)},{nome:nf,cor:corSec,vals:pm(fec)}],meses))}
+     <div class="dsgrid2">${dsPan("Captações por região","Participação de cada região",dsDonut(porChave(cap,r=>r.reg)))}${dsPan(nf+" por região",V+" de cada região",dsDonut(porChave(fec,r=>r.reg,r=>r.val),fv))}</div>`;
+  else if(aba==="corr")corpo=`<div class="dsgrid2">${dsPan("Captações por corretor","Quantidade",dsRank(porChave(cap,r=>dsCorr(r.corr).nome).slice(0,15),null,corPri))}${dsPan(nf+" por corretor",loc?V:V+" pela participação de cada corretor",dsRank(porChave(fecC,r=>dsCorr(r.corr).nome,r=>r.val).slice(0,15),fv,corSec))}</div>
+     ${dsPan("Quantidade de "+(loc?"locações":"vendas")+" por corretor","",dsRank(porChave(fecC,r=>dsCorr(r.corr).nome).slice(0,15),null,"#6F4E37"))}`;
+  else if(aba==="eq")corpo=`${dsPan(nf+" por equipe","Volume pessoal de cada corretor, volume da equipe e volume total. Toque na equipe para abrir.",dsEqHtml(fecC,V))}${dsPan("Captações por equipe","Mesma leitura para as captações",dsEqHtml(cap,"Valor captado"))}`;
+  box.innerHTML=`<div class="dshead"><div><span class="dskick">Dashboard</span><h2>${loc?"Locação":"Vendas"}</h2></div><div class="dsfil">${dsPerSel("dsPer",per)}</div></div>
+   <div class="dstabs" role="tablist">${[["geral","Visão geral"],["corr","Corretores"],["eq","Equipes"]].map(([k,n])=>`<button type="button" role="tab" data-dsaba="${k}" aria-selected="${k===aba}">${n}</button>`).join("")}</div>
+   ${corpo}
+   ${loc&&S.full?`<div class="dsfoot"><button class="btn ghost" type="button" data-goto="indloc">Relatório detalhado e importação do histórico</button></div>`:""}`;
+  $("#dsPer").onchange=e=>{S.dsPer=e.target.value;renderDash()};box.querySelectorAll("[data-dsaba]").forEach(b=>b.onclick=()=>{S.dsAba=b.dataset.dsaba;renderDash()});dsAnimar(box)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-dstipo]");if(!b)return;S.dsTipo=b.dataset.dstipo;S.dsAba="geral";setView("dashv")});
+/* v205 · Integrações (só master). Estrutura pronta: cada API fica "Não instalada" até a chave ser colocada no servidor
+   (Apps Script › Configurações do projeto › Propriedades do script). A chave NUNCA fica na página nem no banco. */
+const INTEG=[
+ {k:"c2s",n:"C2S · Contact2Sale",cat:"Leads e CRM",cor:"#1E6FD9",chave:"PS_C2S_TOKEN",faz:["Recebe os leads dos portais e do site direto no sistema","Distribui o lead para o corretor certo (ex.: o do plantão)","Mostra no Meu desempenho os leads recebidos e atendidos"],campos:[["conta","ID da conta / empresa no C2S"],["fila","Fila ou equipe padrão para os leads"]]},
+ {k:"gigachat",n:"GigaChat",cat:"Atendimento e chat",cor:"#7A4CC2",chave:"PS_GIGACHAT_TOKEN",faz:["Atendimento automático das conversas com clientes","Encaminha a conversa para o corretor","Registra o atendimento no histórico do cliente"],campos:[["conta","ID da conta / workspace"],["canal","Canal ou número conectado"]]},
+ {k:"portais",n:"Netimóveis e portais",cat:"Anúncios",cor:"#C1652F",chave:"PS_PORTAIS_TOKEN",faz:["Publicar o anúncio direto do Subir anúncio","Dar baixa no portal quando o imóvel é alugado ou vendido","Trazer o link e o código do anúncio sozinho"],campos:[["codImob","Código da imobiliária no portal"],["portais","Portais ligados (Netimóveis, DF Imóveis, WImóveis…)"]]},
+ {k:"whatsapp",n:"WhatsApp Business (API oficial)",cat:"Mensagens",cor:"#25D366",chave:"PS_WHATSAPP_TOKEN",faz:["Enviar fichas e links sem abrir o WhatsApp no celular","Lembretes automáticos (vencimento, vistoria, visita)","Avisos do sistema para os corretores"],campos:[["numero","Número oficial (com DDD)"],["phoneId","ID do número no Meta"]]},
+ {k:"boletos",n:"Banco · boletos e Pix",cat:"Financeiro",cor:"#0D6B3A",chave:"PS_BANCO_TOKEN",faz:["Gerar os boletos da locação pelo Financeiro","Baixa automática quando o boleto é pago","Repasse ao proprietário com comprovante"],campos:[["banco","Banco ou plataforma (Inter, Asaas…)"],["conta","Conta / carteira"]]},
+ {k:"assinatura",n:"Assinatura digital",cat:"Contratos",cor:"#0B1628",chave:"PS_ASSINATURA_TOKEN",faz:["Enviar contrato e autorização para assinar","Marcar “Contrato assinado” sozinho quando todos assinam","Guardar o PDF assinado no processo"],campos:[["plataforma","Plataforma (ZapSign, Clicksign, D4Sign…)"],["pasta","Pasta ou modelo padrão"]]}
+];
+function renderInteg(){const box=$("#igBox");if(!box)return;if(!S.master){box.innerHTML=`<p class="note">Só o master acessa as integrações.</p>`;return}
+  const C=S.integCfg||{};const st=x=>C[x.k]?.ativo?["Aguardando a chave","pend"]:["Não instalada","off"];
+  box.innerHTML=`<div class="dshead"><div><span class="dskick">Somente master</span><h2>Integrações</h2></div></div>
+   <p class="note igintro">A estrutura de cada integração já está pronta. Para instalar: contrate o serviço, gere a <b>chave da API</b> no painel dele e cole no servidor do sistema (Apps Script › Configurações do projeto › <b>Propriedades do script</b>) com o nome indicado no cartão. A chave nunca fica na página nem no banco, por segurança. Depois é só me avisar que eu ligo a integração.</p>
+   <div class="iggrid">${INTEG.map(x=>{const [t,cl]=st(x);const c=C[x.k]||{};return `<article class="igc" style="--c:${x.cor}">
+     <header><span class="igcat">${esc(x.cat)}</span><span class="igst ${cl}">${t}</span></header><h3>${esc(x.n)}</h3>
+     <ul>${x.faz.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>
+     <div class="igkey"><span>Nome da chave no servidor</span><code>${x.chave}</code></div>
+     <div class="igfs">${x.campos.map(([k,l])=>`<label class="f">${esc(l)}<input class="inp" data-igk="${x.k}" data-igc="${k}" value="${esc(c[k]||"")}" placeholder="opcional"></label>`).join("")}</div>
+     <footer><label class="chkl"><input type="checkbox" data-igat="${x.k}" ${c.ativo?"checked":""}> <span>Vamos usar esta integração</span></label><button class="btn sm pri" type="button" data-igsave="${x.k}">Salvar</button></footer></article>`}).join("")}</div>`;
+  box.querySelectorAll("[data-igsave]").forEach(b=>b.onclick=async()=>{const k=b.dataset.igsave;const o={...(C[k]||{})};box.querySelectorAll(`[data-igk="${k}"]`).forEach(i=>o[i.dataset.igc]=i.value.trim());o.ativo=!!box.querySelector(`[data-igat="${k}"]`)?.checked;o.em=nowISO();o.por=S.sessao?.nome||"";
+    const novo={...C,[k]:o};b.disabled=true;try{await db.doc("cfg/integracoes").set(novo);S.integCfg=novo;toast("Integração salva");renderInteg()}catch(e){b.disabled=false;toast(typeof writeErr==="function"?writeErr(e):e.message)}})}
+function integCarregar(){if(S.integSub){renderInteg();return}S.integSub=1;try{db.doc("cfg/integracoes").onSnapshot(d=>{S.integCfg=d.exists?(d.data()||{}):{};if(S.viewAtual==="integ")renderInteg()},()=>{S.integCfg=S.integCfg||{};renderInteg()})}catch(e){S.integCfg=S.integCfg||{}}renderInteg()}
 </script>
 
 </body>
