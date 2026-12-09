@@ -2356,6 +2356,24 @@ html body .cx.aberto .cxtog{transform:rotate(180deg)}
 html body .cx .cxtog:hover{background-color:#FFF8F2}
 :root[data-theme="dark"] body .cx .cxtog{background-color:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)}
 html body .lflist .lfcard.cx,html body .anucard.cx{padding-right:46px!important}html body .lfcard.cx .lfst{white-space:normal}
+/* v216 · checklist no boleto (Financeiro) e várias taxas extras */
+html body .bckg{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin:6px 0 10px}
+html body .bck{border:1px solid var(--line,#e4dccd);border-radius:10px;padding:8px 10px;background:#fff}
+html body .bck span{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:#6B7A99;font-weight:700}
+html body .bck b{display:block;font-size:1rem;color:#0B1628}html body .bck small{display:block;font-size:.72rem;color:#6B7A99}
+html body .bcktx{border:1px solid #E4C7B2;background:#FFF8F2;border-radius:10px;padding:10px 12px}
+html body .bckt{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:#9A4A1F;font-weight:800;margin-bottom:6px}
+html body .bckl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:6px 0;border-top:1px dashed #E4C7B2}
+html body .bckl:first-of-type{border-top:0}html body .bckl b{font-size:.9rem}html body .bckl span{font-weight:700}html body .bckl small{grid-column:1/-1;color:#6B7A99;font-size:.74rem}
+html body .fmini .fmck{display:block;font-style:normal;font-size:.72rem;color:#9A4A1F;background:#FFF3EA;border-radius:6px;padding:3px 6px;margin-top:6px;line-height:1.35}
+html body .cltexr{display:grid;gap:6px;margin-top:6px}
+html body .cltexm{grid-template-columns:minmax(0,1fr) auto;align-items:start;padding-top:8px;border-top:1px dashed var(--line,#e4dccd)}
+html body .cltexm .clin2{grid-column:1/2}html body .cltexm>input{grid-column:1/2}
+html body .cltexdel{grid-column:2;grid-row:1;width:30px;height:30px;border-radius:50%;border:1px solid #E6DED2;background:#fff;color:#b3311f;font-size:18px;cursor:pointer}
+html body .cltexadd{margin-top:8px}
+html body .cltexm[hidden]{display:none!important}
+:root[data-theme="dark"] body .bck{background:#0B1628;border-color:#24365a}:root[data-theme="dark"] body .bck b{color:#fff}
+:root[data-theme="dark"] body .bcktx{background:rgba(193,101,47,.12);border-color:rgba(193,101,47,.4)}:root[data-theme="dark"] body .fmini .fmck{background:rgba(193,101,47,.16);color:#F6BC94}
 </style>
 </head>
 <body>
@@ -4599,6 +4617,12 @@ function fdPdf(titulo,topo,sec,v,rodape,soHtml){const E=esc;const X=(k,o)=>`( ${
 <h1>${E(titulo)}</h1>${topo}${sec.map(([tit,L],i)=>`${i?`<h3>${E(tit.toUpperCase())}</h3>`:""}${L.map(r=>`<p>${linha(r)}</p>`).join("")}`).join("")}${rodape?`<p class="rod">${E(rodape)}</p>`:""}</body></html>`;
   if(soHtml)return html.replace(/<div class="bar">[\s\S]*?<\/button><\/div>/,"");
   const w=window.open("","_blank");if(!w){toast("O navegador bloqueou a nova janela. Permita pop-ups para este site.");return}w.document.open();w.document.write(pgNum(html));w.document.close()}
+/* v216 · várias taxas extras (manutenção, recomposição…): a 1ª é a padrão; o botão "+ Taxa extra" abre mais linhas */
+function clTexLinha(i,v0){v0=v0||{};const e=x=>esc(v0[x]??"");return `<span class="cltexr cltexm" data-texi="${i}"><input class="inp" id="cl_tex${i}D" type="text" value="${e("tex"+i+"D")}" placeholder="tipo da taxa ${i}"><span class="clin2"><input class="inp" id="cl_tex${i}V" inputmode="decimal" value="${e("tex"+i+"V")}" placeholder="valor R$"><input class="inp" id="cl_tex${i}P" inputmode="decimal" value="${e("tex"+i+"P")}" placeholder="parcelas"></span><button type="button" class="cltexdel" data-texdel="${i}" aria-label="Remover taxa ${i}">×</button></span>`}
+function clTaxas(v){v=v||{};const L=[];if(v.texTem!=="Sim")return L;if(clNum(v.texV)>0)L.push({d:v.texD||"Taxa extra",v:clNum(v.texV),p:Math.round(clNum(v.texP))||0});
+  const n=Math.max(1,Math.round(clNum(v.texN))||1);for(let i=2;i<=n;i++){if(clNum(v["tex"+i+"V"])>0)L.push({d:v["tex"+i+"D"]||"Taxa extra "+i,v:clNum(v["tex"+i+"V"]),p:Math.round(clNum(v["tex"+i+"P"]))||0})}return L}
+document.addEventListener("click",e=>{const add=e.target.closest("#clTexAdd");if(add){const n=$("#cl_texN");const i=(Math.round(clNum(n.value))||1)+1;n.value=String(i);$("#clTexMais").insertAdjacentHTML("beforeend",clTexLinha(i,{}));$("#cl_tex"+i+"D")?.focus();n.dispatchEvent(new Event("input",{bubbles:true}));return}
+  const del=e.target.closest("[data-texdel]");if(del){const r=del.closest(".cltexm");r.querySelectorAll("input").forEach(x=>x.value="");r.hidden=true;r.querySelector("input")?.dispatchEvent(new Event("input",{bubbles:true}))}});
 function rsBase(pid){const p=S.locprocs?.get(pid);if(!p)return null;const a=p.aprov||{};const im=p.imovelId&&S.imoveis?.get(p.imovelId);const v=im?vista(im,"locacao"):null;const c=(()=>{try{return finContrato(pid)}catch(e){return null}})()||{};
   const G={CAUCAO:"Caução",FIADOR:"Fiadores",FIANCA:"Seguro Fiança",CAPITALIZACAO:"Título de Capitalização"};const gk=semAcento(a.garantia||"").toUpperCase();const gar=Object.entries(G).find(([k])=>gk.includes(k))?.[1]||(/cred/i.test(a.garantia||"")?"CredPago":"");
   const rc=finRecs().find(r=>r.procId===pid&&r.pagoEm);const acs=v?.acesso||im?.acesso||"";
@@ -4658,7 +4682,7 @@ function clDialog(pid){const p=S.locprocs?.get(pid);const v0=clBase(pid);if(!v0)
     ${L("Valor da garantia (R$)",T("vgar",""))}${Lr("Seguro incêndio contratado? *",R("segTem"),T("seg","valor R$"))}${Lr("Desconto de pontualidade?",R("dp"),T("dpv","valor R$"))}</div>
    <h3 class="subt">4. Encargos e proporcionais de entrada</h3><div class="grid2">${Lr("Condomínio? *",R("condTem"),T("cond","valor mensal R$"))}${Lr("IPTU? *",R("iptuTem"),T("iptuq","valor da cota R$"))}
     ${L("Código do IPTU",T("iptuc","","text"))}${Lr("Água *",R("agua",["Ligada","Desligada"]),T("aguap","protocolo de troca","text"))}${Lr("Energia *",R("luz",["Ligada","Desligada"]),T("luzp","protocolo de troca","text"))}${Lr("Gás",R("gas",["Ligada","Desligada","Não possui"]))}${Lr("Troca de titularidade solicitada?",R("tit"))}</div>
-   <h3 class="subt">5. Taxa extra e fundo de reserva <small class="s">· desconto ao inquilino a partir do 2º boleto</small></h3><div class="grid2">${Lr("Taxa extra? *",R("texTem"),`<span class="clin2">${T("texV","valor R$")}${T("texP","parcelas")}</span>`)}${Lr("Fundo de reserva? *",R("res"),T("resv","valor R$"))}</div>
+   <h3 class="subt">5. Taxa extra e fundo de reserva <small class="s">· desconto ao inquilino a partir do 2º boleto</small></h3><div class="grid2">${Lr("Taxa extra? *",R("texTem"),`<span class="cltexr">${T("texD","tipo (ex.: manutenção)","text")}<span class="clin2">${T("texV","valor R$")}${T("texP","parcelas")}</span></span><div id="clTexMais">${(()=>{let h="";const n=Math.max(1,Math.round(clNum(v0.texN))||1);for(let i=2;i<=n;i++)h+=clTexLinha(i,v0);return h})()}</div><input type="hidden" id="cl_texN" value="${esc(v0.texN||"1")}"><button type="button" class="btn sm ghost cltexadd" id="clTexAdd">＋ Taxa extra</button>`)}${Lr("Fundo de reserva? *",R("res"),T("resv","valor R$"))}</div>
    <h3 class="subt">6. Assinatura digital <small class="s">· R$ ${CL_ASS} por CPF e R$ ${CL_ASS_PJ} por CNPJ</small></h3><div class="grid2">${L("CPFs que assinam *",T("ass",""))}${L("CNPJs que assinam",T("assPj",""))}<div class="f"><span>Contadas pelas fichas</span><b>${(()=>{const a=clAssinaturasPJ(pid);return a.cpf+" CPF"+(a.cpf>1?"s":"")+(a.cnpj?" e "+a.cnpj+" CNPJ"+(a.cnpj>1?"s":""):"")})()} · locatário, cônjuge, fiadores e cônjuges</b></div></div>
    <h3 class="subt">7. Outros</h3><div class="grid2">${Lr("Chaves do imóvel",R("chv",["Na Imobiliária","Proprietário","Senha"]))}${Lr("Captação nova?",R("capn"))}${Lr("Contrato de ADM assinado?",R("adm"))}${Lr("Despesa de limpeza/reparo (proprietário)?",R("limp"),T("limpv","valor R$"))}${L("Agenciamento",T("agen","","text"))}${L("Taxa de administração",T("tadm","","text"))}</div>
    <div class="clcalc" id="cl_calc"></div><p class="err" id="clErr"></p></div>
@@ -4667,7 +4691,7 @@ function clDialog(pid){const p=S.locprocs?.get(pid);const v0=clBase(pid);if(!v0)
     const ler=()=>{const o={};box.querySelectorAll("input[id^=cl_],select[id^=cl_]").forEach(i=>{if(i.type!=="file")o[i.id.slice(3)]=i.value.trim()});box.querySelectorAll("input[type=radio][name^=cl_]:checked").forEach(i=>{o[i.name.slice(3)]=i.value});o.pg1Ed=pg1Ed;return o};
     const at=()=>{const v=ler();const c=clCalc(v);if(!pg1Ed&&$("#cl_pg1"))$("#cl_pg1").value=c.pg1||"";
       ["seg","dpv","cond","iptuq","iptuc","resv","limpv","aguap","luzp"].forEach(k=>{const r={seg:"segTem",dpv:"dp",cond:"condTem",iptuq:"iptuTem",iptuc:"iptuTem",resv:"res",limpv:"limp",aguap:"agua",luzp:"luz"}[k];const e=$("#cl_"+k);if(e)e.disabled=!pode||(["aguap","luzp"].includes(k)?false:v[r]!=="Sim")});
-      ["texV","texP"].forEach(k=>{const e=$("#cl_"+k);if(e)e.disabled=!pode||v.texTem!=="Sim"});const fl=clFalta({...v,pg1:c.pg1});
+      ["texV","texP","texD"].forEach(k=>{const e=$("#cl_"+k);if(e)e.disabled=!pode||v.texTem!=="Sim"});box.querySelectorAll("#clTexMais input").forEach(e=>e.disabled=!pode||v.texTem!=="Sim");if($("#clTexAdd"))$("#clTexAdd").hidden=!pode||v.texTem!=="Sim";const fl=clFalta({...v,pg1:c.pg1});
       $("#cl_calc").innerHTML=`<h3 class="subt" style="margin-top:0">Contas do sistema</h3><div class="clcg">
         <div><span>1º boleto</span><b>${c.pg1?dBR(c.pg1):"—"}</b><small>${v.pag==="Vencido"?"vencido: no dia "+esc(v.venc||"?")+" depois de 30 dias":v.pag==="Vigente"?"vigente: na entrada":""}</small></div>
         <div><span>Pagamento dos corretores</span><b>${c.sexta?dBR(c.sexta):"—"}</b><small>1ª sexta depois do 1º pagamento</small></div>
@@ -4699,7 +4723,7 @@ function clPdf(pid,val,soHtml){const p=S.locprocs?.get(pid)||{};const v={...clBa
     _cond:v.condTem==="Sim"?clBRL(clNum(v.cond))+"/mês · proporcional "+clBRL(c.propCond)+" ("+c.diasCond+"/30 dias)":sn("condTem"),
     _iptu:v.iptuTem==="Sim"?"cota "+clBRL(clNum(v.iptuq))+" · cota "+c.cota+" ("+c.cotaMeses+") · proporcional "+clBRL(c.propIptu)+" ("+c.diasIptu+"/60 dias)"+(v.iptuc?" · código "+v.iptuc:""):sn("iptuTem"),
     _agua:(v.agua||"—")+(v.aguap?" · protocolo "+v.aguap:""),_luz:(v.luz||"—")+(v.luzp?" · protocolo "+v.luzp:""),_gas:v.gas||"—",_tit:v.tit||"—",
-    _tex:v.texTem==="Sim"?clBRL(clNum(v.texV))+" em "+(Math.round(clNum(v.texP))||"?")+" parcela(s) · desconto a partir do 2º boleto":sn("texTem"),_res:v.res==="Sim"?clBRL(clNum(v.resv))+" · desconto a partir do 2º boleto":sn("res"),
+    _tex:v.texTem==="Sim"?clTaxas(v).map(t=>t.d+": "+clBRL(t.v)+" em "+(t.p||"?")+" parcela(s)").join(" · ")+" · desconto a partir do 2º boleto":sn("texTem"),_res:v.res==="Sim"?clBRL(clNum(v.resv))+" · desconto a partir do 2º boleto":sn("res"),
     _ass:(Math.round(clNum(v.ass))||0)+" CPF × R$ "+CL_ASS+(clNum(v.assPj)?" + "+Math.round(clNum(v.assPj))+" CNPJ × R$ "+CL_ASS_PJ:"")+" = "+clBRL(c.assTotal),_pv:c.propVencDias?c.propVencDias+" dia(s) · ≈ "+clBRL(c.propVencV)+" (cobrar no encerramento)":"—",
     _chvs:v.chv||"—",_capn:v.capn||"—",_adm:v.adm||"—",_limp:sn("limp",clNum(v.limpv)?clBRL(clNum(v.limpv)):""),_agen:v.agen||"—",_tadm:v.tadm||"—"};
   const row=(l,k)=>["",l,[{k,t:"txt"}]];
@@ -5116,7 +5140,8 @@ function bolDialog(k){const x=bolPendentes().find(z=>z.k===k);if(!x)return;const
         ${lin("Entrada / início do contrato",c.ini?d(c.ini):"—",c.mod==="vencido"?"VENCIDO · paga depois do uso":"VIGENTE · paga na entrada")}
         ${lin("1º boleto vence",c.pg1?d(c.pg1):"—","")}
         ${lin("Demais boletos",c.pg2?"2º em "+d(c.pg2):"—","aluguel cheio"+(c.venc?", todo dia "+c.venc:""))}</div>
-        <div class="placoes" style="margin:6px 0 0"><button class="btn sm" type="button" data-bolcl="${esc(x.src)}">Abrir o checklist completo</button></div>
+        ${bolCkHtml(x.src)}
+        <div class="placoes" style="margin:10px 0 0"><button class="btn sm" type="button" data-bolcl="${esc(x.src)}">Abrir o checklist completo</button></div>
         <h3 class="subt">2. Incluir as cobranças do 1º boleto</h3><div class="bolits2">${IT.map(it=>{const f=F[it.k];const dis=f||!pode2?"disabled":"";const cv=f?.campos||{};const val=(c0,d0)=>cv[c0]!=null?cv[c0]:(d0==null?"":String(d0));
           const fld=([c0,l,t,d0,op])=>`<label class="f"><span>${l}</span>${t==="sel"?`<select class="sel" data-bf="${it.k}" data-c="${c0}" ${dis}>${op.map(o=>`<option ${val(c0,d0)===o?"selected":""}>${o}</option>`).join("")}</select>`:t==="prop"?`<input class="inp bfprop" data-bf="${it.k}" data-c="prop" inputmode="decimal" placeholder="calculado" value="${esc(cv.propEd==="1"?cv.prop||"":(f?Number(f.valor).toLocaleString("pt-BR",{minimumFractionDigits:2}):""))}" ${cv.propEd==="1"?'data-ed="1"':""} ${dis}>`:`<input class="inp" data-bf="${it.k}" data-c="${c0}" ${t==="date"?'type="date"':'inputmode="decimal"'} value="${esc(t==="num"&&cv[c0]==null?(Number(d0)?Number(d0).toLocaleString("pt-BR",{minimumFractionDigits:2}):""):val(c0,d0))}" ${t==="num"?'placeholder="0,00"':""} ${dis}>`}</label>`;
           return `<div class="bolit2${f?" on":""}" data-bitem="${it.k}"><div class="bolh"><span class="lfsq2">${f?"✓":""}</span><b>${esc(it.n)}</b><span class="bolval" id="bc_${it.k}">${f?esc(brlV(f.valor))+(f.txt?" · "+esc(f.txt):""):""}</span></div>
@@ -5213,7 +5238,16 @@ function fcCal(itens,dataDe,op){const hoje=hojeISO();const n=op.n||5;const dias=
   const col=(t,sub,L,cl)=>`<section class="fcal-c ${cl||""}"><header><b>${t}</b><span>${sub}</span>${L.length?`<i>${L.length}</i>`:""}</header><div class="fcal-l">${L.map(op.card).join("")||'<p class="fcal-vz">—</p>'}</div></section>`;
   const atr=itens.filter(x=>d0(x)&&d0(x)<hoje),dep=itens.filter(x=>!d0(x)||d0(x)>dias[n-1]);
   return `<div class="fcal" style="--n:${n+2}">${col("Atrasados","prazo vencido",atr,"atr")}${dias.map((d,i)=>{const dw=new Date(d+"T12:00").getDay();const hj=d===hoje,am=d===fcAdd(hoje,1);return col(hj?"Hoje":am?"Amanhã":FC_DS[dw],(hj||am?FC_DS[dw].slice(0,3).toLowerCase()+" · ":"")+d.slice(8,10)+"/"+d.slice(5,7),itens.filter(x=>d0(x)===d),(hj?"hj":"")+(dw===5?" sex":""))}).join("")}${col("Depois","próximas datas",dep,"dep")}</div>`}
-function bolMini(x){return `<div class="fmini" data-bol="${esc(x.k)}" role="button" tabindex="0"><b>${esc(x.tit)}</b><span>${esc(x.quem||"—")}</span><small>${x.tipo==="loc"?"Início "+(x.quando?dBR(x.quando):"—"):"Saída "+(x.quando?dBR(x.quando):"—")}${x.aluguel?" · "+esc(brlV(x.aluguel)):""}</small></div>`}
+/* v216 · o que o Financeiro precisa ver do checklist para lançar nos boletos */
+function bolCk(pid){const p=S.locprocs?.get(pid);if(!p)return null;let v={};try{v=typeof clBase==="function"?clBase(pid):(p.resumo||{})}catch(e){v=p.resumo||{}}v=v||{};
+  const pc=x=>{const t=String(x||"").trim();if(!t)return "";return /%$/.test(t)?t:(/^\d+([.,]\d+)?$/.test(t)?t+"%":t)};const B=x=>clNum(x)>0?brlV(clNum(x)):"";
+  const tx=typeof clTaxas==="function"?clTaxas(v):[];
+  return {agen:pc(v.agen),tadm:pc(v.tadm),tx,res:v.res==="Sim"?B(v.resv):"",cond:v.condTem==="Sim"||clNum(v.cond)>0?B(v.cond):"",dp:v.dp==="Sim"?B(v.dpv):"",limp:v.limp==="Sim"?B(v.limpv):""}}
+function bolCkHtml(pid){const k=bolCk(pid);if(!k)return "";const it=(l,val,sub)=>`<div class="bck"><span>${l}</span><b>${val||"—"}</b>${sub?`<small>${sub}</small>`:""}</div>`;
+  return `<h3 class="subt">Do checklist · para lançar nos boletos</h3><div class="bckg">${it("Agenciamento",k.agen)}${it("Taxa de administração",k.tadm)}${it("Fundo de reserva",k.res,k.res?"desconto a partir do 2º boleto":"")}${it("Desconto de pontualidade",k.dp)}${k.limp?it("Limpeza/reparo (proprietário)",k.limp):""}</div>
+   <div class="bcktx"><span class="bckt">Taxa extra (cota)</span>${k.tx.length?k.tx.map(t=>`<div class="bckl"><b>${esc(t.d)}</b><span>${brlV(t.v)}</span><small>${t.p?t.p+" parcela"+(t.p>1?"s":"")+" · "+brlV(t.v/t.p)+" por mês":"parcelas não informadas"}</small></div>`).join(""):`<p class="note" style="margin:0">Sem taxa extra.</p>`}</div>`}
+function bolMiniCk(x){if(x.tipo!=="loc")return "";const k=bolCk(x.src);if(!k)return "";const p=[k.agen&&"Agenc. "+k.agen,k.tadm&&"Adm "+k.tadm,k.tx.length&&("Taxa extra "+brlV(k.tx.reduce((a,t)=>a+t.v,0))+(k.tx.length>1?" ("+k.tx.length+")":"")),k.res&&"Fundo "+k.res].filter(Boolean);return p.length?`<em class="fmck">${esc(p.join(" · "))}</em>`:""}
+function bolMini(x){return `<div class="fmini" data-bol="${esc(x.k)}" role="button" tabindex="0"><b>${esc(x.tit)}</b><span>${esc(x.quem||"—")}</span><small>${x.tipo==="loc"?"Início "+(x.quando?dBR(x.quando):"—"):"Saída "+(x.quando?dBR(x.quando):"—")}${x.aluguel?" · "+esc(brlV(x.aluguel)):""}</small>${bolMiniCk(x)}</div>`}
 function bolRow(x){return `<div class="frow" data-bol="${esc(x.k)}" role="button" tabindex="0"><b>${esc(x.tit)}</b><span>${esc(x.quem||"—")}</span><small>Gerados ${esc(dBR(x.feito.em))}${x.feito.por?" · "+esc(String(x.feito.por).split(" (")[0]):""}</small></div>`}
 function finCaptUn(r){const p=r.procId&&S.locprocs?.get(r.procId);if(p&&typeof locCaptador==="function"){try{const c=locCaptador(p,r.procId);if(c?.nome)return c.nome}catch(e){}}const c2=[...(S.recebiveis||new Map()).values()].find(x=>x&&x.procId===r.procId&&/capta/i.test(x.papel||""));return c2?.corrNome||""}
 function finMini(r){const q=finLiq(r);const cap=finCaptUn(r);return `<div class="fmini pay" data-finr="${esc(r.id)}" role="button" tabindex="0"><b>${esc(r.corrNome)}</b><span>${esc(r.papel)} · ${esc(r.imovel)}</span>${cap?`<small>Captador da unidade: ${esc(cap)}</small>`:""}<strong>${esc(brlV(q.liq))}</strong>
@@ -10043,7 +10077,7 @@ function integCarregar(){if(S.integSub){renderInteg();return}S.integSub=1;try{db
 
 /* v212 · Aviso de atualização: confere um arquivo pequeno (versao.json) publicado junto com o sistema.
    Se a versão publicada for diferente da que está aberta, mostra o aviso para a pessoa atualizar. */
-const SIS_VER="v215";
+const SIS_VER="v216";
 const SIS_NOTAS="Financeiro com calendário da semana, Pix e alterar data do pagamento, e este aviso de atualização.";
 function atuAviso(nova,notas){if($("#atuPop"))return;const d=document.createElement("div");d.id="atuPop";d.className="atupop";d.setAttribute("role","alertdialog");d.setAttribute("aria-labelledby","atuTit");
   d.innerHTML=`<div class="atubx"><span class="atuic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></span>
