@@ -5290,9 +5290,8 @@ function bolCk(pid){const p=S.locprocs?.get(pid);if(!p)return null;let v={};try{
   const tx=typeof clTaxas==="function"?clTaxas(v):[];
   return {agen:pc(v.agen),tadm:pc(v.tadm),tx,res:v.res==="Sim"?B(v.resv):"",cond:v.condTem==="Sim"||clNum(v.cond)>0?B(v.cond):"",dp:v.dp==="Sim"?B(v.dpv):"",limp:v.limp==="Sim"?B(v.limpv):""}}
 function bolCkHtml(pid){const k=bolCk(pid);if(!k)return "";const it=(l,val,sub)=>`<div class="bck"><span>${l}</span><b>${val||"—"}</b>${sub?`<small>${sub}</small>`:""}</div>`;
-  return `<h3 class="subt">Do checklist · para lançar nos boletos</h3><div class="bckg">${it("Agenciamento",k.agen)}${it("Taxa de administração",k.tadm)}${it("Fundo de reserva",k.res,k.res?"desconto a partir do 2º boleto":"")}${it("Desconto de pontualidade",k.dp)}${k.limp?it("Limpeza/reparo (proprietário)",k.limp):""}</div>
-   <div class="bcktx"><span class="bckt">Taxa extra (cota)</span>${k.tx.length?k.tx.map((t,i)=>`<div class="bckl"><b>Taxa extra ${i+1}${t.d&&!/^Taxa extra/.test(t.d)?" · "+esc(t.d):""}</b><span>${brlV(t.v)}</span><small>Referente parc. ${t.a||"?"}/${t.p||"?"}</small></div>`).join(""):`<p class="note" style="margin:0">Sem taxa extra.</p>`}</div>`}
-/* v217 · informações sempre uma abaixo da outra (rótulo e valor), em todos os cartões */
+  /* v218: fundo de reserva e taxas extras ficam no card "Encargos · condomínio"; desconto de pontualidade no card do aluguel */
+  return `<h3 class="subt">Do checklist · para lançar nos boletos</h3><div class="bckg">${it("Agenciamento",k.agen)}${it("Taxa de administração",k.tadm)}${k.limp?it("Limpeza/reparo (proprietário)",k.limp):""}</div>`}
 function infoLinhas(L){return `<dl class="infoll">${L.filter(x=>x&&x[1]).map(([l,v])=>`<div>${l?`<dt>${esc(l)}</dt>`:""}<dd${l?"":' class="so"'}>${esc(v)}</dd></div>`).join("")}</dl>`}
 /* v217 · dentro de "Encargos · condomínio": cota ordinária (datas lado a lado), fundo de reserva e cada taxa extra com a parcela */
 const BOL_RESP=["Inquilino","Proprietário","Imobiliária"];
@@ -10139,7 +10138,7 @@ function integCarregar(){if(S.integSub){renderInteg();return}S.integSub=1;try{db
 
 /* v212 · Aviso de atualização: confere um arquivo pequeno (versao.json) publicado junto com o sistema.
    Se a versão publicada for diferente da que está aberta, mostra o aviso para a pessoa atualizar. */
-const SIS_VER="v217";
+const SIS_VER="v218";
 const SIS_NOTAS="Financeiro com calendário da semana, Pix e alterar data do pagamento, e este aviso de atualização.";
 function atuAviso(nova,notas){if($("#atuPop"))return;const d=document.createElement("div");d.id="atuPop";d.className="atupop";d.setAttribute("role","alertdialog");d.setAttribute("aria-labelledby","atuTit");
   d.innerHTML=`<div class="atubx"><span class="atuic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></span>
