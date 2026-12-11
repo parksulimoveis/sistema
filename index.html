@@ -2484,6 +2484,30 @@ html body .seg.finseg>button .ftn.ccont:not(.cz),html body .gsnav .gn.ccont:not(
 html body .seg.finseg>button .ftn.ccont.cz,html body .gsnav .gn.ccont.cz{background:#EEF0F4!important;color:#6B7A99!important}
 html body .gsnav .gn.atr.ccont:not(.cz){background:#b42318!important}
 html body .seg.finseg>button[aria-pressed="true"] .ftn.ccont:not(.cz){box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+
+/* v222: serviços no checklist e total no card do Financeiro */
+html body .clsvbox{display:grid;gap:6px;margin-top:6px}
+html body .clsvr{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr) minmax(0,1fr) auto;gap:6px;align-items:center}
+html body .bolsvtot{display:grid;gap:4px;margin-top:8px}html body .bolsvtot .bolcl{padding:6px 10px;border-radius:8px;background:var(--surface-2,#F8F6F1)}html body .bolsvtot .bolcl.tot{background:#0B1628;color:#fff}html body .bolsvtot .bolcl.tot b{color:#fff}
+@media(max-width:600px){html body .clsvr{grid-template-columns:1fr 1fr}html body .clsvr input:first-child{grid-column:1/-1}}
+:root[data-theme="dark"] body .bolsvtot .bolcl{background:rgba(255,255,255,.05)}:root[data-theme="dark"] body .bolsvtot .bolcl.tot{background:#C1652F}
+html body .clr:has(#clSvBox){grid-column:1/-1}
+
+/* v222: copiar o texto da cobrança para o boleto */
+html body .bolh{flex-wrap:wrap}
+html body .bolcopy{margin-left:auto;padding:2px 8px;border-radius:6px;border:1px solid #E4DCCD;background:#fff;color:#0B1628;font:inherit;font-size:.7rem;font-weight:700;cursor:pointer;white-space:nowrap}
+html body .bolcopy:hover{border-color:#C1652F;color:#C1652F}
+html body .bolh .bolcopy+.bolval{margin-left:8px}
+:root[data-theme="dark"] body .bolcopy{background:#132139;color:#f3efe8;border-color:#2c3d5c}
+
+/* v222: Serviços O.S. por bloco, cards enxutos e botões rápidos */
+html body .osblk{margin:14px 0 6px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface,#fff)}
+html body .osres{margin:10px 0 4px}html body .osres h4{margin:0 0 6px;font-size:.84rem;display:flex;align-items:center;gap:6px;flex-wrap:wrap}html body .osres h4 small{color:var(--muted);font-weight:500;font-size:.72rem}
+html body .osqs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+html body .osq{padding:3px 9px;border-radius:999px;border:1px solid #E4DCCD;background:#fff;color:#4A5672;font:inherit;font-size:.72rem;font-weight:700;cursor:pointer}
+html body .osq.on{background:#dff3e6;border-color:#9fd6b2;color:#1f7a3f}html body .osq:not(.on):hover{border-color:#C1652F;color:#C1652F}
+html body .osver{margin:4px 0 0}
+:root[data-theme="dark"] body .osblk{background:#132139;border-color:#2c3d5c}:root[data-theme="dark"] body .osq{background:#0f1a2e;border-color:#2c3d5c;color:#C9D1E3}:root[data-theme="dark"] body .osq.on{background:rgba(31,122,63,.25);color:#9FE0B5}
 </style>
 </head>
 <body>
@@ -4810,13 +4834,14 @@ function clDialog(pid){const p=S.locprocs?.get(pid);const v0=clBase(pid);if(!v0)
     ${L("Código do IPTU",T("iptuc","","text"))}${Lr("Água *",R("agua",["Ligada","Desligada"]),T("aguap","protocolo de troca","text"))}${Lr("Energia *",R("luz",["Ligada","Desligada"]),T("luzp","protocolo de troca","text"))}${Lr("Gás",R("gas",["Ligada","Desligada","Não possui"]))}${Lr("Troca de titularidade solicitada?",R("tit"))}</div>
    <h3 class="subt">5. Taxa extra e fundo de reserva <small class="s">· desconto ao inquilino a partir do 2º boleto</small></h3><div class="grid2">${Lr("Taxa extra? *",R("texTem"),`<span class="cltexr">${T("texD","tipo (ex.: manutenção)","text")}<span class="clin3">${T("texV","valor da parcela R$")}${T("texA","parcela atual")}${T("texP","de quantas")}</span></span><div id="clTexMais">${(()=>{let h="";const n=Math.max(1,Math.round(clNum(v0.texN))||1);for(let i=2;i<=n;i++)h+=clTexLinha(i,v0);return h})()}</div><input type="hidden" id="cl_texN" value="${esc(v0.texN||"1")}"><button type="button" class="btn sm ghost cltexadd" id="clTexAdd">＋ Taxa extra</button>`)}${Lr("Fundo de reserva? *",R("res"),T("resv","valor R$"))}</div>
    <h3 class="subt">6. Assinatura digital <small class="s">· R$ ${CL_ASS} por CPF e R$ ${CL_ASS_PJ} por CNPJ</small></h3><div class="grid2">${L("CPFs que assinam *",T("ass",""))}${L("CNPJs que assinam",T("assPj",""))}<div class="f"><span>Contadas pelas fichas</span><b>${(()=>{const a=clAssinaturasPJ(pid);return a.cpf+" CPF"+(a.cpf>1?"s":"")+(a.cnpj?" e "+a.cnpj+" CNPJ"+(a.cnpj>1?"s":""):"")})()} · locatário, cônjuge, fiadores e cônjuges</b></div></div>
-   <h3 class="subt">7. Outros</h3><div class="grid2">${Lr("Chaves do imóvel",R("chv",["Na Imobiliária","Proprietário","Senha"]))}${Lr("Captação nova?",R("capn"))}${Lr("Contrato de ADM assinado?",R("adm"))}${Lr("Despesa de limpeza/reparo (proprietário)?",R("limp"),T("limpv","valor R$"))}${L("Agenciamento",T("agen","","text"))}${L("Taxa de administração",T("tadm","","text"))}</div>
+   <h3 class="subt">7. Outros</h3><div class="grid2">${Lr("Chaves do imóvel",R("chv",["Na Imobiliária","Proprietário","Senha"]))}${Lr("Captação nova?",R("capn"))}${Lr("Contrato de ADM assinado?",R("adm"))}${Lr("Serviços (faxina, reparo, pintura…)?",R("limp"),`<input type="hidden" id="cl_limpv" value="${esc(v0.limpv||"")}"><div id="clSvBox" class="clsvbox">${(()=>{const n=Math.max(1,Math.round(clNum(v0.svN))||1);let h="";for(let i=1;i<=n;i++)h+=clSvLinha(i,v0,i===1&&!v0.sv1d&&clNum(v0.limpv)?{d:"Limpeza/reparo",v:v0.limpv,r:"Proprietário"}:null);return h})()}</div><input type="hidden" id="cl_svN" value="${esc(v0.svN||"1")}"><button type="button" class="btn sm ghost cltexadd" id="clSvAdd">＋ Serviço</button><small class="s" id="clSvTot"></small>`)}${L("Agenciamento",T("agen","","text"))}${L("Taxa de administração",T("tadm","","text"))}</div>
    <div class="clcalc" id="cl_calc"></div><p class="err" id="clErr"></p></div>
    <footer><button class="btn" data-close-btn>Fechar</button><button class="btn" type="button" id="clPdf">PDF do checklist</button>${pode?`<button class="btn pri" type="button" id="clOk">Salvar checklist</button>`:""}</footer>`},()=>{
     const box=document.querySelector(".clform");let pg1Ed=!!(v0.pg1Ed);
     const ler=()=>{const o={};box.querySelectorAll("input[id^=cl_],select[id^=cl_]").forEach(i=>{if(i.type!=="file")o[i.id.slice(3)]=i.value.trim()});box.querySelectorAll("input[type=radio][name^=cl_]:checked").forEach(i=>{o[i.name.slice(3)]=i.value});o.pg1Ed=pg1Ed;return o};
     const at=()=>{const v=ler();const c=clCalc(v);if(!pg1Ed&&$("#cl_pg1"))$("#cl_pg1").value=c.pg1||"";
-      ["seg","dpv","cond","iptuq","iptuc","resv","limpv","aguap","luzp"].forEach(k=>{const r={seg:"segTem",dpv:"dp",cond:"condTem",iptuq:"iptuTem",iptuc:"iptuTem",resv:"res",limpv:"limp",aguap:"agua",luzp:"luz"}[k];const e=$("#cl_"+k);if(e)e.disabled=!pode||(["aguap","luzp"].includes(k)?false:v[r]!=="Sim")});
+      box.querySelectorAll("#clSvBox input,#clSvBox select").forEach(e=>e.disabled=!pode||v.limp!=="Sim");if($("#clSvAdd"))$("#clSvAdd").hidden=!pode||v.limp!=="Sim";{const SV=clServs(v);const pr=SV.filter(x=>x.r==="Proprietário").reduce((t,x)=>t+clNum(x.v),0),tt=SV.reduce((t,x)=>t+clNum(x.v),0);if($("#cl_limpv"))$("#cl_limpv").value=v.limp==="Sim"&&pr?pr.toLocaleString("pt-BR",{minimumFractionDigits:2}):"";if($("#clSvTot"))$("#clSvTot").textContent=v.limp==="Sim"&&tt?"Total "+clBRL(tt)+(pr?" · descontar do repasse "+clBRL(pr):""):""}
+      ["seg","dpv","cond","iptuq","iptuc","resv","aguap","luzp"].forEach(k=>{const r={seg:"segTem",dpv:"dp",cond:"condTem",iptuq:"iptuTem",iptuc:"iptuTem",resv:"res",limpv:"limp",aguap:"agua",luzp:"luz"}[k];const e=$("#cl_"+k);if(e)e.disabled=!pode||(["aguap","luzp"].includes(k)?false:v[r]!=="Sim")});
       ["texV","texP","texD","texA"].forEach(k=>{const e=$("#cl_"+k);if(e)e.disabled=!pode||v.texTem!=="Sim"});box.querySelectorAll("#clTexMais input").forEach(e=>e.disabled=!pode||v.texTem!=="Sim");if($("#clTexAdd"))$("#clTexAdd").hidden=!pode||v.texTem!=="Sim";const fl=clFalta({...v,pg1:c.pg1});
       $("#cl_calc").innerHTML=`<h3 class="subt" style="margin-top:0">Contas do sistema</h3><div class="clcg">
         <div><span>1º boleto</span><b>${c.pg1?dBR(c.pg1):"—"}</b><small>${v.pag==="Vencido"?"vencido: no dia "+esc(v.venc||"?")+" depois de 30 dias":v.pag==="Vigente"?"vigente: na entrada":""}</small></div>
@@ -4829,6 +4854,8 @@ function clDialog(pid){const p=S.locprocs?.get(pid);const v0=clBase(pid);if(!v0)
     box.addEventListener("input",e=>{if(e.target.id==="cl_pg1")pg1Ed=!!e.target.value;at()});box.addEventListener("change",e=>{if(["cl_ini","cl_venc"].includes(e.target.id)||e.target.name==="cl_pag")pg1Ed=false;at()});
     if(!pode)box.querySelectorAll("input,select").forEach(i=>i.disabled=true);at();
     $("#clPdf").onclick=()=>clPdf(pid,{...v0,...ler()});
+    if($("#clSvAdd"))$("#clSvAdd").onclick=()=>{const n=(Math.round(clNum($("#cl_svN").value))||1)+1;$("#cl_svN").value=n;$("#clSvBox").insertAdjacentHTML("beforeend",clSvLinha(n,{},null));at()};
+    box.addEventListener("click",e=>{const d=e.target.closest("[data-svdel]");if(!d)return;const r=d.closest(".clsvr");r.querySelectorAll("input").forEach(i=>i.value="");r.hidden=true;at()});
     if($("#cl_ufcBt"))$("#cl_ufcBt").onclick=()=>$("#cl_ufcF").click();
     if($("#cl_ufcF"))$("#cl_ufcF").onchange=async e=>{const f=e.target.files?.[0];e.target.value="";if(!f||!main)return;$("#cl_ufcSt").textContent="Enviando…";
       try{const anexos=await fichaAnexos([{campo:"ax_ufc",file:f}]);const res=await api("fichaAnexarSis",{id:main.id,anexos});fichaGuardar(main.id,{anexos:res.anexos,faltando:res.faltando});$("#cl_ufcSt").textContent=`✓ ${(res.anexos?.ax_ufc||[]).length} arquivo(s) anexado(s): entra no PDF único da locação`;toast("Relatório do FC anexado")}
@@ -4851,14 +4878,14 @@ function clPdf(pid,val,soHtml){const p=S.locprocs?.get(pid)||{};const v={...clBa
     _agua:(v.agua||"—")+(v.aguap?" · protocolo "+v.aguap:""),_luz:(v.luz||"—")+(v.luzp?" · protocolo "+v.luzp:""),_gas:v.gas||"—",_tit:v.tit||"—",
     _tex:v.texTem==="Sim"?clTaxas(v).map(t=>t.d+": "+clBRL(t.v)+" · parc. "+(t.a||"?")+"/"+(t.p||"?")).join(" · ")+" · desconto a partir do 2º boleto":sn("texTem"),_res:v.res==="Sim"?clBRL(clNum(v.resv))+" · desconto a partir do 2º boleto":sn("res"),
     _ass:(Math.round(clNum(v.ass))||0)+" CPF × R$ "+CL_ASS+(clNum(v.assPj)?" + "+Math.round(clNum(v.assPj))+" CNPJ × R$ "+CL_ASS_PJ:"")+" = "+clBRL(c.assTotal),_pv:c.propVencDias?c.propVencDias+" dia(s) · ≈ "+clBRL(c.propVencV)+" (cobrar no encerramento)":"—",
-    _chvs:v.chv||"—",_capn:v.capn||"—",_adm:v.adm||"—",_limp:sn("limp",clNum(v.limpv)?clBRL(clNum(v.limpv)):""),_agen:v.agen||"—",_tadm:v.tadm||"—"};
+    _chvs:v.chv||"—",_capn:v.capn||"—",_adm:v.adm||"—",_limp:v.limp==="Sim"?(clServs(v).map(x=>x.d+": "+clBRL(clNum(x.v))+" ("+x.r.toLowerCase()+")").join(" · ")||sn("limp")):sn("limp"),_agen:v.agen||"—",_tadm:v.tadm||"—"};
   const row=(l,k)=>["",l,[{k,t:"txt"}]];
   const SEC=[["Pessoas",[row("Locatário:","_loc"),row("Cônjuge:","_cj"),row("Quem vai morar (ocupante):","_oc"),row("Análise de crédito (FC):","_ufc")]],
     ["Datas e pagamento",[row("Início do contrato:","_ini"),row("Entrega das chaves:","_chv"),row("Pagamento:","_pag"),row("1º boleto:","_pg1"),row("Pagamento dos corretores:","_sx")]],
     ["Valores e garantia",[row("Aluguel:","_alug"),row("Garantia:","_gar"),row("Seguro incêndio:","_seg"),row("Desconto de pontualidade:","_dp")]],
     ["Encargos e proporcionais de entrada",[row("Condomínio:","_cond"),row("IPTU:","_iptu"),row("Água:","_agua"),row("Energia:","_luz"),row("Gás:","_gas"),row("Troca de titularidade:","_tit")]],
     ["Taxa extra, fundo de reserva e assinaturas",[row("Taxa extra:","_tex"),row("Fundo de reserva:","_res"),row("Assinatura digital:","_ass"),row("Proporcional do vencido:","_pv")]],
-    ["Outros",[row("Chaves do imóvel:","_chvs"),row("Captação nova:","_capn"),row("Contrato de ADM assinado:","_adm"),row("Despesa de limpeza/reparo:","_limp"),row("Agenciamento:","_agen"),row("Taxa de administração:","_tadm")]]];
+    ["Outros",[row("Chaves do imóvel:","_chvs"),row("Captação nova:","_capn"),row("Contrato de ADM assinado:","_adm"),row("Serviços:","_limp"),row("Agenciamento:","_agen"),row("Taxa de administração:","_tadm")]]];
   const topo=`<p>Corretor responsável pela locação: <b>${E(v.corr||"")}</b> &nbsp;|&nbsp; Captador: <b>${E((typeof locCaptador==="function"?locCaptador(p,pid).nome:"")||"—")}</b></p><p>Imóvel: <b>${E(v.imv||"")}</b></p><p>Proprietário (locador): <b>${E(v.prop||"")}</b></p><p>Valor de anúncio: <b>${E(v.vanu||"—")}</b> &nbsp;&nbsp; Valor alugado: <b>${E(P._alug)}</b></p><h3>PESSOAS</h3>`;
   return clPdfFolha(pid,p,v,c,P,soHtml)}
 /* v213 · Checklist da locação em UMA folha A4, na identidade Park Sul (faixas azul-marinho como no formulário) */
@@ -4889,7 +4916,7 @@ ${sec(3,"Datas e pagamento",[it("Entrega das chaves",P._chv),it("1º boleto",P._
 ${sec(4,"Valores e garantia",[it("Garantia",P._gar,2),it("Seguro incêndio",P._seg),it("Desconto de pontualidade",P._dp)])}
 ${sec(5,"Encargos e proporcionais de entrada",[it("Condomínio",P._cond,2),it("IPTU",P._iptu,2),it("Água",P._agua),it("Energia",P._luz),it("Gás",P._gas),it("Troca de titularidade",P._tit)])}
 <div class="duo">${sec(6,"Taxas e assinaturas",[it("Taxa extra",P._tex,2),it("Fundo de reserva",P._res,2),it("Assinatura digital",P._ass),it("Proporcional do vencido",P._pv)])}
-${sec(7,"Outros",[it("Chaves do imóvel",P._chvs),it("Despesa de limpeza/reparo",P._limp),it("Agenciamento",P._agen),it("Taxa de administração",P._tadm)])}</div>
+${sec(7,"Outros",[it("Chaves do imóvel",P._chvs),it("Serviços",P._limp),it("Agenciamento",P._agen),it("Taxa de administração",P._tadm)])}</div>
 <div class="ass"><div><span>Conferido pela Locação</span><i></i><small>nome e data</small></div><div><span>Conferido pelo Financeiro</span><i></i><small>nome e data</small></div></div><div class="rod"><em>${E(RS_ANEXOS)}</em><span>Park Sul Imóveis · Locação · <b>Página 1 de 1</b></span></div></section></div></body></html>`;
   if(soHtml)return html.replace(/<div class="bar">[\s\S]*?<\/button><\/div>/,"");
   const w=window.open("","_blank");if(!w){toast("O navegador bloqueou a nova janela. Permita pop-ups para este site.");return}w.document.open();w.document.write(pgNum(html));w.document.close()}
@@ -4967,6 +4994,12 @@ function encAcao(id,ac){const e=S.encerramentos?.get(id);if(!e||!locPode())retur
     <footer><button class="btn" data-close-btn>Cancelar</button><button class="btn pri" id="ecOk">Concluir</button></footer>`},()=>{$("#ecOk").onclick=()=>{const em=$("#ec_em").value||hojeISO();up({status:"concluido",concluidoEm:em,acao:$("#ec_acao").value||e.acao||""},"Encerramento concluído · chaves devolvidas em "+dBR(em));toast("Encerramento concluído");volta()}});
   if(ac==="reabrir"){up({status:vistDe(e)?"agendada":"aviso"},"Encerramento reaberto");return volta()}}
 
+
+/* v222: serviços do checklist (item, valor e quem paga) · vão prontos para o Financeiro lançar no boleto */
+function clSvLinha(i,v,pre){const x=pre||{d:v["sv"+i+"d"]||"",v:v["sv"+i+"v"]||"",r:v["sv"+i+"r"]||"Proprietário"};
+  return `<div class="clsvr"><input class="inp" id="cl_sv${i}d" type="text" placeholder="serviço" value="${esc(x.d)}"><input class="inp" id="cl_sv${i}v" inputmode="decimal" placeholder="valor R$" value="${esc(x.v)}"><select class="sel" id="cl_sv${i}r" aria-label="Quem paga">${["Proprietário","Locatário"].map(o=>`<option ${x.r===o?"selected":""}>${o}</option>`).join("")}</select><button type="button" class="btn sm ghost" data-svdel aria-label="Remover">×</button></div>`}
+function clServs(v){v=v||{};const n=Math.max(1,Math.round(clNum(v.svN))||1);const L=[];for(let i=1;i<=n;i++){const d=String(v["sv"+i+"d"]||"").trim(),val=v["sv"+i+"v"];if(d||clNum(val))L.push({d,v:val,r:v["sv"+i+"r"]||"Proprietário"})}
+  if(!L.length&&v.limp==="Sim"&&clNum(v.limpv))L.push({d:"Limpeza/reparo",v:v.limpv,r:"Proprietário"});return v.limp==="Sim"?L:[]}
 
 /* ---------- v178: Times · Painel do gestor e Minhas demandas (lê o que já existe no sistema; ninguém digita de novo) ---------- */
 const TIMES=[
@@ -5252,14 +5285,14 @@ function bolItens(p){const a=p.aprov||{},o=p.orc||{},r=p.resumo||{};const n=x=>N
   L.push({k:"ass",n:"Assinatura digital do contrato",f:[["secA","Assinaturas","sec"],["cpf","Qtde CPF","txt",nCpf||""],["cnpj","Qtde CNPJ","txt",nCnpj||"0"]],
     calc:v=>{const a1=Math.round(clNum(v.cpf))||0,a2=Math.round(clNum(v.cnpj))||0;return {valor:a1*CL_ASS+a2*CL_ASS_PJ,txt:a1+" CPF × R$ "+CL_ASS+(a2?" + "+a2+" CNPJ × R$ "+CL_ASS_PJ:"")}},opc:1});
   const g=a.garantia||p.garantia;if(["Caução","Título de capitalização","Seguro fiança"].includes(g))L.push({k:"garantia",n:"Garantia · "+g,f:[["valor","Valor (R$)","num",n(a.vgar||o.vgar)]],calc:v=>({valor:clNum(v.valor),txt:""})});
-  L.push({k:"serv",n:"Serviços (faxina, limpeza, pintura…)",serv:1,f:[],calc:v=>{const I=v.itens||[];const loc=I.filter(x=>x.r!=="Proprietário").reduce((t,x)=>t+clNum(x.v),0),pr=I.filter(x=>x.r==="Proprietário").reduce((t,x)=>t+clNum(x.v),0);return {valor:loc,txt:[loc?"locatário no boleto":"",pr?"proprietário: "+brlV(pr)+" (descontar do repasse)":""].filter(Boolean).join(" · ")}},opc:1});
+  L.push({k:"serv",n:"Serviços",serv:1,f:[],calc:v=>{const I=v.itens||[];const loc=I.filter(x=>x.r!=="Proprietário").reduce((t,x)=>t+clNum(x.v),0),pr=I.filter(x=>x.r==="Proprietário").reduce((t,x)=>t+clNum(x.v),0),tt=loc+pr;return {valor:loc,total:tt,desc:pr,txt:[tt?"Total "+brlV(tt):"",pr?"descontar do repasse "+brlV(pr):"",loc?"cobrar no boleto "+brlV(loc):""].filter(Boolean).join(" · ")}},opc:1});
   return L}
 function bolCalcIt(it,v){const c=it.calc(v||{});if(v&&v.propEd==="1"&&String(v.prop||"").trim())c.valor=clNum(v.prop);return c}
 function bolGerar(pid,key,campos){const p=S.locprocs?.get(pid);if(!p)return;const F={...(p.bolFin||{})};const it=bolItens(p).find(x=>x.k===key);if(!it)return;
   if(F[key])delete F[key];else{const cc=bolCalcIt(it,campos||{});F[key]={em:nowISO(),por:S.sessao?.nome||"",campos:campos||{},valor:Math.round((cc.valor||0)*100)/100,venc:campos?.venc||"",txt:cc.txt||""}}
   return db.doc("locprocs/"+pid).update({bolFin:F,hist:locHist(p,p.status,"Financeiro: "+(F[key]?"incluído ":"desmarcado ")+it.n.toLowerCase()+(F[key]?" · "+brlV(F[key].valor)+(F[key].venc?" · vence "+dBR(F[key].venc):""):"")),atualizadoEm:nowISO()})}
 const bolLer=(k)=>{const v={};document.querySelectorAll(`[data-bf="${k}"]`).forEach(e=>{v[e.dataset.c]=e.value;if(e.dataset.c==="prop"&&e.dataset.ed)v.propEd="1"});const it=[...document.querySelectorAll(`[data-bfs="${k}"]`)].map(r=>({d:frase(r.querySelector(".bsd").value),v:r.querySelector(".bsv").value,r:r.querySelector(".bsr")?.value||"Locatário"})).filter(x=>x.d||clNum(x.v));if(it.length)v.itens=it;return v};
-function bolServRow(k,x={},dis){return `<div class="bolsr" data-bfs="${k}"><input class="inp bsd" placeholder="Ex.: faxina pós-obra" value="${esc(x.d||"")}" ${dis}><input class="inp bsv" inputmode="decimal" placeholder="R$" value="${esc(x.v||"")}" ${dis}><select class="sel bsr" aria-label="Responsável" ${dis}>${["Locatário","Proprietário"].map(o=>`<option ${(x.r||"Locatário")===o?"selected":""}>${o}</option>`).join("")}</select>${dis?"":`<button type="button" class="btn sm ghost" data-bsdel>×</button>`}</div>`}
+function bolServRow(k,x={},dis){return `<div class="bolsr" data-bfs="${k}"><input class="inp bsd" placeholder="serviço" value="${esc(x.d||"")}" ${dis}><input class="inp bsv" inputmode="decimal" placeholder="R$" value="${esc(x.v||"")}" ${dis}><select class="sel bsr" aria-label="Responsável" ${dis}>${["Locatário","Proprietário"].map(o=>`<option ${(x.r||"Locatário")===o?"selected":""}>${o}</option>`).join("")}</select>${dis?"":`<button type="button" class="btn sm ghost" data-bsdel>×</button>`}</div>`}
 function bolCard(x){const p=x.tipo==="loc"?S.locprocs?.get(x.src):null;const pg=p?pgModDe(p):"";
   const sit=x.feito?`<span class="lfck ok"><i>${x.tipo==="loc"?"Finalizado":"Gerados"}</i>${esc(dBR(x.feito.em))} · ${esc(x.feito.por||"")}${x.feito.obs?" · "+esc(x.feito.obs):""}</span>`:`<span class="lfck ${x.tipo!=="loc"||x.r?.ok?"and":"nao"}"><i>Situação</i>${x.tipo==="loc"?(x.r?.ok?"Checklist completo: gerar os boletos":"Checklist incompleto: conferir com o contrato"):"Gerar os boletos finais"}</span>`;
   return `<div class="lfcard bolcard st-${x.feito?"concluido":"novasol"}" data-bol="${esc(x.k)}" role="button" tabindex="0"><span class="lfst">${x.tipo==="loc"?(x.feito?"Locação · boletos gerados":"Locação · gerar boletos"):(x.feito?"Encerramento · boletos gerados":"Encerramento · boletos finais")}</span>${pg?`<span class="pgtag ${pg==="Vencido"?"venc":"vig"}">${pg}</span>`:""}
@@ -5278,10 +5311,10 @@ function bolDialog(k){const x=bolPendentes().find(z=>z.k===k);if(!x)return;const
         <div class="placoes" style="margin:10px 0 0"><button class="btn sm" type="button" data-bolcl="${esc(x.src)}">Abrir o checklist completo</button></div>
         <h3 class="subt">2. Incluir as cobranças do 1º boleto</h3><div class="bolits2">${IT.map(it=>{const f=F[it.k];const dis=f||!pode2?"disabled":"";const cv=f?.campos||{};const val=(c0,d0)=>cv[c0]!=null?cv[c0]:(d0==null?"":String(d0));
           const fld=([c0,l,t,d0,op])=>t==="sec"?`<div class="bfsec">${l}</div>`:`<label class="f${t==="sel"?" fsel":""}"><span>${l}</span>${t==="sel"?`<select class="sel" data-bf="${it.k}" data-c="${c0}" ${dis}>${op.map(o=>`<option ${val(c0,d0)===o?"selected":""}>${o}</option>`).join("")}</select>`:t==="prop"?`<input class="inp bfprop" data-bf="${it.k}" data-c="prop" inputmode="decimal" placeholder="calculado" value="${esc(cv.propEd==="1"?cv.prop||"":(f?Number(f.valor).toLocaleString("pt-BR",{minimumFractionDigits:2}):""))}" ${cv.propEd==="1"?'data-ed="1"':""} ${dis}>`:t==="ro"?`<input class="inp bfro" data-bf="${it.k}" data-c="${c0}" readonly tabindex="-1" placeholder="calculado">`:`<input class="inp" data-bf="${it.k}" data-c="${c0}" ${t==="date"?'type="date"':t==="txt"?'type="text"':'inputmode="decimal"'} value="${esc(t==="num"&&cv[c0]==null?(Number(d0)?Number(d0).toLocaleString("pt-BR",{minimumFractionDigits:2}):""):val(c0,d0))}" ${t==="num"?'placeholder="0,00"':""} ${dis}>`}</label>`;
-          return `<div class="bolit2${f?" on":""}" data-bitem="${it.k}"><div class="bolh"><span class="lfsq2">${f?"✓":""}</span><b>${esc(it.n)}</b><span class="bolval" id="bc_${it.k}">${f?esc(brlV(f.valor))+(f.txt?" · "+esc(f.txt):""):""}</span></div>
-            ${it.serv?`<div class="bolservs">${(cv.itens||[]).map(x=>bolServRow(it.k,x,dis)).join("")||(f?"":bolServRow(it.k,{},""))}${f||!pode2?"":`<button type="button" class="btn sm ghost" data-bsadd="${it.k}">+ Outro serviço</button>`}</div>`:""}
+          return `<div class="bolit2${f?" on":""}" data-bitem="${it.k}"><div class="bolh"><span class="lfsq2">${f?"✓":""}</span><b>${esc(it.n)}</b><button type="button" class="bolcopy" data-bolcopy="${it.k}" data-pid="${esc(x.src)}" title="Copiar o texto para o boleto">⧉ Copiar texto</button><span class="bolval" id="bc_${it.k}">${f?(it.serv?esc(f.txt||""):esc(brlV(f.valor))+(f.txt?" · "+esc(f.txt):"")):""}</span></div>
+            ${it.serv?`<div class="bolservs">${!f&&!(cv.itens||[]).length&&bolServCk(x.src).length?`<p class="note" style="margin:0 0 4px">Vindo do checklist da locação:</p>`:""}${(cv.itens&&cv.itens.length?cv.itens:(!f?bolServCk(x.src):[])).map(x=>bolServRow(it.k,x,dis)).join("")||(f?"":bolServRow(it.k,{},""))}${f||!pode2?"":`<button type="button" class="btn sm ghost" data-bsadd="${it.k}">+ Outro serviço</button>`}</div>`:""}
             <div class="bolf">${it.f.map(fld).join("")}</div>${it.nota?`<small class="s">${esc(it.nota)}</small>`:""}
-            ${pode2?`<div class="bolbt">${!f&&it.opc?`<button class="btn sm ghost" type="button" data-bolnao="${it.k}" data-pid="${esc(x.src)}">Não se aplica</button>`:""}<button class="btn sm${f?" ghost":" bt-okv"}" type="button" data-bolger="${esc(it.k)}" data-pid="${esc(x.src)}">${f?"Desfazer":"✓ Incluir"}</button></div>`:""}</div>`}).join("")}</div>
+            ${pode2?`<div class="bolbt">${!f&&it.opc?`<button class="btn sm ghost" type="button" data-bolnao="${it.k}" data-pid="${esc(x.src)}">Não se aplica</button>`:""}<button class="btn sm${f?" ghost":" bt-okv"}" type="button" data-bolger="${esc(it.k)}" data-pid="${esc(x.src)}">${f?(it.serv?"Editar":"Desfazer"):"✓ Incluir"}</button></div>`:""}${it.serv?`<div class="bolsvtot" id="bst_${it.k}">${f?bolSvTot(f.campos?.itens||[]):""}</div>`:""}</div>`}).join("")}</div>
         <div class="bolcl tot" id="bolTot"></div>
         <h3 class="subt">3. Finalizar</h3><p class="note" style="margin:0 0 6px">${IT.every(it=>F[it.k])?"Todos os boletos incluídos. Informe a data e clique em “Boletos gerados”: a locação recebe o aviso e envia ao locatário.":"Inclua todos os boletos acima para liberar o “Boletos gerados”."}</p>`})()}
     ${r.ok?"":`<p class="note" style="color:#b42318">O checklist da locação ainda está incompleto${(r.falta||[]).length?": falta "+esc(r.falta.join(", ")):""}.</p>`}`;
@@ -5292,7 +5325,7 @@ function bolDialog(k){const x=bolPendentes().find(z=>z.k===k);if(!x)return;const
    <footer><button class="btn" data-close-btn>Fechar</button>${x.tipo==="loc"?`<button class="btn" type="button" data-lpresp="${esc(x.src)}">PDF do checklist</button>`:`<button class="btn" type="button" data-encckp="${esc(x.src)}">PDF do check list</button>`}${x.tipo==="loc"?`<button class="btn" type="button" id="boVer">Ver contrato</button>`:`<button class="btn" type="button" id="boVer">Ver encerramento</button>`}${pode?`<button class="btn pri" type="button" id="boOk" ${x.tipo==="loc"&&!x.feito&&!bolItens(S.locprocs?.get(x.src)||{}).every(it=>(S.locprocs?.get(x.src)?.bolFin||{})[it.k])?"disabled":""}>${x.feito?"Salvar":x.tipo==="loc"?"Boletos gerados · avisar a locação":"Boletos gerados"}</button>`:""}</footer>`},()=>{
     document.querySelectorAll("[data-bolcl]").forEach(b=>b.onclick=()=>clDialog(b.dataset.bolcl));
     const pB=S.locprocs?.get(x.src);const ITb=pB?bolItens(pB):[];
-    const tot=()=>{let t=0;ITb.forEach(it=>{const f=(pB.bolFin||{})[it.k];if(f){t+=Number(f.valor)||0;return}if(f===undefined&&$(`[data-bitem="${it.k}"]`)){const vv=bolLer(it.k);const cc=bolCalcIt(it,vv);const pe=document.querySelector(`[data-bf="${it.k}"][data-c="prop"]`);if(pe&&!pe.dataset.ed)pe.value=cc.valor>0?(Math.round(cc.valor*100)/100).toLocaleString("pt-BR",{minimumFractionDigits:2}):"";const lq=document.querySelector(`[data-bf="${it.k}"][data-c="liq"]`);if(lq)lq.value=cc.liq>0?(Math.round(cc.liq*100)/100).toLocaleString("pt-BR",{minimumFractionDigits:2}):"";const el=$("#bc_"+it.k);if(el)el.textContent=cc.valor>0?brlV(Math.round(cc.valor*100)/100)+(cc.txt?" · "+cc.txt:""):(cc.txt||"")}});
+    const tot=()=>{let t=0;ITb.forEach(it=>{const f=(pB.bolFin||{})[it.k];if(f){t+=Number(f.valor)||0;return}if(f===undefined&&$(`[data-bitem="${it.k}"]`)){const vv=bolLer(it.k);const cc=bolCalcIt(it,vv);const pe=document.querySelector(`[data-bf="${it.k}"][data-c="prop"]`);if(pe&&!pe.dataset.ed)pe.value=cc.valor>0?(Math.round(cc.valor*100)/100).toLocaleString("pt-BR",{minimumFractionDigits:2}):"";const lq=document.querySelector(`[data-bf="${it.k}"][data-c="liq"]`);if(lq)lq.value=cc.liq>0?(Math.round(cc.liq*100)/100).toLocaleString("pt-BR",{minimumFractionDigits:2}):"";if(it.serv){const el=$("#bc_"+it.k);if(el)el.textContent=cc.txt||"";const st=$("#bst_"+it.k);if(st)st.innerHTML=bolSvTot(vv.itens||[]);return}const el=$("#bc_"+it.k);if(el)el.textContent=cc.valor>0?brlV(Math.round(cc.valor*100)/100)+(cc.txt?" · "+cc.txt:""):(cc.txt||"")}});
       const inc=ITb.filter(it=>(pB.bolFin||{})[it.k]).reduce((s2,it)=>s2+(Number(pB.bolFin[it.k].valor)||0),0);if($("#bolTot"))$("#bolTot").innerHTML=`<span>Total incluído</span><b>${brlV(Math.round(inc*100)/100)}</b>`};
     const box2=document.querySelector("#modal .bolits2");if(box2){box2.addEventListener("input",e=>{if(e.target.classList.contains("bfprop"))e.target.dataset.ed="1";tot()});box2.addEventListener("change",tot);box2.addEventListener("click",e=>{const a=e.target.closest("[data-bsadd]");if(a){a.insertAdjacentHTML("beforebegin",bolServRow(a.dataset.bsadd,{},""));return}const dl=e.target.closest("[data-bsdel]");if(dl){dl.closest(".bolsr").remove();tot()}})}tot();
     document.querySelectorAll("[data-bolnao]").forEach(b=>b.onclick=async()=>{const p2=S.locprocs?.get(b.dataset.pid);const F2={...(p2.bolFin||{})};F2[b.dataset.bolnao]={em:nowISO(),por:S.sessao?.nome||"",valor:0,na:1,txt:"não se aplica"};await db.doc("locprocs/"+b.dataset.pid).update({bolFin:F2,atualizadoEm:nowISO()});closeModal();setTimeout(()=>bolDialog(k),80)});
@@ -5390,7 +5423,7 @@ function bolCk(pid){const p=S.locprocs?.get(pid);if(!p)return null;let v={};try{
   return {agen:pc(v.agen),tadm:pc(v.tadm),tx,res:v.res==="Sim"?B(v.resv):"",cond:v.condTem==="Sim"||clNum(v.cond)>0?B(v.cond):"",dp:v.dp==="Sim"?B(v.dpv):"",limp:v.limp==="Sim"?B(v.limpv):""}}
 function bolCkHtml(pid){const k=bolCk(pid);if(!k)return "";const it=(l,val,sub)=>`<div class="bck"><span>${l}</span><b>${val||"—"}</b>${sub?`<small>${sub}</small>`:""}</div>`;
   /* v218: fundo de reserva e taxas extras ficam no card "Encargos · condomínio"; desconto de pontualidade no card do aluguel */
-  return `<h3 class="subt">Do checklist · para lançar nos boletos</h3><div class="bckg">${it("Agenciamento",k.agen)}${it("Taxa de administração",k.tadm)}${k.limp?it("Limpeza/reparo (proprietário)",k.limp):""}</div>`}
+  return `<h3 class="subt">Do checklist · para lançar nos boletos</h3><div class="bckg">${it("Agenciamento",k.agen)}${it("Taxa de administração",k.tadm)}</div>`}
 function infoLinhas(L){return `<dl class="infoll">${L.filter(x=>x&&x[1]).map(([l,v])=>`<div>${l?`<dt>${esc(l)}</dt>`:""}<dd${l?"":' class="so"'}>${esc(v)}</dd></div>`).join("")}</dl>`}
 /* v217 · dentro de "Encargos · condomínio": cota ordinária (datas lado a lado), fundo de reserva e cada taxa extra com a parcela */
 const BOL_RESP=["Inquilino","Proprietário","Imobiliária"];
@@ -5433,19 +5466,22 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-finm]");if
 /* v219 · Pagamentos de serviços das O.S. (por O.S. + prestador + quem paga)
    Serviço feito pela Park Sul (Anselmo ou Pedro): o Financeiro não paga, só COBRA no boleto (inquilino) ou DESCONTA do repasse (proprietário). O valor é receita da imobiliária.
    Outros prestadores: a Park Sul PAGA o prestador por aqui e depois cobra/desconta no boleto. */
-const OS_PS_RE=/anselmo|pedro|park\s*sul/i;
+const OS_PS_RE=/an[cs]elmo|pedro|park\s*sul/i;
 const OS_FIN_ST=["autorizado","agendado","reagendado","aguardando","fazendo","feito"];
 const OS_FORMA=["Pix","Transferência","Boleto","Dinheiro"];
 const osStTxt=st=>OS_ATV[st]||({autorizado:"Autorizado",agendado:"Agendado",visita:"Visita marcada"})[st]||st;
 function osPartes(o){const k=v=>semAcento(String(v||"")).toLowerCase();let c=null;
   try{const P=[...(S.locprocs||new Map()).entries()].filter(([id,p])=>(p.kind||"loc")==="loc"&&o.imovelId&&p.imovelId===o.imovelId&&!["cancelado","reprovado"].includes(p.status)).sort((a,b)=>String(b[1].criadoEm||"").localeCompare(String(a[1].criadoEm||"")));if(P[0])c=finContrato(P[0][0])}catch(e){}
   const ab=o.abertoPor||{};const im=o.imovelId&&S.imoveis?.get(o.imovelId);const rp=osRepsDe(o).find(a=>a.resp==="proprietario"&&a.respCont?.nome);const ri=osRepsDe(o).find(a=>a.resp==="inquilino"&&a.respCont?.nome);
-  const ok=n=>{n=String(n||"").trim();return n&&!/^(inquilino|propriet[aá]rio|locat[aá]rio|colaborador|corretor)$/i.test(n)?n:""};
-  return {inq:ok(o.inq?.nome)||ok(c?.inquilino)||ok(ri?.respCont?.nome)||(k(ab.tipo).startsWith("inquilino")?ok(ab.nome):"")||"",prop:ok(o.prop?.nome)||ok(c?.proprietario)||ok(rp?.respCont?.nome)||ok(im?.proprietario)||(k(ab.tipo).startsWith("proprietario")?ok(ab.nome):"")||""};
+  const ok=n=>{n=String(n||"").trim();return n&&!/^(inquilino|propriet[aá]rio|locat[aá]rio|colaborador|corretor|recep[cç][aã]o|financeiro|manuten[cç][aã]o|vistoria|park sul.*)$/i.test(n)?n:""};
+  const cart=(()=>{try{const N=t=>semAcento(String(t||"")).toLowerCase();const im=N(o.imovel);const toks=im.split(/[^a-z0-9]+/);for(const c of (typeof carteiraBase==="function"?carteiraBase():[])){const num=(String(c.im||"").match(/\d+/)||[""])[0];if(!num||!toks.includes(num))continue;const e=N(c.emp).split(/[^a-z0-9]+/).filter(w=>w.length>3);if(e.length&&!e.some(w=>im.includes(w)))continue;const b=N(c.bloco).replace(/^bloco\s*/,"").trim();if(b&&!toks.includes(b))continue;if(c.prop||c.inq)return c}}catch(e){}return null})();
+  return {inq:ok(o.inq?.nome)||ok(c?.inquilino)||ok(ri?.respCont?.nome)||(k(ab.tipo).startsWith("inquilino")?ok(ab.nome):"")||ok(cart?.inq)||"",prop:ok(o.prop?.nome)||ok(c?.proprietario)||ok(rp?.respCont?.nome)||ok(im?.proprietario)||(k(ab.tipo).startsWith("proprietario")?ok(ab.nome):"")||ok(cart?.prop)||""};
   return {inq:o.inq?.nome||c?.inquilino||ri?.respCont?.nome||(k(ab.tipo).startsWith("inquilino")?ab.nome:"")||"",prop:o.prop?.nome||c?.proprietario||rp?.respCont?.nome||im?.proprietario||(k(ab.tipo).startsWith("proprietario")?ab.nome:"")||""}}
 const osCobraTxt=(resp,v)=>resp==="inquilino"?"Cobrar do inquilino no boleto":resp==="proprietario"?"Descontar do repasse do proprietário":resp==="parksul"?"Custo da Park Sul":"Cobrar de "+(OS_RESP[resp]||"responsável").toLowerCase();
 function osFinItens(){const G=new Map();for(const [id,o] of (S.os||new Map())){if(o.arqTipo==="cancelada")continue;
   for(const a of osRepsDe(o)){if(!OS_FIN_ST.includes(a.st))continue;const v=valorNum(a.valor);if(!v)continue;const ps=OS_PS_RE.test(a.prestador||"");if(ps&&a.resp==="parksul")continue;
+    if(!ps&&["seguradora","condominio"].includes(a.resp))continue; /* v222: seguradora/condomínio pagam direto ao prestador */
+    if(!ps&&/inquilino|locat[aá]rio|propriet[aá]rio|pr[oó]prio/i.test(a.prestador||""))continue; /* o próprio responsável fez/pagou */
     const key=id+"|"+semAcento(String(a.prestador||"")).toLowerCase().trim()+"|"+(a.resp||"");if(!G.has(key))G.set(key,{key,osId:id,o,ps,resp:a.resp||"",prestador:a.prestador||"",prestTel:a.prestTel||"",reps:[],v:0});const g=G.get(key);g.reps.push(a);g.v+=v}}
   const out=[];for(const g of G.values()){const f=(g.o.fin||{})[g.reps[0].id]||{};g.f=f;g.cobra=g.resp!=="parksul";g.direto=f.pag==="direto";
     g.etapa=!g.ps&&!f.pag?"pagar":g.direto||!g.cobra?"ok":!f.lanc?"lancar":!f.receb?"aguard":"ok";
@@ -5453,30 +5489,41 @@ function osFinItens(){const G=new Map();for(const [id,o] of (S.os||new Map())){i
   return out.sort((x,y)=>String(x.quando).localeCompare(String(y.quando)))}
 const OS_ET_TX={pagar:"Pagar prestador",lancar:"Lançar no boleto",aguard:"Aguardando pagamento",ok:"Concluído"};
 const osRecTxt=g=>g.resp==="proprietario"?"Descontado do repasse":"Pago pelo "+(g.resp==="inquilino"?"inquilino":(OS_RESP[g.resp]||"responsável").toLowerCase());
-function osFinCard(g){const k="osf:"+g.key;const st=g.etapa==="pagar"?"st-novasol":g.etapa==="ok"?"st-concluido":"st-aviso";const f=g.f;
-  const acao=g.ps?(g.cobra?osCobraTxt(g.resp):"Sem cobrança"):"Pagar prestador";
-  const topo=[["Inquilino",g.partes.inq||"não informado"],["Proprietário",g.partes.prop||"não informado"],["Prestador",(g.prestador||"—")+(g.ps?" · Park Sul":"")],["Valor",brlV(g.v)],g.ps?["Cobrar",osCobraTxt(g.resp).replace(" no boleto","")]:["Pagar","Prestador"],!g.ps&&g.cobra?["Depois",osCobraTxt(g.resp).replace(" no boleto","")]:null];
-  const det=[["O.S.",osNum(g.o.num)],...g.reps.map(a=>[a.cat||"Serviço",brlV(valorNum(a.valor))+" · "+osStTxt(a.st)]),
-    !g.ps?["Pagamento ao prestador",f.pag==="ps"?"Pago "+dBR(f.pagoEm)+(f.forma?" · "+f.forma:""):f.pag==="direto"?"Pago direto pelo "+(OS_RESP[g.resp]||"responsável").toLowerCase():"Ainda não pago"]:null,
-    g.cobra&&!g.direto?["Lançado no boleto",f.lanc?"Sim · "+(f.lanc.mes?String(f.lanc.mes).split("-").reverse().join("/"):dBR(f.lanc.em)):"Ainda não"]:null,
-    g.cobra&&!g.direto&&f.lanc?[g.resp==="proprietario"?"Descontado":"Pagou",f.receb?"Sim · "+dBR(f.receb.em):"Ainda não"]:null];
-  return `<div class="lfcard ${st} cx osfc${cxAberto(k)?" aberto":""}" data-cxk="${esc(k)}" data-osfin="${esc(g.key)}" role="button" tabindex="0"><button type="button" class="cxtog" data-cxtog aria-label="Ver detalhes"></button><span class="lfst">${esc(OS_ET_TX[g.etapa])}</span><b>${esc(g.o.imovel||"—")}</b>${infoLinhas(topo)}<div class="cxbody">${infoLinhas(det)}</div></div>`}
-function osFinCorpo(noPer,perTxt){const I=osFinItens();const em=g=>noPer(g.quando);
-  const PS=I.filter(g=>g.ps&&em(g)),PR=I.filter(g=>!g.ps);const sm=A=>brlV(A.reduce((t,g)=>t+g.v,0));
-  const psRec=PS.filter(g=>g.f.receb),psAb=PS.filter(g=>!g.f.receb);const prPg=PR.filter(g=>g.f.pag==="ps"&&noPer(g.f.pagoEm)),prAb=PR.filter(g=>!g.f.pag);
-  const P=I.filter(g=>g.etapa==="pagar"),L=I.filter(g=>g.etapa==="lancar"),A=I.filter(g=>g.etapa==="aguard"),OK=I.filter(g=>g.etapa==="ok"&&noPer(g.fim||g.quando));
-  const sec=(t,sub,X,vz)=>`<h3 class="subt">${t} <span class="osfn">${X.length}</span></h3>${sub?`<p class="note" style="margin:-4px 0 8px">${sub}</p>`:""}${X.length?`<div class="lflist">${X.map(osFinCard).join("")}</div>`:`<p class="note">${vz}</p>`}`;
+const osInqTxt=g=>g.partes.inq||"Imóvel desocupado · responsabilidade do proprietário";
+function osFinCard(g){const k="osf:"+g.key;const f=g.f;const st=g.etapa==="pagar"?"st-novasol":g.etapa==="ok"?"st-concluido":"st-aviso";
+  const topo=[["Inquilino",osInqTxt(g)],["Proprietário",g.partes.prop||"não informado"]];
+  const det=[["O.S.",osNum(g.o.num)],["Prestador",(g.prestador||"—")+(g.ps?" · Park Sul":"")],...g.reps.map(a=>[a.cat||"Serviço",brlV(valorNum(a.valor))+" · "+osStTxt(a.st)]),["Valor total",brlV(g.v)],["Quem paga",g.resp==="proprietario"?"Proprietário · descontar do repasse":g.resp==="inquilino"?"Inquilino · cobrar no boleto":(OS_RESP[g.resp]||"A definir")]];
+  const bt=(c,on,t1,t0)=>`<button type="button" class="osq${on?" on":""}" data-osq="${esc(g.key)}§${c}">${on?"✓ "+t1:t0}</button>`;
+  const qs=(!g.ps?bt("pag",!!f.pag,"Pago","Marcar pago"):"")+(g.cobra&&!g.direto?bt("lanc",!!f.lanc,"No boleto","Lançar no boleto")+bt("rec",!!f.receb,g.resp==="proprietario"?"Descontado":"Recebido",g.resp==="proprietario"?"Descontado?":"Recebido?"):"");
+  return `<div class="lfcard ${st} cx osfc${cxAberto(k)?" aberto":""}" data-cxk="${esc(k)}" data-osfin="${esc(g.key)}" role="button" tabindex="0"><button type="button" class="cxtog" data-cxtog aria-label="Ver detalhes"></button><span class="lfst">${esc(OS_ET_TX[g.etapa])} · ${esc(brlV(g.v))}</span><b>${esc(g.o.imovel||"—")}</b>${infoLinhas(topo)}<div class="osqs">${qs}</div><div class="cxbody">${infoLinhas(det)}</div></div>`}
+function osFinCorpo(noPer,perTxt){const I=osFinItens();const em=g=>noPer(g.quando);const sm=A=>brlV(A.reduce((t,g)=>t+g.v,0));
+  const PS=I.filter(g=>g.ps&&em(g)),PR=I.filter(g=>!g.ps);const psRec=PS.filter(g=>g.f.receb),psAb=PS.filter(g=>!g.f.receb);const prPg=PR.filter(g=>g.f.pag==="ps"&&noPer(g.f.pagoEm)),prAb=PR.filter(g=>!g.f.pag);
+  const ver=S.osFinVer||"pend";const filt=A=>ver==="pend"?A.filter(g=>g.etapa!=="ok"):A.filter(g=>g.etapa==="ok"&&noPer(g.fim||g.quando));
+  const grade=X=>X.length?`<div class="lflist">${X.map(osFinCard).join("")}</div>`:`<p class="note">Nada aqui.</p>`;
+  const bloco=(t,sub,X)=>{const P=X.filter(g=>g.resp==="proprietario"),Q=X.filter(g=>g.resp==="inquilino"),O=X.filter(g=>!["proprietario","inquilino"].includes(g.resp));
+    return `<section class="osblk"><h3 class="subt">${t} <span class="osfn">${X.length}</span></h3><p class="note" style="margin:-4px 0 8px">${sub}</p>
+     <div class="osres"><h4>Proprietário paga <span class="osfn">${P.length}</span><small>descontar do repasse</small></h4>${grade(P)}</div>
+     <div class="osres"><h4>Inquilino paga <span class="osfn">${Q.length}</span><small>cobrar no boleto</small></h4>${grade(Q)}</div>${O.length?`<div class="osres"><h4>Outros <span class="osfn">${O.length}</span></h4>${grade(O)}</div>`:""}</section>`};
+  const L=I.filter(g=>g.ps&&em(g)).sort((a,b)=>String(b.quando).localeCompare(String(a.quando)));
+  const lista=`<section class="osblk"><h3 class="subt">Todos os serviços feitos pela Park Sul <span class="osfn">${L.length}</span></h3><p class="note" style="margin:-4px 0 8px">Período: ${esc(perTxt)}.</p>${L.length?`<div class="tblwrap"><table class="fintab"><thead><tr><th>Data</th><th>Unidade</th><th>Serviço</th><th>Prestador</th><th>Quem paga</th><th>Valor</th><th>No boleto</th><th>Recebido</th></tr></thead><tbody>${L.map(g=>`<tr data-osfin="${esc(g.key)}" style="cursor:pointer"><td>${esc(g.quando?dBR(String(g.quando).slice(0,10)):"—")}</td><td>${esc(g.o.imovel||"—")}</td><td>${esc(g.reps.map(a=>a.cat).join(", "))}</td><td>${esc(g.prestador)}</td><td>${esc(OS_RESP[g.resp]||"—")}</td><td><b>${esc(brlV(g.v))}</b></td><td>${g.f.lanc?"✓":"—"}</td><td>${g.f.receb?"✓":"—"}</td></tr>`).join("")}</tbody><tfoot><tr><td colspan="5"><b>Total</b></td><td><b>${esc(sm(L))}</b></td><td></td><td></td></tr></tfoot></table></div>`:`<p class="note">Nenhum serviço da Park Sul no período.</p>`}</section>`;
   return `<div class="osdash"><section class="osdb ps"><h4>Serviços feitos pela Park Sul</h4><small>Anselmo e Pedro · o valor é da imobiliária, cobrado no boleto · ${esc(perTxt)}</small>
      <div class="rkpis">${kpi("Serviços",PS.length,"no período")}${kpi("Valor total",sm(PS),"a arrecadar")}${kpi("Já recebido",sm(psRec),psRec.length+" serviço(s)")}${kpi("A receber",sm(psAb),psAb.length+" serviço(s)",psAb.length?"alerta":"")}</div></section>
-    <section class="osdb pr"><h4>Prestadores de serviço</h4><small>a Park Sul paga por aqui e recebe de volta no boleto</small>
+    <section class="osdb pr"><h4>Prestadores terceirizados</h4><small>a Park Sul paga por aqui e recebe de volta no boleto</small>
      <div class="rkpis">${kpi("A pagar",sm(prAb),prAb.length+" serviço(s)",prAb.length?"alerta":"")}${kpi("Pago no período",brlV(prPg.reduce((t,g)=>t+(numBR(g.f.pagoValor)||g.v),0)),esc(perTxt))}</div></section></div>
-   ${sec("Pagar prestador","Prestador de fora já autorizado: pague e registre aqui.",P,"Nenhum pagamento pendente.")}
-   ${sec("Lançar no boleto","Cobrar do inquilino ou descontar do repasse do proprietário.",L,"Nada para lançar.")}
-   ${sec("Aguardando pagamento","Já está no boleto. Marque quando o inquilino pagar ou quando for descontado do proprietário.",A,"Nada aguardando.")}
-   ${sec("Concluídos no período","",OK,"Nenhum no período.")}`}
+   <div class="seg osver" role="group"><button type="button" data-osver="pend" aria-pressed="${ver==="pend"}">Pendentes</button><button type="button" data-osver="ok" aria-pressed="${ver==="ok"}">Concluídos no período</button></div>
+   ${bloco("Prestadores terceirizados","A Park Sul paga o prestador e depois cobra do inquilino ou desconta do proprietário.",filt(PR))}
+   ${bloco("Serviços feitos pela Park Sul","Anselmo e Pedro: não paga ninguém, só cobra. O valor fica com a imobiliária.",filt(I.filter(g=>g.ps)))}
+   ${lista}`}
+document.addEventListener("click",e=>{const v=e.target.closest("[data-osver]");if(v){S.osFinVer=v.dataset.osver;renderFin();return}
+  const b=e.target.closest("[data-osq]");if(!b)return;e.preventDefault();e.stopPropagation();const q=b.dataset.osq;const i=q.lastIndexOf("§");const key=q.slice(0,i),c=q.slice(i+1);const g=osFinItens().find(x=>x.key===key);if(!g)return;const o=g.o,f={...g.f};const nome=S.sessao?.nome||"",em=nowISO();let txt="";
+  if(c==="pag"){if(f.pag){f.pag="";f.pagoEm="";txt="pagamento ao prestador desmarcado"}else{Object.assign(f,{pag:"ps",pagoEm:hojeISO(),pagoValor:String(g.v.toFixed(2)).replace(".",","),forma:f.forma||"Pix",pagoPor:nome});txt="prestador pago em "+dBR(f.pagoEm)}}
+  if(c==="lanc"){if(!g.ps&&!f.pag){toast("Marque primeiro o pagamento ao prestador");return}if(f.lanc){f.lanc=null;f.receb=null;txt="lançamento no boleto desmarcado"}else{f.lanc={em,por:nome,mes:hojeISO().slice(0,7)};txt="lançado no boleto"}}
+  if(c==="rec"){if(!f.lanc){toast("Lance no boleto antes de marcar como recebido");return}f.receb=f.receb?null:{em,por:nome};txt=f.receb?(g.resp==="proprietario"?"descontado do repasse":"recebido no boleto"):"recebimento desmarcado"}
+  const fin={...(o.fin||{})};g.reps.forEach(a=>fin[a.id]=f);
+  db.doc("os/"+g.osId).update({fin,hist:[...(o.hist||[]),{em,txt:"Financeiro · "+g.reps.map(a=>a.cat).join(", ")+": "+txt+" · "+nome}]}).then(()=>{o.fin=fin;toast("Financeiro: "+txt);renderFin();try{selosFin();selosFin2()}catch(x){}}).catch(er=>toast(writeErr(er)))},true);
 function osFinDialog(key){const g=osFinItens().find(x=>x.key===key);if(!g)return;const o=g.o,f=g.f;const hj=hojeISO();const quem=g.resp==="inquilino"?"o inquilino":g.resp==="proprietario"?"o proprietário":(OS_RESP[g.resp]||"o responsável").toLowerCase();
   openModal({sm:1,body:`<header><h2>${esc(o.imovel||"Serviço da O.S.")}</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd">
-   ${infoLinhas([["O.S.",osNum(o.num)],["Inquilino",g.partes.inq||"não informado"],["Proprietário",g.partes.prop||"não informado"],["Prestador",(g.prestador||"—")+(g.ps?" · Park Sul":"")+(g.prestTel?" · "+g.prestTel:"")],["Responsabilidade",OS_RESP[g.resp]||"A definir"],["Valor total",brlV(g.v)]])}
+   ${infoLinhas([["O.S.",osNum(o.num)],["Inquilino",osInqTxt(g)],["Proprietário",g.partes.prop||"não informado"],["Prestador",(g.prestador||"—")+(g.ps?" · Park Sul":"")+(g.prestTel?" · "+g.prestTel:"")],["Responsabilidade",OS_RESP[g.resp]||"A definir"],["Valor total",brlV(g.v)]])}
    <h3 class="subt">Serviços</h3>${infoLinhas(g.reps.map(a=>[a.cat||"Serviço",brlV(valorNum(a.valor))+" · "+osStTxt(a.st)+(a.txt?" · "+a.txt:"")]))}
    ${g.ps?`<p class="osfbox">Serviço da <b>Park Sul</b>: não há nada a pagar. ${g.cobra?`O valor de <b>${esc(brlV(g.v))}</b> é da imobiliária: ${esc(osCobraTxt(g.resp).toLowerCase())}.`:""}</p>`:`
    <h3 class="subt">1. Pagamento ao prestador</h3>
@@ -5500,6 +5547,26 @@ function osFinDialog(key){const g=osFinItens().find(x=>x.key===key);if(!g)return
         n.receb=r?(f.receb||{em,por:nome}):null;if(r&&!f.receb)log.push(osRecTxt(g).toLowerCase())}else{n.lanc=null;n.receb=null}
       const fin={...(o.fin||{})};g.reps.forEach(a=>fin[a.id]=n);
       try{await db.doc("os/"+g.osId).update({fin,hist:[...(o.hist||[]),...(log.length?[{em,txt:"Financeiro · "+g.reps.map(a=>a.cat).join(", ")+": "+log.join("; ")+" · "+nome}]:[])]});o.fin=fin;closeModal();toast("Financeiro atualizado");renderFin();try{selosFin();selosFin2()}catch(e){}}catch(er){$("#ofErr").textContent=writeErr(er)}}})}
+
+/* v222: serviços vindos do checklist da locação e total no fim do card */
+function bolServCk(pid){try{const p=S.locprocs?.get(pid);let v=typeof clBase==="function"?clBase(pid):(p?.resumo||{});v={...(p?.resumo||{}),...(v||{})};return (typeof clServs==="function"?clServs(v):[]).map(x=>({d:x.d,v:x.v,r:x.r==="Locatário"?"Locatário":"Proprietário"}))}catch(e){return []}}
+function bolSvTot(I){const pr=I.filter(x=>x.r==="Proprietário").reduce((t,x)=>t+clNum(x.v),0),loc=I.filter(x=>x.r!=="Proprietário").reduce((t,x)=>t+clNum(x.v),0);if(!pr&&!loc)return "";
+  return `${pr?`<div class="bolcl"><span>Descontar do repasse do proprietário</span><b>${brlV(pr)}</b></div>`:""}${loc?`<div class="bolcl"><span>Cobrar no boleto do locatário</span><b>${brlV(loc)}</b></div>`:""}<div class="bolcl tot"><span>Valor total dos serviços</span><b>${brlV(pr+loc)}</b></div>`}
+
+/* v222: texto pronto de cada cobrança para colar no boleto ("Referente a…") */
+function bolMsg(pid,k){const p=S.locprocs?.get(pid);if(!p)return "";const it=bolItens(p).find(x=>x.k===k);if(!it)return "";const f=(p.bolFin||{})[k];const v=f?(f.campos||{}):(document.querySelector(`[data-bitem="${k}"]`)?bolLer(k):{});
+  const cc=bolCalcIt(it,v);const R=n=>brlV(Math.round((Number(n)||0)*100)/100);const D=d=>d?dBR(d):"?";const L=[];
+  if(k==="aluguel"){const per=v.propEd==="1"&&clNum(v.prop)>0?clNum(v.prop):cc.valor;L.push(`Referente ao aluguel de ${D(v.de)} a ${D(v.ate)}: ${R(per)}`);if(clNum(v.dp)>0)L.push(`Desconto de pontualidade (pagamento até o vencimento): ${R(clNum(v.dp))} · valor até o vencimento: ${R(cc.liq)}`)}
+  else if(k==="cond"){const dd=v.de&&v.ate&&v.ate>=v.de?Math.min(30,bolDias(v.de,v.ate)+1):0;const val=v.propEd==="1"&&clNum(v.prop)>0?clNum(v.prop):cc.valor;if(val>0)L.push(`Referente à cota ordinária do condomínio de ${D(v.de)} a ${D(v.ate)}${dd?" ("+dd+" dias)":""}: ${R(val)}`);
+    if(clNum(v.res)>0)L.push(`Referente ao fundo de reserva do condomínio: ${R(clNum(v.res))}`);for(let i=1;i<=20;i++){const tv=clNum(v["tx"+i+"v"]);if(tv>0)L.push(`Referente à taxa extra do condomínio${v["tx"+i+"p"]?", parcela "+v["tx"+i+"p"]:""}: ${R(tv)}`)}}
+  else if(k==="iptu"){const val=v.propEd==="1"&&clNum(v.prop)>0?clNum(v.prop):cc.valor;L.push(`Referente ao IPTU/TLP${v.cota?", cota "+v.cota:""}, de ${D(v.de)} a ${D(v.ate)}: ${R(val)}`)}
+  else if(k==="seguro"){const t=clNum(v.valor),pq=v.forma==="Parcelado"?Math.max(1,Math.round(clNum(v.parc))||1):1;L.push(`Referente ao seguro incêndio${it.n.includes("·")?" ("+it.n.split("·").pop().trim()+")":""}${pq>1?", parcela 1/"+pq+": "+R(t/pq):": "+R(t)}`)}
+  else if(k==="ass")L.push(`Referente à assinatura digital do contrato (${cc.txt}): ${R(cc.valor)}`);
+  else if(k==="garantia")L.push(`Referente à garantia (${it.n.split("·").pop().trim()}): ${R(cc.valor)}`);
+  else if(k==="serv"){(v.itens||(!f?bolServCk(pid):[])).forEach(x=>{if(x.d||clNum(x.v))L.push(`Referente ao serviço de ${String(x.d||"").trim().toLowerCase()} no imóvel: ${R(clNum(x.v))}`)})}
+  return L.join("\n")}
+function copiarTxt(t){const ok=()=>toast("Texto copiado: cole no boleto");if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).then(ok).catch(()=>fb());fb();function fb(){const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;left:-9999px";document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){toast("Não foi possível copiar")}a.remove()}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-bolcopy]");if(!b)return;e.preventDefault();e.stopPropagation();const t=bolMsg(b.dataset.pid,b.dataset.bolcopy);if(!t){toast("Preencha os valores antes de copiar");return}copiarTxt(t);b.textContent="✓ Copiado";setTimeout(()=>{if(b.isConnected)b.textContent="⧉ Copiar texto"},1800)},true);
 
 /* ---------- Vistorias: entrada (locação) e saída (encerramento) ---------- */
 function vistTodas(){const out=[];
@@ -10394,7 +10461,7 @@ function integCarregar(){if(S.integSub){renderInteg();return}S.integSub=1;try{db
 
 /* v212 · Aviso de atualização: confere um arquivo pequeno (versao.json) publicado junto com o sistema.
    Se a versão publicada for diferente da que está aberta, mostra o aviso para a pessoa atualizar. */
-const SIS_VER="v221";
+const SIS_VER="v222";
 const SIS_NOTAS="Financeiro com calendário da semana, Pix e alterar data do pagamento, e este aviso de atualização.";
 function atuAviso(nova,notas){if($("#atuPop"))return;const d=document.createElement("div");d.id="atuPop";d.className="atupop";d.setAttribute("role","alertdialog");d.setAttribute("aria-labelledby","atuTit");
   d.innerHTML=`<div class="atubx"><span class="atuic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></span>
