@@ -2731,6 +2731,12 @@ html body .sisdp-bar b{flex:1;font-size:.9rem;min-width:140px}
 html body .sisdp-bar .btn.ghost{color:#fff;border-color:rgba(255,255,255,.35)}
 html body .sisdp iframe{flex:1;width:100%;border:0;background:#fff}
 html.sisdpab body{overflow:hidden}
+/* v230 · atualização de cadastro */
+html body .btn.btodos.ceatu{background:var(--surface);color:#0B1628;border:1px solid #C1652F}
+html body .btn.btodos.ceatu i{background:#C1652F;color:#fff}
+html body .btn.btodos.ceatu i:empty,html body .btn.btodos.ceatu i.z{background:#9aa3b2}
+html body .atutag{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:6px;background:#0B1628;color:#fff;vertical-align:1px}
+html[data-theme="dark"] body .btn.btodos.ceatu{background:transparent;color:#F3EFE8;border-color:#C1652F}
 </style>
 </head>
 <body>
@@ -3976,6 +3982,7 @@ const fichaUrl=t=>{const m=/^fic([a-z0-9]+)\.([0-9a-f]{10})[0-9a-f]*$/.exec(Stri
 const LINK_DIAS=10; // validade dos links (igual ao servidor)
 const fmtTelFicha=t=>{t=String(t).replace(/\D/g,"").replace(/^55(?=\d{10,11}$)/,"");return t.length===11?`(${t.slice(0,2)}) ${t.slice(2,7)}-${t.slice(7)}`:t.length===10?`(${t.slice(0,2)}) ${t.slice(2,6)}-${t.slice(6)}`:t};
 function fichaMsg(r,url){const I=FICHA_INFO[r.tipo||"vendedor"];const pn=String(r.clienteNome||"").trim().split(" ")[0];
+  if(typeof atuEh==="function"&&atuEh(r))return `Olá${pn?", "+pn:""}! Aqui é ${r.corretor||"a equipe"}, da Park Sul Imóveis.\n\nEste é o link para a atualização do cadastro${r.ref?` do imóvel ${r.ref}`:""}${r.prop?.motivo?" ("+String(r.prop.motivo).toLowerCase()+")":""}. Preencha os dados do imóvel e os seus dados e anexe os documentos por este link:\n${url}\n\nOs documentos são obrigatórios. O link vale por ${LINK_DIAS} dias, até ${dt(r.expira).slice(0,10)}.`;
   return `Olá${pn?", "+pn:""}! Aqui é ${r.corretor||"a equipe"}, da Park Sul Imóveis.\n\nEsta é a sua ficha de ${I.quem}, com as informações necessárias para ${I.mod==="loc"?I.msg:"a elaboração do contrato de compra e venda"}${r.ref?` do imóvel ${r.ref}`:""}. Preencha os seus dados e anexe os documentos por este link:\n${url}\n\nOs documentos são obrigatórios. O link vale por ${LINK_DIAS} dias, até ${dt(r.expira).slice(0,10)}.${r.nota?"\n\n"+r.nota:""}`}
 function fichaLinkDialog(r,id){const I=FICHA_INFO[r.tipo||"vendedor"];const url=fichaUrl(r.t);const msg=fichaMsg(r,url);
   const tel=String(r.clienteTel||"").replace(/\D/g,"");const wa=`https://wa.me/${tel?(tel.length<=11?"55":"")+tel:""}?text=${encodeURIComponent(msg)}`;
@@ -4009,7 +4016,7 @@ function fichaDoc(r){const tipo=r.tipo||"vendedor",sch=fichaSchema(tipo),titulo=
 .g2{display:grid;grid-template-columns:repeat(3,1fr)}.c{padding:3px 10px;border-top:1px solid #eee7da;border-right:1px solid #eee7da;min-width:0}.c span{display:block;font-size:6.6pt;color:#6B7A99;text-transform:uppercase;letter-spacing:.06em}.c b{font-size:8.8pt;overflow-wrap:anywhere}.c b.pend{color:#B3261E}
 .rod{font-size:7.6pt;color:#6B7A99;margin-top:6px;break-before:avoid;page-break-before:avoid}@media print{body{background:#fff}.bar{display:none}.pg{margin:0;padding:0;max-width:none}}</style></head><body><div class="bar">Ficha pronta para imprimir ou salvar em PDF. <button onclick="window.print()">Imprimir / salvar em PDF</button></div><div class="pg">
 <div class="hd"><div><h1>${E(titulo)}</h1><h2>${E(I.sub||"INFORMAÇÕES PARA O CONTRATO DE COMPRA E VENDA")}</h2></div><img src="${AUT_LOGO}" alt="Park Sul Imóveis"></div>
-${r.ref&&(r.tipo==="locador"||r.papel==="locador")?fichaCaptBox(r,E):r.ref?`<div class="bx"><div class="bt">${r.prop?"Imóvel e proposta":"Imóvel"}</div><div class="g2"><div class="c" style="grid-column:1/-1"><span>Imóvel</span><b>${E(r.ref)}</b></div>${r.prop?`<div class="c"><span>Na carteira da Park Sul</span><b>${E(r.prop.carteira||"—")}</b></div><div class="c"><span>Corretor</span><b>${E(nomeDoc(r.prop.corretor||r.corretor)||"—")}</b></div><div class="c"><span>Valor de anúncio</span><b>${r.prop.anuncio?E(brlV(Number(r.prop.anuncio))):"—"}</b></div><div class="c"><span>Proposta</span><b>${r.prop.proposta==="Sim"&&r.prop.vprop?E(brlV(Number(r.prop.vprop))+" · submeter ao proprietário"):"Não · valor de anúncio"}</b></div>`:""}</div></div>`:""}${h}
+${r.ref&&(r.tipo==="locador"||r.papel==="locador")&&!(typeof atuEh==="function"&&atuEh(r))?fichaCaptBox(r,E):r.ref?`<div class="bx"><div class="bt">${r.prop?"Imóvel e proposta":"Imóvel"}</div><div class="g2"><div class="c" style="grid-column:1/-1"><span>Imóvel</span><b>${E(r.ref)}</b></div>${r.prop?`<div class="c"><span>Na carteira da Park Sul</span><b>${E(r.prop.carteira||"—")}</b></div><div class="c"><span>Corretor</span><b>${E(nomeDoc(r.prop.corretor||r.corretor)||"—")}</b></div><div class="c"><span>Valor de anúncio</span><b>${r.prop.anuncio?E(brlV(Number(r.prop.anuncio))):"—"}</b></div><div class="c"><span>Proposta</span><b>${r.prop.proposta==="Sim"&&r.prop.vprop?E(brlV(Number(r.prop.vprop))+" · submeter ao proprietário"):"Não · valor de anúncio"}</b></div>`:""}</div></div>`:""}${h}
 <p class="rod">Corretor responsável: ${E(nomeDoc(r.corretor)||"—")} · Recebida em ${E(dt(r.recebidaEm||r.criadoEm))} · Park Sul Imóveis</p></div></body></html>`}
 // ficha do proprietário (administração): imóvel, corretor, valor de anúncio, intermediação e taxa de administração
 function fichaCaptBox(r,E){const p=r.prop||{},pr=(r.procId&&S.locprocs?.get(r.procId))||{};const an=Number(p.anuncio||pr.anuncio||pr.valor)||0,pct=Number(pr.pct||p.pct)||0,adm=Number(pr.adm||p.adm||LOC_ADM),im=p.imovel||{};
@@ -4180,7 +4187,7 @@ async function fichaPublicaTela(t){
   document.documentElement.classList.add("autpub");let box=$("#autPub");if(!box){box=document.createElement("div");box.id="autPub";document.body.appendChild(box)}
   box.innerHTML=`<div class="opw apw"><div class="opbrand"><b>PARK SUL</b><span>IMÓVEIS</span></div><div class="opcard" id="fpMsg"><p class="note">Carregando…</p></div></div>`;
   let info;try{info=await api("fichaInfo",{t})}catch(e){$("#fpMsg").innerHTML=`<h2>Link indisponível</h2><p class="note">${esc(e.message)}</p>`;return}
-  const tipo=info.tipo||"vendedor",I=FICHA_INFO[tipo];const w=box.querySelector(".apw");
+  const tipo=info.tipo||"vendedor",I=(typeof atuEh==="function"&&atuEh(info))?{...FICHA_INFO[tipo],titulo:"Atualização de cadastro do proprietário",intro:"Atualização dos dados do imóvel e do proprietário na Park Sul Imóveis."}:FICHA_INFO[tipo];const w=box.querySelector(".apw");
   const fim=(h2,p)=>{w.innerHTML=`<div class="opbrand"><b>PARK SUL</b><span>IMÓVEIS</span></div><div class="opcard apfim"><div class="apok">✓</div><span class="opk">${esc(I.titulo)}</span><h2>${h2}</h2>${p}<p class="note">Pode fechar esta página.</p></div>`;box.scrollTop=0;window.scrollTo({top:0})};
   if(info.status==="recebida"){
     if(!(info.faltando||[]).length){$("#fpMsg").innerHTML=`<h2>Ficha já enviada</h2><p>Os seus dados e documentos já foram recebidos pela Park Sul Imóveis.</p>`;return}
@@ -4446,7 +4453,7 @@ function locFichaTela(box,tipo){const esc0=tipo==="loc";if(esc0)tipo="locpf";con
   $("#ltEnviar").onclick=async()=>{const r=S.ltAtual;if(!r)return;await fichaSubmeter({tipo,root:$("#ltForm"),btn:$("#ltEnviar"),lbl:"Salvar e enviar a ficha",err:$("#ltErr"),acao:"fichaEnviar",ref:r.data.ref,corretor:r.data.corretor,prop:r.data.prop,payload:{t:r.data.t||r.t},
     ok:(res)=>{const d=res?.data||{};fichaGuardar(r.id,{...d,procId:r.data.procId,papel:r.data.papel,prop:r.data.prop});const nm=d.dados?.nome;if(nm)db.doc("locprocs/"+r.data.procId).update({cliNome:nm,cliTel:String(d.dados?.tel||"").replace(/\D/g,"")});S.ltAtual=null;toast("Ficha salva e enviada");renderLocFic()}})}}
 function locFichaLista(tipo){const el=$("#ltLista");if(!el)return;const eu=semAcento(S.sessao?.nome||"");
-  const L=[...(S.fichas||new Map()).entries()].map(([id,r])=>({id,...r})).filter(r=>r.tipo===tipo&&r.procId&&(locPode()||r.por===S.sessao?.id||semAcento(r.corretor||"")===eu)).sort((a,b)=>String(b.criadoEm).localeCompare(String(a.criadoEm))).slice(0,30);
+  const L=[...(S.fichas||new Map()).entries()].map(([id,r])=>({id,...r})).filter(r=>r.tipo===tipo&&r.procId&&!(typeof atuEh==="function"&&atuEh(r))&&(locPode()||r.por===S.sessao?.id||semAcento(r.corretor||"")===eu)).sort((a,b)=>String(b.criadoEm).localeCompare(String(a.criadoEm))).slice(0,30);
   if(!L.length){el.innerHTML="";return}
   el.innerHTML=`<div class="autlst"><h3>${locPode()?"Fichas recebidas e enviadas":"Minhas fichas"} · ${esc(FICHA_INFO[tipo].quem)}</h3>${L.map(r=>{const [st,lb]=fichaSit(r);
     return `<div class="autli st-${({ok:"assinada",pendente:"pendente",vencida:"vencida",aguardando:"aguardando"})[st]}"><div><b>${esc(r.dados?.nome||(r.clienteNome?r.clienteNome+" · ainda não preencheu":"Ainda não preenchida"))}</b><small class="s">${esc((r.procId&&S.locprocs?.get(r.procId)?.ref)||r.ref||"")}</small><small class="s">${esc(r.corretor||"")} · ${esc(dt(r.recebidaEm||r.criadoEm))}</small></div>
@@ -5369,7 +5376,7 @@ function renderPainel(){const box=$("#pnBox");if(!box)return;const k=v=>semAcent
   const linhas=capt.flatMap(([id,m])=>fins(id,m).map(([f,v])=>({id,f,m:v})));
   const disp=linhas.filter(x=>x.m.status==="disponivel"),fech=linhas.filter(x=>["alugado","vendido"].includes(x.m.status));
   const comigo=IM.filter(([,m])=>m.retirada&&k(m.retirada.corretor)===ke),res=IM.filter(([,m])=>m.reserva&&k(m.reserva.corretor)===ke);
-  const P=[...(S.locprocs||new Map()).entries()].map(([id,p])=>({id,...p})).filter(p=>k(p.corretor)===ke||k(p.captador)===ke);
+  const P=[...(S.locprocs||new Map()).entries()].map(([id,p])=>({id,...p})).filter(p=>p.kind!=="atu"&&(k(p.corretor)===ke||k(p.captador)===ke));
   const LOCS=P.filter(p=>(p.kind||"loc")==="loc"),ADMS=P.filter(p=>p.kind==="adm");
   const RCB=[...(S.recebiveis||new Map()).values()].filter(r=>r.corrId===S.sessao?.id&&!S.pnCorr||k(r.corrNome)===ke);const aRec=RCB.filter(r=>r.status!=="pago").reduce((t,r)=>t+finLiq(r).liq,0);
   const mov=(S.movs||[]).filter(x=>k(x.corretor)===ke).slice(0,8);
@@ -6025,11 +6032,11 @@ function renderEntrada(){const box=$("#ceBox");if(!box)return;
   const dFim=p=>{if(entEtapa(p)==="expirado")return locLinkInfo(p)?.ate||p.criadoEm;const H=p.hist||[];return (H.length?H[H.length-1].em:"")||p.atualizadoEm||p.criadoEm};const txt=p=>[p.ref,p.cliNome,p.corretor,...locFichas(p.id).map(x=>x.dados?.nome||x.clienteNome)].filter(Boolean).join(" ");
   const vis=L.filter(p=>(f==="todas"||etV(p)===f)&&casa(p));
   if(!$("#ceBusca")){box.innerHTML=`<div class="oshead"><p class="note">${k==="loc"?"Locatários (pessoa física ou empresa): cada ficha do corretor chega aqui.":"Proprietários (pessoa física ou empresa): cada ficha de captação chega aqui."} Abra o cartão e mude a situação pelos botões: <b>aguardando cadastro → cadastro recebido → em andamento → fase de contrato → concluído</b>.</p>
-    <div class="placoes"><button class="btn pri" type="button" id="ceNova">${k==="loc"?"+ Nova ficha do locatário":"+ Nova ficha do proprietário"}</button><button type="button" class="btn pri btodos" data-cef="todas" id="ceTodos">Visão geral <i>0</i></button></div>
+    <div class="placoes"><button class="btn pri" type="button" id="ceNova">${k==="loc"?"+ Nova ficha do locatário":"+ Nova ficha do proprietário"}</button><button type="button" class="btn pri btodos" data-cef="todas" id="ceTodos">Visão geral <i>0</i></button>${k==="adm"?`<button type="button" class="btn btodos ceatu" id="ceAtu">Atualização de cadastro <i>0</i></button>`:""}</div>
     <div class="seg" id="ceFiltro" role="group" aria-label="Situação">${entEt(k).filter(x=>x[0]!=="todas").map(([e,l])=>`<button type="button" data-cef="${e}"></button>`).join("")}</div></div>
     <div class="cebrow"><input class="inp osbusca" id="ceBusca" type="search" placeholder="Buscar: imóvel, cliente ou corretor…" value="${esc(S.ceBusca||"")}"><label class="cedt"><span>Início</span><input class="inp" id="ceDe" type="date" value="${esc(S.ceDe||"")}"></label><label class="cedt"><span>Final</span><input class="inp" id="ceAte" type="date" value="${esc(S.ceAte||"")}"></label><button type="button" class="btn sm ghost" id="ceDtLimpa" title="Limpar datas">Limpar</button></div><div id="ceLista"></div>`;
     $("#ceBusca").oninput=e=>{S.ceBusca=e.target.value;renderEntrada()};$("#ceDe").onchange=e=>{S.ceDe=e.target.value;renderEntrada()};$("#ceAte").onchange=e=>{S.ceAte=e.target.value;renderEntrada()};$("#ceDtLimpa").onclick=()=>{S.ceDe=S.ceAte="";$("#ceDe").value=$("#ceAte").value="";renderEntrada()};$("#ceNova").onclick=()=>{S.lfManter=1;S.lfTela=k==="loc"?"loc":"locador";setView("locfic");S.lfManter=0}}
-  {const t=$("#ceTodos");if(t){t.innerHTML="Visão geral <i>"+cont("todas")+"</i>";t.setAttribute("aria-pressed",f==="todas")}}document.querySelectorAll("#ceFiltro [data-cef]").forEach(b=>{const e=b.dataset.cef;b.setAttribute("aria-pressed",e===f);b.textContent=ENT_ET.find(x=>x[0]===e)[1]+" ("+cont(e)+")"});
+  {const t=$("#ceTodos");if(t){t.innerHTML="Visão geral <i>"+cont("todas")+"</i>";t.setAttribute("aria-pressed",f==="todas")}const ua=$("#ceAtu");if(ua&&typeof atuPend==="function"){const n=atuPend();ua.innerHTML="Atualização de cadastro <i"+(n?"":' class="z"')+">"+n+"</i>"}}document.querySelectorAll("#ceFiltro [data-cef]").forEach(b=>{const e=b.dataset.cef;b.setAttribute("aria-pressed",e===f);b.textContent=ENT_ET.find(x=>x[0]===e)[1]+" ("+cont(e)+")"});
   if(f==="todas"&&vis.length){const cols=entEt(k).filter(x=>x[0]!=="todas");const nE=e=>vis.filter(p=>entEtapa(p)===e).length;const fin=nE("concluido")+nE("contrato"),rep=nE("reprovado"),des=nE("encerrada"),dec=fin+rep+des;const pc=n=>dec?Math.round(n*100/dec)+"%":"—";
     const resumo=`<div class="cesum"><span><b>${vis.length}</b> fichas no total</span><span class="ok"><b>${fin}</b> aprovadas (${pc(fin)})</span>${k==="adm"?"":`<span class="nao"><b>${rep}</b> reprovadas (${pc(rep)})</span>`}<span class="des"><b>${des}</b> desistências (${pc(des)})</span><span><b>${nE("aguardando")+nE("novos")+nE("andamento")}</b> em aberto</span></div>`;
     $("#ceLista").innerHTML=xBt(nExp(L.filter(casa)))+resumo+`<div class="kbcols cekb">${cols.map(([e,l])=>{const C=vis.filter(p=>etV(p)===e);if(e==="aguardando")C.sort(lkOrd);return `<section class="kbcol cekc c-${e}${e==="aguardando"&&EXP?" c-exp":""}"><header><b>${e==="aguardando"&&EXP?"Cadastro não recebido (expirado)":esc(l)}</b><span class="kbn">${C.length}</span>${e==="aguardando"&&EXP?`<small class="kbarq">Só arquivo · link vencido</small>`:""}</header><div class="kblist">${C.map(locCard).join("")||`<p class="kbvz">Nada aqui</p>`}</div></section>`}).join("")}</div>`;return}
@@ -6252,7 +6259,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-lpimvst]")
 /* v188: o status do imóvel acompanha a locação sozinho: análise → Em análise; contrato assinado → Alugado; desistência/reprovado → Disponível */
 async function locImvAuto(pid,v){try{const p=S.locprocs?.get(pid);if(!p||(p.kind||"loc")!=="loc"||!p.imovelId)return;const raw=S.imoveis?.get(p.imovelId);if(!raw)return;const m=vista(raw,"locacao");if(!m)return;const st=m.status||"disponivel";
   if(v==="analise"&&st!=="disponivel")return;if(v==="alugado"&&!["disponivel","analise"].includes(st))return;
-  if(v==="disponivel"){if(!["analise","alugado"].includes(st))return;if([...S.locprocs.entries()].some(([id,x])=>id!==pid&&x.imovelId===p.imovelId&&["aberto","analise","aprovado"].includes(x.status||"aberto")))return}
+  if(v==="disponivel"){if(!["analise","alugado"].includes(st))return;if([...S.locprocs.entries()].some(([id,x])=>id!==pid&&x.kind!=="atu"&&x.imovelId===p.imovelId&&["aberto","analise","aprovado"].includes(x.status||"aberto")))return}
   const cli=String(locPrincipal(locFichas(pid))?.dados?.nome||p.cliNome||"").trim();const obs=v==="analise"?(cli?"Ficha de "+cli:"Ficha em análise"):v==="alugado"?(cli?"Alugado para "+cli:""):"";
   const up={status:v,statusObs:obs,prevEntrega:null,ocupado:false,ocupQuem:""};if(v==="alugado"&&m.dataAnuncio&&!m.anuncioBaixaEm)up.anuncioBaixaEm=nowISO();
   await db.doc("imoveis/"+p.imovelId).update({...patchFin(raw,"locacao",up),atualizadoEm:nowISO()});logEv("status",{...evImv(p.imovelId,m),detalhe:(STATUS[st]?.[0]||st)+" → "+STATUS[v][0]+" · automático pela ficha de locação"});toast("Imóvel atualizado: "+STATUS[v][0])}catch(e){}}
@@ -7051,7 +7058,7 @@ const GAR_SIS={"Caução":"CAUCAO","Fiador":"FIADOR","Seguro fiança":"FIANCA","
 const ymOf=iso=>{const m=String(iso||"").match(/^(\d{4})-(\d{2})/);return m?{ano:+m[1],mes:+m[2]}:{ano:0,mes:0}};
 const refCond=ref=>{const x=String(ref||"").split("·")[0].trim();return x&&!/^(apto|apartamento|sala|loja|casa|bloco|lote|quadra|unid)/i.test(x)?x:""};
 function ilSis(){const o={adm:[],loc:[],fec:[],vis:[],ren:[],an:[]};
-  for(const [id,p] of (S.locprocs||new Map())){const k=p.kind||"loc";const im=p.imovelId&&S.imoveis?.get(p.imovelId);const reg=im?.bairro||"";
+  for(const [id,p] of (S.locprocs||new Map())){if(p.kind==="atu")continue;const k=p.kind||"loc";const im=p.imovelId&&S.imoveis?.get(p.imovelId);const reg=im?.bairro||"";
     if(k==="loc"){const m=locPrincipal(locFichas(id));const tp=m?.tipo==="locpj"?"PJ":"PF";const a=p.aprov;
       if(["aprovado","concluido"].includes(p.status)&&a)o.loc.push({sis:1,...ymOf(a.inicio),end:p.ref||"",reg:a.reg||reg,cond:a.cond||im?.endereco||refCond(p.ref),inq:p.cliNome||m?.dados?.nome||"",gar:GAR_SIS[a.garantia]||semAcento(a.garantia||"").toUpperCase(),val:Number(a.valor)||0,vgar:Number(a.vgar)||0,seg:a.seguroSit||"",corr:p.corretor||""});
       const st={aprovado:"APROVADO",concluido:"APROVADO",reprovado:"REPROVADO",desistencia:"DESISTENCIA"}[p.status];
@@ -7826,7 +7833,7 @@ function homeHero(hj,h){const eu=S.sessao||{};const nomeC=eu.nome||"";const kn=c
   const iso=ymd.format(hj);let turno="";try{if(S.plantao){const d=diasDaSemana(0).find(x=>x.iso===iso);const doc=semanaDoc(0).doc;d?.turnos.forEach(t=>{if((doc?.dias?.[t.k]||[]).some(x=>chaveNome(x.nome)===kn))turno=t.nome})}}catch(e){}
   const meus=typeof finRecs==="function"?finRecs().filter(r=>!r.ps&&r.status!=="pago"&&chaveNome(r.corrNome)===kn):[];const aRec=meus.reduce((t,r)=>t+(typeof finLiq==="function"?finLiq(r).liq:Number(r.bruto)||0),0);
   const prox=meus.map(r=>r.prevPag).filter(Boolean).sort()[0];
-  const procs=[...(S.locprocs||new Map()).values()].filter(p=>!["concluido","cancelado","desistencia","reprovado"].includes(p.status)&&chaveNome(p.corretor)===kn).length;
+  const procs=[...(S.locprocs||new Map()).values()].filter(p=>p.kind!=="atu"&&!["concluido","cancelado","desistencia","reprovado"].includes(p.status)&&chaveNome(p.corretor)===kn).length;
   const niver=(()=>{const a=(S.aniv||[]).find(x=>chaveNome(x.nome)===kn);return a&&a.dia?.slice(0,5)===iso.slice(8,10)+"/"+iso.slice(5,7)})();
   /* o que falta para a pessoa, em frases curtas (cada linha leva para a tela certa) */
   const T=[];const nn=(n,um,v)=>n===1?um:v.replace("#",n);
@@ -7840,7 +7847,7 @@ function homeHero(hj,h){const eu=S.sessao||{};const nomeC=eu.nome||"";const kn=c
     c1s:n=>nn(n,"Falta seu cliente assinar o contrato","Faltam # clientes seus assinarem o contrato"),cok:n=>nn(n,"Falta agendar a chave com seu cliente","Faltam # chaves para agendar com seus clientes"),
     aanu:n=>nn(n,"Confira se seu anúncio de locação está no ar","Confira se seus # anúncios de locação estão no ar"),aass:n=>nn(n,"Falta o proprietário assinar a administração","Faltam # proprietários assinarem a administração")};
   const todos=typeof locPode==="function"&&locPode();const cont={};
-  for(const p of (S.locprocs||new Map()).values()){if(["concluido","cancelado","desistencia","reprovado"].includes(p.status))continue;if(!todos&&chaveNome(p.corretor)!==kn)continue;const k=typeof locSub==="function"?locSub(p):"";if(k&&FR[k])cont[k]=(cont[k]||0)+1}
+  for(const p of (S.locprocs||new Map()).values()){if(p.kind==="atu"||["concluido","cancelado","desistencia","reprovado"].includes(p.status))continue;if(!todos&&chaveNome(p.corretor)!==kn)continue;const k=typeof locSub==="function"?locSub(p):"";if(k&&FR[k])cont[k]=(cont[k]||0)+1}
   ORD.forEach(k=>{if(cont[k])T.push({t:(!todos&&FRc[k]?FRc[k]:FR[k])(cont[k]),go:"loc",n:cont[k]})});
   if(!todos){const nv=[...(S.autz||new Map()).values()].filter(a=>a?.status==="assinada"&&!a.anPub&&chaveNome(a.cond?.corretor||a.corretor)===kn).length;if(nv)T.push({t:nn(nv,"Confira se seu anúncio de venda está no ar","Confira se seus # anúncios de venda estão no ar"),go:"imv",n:nv})}
   if(S.full||c.financeiro){try{const nb=bolPendentes().filter(x=>!x.feito).length;if(nb)T.push({t:nn(nb,"Falta gerar 1 boleto","Faltam # boletos para gerar"),go:"fin",n:nb})}catch(e){}}
@@ -10932,10 +10939,11 @@ function integCarregar(){if(S.integSub){renderInteg();return}S.integSub=1;try{db
 
 /* v212 · Aviso de atualização: confere um arquivo pequeno (versao.json) publicado junto com o sistema.
    Se a versão publicada for diferente da que está aberta, mostra o aviso para a pessoa atualizar. */
-const SIS_VER="v229";
-const SIS_NOTAS="Sistema DP abre por dentro do Sistema Park Sul, em Gestão.";
+const SIS_VER="v230";
+const SIS_NOTAS="Atualização de cadastro do proprietário, ao lado de Visão geral em Contratos · Administração.";
 /* v226 · histórico das versões: o que mudou e quais áreas cada uma afeta (aparece no aviso e no menu lateral) */
 const SIS_HIST=[
+ {v:"v230",d:"14/12/2026",itens:[["Contratos · Administração","Novo botão Atualização de cadastro, ao lado de Visão geral: link para o proprietário atualizar os dados do imóvel e os dele (troca de proprietário, portabilidade ou dados novos). Não cria captação, anúncio nem contrato de administração."]]},
  {v:"v229",d:"14/12/2026",itens:[["Gestão","Sistema DP · Departamento Pessoal abre por dentro do Sistema Park Sul, com o botão Voltar. Os dados continuam no sistema do DP."]]},
  {v:"v228",d:"14/12/2026",itens:[["Menu lateral","Ao abrir o menu, o sistema confere na hora se tem versão nova e mostra a rodinha “Nova atualização · Atualizar agora”."],["Gestão","Gestão completa no menu lateral (chaves, equipe, histórico, baixados, integrações) e o botão Sistema DP."],["Administração","Taxa de administração editável (ex.: 7,5%): o corretor informa ao enviar a ficha do proprietário e a administração pode alterar no contrato."],["Administração","Vários imóveis do mesmo proprietário num envio só: “+ Adicionar outro imóvel” na ficha do proprietário; cada imóvel vira um contrato e um anúncio, com as mesmas condições."],["Administração","Replicar para outra unidade a partir de um contrato já recebido."],["Administração","Cancelar link (ex.: duplicado) e aviso quando o mesmo imóvel e proprietário já têm link."]]},
  {v:"v227",d:"14/12/2026",itens:[["Financeiro · Pagamentos corretores","Comissão lançada já entra no dia do pagamento (vigente: paga ao pegar as chaves; vencido: 30 dias depois). Não existe mais “em aberto”."],["Financeiro · Pagamentos corretores","Clique no dia para ver o fechamento: quem recebe, líquido de cada um e total a pagar."],["Financeiro · Pagamentos corretores","Próximos lançamentos em lista e botão Cancelar para rescisão ou desistência."]]},
@@ -11034,6 +11042,76 @@ function sisDpAbrir(){let o=$("#sisDp");if(o){o.hidden=false;document.documentEl
   document.body.appendChild(o);document.documentElement.classList.add("sisdpab");$("#sisDpVolta").onclick=()=>{o.hidden=true;document.documentElement.classList.remove("sisdpab")}}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-sisdp]");if(!b)return;e.preventDefault();sisDpAbrir()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#sisDp")&&!$("#sisDp").hidden&&document.activeElement?.tagName!=="IFRAME"){$("#sisDpVolta")?.click()}});
+
+/* v230 · Atualização de cadastro do proprietário
+   Para imóvel que já está com a Park Sul: troca de proprietário, portabilidade ou dados novos do mesmo dono.
+   Usa o mesmo formulário da ficha do proprietário, mas NÃO cria captação, anúncio nem contrato de administração.
+   O cadastro fica em locprocs com kind "atu" (fora dos painéis, dashboards e indicadores de captação). */
+const ATU_MOT=[["troca","Troca de proprietário","imóvel vendido ou transferido"],["port","Portabilidade","imóvel veio de outra imobiliária"],["dados","Atualização de dados","mesmo proprietário"]];
+const atuEh=r=>!!(r&&((r.prop&&r.prop.atu)||/^Atualização de cadastro/.test(String(r.nota||""))));
+const atuProcs=()=>{const eu=semAcento(S.sessao?.nome||"");return [...(S.locprocs||new Map()).entries()].map(([id,p])=>({id,...p})).filter(p=>p.kind==="atu"&&(locPode()||p.por===S.sessao?.id||semAcento(p.corretor||"")===eu))};
+const atuFicha=pid=>locPrincipal(locFichas(pid));
+function atuSit(p){const st=p.status||"aberto";if(st==="atualizado")return "feito";if(["desistencia","cancelado"].includes(st))return "cancelado";const f=atuFicha(p.id);if(f&&f.status==="recebida")return "recebida";return locLinkExp(p)?"expirado":"aguardando"}
+const atuPend=()=>atuProcs().filter(p=>["aguardando","recebida"].includes(atuSit(p))).length;
+const atuNome=p=>{const d=atuFicha(p.id)?.dados||{};return (d.pessoa==="Pessoa jurídica"&&d.razao?d.razao:"")||d.nome||p.cliNome||"Proprietário"};
+const atuFim=p=>{const H=p.hist||[];return (H.length?H[H.length-1].em:"")||p.atualizadoEm||p.criadoEm||""};
+
+function atuTela(){const fil=S.atuFil||"aguardando";const L=atuProcs();
+  const grp={aguardando:L.filter(p=>["aguardando","expirado"].includes(atuSit(p))),recebida:L.filter(p=>atuSit(p)==="recebida"),arq:L.filter(p=>["feito","cancelado"].includes(atuSit(p)))};
+  const d30=(()=>{const d=new Date();d.setDate(d.getDate()-30);return d.toISOString().slice(0,10)})();
+  let V=grp[fil]||[];if(fil==="arq")V=V.filter(p=>String(atuFim(p)).slice(0,10)>=d30).sort((a,b)=>String(atuFim(b)).localeCompare(String(atuFim(a))));else V.sort((a,b)=>String(a.criadoEm).localeCompare(String(b.criadoEm)));
+  const linha=p=>{const s=atuSit(p);const i=locLinkInfo(p);const tag=s==="recebida"?`<span class="cagtag">Conferir e marcar como atualizado</span>`:s==="expirado"?`<span class="cagtag urg">Link expirado</span>`:i?`<span class="cagtag${i.dias<=1?" urg":""}">${i.dias<=0?"Vence hoje":"Vence em "+i.dias+" dia"+(i.dias>1?"s":"")}</span>`:"";
+    return `<div class="cagrow" data-atu="${esc(p.id)}" role="button" tabindex="0"><small><span class="atutag">PROP.</span> ${esc(p.atuMotivo||"Atualização de cadastro")}</small><b>${esc(p.ref||"Imóvel não informado")}</b><span>${[atuNome(p),"corretor "+(p.corretor||"—"),"enviada "+dBR(String(p.criadoEm||"").slice(0,10))].map(esc).join(" · ")}</span>${tag}</div>`};
+  const arqLinha=p=>{const ok=atuSit(p)==="feito";return `<tr data-atu="${esc(p.id)}" role="button" tabindex="0"><td class="cen"><span class="ceic ${ok?"ok":"no"}" aria-label="${ok?"Atualizado":"Cancelado"}">${ok?"✓":"✕"}</span><b>${esc(atuNome(p))}</b></td><td data-l="Imóvel">${esc(p.ref||"—")}</td><td data-l="Motivo">${esc(p.atuMotivo||"—")}</td><td class="ced" data-l="Data">${esc(dBR(String(atuFim(p)).slice(0,10)))}</td></tr>`};
+  const corpo=!V.length?`<div class="empty"><b>Nada aqui</b>${fil==="aguardando"?"Nenhum link aguardando o proprietário.":fil==="recebida"?"Nenhuma atualização recebida para conferir.":"Nada concluído nos últimos 30 dias."}</div>`
+    :fil==="arq"?`<p class="note celper"><b>Últimos 30 dias</b> · ${V.length} registro${V.length===1?"":"s"}</p><div class="cetabw"><table class="cetab"><thead><tr><th>Proprietário</th><th>Imóvel</th><th>Motivo</th><th>Data</th></tr></thead><tbody>${V.map(arqLinha).join("")}</tbody></table></div>`
+    :`<div class="caglist">${V.map(linha).join("")}</div>`;
+  openModal({reabrir:"atuTela",body:`<header><h2>Atualização de cadastro</h2><button class="btn ghost x" data-close-btn>Fechar</button></header>
+  <div class="bd"><p class="note" style="margin:0 0 10px">Para imóvel que <b>já está com a Park Sul</b>: troca de proprietário, portabilidade ou dados novos. O proprietário recebe um link, preenche os dados do imóvel e os dele e anexa os documentos. <b>Não cria captação, anúncio nem contrato de administração.</b></p>
+   <div class="placoes"><button class="btn pri" type="button" id="atuNova">+ Nova atualização de cadastro</button></div>
+   <div class="seg" role="group" aria-label="Situação" style="margin:10px 0">${[["aguardando","Aguardando o proprietário"],["recebida","Recebidas"],["arq","Arquivadas"]].map(([k,l])=>`<button type="button" data-atufil="${k}" aria-pressed="${fil===k}">${l} (${grp[k].length})</button>`).join("")}</div>
+   ${corpo}</div>`},()=>{$("#atuNova").onclick=atuNova})}
+
+function atuNova(){openModal({body:`<header><h2>Nova atualização de cadastro</h2><button class="btn ghost x" data-close-btn>Fechar</button></header>
+  <div class="bd"><p class="note" style="margin:0 0 8px">Só atualiza o cadastro. Para um imóvel novo na carteira, use <b>+ Nova ficha do proprietário</b>.</p><div class="grid2">
+   ${lfQ("au_mot","Qual o motivo?",ATU_MOT,"")}
+   ${locBuscaHtml("au",{capt:false})}
+   ${locCorrCampo("au")}<span class="lfgap"></span>
+   ${locCliCampos("au","proprietário")}</div><p class="err" id="auErr"></p></div>
+  <footer><button class="btn" data-close-btn>Cancelar</button><button class="btn pri" id="auOk">Gerar o link</button></footer>`},()=>{tipoLigar("au_ntipo");locBuscaLigar("au");
+  $("#auOk").onclick=async()=>{const err=t=>{$("#auErr").textContent=t};err("");const mk=lfQval("au_mot");if(!mk)return err("Escolha o motivo da atualização.");
+    const im=locLerImovel("au");if(im.erro)return err(im.erro);const tel=$("#au_ctel").value.replace(/\D/g,"");if(tel.length<10||tel.length>13)return err("Informe o WhatsApp do proprietário com DDD, para enviar o link.");
+    const em=$("#au_cemail").value.trim();if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return err("E-mail inválido.");
+    const corretor=$("#au_corr")?.value||S.sessao?.nome||"";const c=[...(S.contatos||new Map()).values()].find(x=>semAcento(x.nome)===semAcento(corretor));const nome=nomePessoa($("#au_cnome").value);
+    const mot=ATU_MOT.find(x=>x[0]===mk);const motivo=mot[1];const pid=db.collection("locprocs").doc().id;
+    const pd={kind:"atu",ref:im.ref,imovelId:im.imovelId||"",carteira:!!im.carteira,atuMotivo:motivo,corretor,corrEmail:c?.email||"",cliNome:nome||"",cliTel:tel,cliEmail:em,status:"aberto",criadoEm:nowISO(),por:S.sessao?.id||"",porNome:S.sessao?.nome||"",hist:locHist(null,"aberto","Atualização de cadastro · "+motivo)};
+    const nota="Atualização de cadastro ("+motivo.toLowerCase()+"): este link serve só para atualizar os dados do imóvel e do proprietário na Park Sul Imóveis. Não é uma nova captação.";
+    const bt=$("#auOk");bt.disabled=true;bt.textContent="Gerando o link…";const m=DATA.locprocs||(DATA.locprocs=new Map());m.set(pid,{...pd});avisar(new Set(["locprocs"]));
+    try{const r=await locCriarFicha(pid,"locador","locador",{ref:im.ref,corretor,corrEmail:c?.email||"",nome,tel,em},{prop:{atu:true,motivo,corretor,...(im.novo?{imovel:im.novo}:{})},nota,procOp:{path:"locprocs/"+pid,data:pd}});
+      closeModal();fichaLinkDialog({...r.data,papel:"locador",prop:{...(r.data?.prop||{}),atu:true,motivo},nota:r.data?.nota||nota},r.id)}
+    catch(e){m.delete(pid);avisar(new Set(["locprocs"]));bt.disabled=false;bt.textContent="Gerar o link";err(e.message||String(e))}}})}
+
+function atuDialog(pid){const p0=S.locprocs?.get(pid);if(!p0)return;const p={id:pid,...p0};const s=atuSit(p);const f=atuFicha(pid);const i=locLinkInfo(p);
+  const SIT={aguardando:"Aguardando o proprietário",expirado:"Link expirado",recebida:"Recebida · conferir",feito:"Atualizado",cancelado:"Cancelado"};
+  const fs=f?fichaSit(f):null;
+  openModal({sm:1,body:`<header><h2>Atualização de cadastro</h2><button class="btn ghost x" data-close-btn>Fechar</button></header>
+  <div class="bd"><p style="margin:0 0 6px"><span class="atutag">PROP.</span> <b>${esc(atuNome(p))}</b></p>
+   <p class="note" style="margin:0 0 10px">${esc(p.ref||"")}<br>${esc(p.atuMotivo||"")} · corretor ${esc(p.corretor||"—")} · enviada ${esc(dBR(String(p.criadoEm||"").slice(0,10)))}<br>Situação: <b>${esc(SIT[s]||s)}</b>${i&&["aguardando","expirado"].includes(s)?` · link até ${esc(dBR(String(i.ate).slice(0,10)))}`:""}${s==="cancelado"&&p0.motivo?" · "+esc(p0.motivo):""}</p>
+   ${s==="recebida"?`<p class="note" style="margin:0 0 10px">Confira os dados e os documentos. Depois de atualizar no Simob e onde mais precisar, marque como atualizado.</p>`:""}
+   ${s==="recebida"&&fs&&fs[0]==="pendente"?`<p class="note" style="margin:0 0 10px;color:#b42318">Faltam documentos: use “Cobrar documentos”.</p>`:""}
+   <div class="oscb" style="flex-wrap:wrap;gap:8px">
+    ${f&&["aguardando","expirado"].includes(s)?`<button class="btn sm" type="button" data-fvlink="${esc(f.id)}">Link</button>`:""}
+    ${f&&f.dados?`<button class="btn sm pri" type="button" data-fvdoc="${esc(f.id)}">Ver ficha</button><button class="btn sm" type="button" data-fvpdf="${esc(f.id)}">PDF completo</button>`:""}
+    ${f&&fs&&fs[0]==="pendente"?`<button class="btn sm" type="button" data-fpfalta="${esc(f.id)}">Cobrar documentos</button>`:""}
+    ${s==="recebida"&&locPode()?`<button class="btn sm pri" type="button" id="atuOk">✓ Marcar como atualizado</button>`:""}
+    ${["aguardando","expirado"].includes(s)&&admLinkPodeCancelar(p)?`<button class="btn sm ghost" type="button" data-admlkc="${esc(pid)}">Cancelar link</button>`:""}
+   </div><p class="err" id="atuErr"></p></div>`},()=>{const ok=$("#atuOk");if(ok)ok.onclick=async()=>{ok.disabled=true;try{const em=nowISO();await db.doc("locprocs/"+pid).update({status:"atualizado",hist:locHist(p0,"atualizado","Cadastro atualizado"),atualizadoEm:em});toast("Cadastro marcado como atualizado");closeModal();setTimeout(atuTela,80)}catch(e){ok.disabled=false;$("#atuErr").textContent=e.message||String(e)}}})}
+
+document.addEventListener("click",e=>{
+  if(e.target.closest("#ceAtu")){e.preventDefault();S.atuFil=atuProcs().some(p=>atuSit(p)==="recebida")?"recebida":"aguardando";atuTela();return}
+  const fl=e.target.closest("[data-atufil]");if(fl){S.atuFil=fl.dataset.atufil;closeModal();atuTela();return}
+  const r=e.target.closest("[data-atu]");if(r){e.preventDefault();atuDialog(r.dataset.atu)}});
+document.addEventListener("keydown",e=>{if(e.key!=="Enter")return;const r=e.target.closest?.("[data-atu]");if(r){e.preventDefault();atuDialog(r.dataset.atu)}});
 </script>
 
 </body>
