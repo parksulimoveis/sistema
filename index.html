@@ -2739,6 +2739,10 @@ html body .atutag{display:inline-block;font-size:.68rem;font-weight:800;letter-s
 html[data-theme="dark"] body .btn.btodos.ceatu{background:transparent;color:#F3EFE8;border-color:#C1652F}
 html body .atuq{margin:0 0 12px;padding:10px 12px;border-radius:10px;border:1px solid color-mix(in srgb,#C1652F 40%,var(--line));background:color-mix(in srgb,#C1652F 7%,var(--surface))}
 html body .atuq .seg{margin-top:6px}
+/* v232 · menu lateral liberado para todos os perfis (cada um vê só o que tem acesso) */
+html .colab .menuwrap,html .usuario .menuwrap,html.colab .menuwrap,html.usuario .menuwrap,html body.colab .menuwrap,html body.usuario .menuwrap{display:inline-flex!important}
+html .usuario #menuPainel:not([hidden]),html.usuario #menuPainel:not([hidden]),html body.usuario #menuPainel:not([hidden]){display:flex!important}
+html.usuario #menuPainel .tab,html.usuario #menuPainel .sbcons,html.colab #menuPainel .tab,html.colab #menuPainel .sbcons{display:none!important}
 </style>
 </head>
 <body>
@@ -10944,10 +10948,11 @@ function integCarregar(){if(S.integSub){renderInteg();return}S.integSub=1;try{db
 
 /* v212 · Aviso de atualização: confere um arquivo pequeno (versao.json) publicado junto com o sistema.
    Se a versão publicada for diferente da que está aberta, mostra o aviso para a pessoa atualizar. */
-const SIS_VER="v231";
-const SIS_NOTAS="Atualização de cadastro: inventário, cessão de direitos e escritura direta; empresa + pessoa física; incluir imóvel e gerar contrato.";
+const SIS_VER="v232";
+const SIS_NOTAS="Menu lateral liberado para toda a equipe: cada pessoa vê só o que tem acesso.";
 /* v226 · histórico das versões: o que mudou e quais áreas cada uma afeta (aparece no aviso e no menu lateral) */
 const SIS_HIST=[
+ {v:"v232",d:"14/12/2026",itens:[["Menu lateral","O botão de menu (☰) agora aparece para toda a equipe, não só para a gerência. Cada pessoa vê só as opções que tem acesso."]]},
  {v:"v231",d:"14/12/2026",itens:[["Contratos · Administração","Atualização de cadastro com os motivos Inventário, Cessão de direitos e Escritura direta."],["Contratos · Administração","O proprietário preenche só os dados dele: pessoa física, ou empresa e depois a pessoa física que assina, na mesma ficha."],["Contratos · Administração","Quando a ficha chega, a pergunta: vai gerar contrato? Não: confere os documentos e conclui (fica anexado). Sim: Incluir imóvel (características, IPTU, condomínio, taxa) e Gerar contrato de administração, no mesmo modelo, com edição."],["Contratos · Administração","+ Incluir outro imóvel: aproveita os dados do mesmo proprietário e gera um contrato para cada imóvel."],["Contratos · Administração","A atualização aguardando o proprietário também aparece em Aguardando cadastro, abaixo das fichas do proprietário."]]},
  {v:"v230",d:"14/12/2026",itens:[["Contratos · Administração","Novo botão Atualização de cadastro, ao lado de Visão geral: link para o proprietário atualizar os dados do imóvel e os dele (troca de proprietário, portabilidade ou dados novos). Não cria captação, anúncio nem contrato de administração."]]},
  {v:"v229",d:"14/12/2026",itens:[["Gestão","Sistema DP · Departamento Pessoal abre por dentro do Sistema Park Sul, com o botão Voltar. Os dados continuam no sistema do DP."]]},
@@ -11021,7 +11026,7 @@ function sbMontar(){const P=$("#menuPainel");if(!P)return;
   if(H){let tit="";H.querySelectorAll("p.hsec, .mtile, .gtile").forEach(el=>{if(!sbVisivel(el))return;if(el.matches("p.hsec")){tit=`<p class="mtitle">${esc(el.textContent.trim())}</p>`;return}const it=(el.dataset.sbid="sb"+(i++),sbItem(el));if(!it)return;h+=tit+it;tit=""})}
   $("#sbNav").innerHTML=h;
   /* v228: o que já aparece em Gestão não se repete em Consulta */const gv=new Set([...(H?H.querySelectorAll(".gtile[data-goto]"):[])].filter(sbVisivel).map(g=>g.dataset.goto));P.querySelectorAll(".tab[data-v]").forEach(t=>t.classList.toggle("sbdup",gv.has(t.dataset.v)));
-  const cons=[...P.querySelectorAll(".tab[data-v]")].some(t=>!t.hidden&&!t.classList.contains("sbdup"));const ct=P.querySelector(".sbcons");if(ct)ct.hidden=!cons;
+  const cons=!document.documentElement.classList.contains("usuario")&&!document.documentElement.classList.contains("colab")&&[...P.querySelectorAll(".tab[data-v]")].some(t=>!t.hidden&&!t.classList.contains("sbdup"));const ct=P.querySelector(".sbcons");if(ct)ct.hidden=!cons;
   const escuro=document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);
   if(!S.sbChecando){S.sbChecando=1;atuChecar(true).finally(()=>{S.sbChecando=0;const w=$("#menuPainel .sbatuw");if(w&&!$("#menuPainel").hidden&&S.atuNova&&!w.querySelector(".sbatu.tem"))w.innerHTML=sbAtu()})}
   $("#sbFim").innerHTML=`<div class="sbatuw">${sbAtu()}</div><p class="mtitle">Conta</p>${$("#btnTema")?`<button type="button" class="sbit" data-sbtema><span class="sbic">${escuro?"☀":"☾"}</span><span class="sbnm">${escuro?"Modo claro":"Modo escuro"}</span></button>`:""}${S.sessao?`<button type="button" class="sbit sbsair" data-sbsair><span class="sbic">⇥</span><span class="sbnm">Sair</span></button>`:""}`}
