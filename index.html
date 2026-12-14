@@ -2723,6 +2723,14 @@ html body .admunx-h{display:flex;justify-content:space-between;align-items:cente
 html body .admunx-t{font-size:.86rem}
 html body .admconf{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid #C1652F;background:var(--acc-soft);border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:.88rem}
 html body .admunl{margin:0 0 8px}
+/* v229 · Sistema DP por dentro */
+html body .sisdp{position:fixed;inset:0;z-index:9700;background:var(--bg);display:flex;flex-direction:column}
+html body .sisdp[hidden]{display:none}
+html body .sisdp-bar{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#0B1628;color:#fff;border-bottom:3px solid #C1652F;flex-wrap:wrap}
+html body .sisdp-bar b{flex:1;font-size:.9rem;min-width:140px}
+html body .sisdp-bar .btn.ghost{color:#fff;border-color:rgba(255,255,255,.35)}
+html body .sisdp iframe{flex:1;width:100%;border:0;background:#fff}
+html.sisdpab body{overflow:hidden}
 </style>
 </head>
 <body>
@@ -2837,7 +2845,7 @@ html body .admunl{margin:0 0 8px}
         <button class="gtile" type="button" data-goto="arq"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"/></svg><span>Baixados</span></button>
         <button class="gtile" type="button" data-goto="caut"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Chaves em cautela</span></button>
         <button class="gtile" type="button" data-goto="integ"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V3M15 7V3"/><path d="M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v4"/></svg><span>Integrações · APIs</span></button>
-        <button class="gtile gtdp" type="button" data-sisdp><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2.2"/><path d="M5.8 16c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4"/><path d="M14 9h4M14 13h4"/></svg><span>Sistema DP</span></button>
+        <button class="gtile gtdp" type="button" data-sisdp><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2.2"/><path d="M5.8 16c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4"/><path d="M14 9h4M14 13h4"/></svg><span>Sistema DP · Departamento Pessoal</span></button>
       </div>
     </div>
   </section>
@@ -10924,10 +10932,11 @@ function integCarregar(){if(S.integSub){renderInteg();return}S.integSub=1;try{db
 
 /* v212 · Aviso de atualização: confere um arquivo pequeno (versao.json) publicado junto com o sistema.
    Se a versão publicada for diferente da que está aberta, mostra o aviso para a pessoa atualizar. */
-const SIS_VER="v228";
-const SIS_NOTAS="Vários imóveis do mesmo proprietário num envio só; cancelar link e aviso de link repetido; taxa de administração editável; replicar para outra unidade; rodinha de atualização no menu; Gestão no menu lateral; botão Sistema DP.";
+const SIS_VER="v229";
+const SIS_NOTAS="Sistema DP abre por dentro do Sistema Park Sul, em Gestão.";
 /* v226 · histórico das versões: o que mudou e quais áreas cada uma afeta (aparece no aviso e no menu lateral) */
 const SIS_HIST=[
+ {v:"v229",d:"14/12/2026",itens:[["Gestão","Sistema DP · Departamento Pessoal abre por dentro do Sistema Park Sul, com o botão Voltar. Os dados continuam no sistema do DP."]]},
  {v:"v228",d:"14/12/2026",itens:[["Menu lateral","Ao abrir o menu, o sistema confere na hora se tem versão nova e mostra a rodinha “Nova atualização · Atualizar agora”."],["Gestão","Gestão completa no menu lateral (chaves, equipe, histórico, baixados, integrações) e o botão Sistema DP."],["Administração","Taxa de administração editável (ex.: 7,5%): o corretor informa ao enviar a ficha do proprietário e a administração pode alterar no contrato."],["Administração","Vários imóveis do mesmo proprietário num envio só: “+ Adicionar outro imóvel” na ficha do proprietário; cada imóvel vira um contrato e um anúncio, com as mesmas condições."],["Administração","Replicar para outra unidade a partir de um contrato já recebido."],["Administração","Cancelar link (ex.: duplicado) e aviso quando o mesmo imóvel e proprietário já têm link."]]},
  {v:"v227",d:"14/12/2026",itens:[["Financeiro · Pagamentos corretores","Comissão lançada já entra no dia do pagamento (vigente: paga ao pegar as chaves; vencido: 30 dias depois). Não existe mais “em aberto”."],["Financeiro · Pagamentos corretores","Clique no dia para ver o fechamento: quem recebe, líquido de cada um e total a pagar."],["Financeiro · Pagamentos corretores","Próximos lançamentos em lista e botão Cancelar para rescisão ou desistência."]]},
  {v:"v226",d:"14/12/2026",itens:[["O.S. · Manutenção","Botão “Proprietário vai fazer”: o reparo segue sem prestador e conta no painel “Feitos pelo proprietário”."],["O.S. · Manutenção","Cartões de O.S. e de reparos compactos, com setinha para abrir."],["Menu","“Abrir O.S.” abre o chamado direto; o painel completo fica em Contratos e o corretor vê “Minhas O.S.” no Meu painel."],["Todo o sistema","Menu lateral com todas as opções e este aviso de atualização com o histórico."]]},
@@ -11017,8 +11026,14 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")sbFechar()});
 (function(){const ini=()=>{const P=$("#menuPainel");if(!P)return;document.body.appendChild(P);/* fora do cabeçalho, para ficar por cima de tudo */new MutationObserver(()=>document.documentElement.classList.toggle("sbaberto",!P.hidden)).observe(P,{attributes:true,attributeFilter:["hidden"]})};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ini);else ini()})();
 
 /* v228 · Sistema DP (departamento pessoal): abre em outra aba a partir de Gestão */
-const SIS_DP_URL="";
-document.addEventListener("click",e=>{const b=e.target.closest("[data-sisdp]");if(!b)return;e.preventDefault();if(!SIS_DP_URL){toast("O endereço do Sistema DP ainda não foi configurado.");return}window.open(SIS_DP_URL,"_blank","noopener")});
+/* v229: abre por dentro do sistema (tela cheia, com Voltar); os dados continuam no Supabase do DP */
+const SIS_DP_URL="https://parksulimoveis.github.io/departamento-pessoal-parksul/app/rh.html";
+function sisDpAbrir(){let o=$("#sisDp");if(o){o.hidden=false;document.documentElement.classList.add("sisdpab");return}
+  o=document.createElement("div");o.id="sisDp";o.className="sisdp";o.setAttribute("role","dialog");o.setAttribute("aria-label","Sistema DP");
+  o.innerHTML=`<div class="sisdp-bar"><button type="button" class="btn sm" id="sisDpVolta">‹ Voltar ao Sistema Park Sul</button><b>Sistema DP · Departamento Pessoal</b></div><iframe src="${SIS_DP_URL}" title="Sistema DP · Departamento Pessoal" allow="camera; microphone; geolocation; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  document.body.appendChild(o);document.documentElement.classList.add("sisdpab");$("#sisDpVolta").onclick=()=>{o.hidden=true;document.documentElement.classList.remove("sisdpab")}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-sisdp]");if(!b)return;e.preventDefault();sisDpAbrir()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#sisDp")&&!$("#sisDp").hidden&&document.activeElement?.tagName!=="IFRAME"){$("#sisDpVolta")?.click()}});
 </script>
 
 </body>
