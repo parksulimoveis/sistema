@@ -10512,9 +10512,10 @@ function anuAvulsos(){return [...(S.boletos||new Map()).entries()].filter(([k,v]
 function anuItens(){const L=[];const hoje=hojeISO();const d30=new Date(Date.now()-366*864e5).toISOString().slice(0,10); // v194: feitos ficam guardados 1 ano; a tela mostra a última semana e o filtro busca o resto
   for(const [id,p] of (S.locprocs||new Map())){if((p.kind||"loc")!=="loc")continue;const st=p.status||"aberto";
     const sol=!!p.passos?.anuncio,feito=p.anBaixa;
-    const d90=new Date(Date.now()-90*864e5).toISOString().slice(0,10);if(!(st==="concluido"&&(sol||feito||String(p.concl?.em||p.atualizadoEm||"").slice(0,10)>=d90||S.imoveis?.get(p.imovelId)?.anuArq?.locacao?.pend===id)))continue;if(feito&&String(feito.em).slice(0,10)<d30)continue;
-    const a=p.aprov||{};L.push({k:"loc:"+id,acao:"baixar",src:"loc",fins:"Locação",id,tit:p.ref||"Imóvel",sub:"Alugado · chaves entregues"+(p.concl?.em?" em "+dBR(p.concl.em):""),
-      quando:p.concl?.em||a.chvAg||a.inicio||"",sol,feito,quem:p.cliNome||""})}
+    const d90=new Date(Date.now()-90*864e5).toISOString().slice(0,10);const fora=["cancelado","desistencia","reprovado"].includes(st); /* v233: "Baixa do anúncio solicitada" no checklist já manda para Dar baixa, sem esperar a entrega das chaves */
+    if(fora||!((st==="concluido"&&(sol||feito||String(p.concl?.em||p.atualizadoEm||"").slice(0,10)>=d90||S.imoveis?.get(p.imovelId)?.anuArq?.locacao?.pend===id))||sol||feito))continue;if(feito&&String(feito.em).slice(0,10)<d30)continue;
+    const a=p.aprov||{};L.push({k:"loc:"+id,acao:"baixar",src:"loc",fins:"Locação",id,tit:p.ref||"Imóvel",sub:st==="concluido"?"Alugado · chaves entregues"+(p.concl?.em?" em "+dBR(p.concl.em):""):"Alugado · baixa solicitada"+(p.passos?.anuncio?.em?" em "+dBR(String(p.passos.anuncio.em).slice(0,10)):"")+(p.passos?.anuncio?.por?" · "+p.passos.anuncio.por:""),
+      quando:p.concl?.em||String(p.passos?.anuncio?.em||"").slice(0,10)||a.chvAg||a.inicio||"",sol,feito,quem:p.cliNome||""})}
   for(const [id,r] of (S.imoveis||new Map())){const A=r?.anuArq||{};const pf=Object.keys(A).filter(f=>A[f]&&A[f].pend==="imv"&&!A[f].portais);if(!pf.length)continue;const m=vista(r,pf.includes("venda")?"venda":pf[0])||r;const a0=A[pf[0]];
     L.push({k:"imv:"+id,acao:"baixar",src:"imv",id,pf,fins:pf.length>1?"Venda e locação":pf[0]==="venda"?"Venda":"Locação",tit:rotulo(m),sub:(a0.mot||"Baixa")+" · "+[m.codigo,m.bairro].filter(Boolean).join(" · "),quando:String(a0.em).slice(0,10),sol:true,feito:null})}
   for(const [id,p] of (S.locprocs||new Map())){if(p.kind!=="adm"||!p.passos?.assinado||p.carteira===false)continue; // captação na própria locação: o imóvel já está alugado (a baixa vem da locação)const feito=p.anPub;if(feito&&String(feito.em).slice(0,10)<d30)continue;const I=p.anuInfo||(typeof admAnuBase==="function"?admAnuBase(id,p):{});
@@ -10948,10 +10949,11 @@ function integCarregar(){if(S.integSub){renderInteg();return}S.integSub=1;try{db
 
 /* v212 · Aviso de atualização: confere um arquivo pequeno (versao.json) publicado junto com o sistema.
    Se a versão publicada for diferente da que está aberta, mostra o aviso para a pessoa atualizar. */
-const SIS_VER="v232";
-const SIS_NOTAS="Menu lateral liberado para toda a equipe: cada pessoa vê só o que tem acesso.";
+const SIS_VER="v233";
+const SIS_NOTAS="Baixa do anúncio solicitada na Locação já vai direto para Anúncios › Dar baixa.";
 /* v226 · histórico das versões: o que mudou e quais áreas cada uma afeta (aparece no aviso e no menu lateral) */
 const SIS_HIST=[
+ {v:"v233",d:"14/12/2026",itens:[["Locação · Anúncios","Ao marcar Baixa do anúncio solicitada no checklist da locação, o imóvel vai na hora para Baixa e ativação › Dar baixa, sem esperar a entrega das chaves."]]},
  {v:"v232",d:"14/12/2026",itens:[["Menu lateral","O botão de menu (☰) agora aparece para toda a equipe, não só para a gerência. Cada pessoa vê só as opções que tem acesso."]]},
  {v:"v231",d:"14/12/2026",itens:[["Contratos · Administração","Atualização de cadastro com os motivos Inventário, Cessão de direitos e Escritura direta."],["Contratos · Administração","O proprietário preenche só os dados dele: pessoa física, ou empresa e depois a pessoa física que assina, na mesma ficha."],["Contratos · Administração","Quando a ficha chega, a pergunta: vai gerar contrato? Não: confere os documentos e conclui (fica anexado). Sim: Incluir imóvel (características, IPTU, condomínio, taxa) e Gerar contrato de administração, no mesmo modelo, com edição."],["Contratos · Administração","+ Incluir outro imóvel: aproveita os dados do mesmo proprietário e gera um contrato para cada imóvel."],["Contratos · Administração","A atualização aguardando o proprietário também aparece em Aguardando cadastro, abaixo das fichas do proprietário."]]},
  {v:"v230",d:"14/12/2026",itens:[["Contratos · Administração","Novo botão Atualização de cadastro, ao lado de Visão geral: link para o proprietário atualizar os dados do imóvel e os dele (troca de proprietário, portabilidade ou dados novos). Não cria captação, anúncio nem contrato de administração."]]},
