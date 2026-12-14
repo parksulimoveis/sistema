@@ -2635,6 +2635,66 @@ html body .cagtag.urg{background:#C1652F;color:#fff}
 @media(max-width:720px){html body .cagrow{padding-right:14px;padding-top:34px}html body .cagtag{left:14px;right:auto}}
 :root[data-theme="dark"] body .caglist{background:#0e1b30}:root[data-theme="dark"] body .cagrow{background:#13213a;border-color:#24365a}:root[data-theme="dark"] body .cagrow b,:root[data-theme="dark"] body .caghd b{color:#fff}
 :root[data-theme="dark"] body .cagrow.quente{background:rgba(193,101,47,.14)}
+/* v226 · O.S. compacta com setinha; reparo compacto; reparo feito pelo proprietário */
+html body .osc.cx{position:relative;padding-right:48px!important}
+html body .osc.cx .osres{display:block;margin-top:2px;color:#6B7A99}
+html body .osc.cx .cxbody{margin-top:8px;padding-top:8px;border-top:1px solid var(--line,#e4dccd)}
+html body .rep.cx{position:relative}
+html body .rep.cx>.cxtog{top:12px;right:12px}
+html body .rep.cx .reph{padding-right:40px}
+html body .rep.cx .cxbody{margin-top:6px}
+html body .rep.propfaz{border-left-color:#2F6FDB!important}
+html body .rep.propfaz .repst{background:#E8F0FD;color:#2F5FB8}
+/* v226 · menu lateral à esquerda */
+html body #menuPainel.sbar{position:fixed;left:0;top:0;bottom:0;right:auto;width:min(300px,86vw);max-height:none;margin:0;border-radius:0 16px 16px 0;border:0;border-right:1px solid var(--line);padding:0 10px 18px;overflow-y:auto;z-index:9500;display:flex;flex-direction:column;gap:2px;box-shadow:8px 0 32px rgba(11,22,40,.22);animation:sbEntra .18s ease-out}
+@keyframes sbEntra{from{transform:translateX(-100%)}to{transform:none}}
+html.sbaberto body::after{content:"";position:fixed;inset:0;background:rgba(11,22,40,.42);z-index:9400}
+html.sbaberto body{overflow:hidden}
+html body .sbtopo{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:10px;padding:14px 6px 12px;margin:0 -10px 6px;padding-left:16px;padding-right:12px;background:var(--surface);border-bottom:1px solid var(--line)}
+html body .sbav{width:36px;height:36px;border-radius:10px;background:#0b1628;color:#fff;display:grid;place-items:center;font-weight:700;font-size:.85rem;flex:none}
+html body .sbquem{display:grid;min-width:0;flex:1}.sbquem b{font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sbquem span{font-size:.74rem;color:var(--muted)}
+html body .sbfecha{background:none;border:0;color:var(--muted);font-size:1rem;width:32px;height:32px;border-radius:8px;cursor:pointer}.sbfecha:hover{background:var(--surface-2)}
+html body #menuPainel .mtitle{margin:14px 10px 4px}
+html body .sbit{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;color:var(--fg);text-align:left;padding:9px 10px;border-radius:9px;font:inherit;font-size:.9rem;cursor:pointer;min-height:40px}
+html body .sbit:hover{background:var(--surface-2)}
+html body .sbit.ativo{background:var(--acc-soft);font-weight:600}
+html body .sbic{width:22px;display:grid;place-items:center;color:var(--muted);flex:none}.sbic svg{width:18px;height:18px}
+html body .sbit.ativo .sbic{color:var(--acc)}
+html body .sbnm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .sbn{background:var(--acc);color:#fff;border-radius:999px;font-size:.7rem;font-weight:700;padding:1px 7px;min-width:20px;text-align:center}
+html body .sbsair{color:#b3261e}
+html body .sbatuw{margin-top:6px;border-top:1px solid var(--line);padding-top:2px}
+html body .sbatu{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;margin:2px 0}
+html body .sbatu.tem{border-color:var(--acc);background:var(--acc-soft);padding:6px}
+html body .sbatuok{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:.8rem;padding:8px 10px}.sbatuok svg{width:16px;height:16px}
+html body .sbok{width:9px;height:9px;border-radius:50%;background:#1f7a4d;flex:none;box-shadow:0 0 0 3px rgba(31,122,77,.18)}
+html body .sbatutx{flex:1;font-size:.84rem}
+html body .atutog{background:none;border:1px solid var(--line);color:var(--fg);width:32px;height:32px;border-radius:8px;display:grid;place-items:center;cursor:pointer;flex:none}
+html body .atutog .atuseta{transition:transform .18s}
+html body .aberto>.atutog .atuseta,html body .atupop2.aberto .atuseta{transform:rotate(180deg)}
+html body .sbatucorpo{padding:4px 4px 0}
+/* aviso de atualização compacto */
+html body .atupop2{position:fixed;left:50%;transform:translateX(-50%);top:12px;z-index:9600;width:min(520px,calc(100vw - 20px));background:var(--surface);color:var(--fg);border:1px solid var(--acc);border-radius:14px;box-shadow:0 12px 36px rgba(11,22,40,.28);padding:10px 12px;max-height:calc(100vh - 24px);overflow:auto}
+html body .atulin{display:flex;align-items:center;gap:10px}
+html body .atupop2 .atuic{width:36px;height:36px;border-radius:10px;background:var(--acc);color:#fff;display:grid;place-items:center;flex:none}
+html body .atupop2 .atutx{display:grid;flex:1;min-width:0}.atupop2 .atutx b{font-size:.92rem}.atupop2 .atutx span{font-size:.76rem;color:var(--muted)}
+html body .atux{background:none;border:0;color:var(--muted);width:28px;height:28px;border-radius:8px;cursor:pointer;flex:none}
+html body .atucorpo{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+html body .atuimp{margin:4px 0 8px;padding:8px 10px;border-radius:10px;background:var(--acc-soft);font-size:.8rem;font-weight:600}
+html body .atuhist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+html body .atuhist>li{border-left:3px solid var(--line);padding:2px 0 2px 10px}
+html body .atuhist>li.nova{border-left-color:var(--acc)}
+html body .atuver{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:.84rem}.atuver span{color:var(--muted);font-size:.74rem}
+html body .atuver em{font-style:normal;font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:var(--acc);color:#fff;border-radius:999px;padding:1px 7px}
+html body .atuver em.atual{background:var(--surface-2);color:var(--muted)}
+html body .atuhist ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+html body .atuhist ul li{font-size:.8rem;line-height:1.4}
+html body .atuarea{display:inline-block;font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--acc);margin-right:6px}
+/* bolinha no botão de menu quando há atualização */
+html body #btnMenu{position:relative}
+html.temAtu body #btnMenu::after{content:"";position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px #0b1628}
+@media (max-width:520px){html body .atulin{flex-wrap:wrap}html body .atupop2 .atutx{flex:1 1 0}html body #atuOk{order:5;flex:1 1 100%}}
+html body .sbatuok{min-width:0;white-space:normal;line-height:1.25;text-align:left}html body .sbatu.tem .atutog{background:var(--surface)}
 </style>
 </head>
 <body>
@@ -2678,9 +2738,10 @@ html body .cagtag.urg{background:#C1652F;color:#fff}
 <header class="top">
   <div class="wrap">
     <div class="brand">
-      <div class="ferr"><span class="menuwrap"><button class="btn ghost sm menubtn" id="btnMenu" aria-haspopup="true" aria-expanded="false" aria-label="Menu de consulta" title="Consulta"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-      <nav class="tabs menupanel" id="menuPainel" hidden>
-        <p class="mtitle">Consulta</p>
+      <div class="ferr"><span class="menuwrap"><button class="btn ghost sm menubtn" id="btnMenu" aria-haspopup="true" aria-expanded="false" aria-label="Abrir o menu" title="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <nav class="tabs menupanel sbar" id="menuPainel" hidden aria-label="Menu lateral">
+        <div id="sbTopo"></div><div id="sbNav"></div>
+        <p class="mtitle sbcons">Consulta</p>
         <button class="tab" data-v="fora" aria-selected="false">Chaves fora <span class="n" id="nFora"></span></button>
         <button class="tab" data-v="hist" aria-selected="false">Histórico</button>
         <button class="tab" data-v="corr" aria-selected="false">Equipe e usuários</button>
@@ -2688,6 +2749,7 @@ html body .cagtag.urg{background:#C1652F;color:#fff}
         <button class="tab" data-v="arq" aria-selected="false">Baixados <span class="n" id="nArq"></span></button>
         
         <button class="tab" data-v="cad" aria-selected="false" hidden>Cadastros de acesso <span class="n" id="nCad"></span></button>
+        <div id="sbFim"></div>
       </nav></span><span class="avwrap"><button class="avatar" id="btnAvatar" aria-haspopup="true" aria-expanded="false" title="Sua conta" hidden>?</button>
           <div class="menupanel avpanel" id="avPainel" hidden><p class="avnome" id="avNome"></p><p class="mtitle" id="avFunc"></p><button class="tab" id="btnPk" type="button">Rosto ou digital</button><button class="tab" id="btnMinhaSenha" type="button">Trocar minha senha</button><button class="tab sairtab" id="btnSair">Sair</button></div></span></div>
       <button class="temabtn" id="btnTema" type="button" aria-label="Mudar para o modo escuro" title="Modo claro / escuro"><svg class="ic-lua" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sol" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><span id="whoRole" class="role" hidden>Conectando…</span>
@@ -2720,7 +2782,7 @@ html body .cagtag.urg{background:#C1652F;color:#fff}
       <button class="mtile" type="button" data-goto="plantao"><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.7.8 2.7 2.5 3 5.2"/></svg></span><span class="mk">Corretores</span><b>Plantão</b><span class="md">Escala da semana: escolha os seus plantões.</span></button>
       <button class="mtile" type="button" data-goto="meu"><span class="mbadge" id="meuBadge" hidden></span><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></span><span class="mk"><span class="mkl">Desempenho · financeiro</span><span class="mks">Desempenho</span></span><b>Meu painel</b><span class="md">Seu desempenho, recebíveis, check-in e agenda num lugar só.</span></button>
       <button class="mtile" type="button" data-goto="com"><span class="mbadge" id="hbMkt"></span><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></span><span class="mk">Fotos · vídeos</span><b>Marketing</b><span class="md">Agenda de fotos e vídeos dos imóveis, e-mail marketing e comunicados.</span></button>
-      <button class="mtile" type="button" data-goto="os"><span class="mbadge" id="hbOs"></span><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><span class="mk">Manutenção</span><b>O.S. · Ordem de serviço</b><span class="md">Abrir chamado de manutenção do imóvel.</span></button>
+      <button class="mtile" type="button" data-osabrir><span class="mbadge" id="hbOs"></span><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><span class="mk">Manutenção</span><b>Abrir O.S.</b><span class="md">Abrir chamado de manutenção do imóvel.</span></button>
       
     </div>
     <button class="mtile mind secContr gstile" type="button" data-goto="gestor"><span class="mbadge" id="hbGs"></span><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span><span><b>Painel de gestão</b></span></button>
@@ -2732,7 +2794,7 @@ html body .cagtag.urg{background:#C1652F;color:#fff}
       <button class="mtile ctile" type="button" data-goto="cren" data-area="ren"><span class="mbadge" id="hbRen"></span><span class="mic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 13l2 2 4-4"/></svg></span><span class="mk">Contratos</span><b>Renovação</b><span class="md">Reajuste anual e termo de renovação. Quem não renova vai para o encerramento.</span></button>
       <button class="mtile ctile" type="button" data-goto="cenc" data-area="enc"><span class="mbadge" id="hbEnc"></span><span class="mic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></span><span class="mk">Contratos</span><b>Encerramento</b><span class="md">Fim do contrato: data de saída, devolução das chaves e vistoria de saída.</span></button>
       <button class="mtile ctile" type="button" data-goto="cvis" data-area="vis"><span class="mbadge" id="hbVis"></span><span class="mic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><circle cx="11.5" cy="13.5" r="2.5"/><path d="m16 18-2.7-2.7"/></svg></span><span class="mk">Vistoria</span><b>Entrada e saída</b><span class="md">Vistoria de entrada na locação e de saída na devolução do imóvel.</span></button>
-      <button class="mtile ctile" type="button" data-goto="oskb" data-area="os"><span class="mbadge" id="hbOsKb"></span><span class="mic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg></span><span class="mk">Manutenção</span><b>Painel das O.S.</b><span class="md">Acompanhar as ordens de serviço por etapa.</span></button>
+      <button class="mtile ctile" type="button" data-goto="os" data-area="os"><span class="mbadge" id="hbOsKb"></span><span class="mic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg></span><span class="mk">Manutenção</span><b>O.S. · Manutenção</b><span class="md">Acompanhar as ordens de serviço por etapa.</span></button>
       <button class="mtile ctile" type="button" data-goto="anun" data-area="anun" id="tileAnun"><span class="mbadge" id="hbAnun"></span><span class="mic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a2 2 0 0 0 2 2h2l5 4V5L7 9H5a2 2 0 0 0-2 2z"/><path d="M16 8a5 5 0 0 1 0 8"/><path d="M19 5a9 9 0 0 1 0 14"/></svg></span><span class="mk">Anúncios</span><b>Baixa e ativação</b><span class="md">Imóvel alugado para dar baixa e encerramento para subir o anúncio.</span></button>
     </div>
     <p class="hsec secInd">Dashboards</p>
@@ -2767,6 +2829,7 @@ html body .cagtag.urg{background:#C1652F;color:#fff}
       <button class="mtile" type="button" data-goto="mdes"><span class="mbadge" id="hbPainel"></span><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></span><span class="mk">Dashboard</span><b>Meu desempenho</b><span class="md">Captações, locações, vendas, VGL, VGV e regiões.</span></button>
       <button class="mtile" type="button" data-goto="agenda"><span class="mbadge" id="hbAg"></span><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18M8 15h3"/></svg></span><span class="mk">Reservas · Visitas</span><b>Agenda de visitas</b><span class="md">Reservas de chave, liberação de acesso e chaves fora.</span></button>
       <button class="mtile" type="button" data-goto="fin" data-finmodo="meu"><span class="mbadge" id="hbFin"></span><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.6"/><path d="M6 10v5M18 10v5"/></svg></span><span class="mk">Boletos e comissões</span><b>Financeiro</b><span class="md">As suas comissões: valores, imposto, próximos pagamentos e pagamentos recebidos.</span></button>
+      <button class="mtile" type="button" data-goto="os"><span class="mbadge" id="hbMinhasOs"></span><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><span class="mk">Manutenção</span><b>Minhas O.S.</b><span class="md">As O.S. que você abriu e em que etapa cada uma está.</span></button>
       <button class="mtile" type="button" data-goto="pres"><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8l1.5 1.5L12 7M8 14l1.5 1.5L12 13M14 8.5h3M14 14.5h3"/></svg></span><span class="mk">Corretores · Bolsão</span><b>Check-in de presença</b><span class="md">Presença diária na imobiliária.</span></button>
   </div></section>
   <section id="v-mdes" hidden><div id="mdBox" class="dsbox"></div></section>
@@ -3164,7 +3227,7 @@ document.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;c
 /* v224 · arquivados em lista (planilha) em todo o sistema: ícone ✓ verde (concluído), ✕ vermelho (reprovado/não seguiu), ! azul (desistência/cancelado) */
 const ARQ_IC={ok:["ok","✓"],no:["no","✕"],des:["des","!"],and:["and","›"],rec:["rec","›"]};
 function arqTab(heads,rows){if(!rows.length)return "";return `<div class="cetabw"><table class="cetab"><thead><tr>${heads.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>{const ic=ARQ_IC[r.ic]||["","•"];
-  return `<tr ${r.det?`data-arqdet`:r.at||""} tabindex="0" role="button"><td class="cen"><span class="ceic ${ic[0]}" title="${esc(r.icT||"")}" aria-label="${esc(r.icT||"")}">${ic[1]}</span><b>${r.cells[0]}</b></td>${r.cells.slice(1).map((c,i)=>`<td data-l="${esc(heads[i+1]||"")}"${i===r.cells.length-2?' class="ced"':""}>${c}</td>`).join("")}</tr>${r.det?`<tr class="cedet" hidden><td colspan="${heads.length}">${r.det}</td></tr>`:""}`}).join("")}</tbody></table></div>`}
+  return `<tr ${r.det?`data-arqdet`:r.at||""} tabindex="0" role="button"><td class="cen">${r.ic?`<span class="ceic ${ic[0]}" title="${esc(r.icT||"")}" aria-label="${esc(r.icT||"")}">${ic[1]}</span>`:""}<b>${r.cells[0]}</b></td>${r.cells.slice(1).map((c,i)=>`<td data-l="${esc(heads[i+1]||"")}"${i===r.cells.length-2?' class="ced"':""}>${c}</td>`).join("")}</tr>${r.det?`<tr class="cedet" hidden><td colspan="${heads.length}">${r.det}</td></tr>`:""}`}).join("")}</tbody></table></div>`}
 document.addEventListener("click",e=>{const t=e.target.closest("tr[data-arqdet]");if(!t||e.target.closest(".cedet"))return;const d=t.nextElementSibling;if(d&&d.classList.contains("cedet")){d.hidden=!d.hidden;t.classList.toggle("aberto",!d.hidden)}});
 
 /* ---------- Resumo ---------- */
@@ -5659,7 +5722,7 @@ function osPartes(o){const k=v=>semAcento(String(v||"")).toLowerCase();let c=nul
   return {inq:o.inq?.nome||c?.inquilino||ri?.respCont?.nome||(k(ab.tipo).startsWith("inquilino")?ab.nome:"")||"",prop:o.prop?.nome||c?.proprietario||rp?.respCont?.nome||im?.proprietario||(k(ab.tipo).startsWith("proprietario")?ab.nome:"")||""}}
 const osCobraTxt=(resp,v)=>resp==="inquilino"?"Cobrar do inquilino no boleto":resp==="proprietario"?"Descontar do repasse do proprietário":resp==="parksul"?"Custo da Park Sul":"Cobrar de "+(OS_RESP[resp]||"responsável").toLowerCase();
 function osFinItens(){const G=new Map();for(const [id,o] of (S.os||new Map())){if(o.arqTipo==="cancelada")continue;
-  for(const a of osRepsDe(o)){if(!OS_FIN_ST.includes(a.st))continue;const v=valorNum(a.valor);if(!v)continue;const ps=OS_PS_RE.test(a.prestador||"");if(ps&&a.resp==="parksul")continue;
+  for(const a of osRepsDe(o)){if(a.propFaz||!OS_FIN_ST.includes(a.st))continue;const v=valorNum(a.valor);if(!v)continue;const ps=OS_PS_RE.test(a.prestador||"");if(ps&&a.resp==="parksul")continue;
     if(!ps&&["seguradora","condominio"].includes(a.resp))continue; /* v222: seguradora/condomínio pagam direto ao prestador */
     if(!ps&&/inquilino|locat[aá]rio|propriet[aá]rio|pr[oó]prio/i.test(a.prestador||""))continue; /* o próprio responsável fez/pagou */
     const key=id+"|"+semAcento(String(a.prestador||"")).toLowerCase().trim()+"|"+(a.resp||"");if(!G.has(key))G.set(key,{key,osId:id,o,ps,resp:a.resp||"",prestador:a.prestador||"",prestTel:a.prestTel||"",reps:[],v:0});const g=G.get(key);g.reps.push(a);g.v+=v}}
@@ -5681,7 +5744,9 @@ function osDash(noPer,perTxt){const I=osFinItens();const em=g=>noPer(g.quando);
   const pg=g=>numBR(g.f.pagoValor)||g.v;const tot=A=>A.reduce((t,g)=>t+g.v,0);const PRp=PR.filter(g=>em(g));const porInq=I.filter(g=>em(g)&&g.resp==="inquilino"),porProp=I.filter(g=>em(g)&&g.resp==="proprietario");
   const prest=[...PRp.reduce((m,g)=>{const k=g.prestador||"—";const x=m.get(k)||{n:0,v:0};x.n++;x.v+=g.v;m.set(k,x);return m},new Map()).entries()].sort((a,b)=>b[1].v-a[1].v);
   const tipos=[...I.filter(g=>em(g)).reduce((m,g)=>{g.reps.forEach(a=>{const k=a.cat||"Reparo";const x=m.get(k)||{n:0,v:0};x.n++;x.v+=(Number(a.valor)||0)||g.v/Math.max(1,g.reps.length);m.set(k,x)});return m},new Map()).entries()].sort((a,b)=>b[1].v-a[1].v);
-  return `<h3 class="subt fsub">Park Sul · ${esc(perTxt)}</h3><div class="fkgrid">${fkm("Serviços Park Sul",PS.length,"no período")}${fkm("Total a receber",fv(tot(PS)),"nas contas da Park Sul")}${fkm("Já recebido",fv(tot(psRec)),psRec.length+" serviço(s)")}${fkm("Falta receber",fv(tot(psAb)),psAb.length+" serviço(s)",psAb.length?"alerta":"ok")}</div>
+  const PFx=[...(S.os||new Map()).values()].flatMap(o=>osRepsDe(o).filter(a=>a.propFaz).map(a=>({o,a})));const pfOk=PFx.filter(x=>x.a.st==="feito"&&noPer(x.a.propOkEm||x.a.feitoEm)),pfAnd=PFx.filter(x=>x.a.st==="fazendo");
+  return `<h3 class="subt fsub">Feitos pelo proprietário · ${esc(perTxt)}</h3><div class="fkgrid">${fkm("Executados pelo proprietário",pfOk.length,"sem intervenção da imobiliária")}${fkm("Proprietário executando",pfAnd.length,"acompanhar e cobrar",pfAnd.length?"alerta":"ok")}${fkm("Imóveis",new Set(pfOk.map(x=>x.o.imovel)).size,"no período")}${fkm("Total de reparos no período",I.filter(g=>em(g)).length+pfOk.length,"imobiliária + proprietário")}</div>
+   <h3 class="subt fsub">Park Sul · ${esc(perTxt)}</h3><div class="fkgrid">${fkm("Serviços Park Sul",PS.length,"no período")}${fkm("Total a receber",fv(tot(PS)),"nas contas da Park Sul")}${fkm("Já recebido",fv(tot(psRec)),psRec.length+" serviço(s)")}${fkm("Falta receber",fv(tot(psAb)),psAb.length+" serviço(s)",psAb.length?"alerta":"ok")}</div>
    <h3 class="subt fsub">Prestadores · ${esc(perTxt)}</h3><div class="fkgrid">${fkm("Serviços de prestadores",PRp.length,"no período")}${fkm("A pagar (em aberto)",fv(tot(prAb)),prAb.length+" serviço(s) · todas as datas",prAb.length?"alerta":"ok")}${fkm("Pago aos prestadores",fv(prPg.reduce((t,g)=>t+pg(g),0)),prPg.length+" pagamento(s)")}${fkm("Prestadores",prest.length,"no período")}</div>
    <h3 class="subt fsub">Quem pagou · ${esc(perTxt)}</h3><div class="fkgrid">${fkm("Pago por inquilinos",fv(tot(porInq)),porInq.length+" serviço(s)")}${fkm("Pago por proprietários",fv(tot(porProp)),porProp.length+" serviço(s)")}${fkm("Total de serviços",fv(tot(I.filter(g=>em(g)))),I.filter(g=>em(g)).length+" serviço(s)")}${fkm("Ticket médio",fv(I.filter(g=>em(g)).length?tot(I.filter(g=>em(g)))/I.filter(g=>em(g)).length:0),"")}</div>
    ${prest.length?`<h3 class="subt">Por prestador</h3>`+arqTab(["Prestador","Serviços","Total"],prest.map(([n,x])=>({ic:"",icT:"",cells:[esc(n),String(x.n),`<b>${esc(fv(x.v))}</b>`]}))):""}
@@ -9214,7 +9279,7 @@ async function osPublicaTela(t,previa){
 }
 S.osModo="lista";S.osDia="hoje";
 const OS_PREST={aguardando:"Aguardando confirmação",confirmado:"Prestador confirmado",caminho:"Prestador a caminho",executando:"Em execução",terminou:"Serviço terminado",naoveio:"Prestador não compareceu"};
-const OS_ATV={pendente:"Aberto",orcamento:"Em orçamento",aprovacao:"Aguardando autorização",aguardando:"Aguardando material / peça",fazendo:"Em execução",reagendado:"Reagendado",feito:"Concluído",cancelado:"Cancelado"};
+const OS_ATV={propfaz:"Proprietário executando",pendente:"Aberto",orcamento:"Em orçamento",aprovacao:"Aguardando autorização",aguardando:"Aguardando material / peça",fazendo:"Em execução",reagendado:"Reagendado",feito:"Concluído",cancelado:"Cancelado"};
 const ATV_FIM=["feito","cancelado"];
 const valorNum=v=>{const n=Number(String(v||"").replace(/[^\d,.-]/g,"").replace(/\./g,"").replace(",","."));return isNaN(n)?0:n};
 const brlV=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
@@ -9249,8 +9314,10 @@ function osRepResumo(a){const st=a.st||"pendente";const orcs=a.orcs||[];const se
   return rows.length?`<div class="osrr">${rows.map(([k,x])=>`<span>${k}</span><b>${esc(x)}</b>`).join("")}</div>`:""}
 function osCard(id,o){const st=o.status||"aberta";const reps=osRepsDe(o);const semAcao=st==="aberta"&&reps.every(a=>(a.st||"pendente")==="pendente"&&!(a.hist||[]).length);
     const sol=o.abertoPor||{};
-    return `<article class="osc st-${st}${o.urg&&o.urg!=="normal"?" urg":""}"><div class="osct"><span class="osn">O.S. ${esc(osNum(o.num))}</span>${osPriPill(o)}${osPrazoVencido(o)?'<span class="osurg">Prazo vencido</span>':""}<span class="osst">${OS_ST[st]}</span></div>
-      <b class="osim">${esc(o.imovel||"")}</b>${o.bairro?`<small class="s">${esc(o.bairro)}</small>`:""}
+    const ck="os:"+id,ab=cxAberto(ck);const pf=reps.filter(a=>a.propFaz).length;
+    return `<article class="osc cx st-${st}${o.urg&&o.urg!=="normal"?" urg":""}${ab?" aberto":""}" data-cxk="${esc(ck)}"><button type="button" class="cxtog" data-cxtog aria-expanded="${ab}" aria-label="${ab?"Fechar detalhes":"Ver detalhes"}"></button><div class="osct"><span class="osn">O.S. ${esc(osNum(o.num))}</span>${osPriPill(o)}${osPrazoVencido(o)?'<span class="osurg">Prazo vencido</span>':""}<span class="osst">${OS_ST[st]}</span></div>
+      <b class="osim">${esc(o.imovel||"")}</b><small class="s osres">${esc([reps.length+" reparo"+(reps.length===1?"":"s"),sol.nome?(sol.tipo||"Solicitante")+": "+sol.nome:"",pf?pf+" pelo proprietário":""].filter(Boolean).join(" · "))}</small>
+      <div class="cxbody">${o.bairro?`<small class="s">${esc(o.bairro)}</small>`:""}
       ${osContato(o)||""}<small class="s osaberta">Aberta em <b>${esc(dt(o.criadoEm))}</b></small>
       ${osArq(o)?`<p class="osarq">${osConcluidaFim(o)?"Concluída e arquivada":"Cancelada"}${(o.arqEm||o.baixaEm)?" em "+esc(dt(o.arqEm||o.baixaEm)):""}${(o.arqPor||o.baixaPor)?" por "+esc(o.arqPor||o.baixaPor):""}${o.arqMotivo&&!osConcluidaFim(o)?`: <b>${esc(o.arqMotivo)}</b>`:""}${o.relEnviadoPara?`<br><small>Relatório enviado para ${esc(o.relEnviadoPara)}</small>`:""}</p>`:""}
       ${semAcao?`<span class="osnova">Nenhuma ação ainda</span>`:""}
@@ -9261,7 +9328,7 @@ function osCard(id,o){const st=o.status||"aberta";const reps=osRepsDe(o);const s
       ${o.quando?`<small class="s">Melhor dia para o atendimento: <b>${esc(fmtDH(o.quando))}</b></small>`:""}
 
       <div class="osacts">${S.master&&S.canWrite?(st==="aberta"?`<button class="btn sm pri" type="button" data-osexec="${esc(id)}">Atender</button><button class="btn sm ghost" type="button" data-osarq="${esc(id)}">Cancelar O.S.</button>`:st==="andamento"||st==="execucao"?`<button class="btn sm pri" type="button" data-osexec="${esc(id)}">${st==="execucao"?"Acompanhar execução":"Executar"}</button><button class="btn sm ghost" type="button" data-osarq="${esc(id)}">Cancelar O.S.</button>`:st==="concluida"?`<button class="btn sm pri" type="button" data-osbaixa="${esc(id)}">Arquivar e enviar relatório</button><button class="btn sm" type="button" data-osexec="${esc(id)}">Ver reparos</button>`:`<button class="btn sm" type="button" data-osexec="${esc(id)}">Ver reparos</button>`):""}<button class="btn sm" type="button" data-oshist="${esc(id)}">Ver histórico</button><button class="btn sm" type="button" data-osdoc="${esc(id)}">Documento da O.S. (PDF)</button></div>
-    </article>`}
+    </div></article>`}
 // Concluir: dá baixa na O.S. (sai de "Concluídas" e fica só em "Todas", para consulta)
 // Concluída → Arquivar: vai para "Arquivadas" e o relatório (PDF, fotos e orçamentos) sai por e-mail para o solicitante e os responsáveis
 const emailOk=e=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(e||"").trim());
@@ -9344,6 +9411,10 @@ function renderOS(){
     $("#osLista").innerHTML=(S.osFiltro==="arquivadas"?arqFiltroHtml("os","O.S. arquivadas · período",L.length).replace(/<input class="inp arqq"[^>]*>/,""):"")+listaA;return}
   $("#osBox").innerHTML=lista;
 }
+/* v226 · Meu painel › Minhas O.S.: quantas das O.S. que a pessoa abriu ainda estão em andamento */
+function osMinhasBadge(){const b=$("#hbMinhasOs");if(!b)return;const eu=S.sessao||{};const n=[...(S.os||new Map()).values()].filter(o=>{const a=o.abertoPor||{};return ((a.id&&a.id===eu.id)||(!!a.nome&&semAcento(String(a.nome)).toLowerCase()===semAcento(String(eu.nome||"")).toLowerCase()))&&!osArq(o)&&(o.status||"aberta")!=="concluida"}).length;b.textContent=n?n+" em andamento":"";b.hidden=!n}
+setInterval(()=>{try{osMinhasBadge()}catch(e){}},3000);
+
 /* ---------- Painel da manutenção: quantidades, problemas mais recorrentes, imóveis que mais dão problema, custos ---------- */
 S.osPer=S.osPer||"365";
 const OS_PERS=[["1","Hoje"],["2","2 dias"],["3","3 dias"],["7","7 dias"],["30","30 dias"],["90","3 meses"],["365","1 ano"],["730","2 anos"],["1825","5 anos"],["tudo","Tudo"],["custom","Escolher datas"]];
@@ -9444,7 +9515,7 @@ function renderOSAgenda(todas){
    ${grupos.size?[...grupos.entries()].map(([d,l])=>`<h3 class="agd">${esc(nomeDia(d))} <small>${l.length} serviço${l.length>1?"s":""}</small></h3><div class="aglist">${l.map(item).join("")}</div>`).join(""):`<div class="empty"><b>Nenhum serviço agendado ${per==="hoje"?"para hoje":per==="amanha"?"para amanhã":"nos próximos 7 dias"}</b>Agende em "Atualizar" / "Execução", informando a data e o horário.</div>`}
    ${semData.length?`<h3 class="agd">Sem data marcada <small>${semData.length}</small></h3><div class="oslist">${semData.map(([id,o])=>osCard(id,o)).join("")}</div>`:""}`;
 }
-document.addEventListener("click",e=>{if(e.target.closest("#osNova")){osDialog();return}if(e.target.closest("#osLinkBtn")){osLinkDialog();return}
+document.addEventListener("click",e=>{if(e.target.closest("#osNova")||e.target.closest("[data-osabrir]")){osDialog();return}if(e.target.closest("#osLinkBtn")){osLinkDialog();return}
   const f=e.target.closest("#osFiltro [data-of],#osTodos");if(f){S.osFiltro=f.dataset.of;renderOS();return}
   const m=e.target.closest("#osModo [data-om]");if(m){S.osModo=m.dataset.om;renderOS();return}
   const d=e.target.closest("[data-od]");if(d){S.osDia=d.dataset.od;renderOS();return}
@@ -9553,19 +9624,19 @@ function osStDe(atv){const ativos=(atv||[]).filter(r=>r.st!=="cancelado");
   if(!ativos.length||ativos.every(r=>r.st==="feito"))return "concluida";
   if(ativos.every(r=>OS_EXEC.includes(r.st)))return "execucao";
   return (atv||[]).some(r=>(r.st||"pendente")!=="pendente"||(r.hist||[]).length)?"andamento":"aberta"}
-function osRepCard(id,a,k){const st=a.st||"pendente";const ei=etapaIdx(st);const fim=st==="feito"||st==="cancelado";
+function osRepCard(id,a,k){const st=a.st||"pendente";const ei=etapaIdx(st);const fim=st==="feito"||st==="cancelado";const PF=!!a.propFaz;const rk="rep:"+id+":"+a.id,rab=cxAberto(rk)||(!fim&&k===0&&!S.cxRep0);
   const orcs=a.orcs||[];const orcSel=orcs.find(c=>c.id===a.orcSel);
-  const info=[orcs.length&&!orcSel?["Orçamentos",orcs.length+" · de "+brlV(Math.min(...orcs.map(c=>valorNum(c.valor))))+" a "+brlV(Math.max(...orcs.map(c=>valorNum(c.valor))))]:null,a.prestador?["Profissional",a.prestador+(a.prestTel?" · "+a.prestTel:"")]:null,a.valor?["Valor orçado",fmtValor(a.valor)]:null,a.resp?["Responsabilidade",(OS_RESP[a.resp]||a.resp)+(a.respCont?.nome?" · "+a.respCont.nome:"")+(a.respCont?.tel?" · "+a.respCont.tel:"")]:null,
+  const info=[orcs.length&&!orcSel?["Orçamentos",orcs.length+" · de "+brlV(Math.min(...orcs.map(c=>valorNum(c.valor))))+" a "+brlV(Math.max(...orcs.map(c=>valorNum(c.valor))))]:null,PF?["Quem executa","Proprietário, por conta própria"+(a.propFazEm?" · desde "+dt(a.propFazEm):"")]:null,PF&&a.propPrev?["Previsão do proprietário",dmTxt(a.propPrev)]:null,!PF&&a.prestador?["Profissional",a.prestador+(a.prestTel?" · "+a.prestTel:"")]:null,a.valor?["Valor orçado",fmtValor(a.valor)]:null,a.resp?["Responsabilidade",(OS_RESP[a.resp]||a.resp)+(a.respCont?.nome?" · "+a.respCont.nome:"")+(a.respCont?.tel?" · "+a.respCont.tel:"")]:null,
     a.autPor?["Autorizado por",a.autPor+(a.autComo?" · "+AUT_COMO[a.autComo]:"")+(a.autEm?" · "+dt(a.autEm):"")]:null,
     a.visData?["Visita de avaliação",dmTxt(a.visData)+(a.visH?" às "+a.visH:"")]:null,
     a.data?["Serviço agendado",dmTxt(a.data)+(a.h?" às "+a.h:"")]:null,a.motivo?["Motivo",a.motivo]:null].filter(Boolean);
-  return `<div class="rep st-${st}"><div class="reph"><span class="repn">${k+1}</span><div><b>${esc(a.cat||"Reparo")}</b><small>${esc(a.txt||"")}</small></div><span class="repst">${esc(OS_ATV[st]||st)}</span></div>
+  return `<div class="rep cx st-${st}${PF?" propfaz":""}${rab?" aberto":""}" data-cxk="${esc(rk)}"><button type="button" class="cxtog" data-cxtog aria-expanded="${rab}" aria-label="${rab?"Fechar detalhes":"Ver detalhes"}"></button><div class="reph"><span class="repn">${k+1}</span><div><b>${esc(a.cat||"Reparo")}</b><small>${esc(a.txt||"")}</small></div><span class="repst">${esc(PF&&st==="fazendo"?"Proprietário executando":PF&&st==="feito"?"Feito pelo proprietário":(OS_ATV[st]||st))}</span></div>
    ${st==="cancelado"?"":`<div class="repstep" aria-label="Etapa ${ei+1} de ${ETAPAS.length}">${ETAPAS.map((e,i)=>`<i class="${i<ei?"ok":i===ei?"at":""}" title="${esc(e[1])}"></i>`).join("")}</div>`}
-   ${info.length?`<div class="repinfo">${info.map(([kk,v])=>`<div><span>${kk}</span><b>${esc(v)}</b></div>`).join("")}</div>`:""}
+   <div class="cxbody">${info.length?`<div class="repinfo">${info.map(([kk,v])=>`<div><span>${kk}</span><b>${esc(v)}</b></div>`).join("")}</div>`:""}
    ${osFotosHtml(a.fotos)}
    ${orcs.length?`<ul class="orclist">${orcs.map(c=>`<li class="${c.id===a.orcSel?"sel":""}"><span>${esc(c.prestador)}${c.id===a.orcSel?" <b>· aprovado</b>":""}</span><b>${esc(fmtValor(c.valor))}</b>${c.anexo?.url?`<a href="${esc(c.anexo.url)}" target="_blank" rel="noopener">ver orçamento</a>`:""}</li>`).join("")}</ul>`:""}
    ${(a.hist||[]).length?`<details class="rephist"><summary>Histórico (${a.hist.length})</summary><ul>${a.hist.map(h=>`<li><b>${esc(dt(h.em))}</b> · ${esc(h.txt)}${h.por?" · "+esc(h.por):""}</li>`).join("")}</ul></details>`:""}
-   ${fim?"":`<div class="repacts"><button class="btn pri" type="button" data-rpasso="${esc(a.id)}">${esc(PROX[st]||"Avançar")} →</button>${st==="pendente"?`<button class="btn" type="button" data-rorc="${esc(a.id)}">Já tenho o orçamento</button><button class="btn" type="button" data-rsep="${esc(a.id)}">Separar problema</button>`:""}${st==="orcamento"||st==="aprovacao"?`<button class="btn" type="button" data-rorc="${esc(a.id)}">+ Outro orçamento</button>`:""}${st==="visita"?`<button class="btn" type="button" data-rrvis="${esc(a.id)}">Remarcar visita</button>`:""}${st==="agendado"||st==="reagendado"?`<button class="btn" type="button" data-rreag="${esc(a.id)}">Reagendar</button>`:""}${st==="fazendo"?`<button class="btn" type="button" data-rmat="${esc(a.id)}">Aguardando material</button>`:""}<button class="btn ghost" type="button" data-rcanc="${esc(a.id)}">Cancelar reparo</button></div>`}
+   </div>${fim?"":PF?`<div class="repacts"><button class="btn pri" type="button" data-rpropok="${esc(a.id)}">✓ Concluir · proprietário executou</button>${osPropTel(id)?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/55${osPropTel(id)}?text=${encodeURIComponent("Olá! Aqui é da Park Sul Imóveis. Sobre o reparo \""+(a.cat||"")+"\" no imóvel "+(S.os?.get(id)?.imovel||"")+", que o(a) senhor(a) ficou de executar por conta própria: já foi feito?")}">Cobrar o proprietário</a>`:""}<button class="btn ghost" type="button" data-rpropdesf="${esc(a.id)}">Voltar para a imobiliária</button></div>`:`<div class="repacts"><button class="btn pri" type="button" data-rpasso="${esc(a.id)}">${esc(PROX[st]||"Avançar")} →</button>${["pendente","visita","orcamento","aprovacao","autorizado"].includes(st)?`<button class="btn" type="button" data-rpropfaz="${esc(a.id)}">Proprietário vai fazer</button>`:""}${st==="pendente"?`<button class="btn" type="button" data-rorc="${esc(a.id)}">Já tenho o orçamento</button><button class="btn" type="button" data-rsep="${esc(a.id)}">Separar problema</button>`:""}${st==="orcamento"||st==="aprovacao"?`<button class="btn" type="button" data-rorc="${esc(a.id)}">+ Outro orçamento</button>`:""}${st==="visita"?`<button class="btn" type="button" data-rrvis="${esc(a.id)}">Remarcar visita</button>`:""}${st==="agendado"||st==="reagendado"?`<button class="btn" type="button" data-rreag="${esc(a.id)}">Reagendar</button>`:""}${st==="fazendo"?`<button class="btn" type="button" data-rmat="${esc(a.id)}">Aguardando material</button>`:""}<button class="btn ghost" type="button" data-rcanc="${esc(a.id)}">Cancelar reparo</button></div>`}
    ${st==="feito"||st==="cancelado"?`<div class="repacts"><button class="btn ghost sm" type="button" data-rreabre="${esc(a.id)}">Reabrir</button></div>`:""}</div>`}
 // formulário curto do próximo passo: pede só o que aquela etapa precisa
 function osRepPasso(id,rid,acao){const o=S.os?.get(id);if(!o)return;const a=osRepsDe(o).find(r=>r.id===rid)||{};const st=a.st||"pendente";const ac=acao||st;
@@ -9695,7 +9766,7 @@ function osNovoRep(id){openModal({sm:1,body:`<header><h2>Adicionar problema</h2>
   <label class="f">O que está acontecendo *<textarea class="inp" id="rn_d" rows="3"></textarea></label><p class="err" id="rp_err"></p></div>
   <footer><button class="btn pri" type="button" id="rp_ok">Adicionar</button></footer>`},()=>{$("#rp_volta").onclick=()=>osExecDialog(id);
    $("#rp_ok").onclick=()=>{const c=$("#rn_c").value,d=$("#rn_d").value.trim();if(!c||!d)return $("#rp_err").textContent="Escolha o tipo e descreva o problema.";osRepSalvar(id,"r"+Date.now().toString(36),{cat:c,txt:d,st:"pendente",fotos:[]},"Problema incluído")}})}
-function osExecDialog(id){const o=S.os?.get(id);if(!o)return;const reps=osRepsDe(o);const st=o.status||"aberta";
+function osExecDialog(id){const o=S.os?.get(id);if(!o)return;S.osExecId=id;const reps=osRepsDe(o);const st=o.status||"aberta";
   const ab=reps.filter(a=>!["feito","cancelado"].includes(a.st||"pendente")).length;
   const pk=OS_PRI[o.urg]?o.urg:"";
   openModal({reabrir:()=>osExecDialog(id),body:`<header><h2>O.S. ${esc(osNum(o.num))} · ${esc(OS_ST[st])}</h2><button class="btn ghost x" data-close-btn>Fechar</button></header>
@@ -9764,6 +9835,16 @@ function osExecCompleto(id){const o=S.os?.get(id);if(!o)return;const x=o.exec||{
       closeModal();toast("O.S. "+osNum(o.num)+" atualizada")}});
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-osexec]");if(b)osExecDialog(b.dataset.osexec)});
+/* v226 · reparo feito pelo próprio proprietário: sem prestador e sem orçamento; a imobiliária só acompanha e cobra */
+function osPropTel(id){const o=S.os?.get(id);const t=String(o?.prop?.tel||o?.prop?.whats||"").replace(/\D/g,"");return t.length>=10?t.replace(/^55/,""):""}
+document.addEventListener("click",e=>{const f=e.target.closest("[data-rpropfaz]"),ok=e.target.closest("[data-rpropok]"),df=e.target.closest("[data-rpropdesf]");if(!f&&!ok&&!df)return;e.preventDefault();e.stopPropagation();
+  const box=e.target.closest("[data-osexecid]")||document.querySelector("[data-osexecid]");const id=box?.dataset.osexecid||S.osExecId;if(!id)return;
+  if(f){const rid=f.dataset.rpropfaz;const o=S.os?.get(id);const a=osRepsDe(o).find(r=>r.id===rid)||{};
+    openModal({sm:1,body:`<header><h2>Proprietário vai fazer por conta própria</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd"><p class="note" style="margin:0 0 10px"><b>${esc(a.cat||"Reparo")}</b> · ${esc(o?.imovel||"")}. Sem prestador e sem orçamento: o reparo vai direto para <b>Em execução</b>, e a Park Sul acompanha até o proprietário confirmar que fez.</p><label class="f">Previsão do proprietário (opcional)<input class="inp" type="date" id="pf_prev"></label><label class="f">Observação (opcional)<input class="inp" id="pf_obs" placeholder="Ex.: o proprietário vai chamar o eletricista dele"></label></div><footer><button class="btn" data-close-btn>Cancelar</button><button class="btn pri" type="button" id="pf_ok">Confirmar</button></footer>`});
+    setTimeout(()=>{$("#pf_ok").onclick=()=>{const prev=$("#pf_prev").value,obs=$("#pf_obs").value.trim();closeModal();osRepSalvar(id,rid,{st:"fazendo",propFaz:true,propFazEm:nowISO(),propPrev:prev||"",prestador:"",prestTel:"",valor:"",resp:"proprietario"},"Proprietário vai executar por conta própria"+(prev?" · previsão "+dBR(prev):"")+(obs?" · "+obs:""))}},40);return}
+  if(ok){osRepSalvar(id,ok.dataset.rpropok,{st:"feito",propOkEm:nowISO(),feitoEm:nowISO()},"Concluído: o proprietário executou o serviço por conta própria");return}
+  if(df){osRepSalvar(id,df.dataset.rpropdesf,{st:"pendente",propFaz:false},"Voltou para a imobiliária: o proprietário não vai mais fazer");return}},true);
+
 /* ---------- Lista de presença e Bolsão ----------
    Semana de segunda a sábado. 3 presenças = ativo no Bolsão do CRM na semana seguinte. */
 S.prSem=0;
@@ -10218,7 +10299,7 @@ function renderOSKanban(){const box=$("#oskbBox");if(!box)return;
   const L=[...(S.os||new Map()).entries()].filter(([,o])=>!osArq(o)).filter(([,o])=>!pri||(pri==="def"?!OS_PRI[o.urg]:o.urg===pri))
     .filter(([,o])=>!busca||semAcento([osNum(o.num),o.imovel,o.bairro,o.abertoPor?.nome,(o.cats||[]).join(" ")].filter(Boolean).join(" ")).toLowerCase().includes(busca));
   const ord=([,a],[,b])=>({emergencia:0,urgente:1,"":2,normal:3}[OS_PRI[a.urg]?a.urg:""])-({emergencia:0,urgente:1,"":2,normal:3}[OS_PRI[b.urg]?b.urg:""])||String(a.criadoEm).localeCompare(String(b.criadoEm));
-  if(!$("#oskbBusca")){box.innerHTML=`<div class="kbhead"><p class="note">Acompanhe as O.S. por etapa. Para <b>abrir</b> uma O.S., use “O.S. · Ordem de serviço” no menu. Clique no cartão para atender ou avançar a etapa.</p>
+  if(!$("#oskbBusca")){box.innerHTML=`<div class="kbhead"><p class="note">Acompanhe as O.S. por etapa. Para <b>abrir</b> uma O.S., use “Abrir O.S.” no menu no menu. Clique no cartão para atender ou avançar a etapa.</p>
     <div class="kbfil"><input class="inp" id="oskbBusca" type="search" placeholder="Buscar: nº, imóvel, condomínio, solicitante…" value="${esc(S.oskbBusca||"")}"><div class="seg" id="oskbPri" role="group" aria-label="Prioridade">${[["","Todas"],["emergencia","Emergência"],["urgente","Urgente"],["normal","Pode agendar"],["def","Sem prioridade"]].map(([k,l])=>`<button type="button" data-kbpri="${k}">${l}</button>`).join("")}</div>
     <button class="btn sm" type="button" data-goto="os">Abrir / ver lista de O.S.</button></div></div><div class="kbcols" id="oskbCols"></div>`;
     $("#oskbBusca").oninput=e=>{S.oskbBusca=e.target.value;renderOSKanban()}}
@@ -10698,16 +10779,32 @@ function integCarregar(){if(S.integSub){renderInteg();return}S.integSub=1;try{db
 
 /* v212 · Aviso de atualização: confere um arquivo pequeno (versao.json) publicado junto com o sistema.
    Se a versão publicada for diferente da que está aberta, mostra o aviso para a pessoa atualizar. */
-const SIS_VER="v225";
-const SIS_NOTAS="Financeiro com calendário da semana, Pix e alterar data do pagamento, e este aviso de atualização.";
-function atuAviso(nova,notas){if($("#atuPop"))return;const d=document.createElement("div");d.id="atuPop";d.className="atupop";d.setAttribute("role","alertdialog");d.setAttribute("aria-labelledby","atuTit");
-  d.innerHTML=`<div class="atubx"><span class="atuic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></span>
-   <div class="atutx"><b id="atuTit">Nova atualização do sistema</b><span>${esc(notas||"O sistema recebeu melhorias.")} Clique para atualizar e ver as mudanças.</span></div>
-   <div class="atubt"><button type="button" class="btn pri" id="atuOk">Atualizar agora</button><button type="button" class="btn ghost sm" id="atuDepois">Depois</button></div></div>`;
-  document.body.appendChild(d);$("#atuOk").onclick=()=>{try{localStorage.setItem("ps_ver_vista",nova||"")}catch{}const u=new URL(location.href);u.searchParams.set("v",String(nova||Date.now()).replace(/^v/,""));location.replace(u.toString())};
+const SIS_VER="v226";
+const SIS_NOTAS="O.S. com reparo feito pelo próprio proprietário; cartões de O.S. compactos; Abrir O.S. no menu e painel de O.S. em Contratos; menu lateral; novo aviso de atualização.";
+/* v226 · histórico das versões: o que mudou e quais áreas cada uma afeta (aparece no aviso e no menu lateral) */
+const SIS_HIST=[
+ {v:"v226",d:"14/12/2026",itens:[["O.S. · Manutenção","Botão “Proprietário vai fazer”: o reparo segue sem prestador e conta no painel “Feitos pelo proprietário”."],["O.S. · Manutenção","Cartões de O.S. e de reparos compactos, com setinha para abrir."],["Menu","“Abrir O.S.” abre o chamado direto; o painel completo fica em Contratos e o corretor vê “Minhas O.S.” no Meu painel."],["Todo o sistema","Menu lateral com todas as opções e este aviso de atualização com o histórico."]]},
+ {v:"v225",d:"12/12/2026",itens:[["Financeiro","Relatórios · painel de valores, com olho para esconder; semana e finalizados em cada aba."],["Locação","Aguardando cadastro em linhas, com o prazo do link."],["Todo o sistema","Listas longas com “Ver lista completa”."],["O.S. · Anúncios","Corretor vê só as O.S. dele; Secretaria de Vendas acessa Anúncios."]]},
+ {v:"v224",d:"11/12/2026",itens:[["Todo o sistema","Cartões compactos com setinha; um filtro só por tela; botão Visão geral."],["Locação · Administração","Concluído, Reprovado e Desistência em lista de 30 dias, com ícones; nome do proprietário obrigatório."],["Renovação · Encerramento","Entrada automática 60 dias antes; termo assinado + boleto = Concluído; Não renova com motivo."]]},
+ {v:"v223",d:"10/12/2026",itens:[["Locação","Links de cadastro com prazo: vencendo e Cadastro não recebido (expirado)."],["Financeiro","Calendário da semana, Pix e alterar a data do pagamento."]]}
+];
+const ATU_AVISO="É importante que todos atualizem para que o sistema funcione na íntegra.";
+const ATU_IC='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>';
+const ATU_SETA='<svg class="atuseta" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+function atuNum(v){return Number(String(v||"").replace(/\D/g,""))||0}
+/* lista das versões: a nova (que veio do versao.json) em cima, depois as já conhecidas */
+function atuLista(hist,desde){const vistos=new Set();const L=[...(hist||[]),...SIS_HIST].filter(h=>h&&h.v&&!vistos.has(h.v)&&vistos.add(h.v)).sort((a,b)=>atuNum(b.v)-atuNum(a.v)).slice(0,6);
+  return `<ol class="atuhist">${L.map(h=>{const nova=desde&&atuNum(h.v)>atuNum(desde);return `<li class="${nova?"nova":""}"><p class="atuver"><b>${esc(h.v)}</b>${h.d?`<span>${esc(h.d)}</span>`:""}${nova?'<em>nova</em>':h.v===SIS_VER?'<em class="atual">a sua</em>':""}</p><ul>${(h.itens||[]).map(i=>`<li><span class="atuarea">${esc(i[0])}</span>${esc(i[1])}</li>`).join("")}</ul></li>`}).join("")}</ol>`}
+function atuIr(nova){try{localStorage.setItem("ps_ver_vista",nova||"")}catch{}const u=new URL(location.href);u.searchParams.set("v",String(nova||Date.now()).replace(/^v/,""));location.replace(u.toString())}
+/* aviso compacto: só o botão “Atualizar agora”; a setinha abre as versões e o que cada uma muda */
+function atuAviso(nova,notas,hist){S.atuNova={v:nova,notas,hist};document.documentElement.classList.add("temAtu");if($("#atuPop"))return;const d=document.createElement("div");d.id="atuPop";d.className="atupop2";d.setAttribute("role","status");
+  d.innerHTML=`<div class="atulin"><span class="atuic">${ATU_IC}</span><div class="atutx"><b>Nova atualização</b><span>Versão ${esc(nova)} disponível</span></div><button type="button" class="btn pri sm" id="atuOk">Atualizar agora</button><button type="button" class="atutog" id="atuTog" aria-expanded="false" aria-label="Ver o que muda">${ATU_SETA}</button><button type="button" class="atux" id="atuDepois" aria-label="Lembrar depois">✕</button></div>
+   <div class="atucorpo" hidden><p class="atuimp">${ATU_AVISO}</p>${atuLista(hist,SIS_VER)}</div>`;
+  document.body.appendChild(d);$("#atuOk").onclick=()=>atuIr(nova);
+  $("#atuTog").onclick=()=>{const c=d.querySelector(".atucorpo");const ab=c.hidden;c.hidden=!ab;d.classList.toggle("aberto",ab);$("#atuTog").setAttribute("aria-expanded",ab)};
   $("#atuDepois").onclick=()=>{d.remove();S.atuAdiado=Date.now()}}
-async function atuChecar(){if(location.protocol==="file:")return;if(S.atuAdiado&&Date.now()-S.atuAdiado<30*60*1000)return;
-  try{const r=await fetch(location.pathname.replace(/[^/]*$/,"")+"versao.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json();if(j&&j.v&&j.v!==SIS_VER&&Number(String(j.v).replace(/\D/g,""))>Number(SIS_VER.replace(/\D/g,"")))atuAviso(j.v,j.notas)}catch(e){}}
+async function atuChecar(){if(location.protocol==="file:")return;
+  try{const r=await fetch(location.pathname.replace(/[^/]*$/,"")+"versao.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json();if(j&&j.v&&atuNum(j.v)>atuNum(SIS_VER)){S.atuNova={v:j.v,notas:j.notas,hist:j.hist};document.documentElement.classList.add("temAtu");if(!(S.atuAdiado&&Date.now()-S.atuAdiado<30*60*1000))atuAviso(j.v,j.notas,j.hist)}}catch(e){}}
 setTimeout(atuChecar,4000);setInterval(atuChecar,10*60*1000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)atuChecar()});
 /* v212 · "Voltar" leva para a tela anterior do mesmo grupo (ex.: Meu desempenho → Meu painel; Dashboard Locação → Dashboards) */
 function voltarAlvo(){const v=S.viewAtual;if(["aut","fvend","fpainel"].includes(v))return "fvenda";if(v==="dashv")return "dash";if(v==="painel")return "mdes";if(["mdes","pres","agenda","fin"].includes(v)&&S.viaMeu)return "meu";return "home"}
@@ -10734,6 +10831,41 @@ function cetabMais(){document.querySelectorAll(".cetabw").forEach(w=>{const rows
   const b=document.createElement("button");b.type="button";b.className="btn sm cetmais";const txt=()=>w.classList.contains("aberto")?"▲ Fechar lista":"▼ Ver lista completa ("+rows.length+")";b.textContent=txt();
   b.onclick=()=>{const o=!w.classList.contains("aberto");w.classList.toggle("aberto",o);if(o)S.cetAb.add(k);else S.cetAb.delete(k);b.textContent=txt()};w.after(b)})}
 (function(){let t=0;const go=()=>{clearTimeout(t);t=setTimeout(cetabMais,70)};const ini=()=>{cetabMais();new MutationObserver(go).observe(document.body,{childList:true,subtree:true})};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ini);else ini()})();
+
+/* v226 · Menu lateral: o botão de menu abre uma barra à esquerda com todas as opções do início,
+   a consulta, as atualizações (versão no ar e o que mudou), o tema e o sair.
+   Monta na hora em que abre, então só mostra o que a pessoa tem acesso. */
+function sbVisivel(el){for(let n=el;n&&n.id!=="v-home";n=n.parentElement){if(n.hidden||getComputedStyle(n).display==="none")return false}return true}
+function sbItem(t){const b=t.querySelector("b");const nome=(b?b.textContent:t.textContent).trim();if(!nome)return "";const bd=t.querySelector(".mbadge");const bt=bd&&!bd.hidden?String((bd.firstElementChild||bd).textContent||"").trim():"";const n=(bt.match(/\d+/)||[""])[0];const ic=t.querySelector(".mic svg");
+  const ativo=t.dataset.goto&&t.dataset.goto===S.viewAtual;
+  return `<button type="button" class="sbit${ativo?" ativo":""}" data-sbalvo="${esc(t.dataset.sbid)}">${ic?`<span class="sbic">${ic.outerHTML}</span>`:'<span class="sbic"></span>'}<span class="sbnm">${esc(nome)}</span>${n&&n!=="0"?`<span class="sbn" title="${esc(bt)}">${esc(n)}</span>`:""}</button>`}
+function sbAtu(){const nova=S.atuNova;
+  const cab=nova?`<div class="sbatu tem"><button type="button" class="btn pri sm sbatuok" data-sbatuir>${ATU_IC}Nova atualização · Atualizar agora</button><button type="button" class="atutog" data-sbatutog aria-expanded="false" aria-label="Ver o que muda">${ATU_SETA}</button></div>`
+   :`<div class="sbatu"><span class="sbok" aria-hidden="true"></span><span class="sbatutx">Versão <b>${esc(SIS_VER)}</b> no ar</span><button type="button" class="atutog" data-sbatutog aria-expanded="false" aria-label="Ver as versões e o que mudou">${ATU_SETA}</button></div>`;
+  return `<p class="mtitle">Atualizações</p>${cab}<div class="sbatucorpo" hidden>${nova?`<p class="atuimp">${ATU_AVISO}</p>`:""}${atuLista(nova?nova.hist:null,nova?SIS_VER:null)}</div>`}
+function sbMontar(){const P=$("#menuPainel");if(!P)return;
+  const nome=($("#avNome")?.textContent||S.sessao?.nome||"Park Sul Imóveis").trim();const fun=($("#avFunc")?.textContent||"").trim();const ini=nome.split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase();
+  $("#sbTopo").innerHTML=`<div class="sbtopo"><span class="sbav">${esc(ini||"P")}</span><div class="sbquem"><b>${esc(nome)}</b><span>${esc(fun||"Park Sul Imóveis")}</span></div><button type="button" class="sbfecha" data-sbfecha aria-label="Fechar o menu">✕</button></div>`;
+  const H=$("#v-home");let h="";let i=0;
+  h+=`<button type="button" class="sbit${S.viewAtual==="home"?" ativo":""}" data-sbhome><span class="sbic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span><span class="sbnm">Início</span></button>`;
+  if(H){H.querySelectorAll("p.hsec, .mtile").forEach(el=>{if(!sbVisivel(el))return;if(el.matches("p.hsec")){h+=`<p class="mtitle">${esc(el.textContent.trim())}</p>`;return}el.dataset.sbid="sb"+(i++);h+=sbItem(el)})}
+  $("#sbNav").innerHTML=h;
+  const cons=[...P.querySelectorAll(".tab[data-v]")].some(t=>!t.hidden);const ct=P.querySelector(".sbcons");if(ct)ct.hidden=!cons;
+  const escuro=document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);
+  $("#sbFim").innerHTML=`<div class="sbatuw">${sbAtu()}</div><p class="mtitle">Conta</p>${$("#btnTema")?`<button type="button" class="sbit" data-sbtema><span class="sbic">${escuro?"☀":"☾"}</span><span class="sbnm">${escuro?"Modo claro":"Modo escuro"}</span></button>`:""}${S.sessao?`<button type="button" class="sbit sbsair" data-sbsair><span class="sbic">⇥</span><span class="sbnm">Sair</span></button>`:""}`}
+function sbFechar(){const P=$("#menuPainel");if(P&&!P.hidden){P.hidden=true;$("#btnMenu")?.setAttribute("aria-expanded","false")}}
+document.addEventListener("click",e=>{const mb=e.target.closest("#btnMenu");if(mb&&$("#menuPainel")?.hidden)sbMontar();
+  const P=e.target.closest("#menuPainel");if(!P)return;
+  const it=e.target.closest("[data-sbalvo]");if(it){e.stopPropagation();const t=document.querySelector(`[data-sbid="${it.dataset.sbalvo}"]`);sbFechar();if(t)t.click();return}
+  if(e.target.closest("[data-sbhome]")){e.stopPropagation();sbFechar();setView("home");return}
+  if(e.target.closest("[data-sbfecha]")){e.stopPropagation();sbFechar();return}
+  if(e.target.closest("[data-sbtema]")){e.stopPropagation();$("#btnTema")?.click();sbMontar();return}
+  if(e.target.closest("[data-sbsair]")){e.stopPropagation();sbFechar();$("#btnSair")?.click();return}
+  if(e.target.closest("[data-sbatuir]")){e.stopPropagation();atuIr(S.atuNova?.v);return}
+  const tg=e.target.closest("[data-sbatutog]");if(tg){e.stopPropagation();const c=P.querySelector(".sbatucorpo");const ab=c.hidden;c.hidden=!ab;tg.closest(".sbatu").classList.toggle("aberto",ab);tg.setAttribute("aria-expanded",ab);return}
+  if(e.target.closest(".tab[data-v]"))setTimeout(sbFechar,0)},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")sbFechar()});
+(function(){const ini=()=>{const P=$("#menuPainel");if(!P)return;document.body.appendChild(P);/* fora do cabeçalho, para ficar por cima de tudo */new MutationObserver(()=>document.documentElement.classList.toggle("sbaberto",!P.hidden)).observe(P,{attributes:true,attributeFilter:["hidden"]})};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ini);else ini()})();
 </script>
 
 </body>
