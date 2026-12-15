@@ -1969,7 +1969,7 @@ html body .seg.finseg>button[aria-pressed="true"] .ftn{border-color:#fff}
 .mk .mks{display:none}@media(max-width:560px){.mk .mkl{display:none}.mk .mks{display:inline}}
 /* v214 · casa ou condomínio + nota da regra */
 html body .dstipo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-html body .dstipo>div{position:relative;border:1px solid var(--line,#e4dccd);border-left:5px solid var(--c);border-radius:12px;padding:12px 14px 16px;overflow:hidden;background:var(--card,#fff)}
+html body .dstipo>div{position:relative;border:1px solid var(--line,#e4dccd);border-left:5px solid var(--c);border-radius:12px;padding:12px 14px 16px;overflow:hidden;background:var(--surface)}
 html body .dstipo span{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#6B7A99;font-weight:700}
 html body .dstipo b{display:block;font-size:26px;line-height:1.1;color:var(--c)}
 html body .dstipo small{color:#6B7A99}
@@ -1978,7 +1978,7 @@ html body .dsregra{margin:14px 2px 0;font-size:12.5px}
 html.dark body .dstipo>div,html[data-tema="escuro"] body .dstipo>div{background:transparent}
 html.dark body .dstipo b,html[data-tema="escuro"] body .dstipo b{color:#E7A77C}
 /* v214 · barra de filtros e crescimento */
-html body .dsfbar{background:var(--card,#fff);border:1px solid var(--line,#e4dccd);border-radius:14px;padding:12px 14px 8px;margin:6px 0 14px}
+html body .dsfbar{background:var(--surface);border:1px solid var(--line,#e4dccd);border-radius:14px;padding:12px 14px 8px;margin:6px 0 14px}
 html body .dsfrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;align-items:end}
 html body .dsfrow .f{margin:0;min-width:0}html body .dsfrow .f>span{display:block;font-size:11.5px;font-weight:700;color:#6B7A99;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
 html body .dsfrow .sel,html body .dsfrow .inp{width:100%;min-width:0}
@@ -2774,6 +2774,26 @@ body.gi-on #gate .gbox{opacity:0}
 @keyframes giCresce{0%{opacity:0;transform:scale(.15)}40%{opacity:1}100%{opacity:1;transform:scale(1)}}
 @keyframes giUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#gIntro{display:none}}
+/* v237 · Campanhas: "Quem recebe" como botão de múltipla escolha */
+html body .cmdest{position:relative;margin-top:6px}
+html body .cmdest>summary{list-style:none;display:flex;align-items:center;gap:10px;justify-content:space-between;min-height:44px;padding:8px 40px 8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;position:relative}
+html body .cmdest>summary::-webkit-details-marker{display:none}
+html body .cmdest>summary::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg);opacity:.6;transition:transform .2s}
+html body .cmdest[open]>summary::after{transform:translateY(-30%) rotate(-135deg)}
+html body .cmdest .cmdres{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+html body .cmdest>summary b{flex:none;padding:3px 10px;border-radius:999px;background:#C1652F;color:#fff;font-size:13px}
+html body .cmdpop{margin-top:6px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:0 10px 30px rgba(11,22,40,.12);display:grid;gap:6px}
+html body .cmdg{margin:6px 2px 0;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+html body .cmdop{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;cursor:pointer;font-weight:400}
+html body .cmdop:hover{background:color-mix(in srgb,#C1652F 8%,transparent)}
+html body .cmdop input{width:18px;height:18px;accent-color:#C1652F;flex:none}
+html body .cmdop span{flex:1;min-width:0}
+html body .cmdop small{flex:none;opacity:.65;font-variant-numeric:tabular-nums}
+html body .cmdop:has(input:checked){background:color-mix(in srgb,#C1652F 12%,transparent)}
+html body .cmdac{display:flex;justify-content:flex-end;gap:6px;margin-top:6px;padding-top:8px;border-top:1px solid var(--line)}
+html body .mktkpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+html body .cmdest>summary b{color:#fff}
+html body .cmdop{color:var(--fg)}html body .cmdest>summary{color:var(--fg)}
 </style>
 </head>
 <body>
@@ -4224,6 +4244,18 @@ function renderFPainel(){const el=$("#fpBox");if(!el)return;if(!podePainelFichas
   $("#fp_q").oninput=e=>{F.q=e.target.value;clearTimeout(S.fpT);S.fpT=setTimeout(()=>{renderFPainel();const i=$("#fp_q");i.focus();i.setSelectionRange(i.value.length,i.value.length)},250)};
   $("#fp_tipo").onchange=e=>{F.tipo=e.target.value;renderFPainel()};$("#fp_sit").onchange=e=>{F.sit=e.target.value;renderFPainel()};$("#fp_per").onchange=e=>{F.per=Number(e.target.value);renderFPainel()}}
 // ---- tela do cliente (link sem login)
+/* v237: ficha do proprietário · o imóvel já vem preenchido com o cadastro inicial feito pela Park Sul (tipo, unidade, bloco, condomínio, endereço e região),
+   para todas as fichas do mesmo imóvel ficarem com o mesmo nome e endereço. Com o cadastro completo, os campos ficam travados. */
+function fichaImvPre(root,info){const n=(info.prop||{}).imovel||null;const P=String(info.ref||"").split(" · ").map(s=>s.trim()).filter(s=>s&&!/^cód\./i.test(s)&&!/da carteira/i.test(s));
+  let tipo="",un="",bl="",resto=[];
+  if(n&&(n.cond||n.end||n.unidade)){tipo=n.tipo||"";un=n.unidade||"";bl=n.bloco||"";resto=[n.cond,n.end,n.reg]}
+  else if(P.length){const t0=(typeof LOC_UF_TIPOS!=="undefined"?LOC_UF_TIPOS:[]).find(x=>semAcento(P[0]).toLowerCase().startsWith(semAcento(x).toLowerCase()));
+    if(t0){tipo=t0;un=P[0].slice(t0.length).trim();P.shift()}const ib=P.findIndex(s=>/^bloco\s/i.test(s));if(ib>=0){bl=P[ib].replace(/^bloco\s*/i,"");P.splice(ib,1)}resto=P}
+  const compl=[un?(tipo||"Unidade")+" "+un:"",bl?"Bloco "+bl:""].filter(Boolean).join(", "),end=resto.filter(Boolean).join(", ");
+  /* trava tipo e unidade/bloco; o endereço só trava se o cadastro inicial já tiver rua/quadra (senão o proprietário completa a partir do condomínio) */
+  const trava=!!(n&&(n.cond||n.end||n.unidade));const put=(k,v,tr)=>{const el=root.querySelector(`[data-fk="${k}"]`);if(!el||!v)return;if(el.tagName==="SELECT"){if([...el.options].some(o=>o.value===v)){el.value=v;if(tr)el.disabled=true}}else if(!el.value){el.value=v;if(tr)el.readOnly=true}};
+  put("tipo",tipo,trava);put("compl",compl,trava);put("end",end,trava&&!!n.end);
+  const lg=[...root.querySelectorAll("legend")].find(l=>l.textContent==="Dados do imóvel");if(lg&&(compl||end))lg.insertAdjacentHTML("afterend",`<p class="note" style="margin:0">Imóvel já cadastrado pela Park Sul${trava?". Se algum dado estiver errado, avise o seu corretor.":": confira e complete."}</p>`)}
 async function fichaPublicaTela(t){
   document.documentElement.classList.add("autpub");let box=$("#autPub");if(!box){box=document.createElement("div");box.id="autPub";document.body.appendChild(box)}
   box.innerHTML=`<div class="opw apw"><div class="opbrand"><b>PARK SUL</b><span>IMÓVEIS</span></div><div class="opcard" id="fpMsg"><p class="note">Carregando…</p></div></div>`;
@@ -4239,7 +4271,7 @@ async function fichaPublicaTela(t){
       try{const r=await api("fichaAnexar",{t,anexos:await fichaAnexos(files)});fim("Documentos enviados",`<p>Obrigado! Os documentos foram enviados para <b>${esc(info.corretor||"o seu corretor")}</b>, da Park Sul Imóveis.</p>${(r.faltando||[]).length?`<p class="note">Ainda falta: ${esc(r.faltando.map(f=>f.l).join(", "))}. Quando tiver, é só abrir este mesmo link.</p>`:""}`)}
       catch(e){b.disabled=false;b.textContent="Enviar documentos";$("#fpErr").textContent=e.message}};return}
   $("#fpMsg").outerHTML=`<div class="apcond"><span class="opk">${I.mod==="loc"?esc(I.titulo):`Dados do promitente ${esc(I.quem)}(a)`}</span><p style="margin:0">${I.mod==="loc"?esc(I.intro):"Informações necessárias para a elaboração do contrato de compra e venda."}${info.ref?` Imóvel: <b>${esc(info.ref)}</b>.`:""} Corretor: <b>${esc(info.corretor||"")}</b>.</p>${info.nota?`<p class="lfcond" style="margin:10px 0 0">${esc(info.nota)}</p>`:""}</div><form class="autf" id="fpForm" novalidate>${fichaHtml(schP)}<p class="err" id="fpErr"></p><div class="autacts"><button type="submit" class="btn pri" id="fpOk">Enviar ficha ao corretor</button></div></form>`;
-  const f=$("#fpForm");fichaLigar(f);if(cadP&&typeof cadLigarPub==="function")cadLigarPub(f);
+  const f=$("#fpForm");fichaLigar(f);if(cadP&&typeof cadLigarPub==="function")cadLigarPub(f);if(tipo==="locador"&&!atuP&&!cadP)fichaImvPre(f,info);
   f.onsubmit=async ev=>{ev.preventDefault();await fichaSubmeter({tipo:tp,sch:schP,tipoServ:tipo,posLer:cadP&&typeof cadPosLer==="function"?cadPosLer:null,root:f,btn:$("#fpOk"),lbl:"Enviar ficha ao corretor",err:$("#fpErr"),acao:"fichaEnviar",ref:info.ref,corretor:info.corretor,prop:info.prop||null,payload:{t},
     ok:(res,rec,r)=>fim("Ficha enviada ao corretor",`<p>Obrigado! Os seus dados e documentos foram enviados para <b>${esc(info.corretor||"o seu corretor")}</b>, da Park Sul Imóveis. Você também vai receber uma cópia da ficha em PDF no seu e-mail.</p>${r.falta.length?`<p class="note">Ficou faltando: ${esc(r.falta.map(x=>x.l).join(", "))}. Quando tiver, abra este mesmo link para enviar.</p>`:""}`)})}}
 
@@ -4308,9 +4340,13 @@ function fichaSchemaLoc(tipo){
     {k:"desc",l:"Descrição do imóvel (cômodos, vagas etc.)",t:"txt",req:1},
     {k:"cons_cond",l:"Incluídos no boleto do condomínio",t:"chk",opts:["Água","Energia","Gás","Internet"]},
     {k:"cond_tel",l:"Contato da administração do condomínio",t:"tel"},{k:"cond_email",l:"E-mail da administração do condomínio",t:"email"},
-    {sec:"Dados do proprietário"},{k:"pessoa",l:"O contrato será em nome de",t:"sel",opts:["Pessoa física","Pessoa jurídica"],req:1,full:1},
+    /* v237: primeiro em nome de quem; se for empresa, os dados do cartão CNPJ; depois sempre a pessoa física (o proprietário ou quem assina pela empresa) */
+    {sec:"Em nome de quem será o contrato"},{k:"pessoa",l:"O contrato será em nome de",t:"sel",opts:["Pessoa física","Pessoa jurídica"],req:1,full:1},
+    {sec:"Dados da empresa",se:{k:"pessoa",v:"Pessoa jurídica"},nota:"Como está no cartão CNPJ."},
+    {k:"cnpj",l:"CNPJ",t:"cnpj",req:1},{k:"razao",l:"Razão social",req:1},{k:"fantasia",l:"Nome fantasia"},{k:"ativ",l:"Atividade principal",req:1},
+    {k:"pj_end",l:"Endereço da sede, com CEP",req:1,full:1},
+    {sec:"Dados do proprietário (pessoa física)",nota:"Se o contrato for em nome de empresa, preencha aqui os dados de quem assina por ela (sócio ou administrador)."},
     {k:"nome",l:"Nome completo",req:1,full:1},{k:"cpf",l:"CPF",t:"cpf",req:1},{k:"rg",l:"RG e órgão emissor",req:1},
-    {k:"cnpj",l:"CNPJ",t:"cnpj",req:1,se:{k:"pessoa",v:"Pessoa jurídica"}},{k:"razao",l:"Razão social",req:1,se:{k:"pessoa",v:"Pessoa jurídica"}},
     {k:"nac",l:"Nacionalidade",req:1,ph:"Ex.: brasileira"},{k:"vinc",l:"Situação profissional",t:"sel",opts:LOC_REGIME_TRAB,req:1},{k:"prof",l:"Profissão",req:1,ph:"Ex.: engenheiro, professora, médico"},
     {k:"tel",l:"Telefone (WhatsApp)",t:"tel",req:1},{k:"email",l:"E-mail",t:"email",req:1},{k:"endAtual",l:"Endereço atual, com CEP",req:1,full:1},
     ...ec,
@@ -4321,7 +4357,7 @@ function fichaSchemaLoc(tipo){
     {sec:"Conta para repasse dos aluguéis"},{k:"banco",l:"Banco",req:1},{k:"tconta",l:"Tipo de conta",t:"sel",opts:["Corrente","Poupança"],req:1},
     {k:"agencia",l:"Agência",req:1},{k:"conta",l:"Conta (com dígito)",req:1},{k:"titular",l:"Nome do titular da conta",req:1},{k:"titdoc",l:"CPF ou CNPJ do titular",req:1},{k:"pix",l:"Chave Pix",full:1},
     {sec:"Documentos",doc:1,nota:"Anexe foto ou PDF de cada documento (até 5 arquivos em cada)."},
-    {k:"ax_doc",l:"RG e CPF ou CNH do proprietário",t:"file",req:1,full:1},
+    {k:"ax_doc",l:"RG e CPF ou CNH do proprietário (ou de quem assina pela empresa)",t:"file",req:1,full:1},
     {k:"ax_cas",l:"Certidão de casamento ou escritura de união estável",t:"file",casado:1,req:1,full:1},
     {k:"ax_cjdoc",l:"RG e CPF ou CNH do cônjuge",t:"file",casado:1,req:1,full:1},
     {k:"ax_pj",l:"Cartão CNPJ e contrato social",t:"file",req:1,full:1,se:{k:"pessoa",v:"Pessoa jurídica"}},
@@ -4489,7 +4525,7 @@ function locFichaTela(box,tipo){const esc0=tipo==="loc";if(esc0)tipo="locpf";con
     <footer><button class="btn" data-close-btn>Cancelar</button><button class="btn pri" id="lkOk">Gerar o link</button></footer>`},()=>{$("#lkOk").onclick=async()=>{const tel=$("#lk_ctel").value.replace(/\D/g,"");if(tel.length<10||tel.length>13){$("#lkErr").textContent="Informe o WhatsApp com DDD, para enviar o link.";return}
       const em=$("#lk_cemail").value.trim();if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){$("#lkErr").textContent="E-mail inválido.";return}const bt=$("#lkOk");bt.disabled=true;bt.textContent="Gerando o link…";
       try{const r=await criar(x,{nome:nomePessoa($("#lk_cnome").value),tel,em});closeModal();renderLocFic();fichaLinkDialog({...r.data,papel:tipo},r.id)}catch(er){bt.disabled=false;bt.textContent="Gerar o link";if(er.dupLink){admLinkDupAviso(er.dupLink,()=>{S.lkDupSegue=1;$("#ltLink").click()});return}$("#lkErr").textContent=er.message}}})};
-  $("#ltJunto").onclick=async()=>{const bt=$("#ltJunto");bt.disabled=true;try{$("#ltForm").hidden=false;$("#ltErr").textContent="";const x=ler();S.ltTela=tipo;S.ltAtual={pend:1};const r=await criar(x,{});S.ltAtual=r;$("#ltForm").innerHTML=fichaHtml(fichaSchema(tipo));fichaLigar($("#ltForm"));$("#ltForm").hidden=false;$("#ltActs").hidden=false;
+  $("#ltJunto").onclick=async()=>{const bt=$("#ltJunto");bt.disabled=true;try{$("#ltForm").hidden=false;$("#ltErr").textContent="";const x=ler();S.ltTela=tipo;S.ltAtual={pend:1};const r=await criar(x,{});S.ltAtual=r;$("#ltForm").innerHTML=fichaHtml(fichaSchema(tipo));fichaLigar($("#ltForm"));if(tipo==="locador"&&typeof fichaImvPre==="function")fichaImvPre($("#ltForm"),{ref:x.ref,prop:{imovel:x.novo||null}});$("#ltForm").hidden=false;$("#ltActs").hidden=false;
       box.querySelector(".autescolha").hidden=true;box.querySelector("fieldset.autsec").querySelectorAll("input,select,button").forEach(el=>el.disabled=true);box.querySelector("fieldset.autsec").classList.add("lftrav");$("#ltForm").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){$("#ltErr").textContent=e.message}finally{bt.disabled=false}};
   $("#ltEnviar").onclick=async()=>{const r=S.ltAtual;if(!r)return;await fichaSubmeter({tipo,root:$("#ltForm"),btn:$("#ltEnviar"),lbl:"Salvar e enviar a ficha",err:$("#ltErr"),acao:"fichaEnviar",ref:r.data.ref,corretor:r.data.corretor,prop:r.data.prop,payload:{t:r.data.t||r.t},
     ok:(res)=>{const d=res?.data||{};fichaGuardar(r.id,{...d,procId:r.data.procId,papel:r.data.papel,prop:r.data.prop});const nm=d.dados?.nome;if(nm)db.doc("locprocs/"+r.data.procId).update({cliNome:nm,cliTel:String(d.dados?.tel||"").replace(/\D/g,"")});S.ltAtual=null;toast("Ficha salva e enviada");renderLocFic()}})}}
@@ -4633,7 +4669,7 @@ function encMsg(e,d,laudo,prest,sug,canal){const n1=(e.inquilino||"").split(" ")
 const sugTxt=q=>{const d=new Date(q);return d.toLocaleDateString("pt-BR",{weekday:"long"})+", "+d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})+" às "+d.toTimeString().slice(0,5)};
 function encMsgVist(e){const n1=(e.inquilino||"").split(" ")[0];const eu=(S.sessao?.nome||"").split(" ")[0];const v=vistDe(e);const vq=v?new Date(v).toLocaleString("pt-BR",{weekday:"long",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"";const im=[e.imovel,blTxt(e.bloco),e.empreendimento].filter(Boolean).join(" · ");
   return `Olá${n1?", "+n1:""}! Aqui é ${eu?eu+", ":""}da Park Sul Imóveis.\n\nA vistoria de saída do imóvel ${im} está agendada para ${vq}. Na vistoria, recebemos as chaves.\n\nPor favor, prepare o imóvel conforme as orientações: desocupado, limpo e com os reparos necessários feitos, de acordo com o laudo da vistoria de entrada. Se precisar mudar o horário, é só responder esta mensagem.`}
-const ENC_ACOES=["Anúncio locação","Anúncio venda (pela Park Sul)","Devolvido ao proprietário","Proprietário vende por conta própria"];
+const ENC_ACOES=["Anúncio locação","Anúncio venda (pela Park Sul)","Devolvido ao proprietário","Proprietário vende por conta própria","Imóvel vendido pelo proprietário","Imóvel vendido pela imobiliária"];
 /* v193: decisão do proprietário no encerramento. Anunciar → card com as informações do anúncio → Anúncios › Subir anúncio (até 1 dia antes da vistoria de saída) */
 const ENC_ANUNCIAR="Anúncio locação",ENC_ANU_VENDA="Anúncio venda (pela Park Sul)",ENC_ANU_AMBOS="Anúncio venda e locação (pela Park Sul)",ENC_RETIRA="Devolvido ao proprietário";
 const encAnuncia=e=>[ENC_ANUNCIAR,ENC_ANU_VENDA,ENC_ANU_AMBOS].includes(e?.acao);
@@ -6405,25 +6441,31 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-admund]");
 /* v228 · cancelar o link da ficha do proprietário (ex.: link duplicado sem querer) · desativa o link e encerra o cadastro como desistência, com o motivo */
 const ADM_LK_MOT=["Link duplicado","Enviado para a pessoa errada","Dados errados no envio","Proprietário desistiu","Outro"];
 const admLinkPodeCancelar=p=>locPode()||semAcento(p.corretor||"")===semAcento(S.sessao?.nome||"")||p.por===S.sessao?.id;
-function admLinkCancelar(pid,depois){const p=S.locprocs?.get(pid);if(!p)return;const F=locFichas(pid).filter(f=>!["recebida","cancelada"].includes(f.status));
-  openModal({sm:1,body:`<header><h2>Cancelar o link</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd"><p class="note" style="margin:0 0 8px"><b>${esc(p.ref||"")}</b>${p.cliNome?" · "+esc(p.cliNome):""}<br>O link deixa de funcionar e o cadastro sai de “Aguardando cadastro” (fica em Desistência, com o motivo).</p>
-   <label class="f">Motivo *<select class="sel" id="lk_m">${ADM_LK_MOT.map(m=>`<option>${m}</option>`).join("")}</select></label><label class="f">Observação<input class="inp" id="lk_o" placeholder="Opcional"></label><p class="err" id="lkcErr"></p></div>
-   <footer><button class="btn" data-close-btn>Voltar</button><button class="btn pri" id="lkcOk" style="background:#b42318;border-color:#b42318">Cancelar o link</button></footer>`},()=>{
-    $("#lkcOk").onclick=async()=>{const mot=[$("#lk_m").value,frase($("#lk_o").value)].filter(Boolean).join(" · ");const em=nowISO(),por=S.sessao?.nome||"";$("#lkcOk").disabled=true;
-      try{for(const f of F){await db.doc("fichas/"+f.id).update({status:"cancelada",expira:em,cancelada:{em,por,motivo:mot}});if(typeof fichaGuardar==="function")fichaGuardar(f.id,{status:"cancelada",expira:em})}
-        await db.doc("locprocs/"+pid).update({status:"desistencia",motivo:"Link cancelado · "+mot,hist:locHist(p,"desistencia","Link cancelado · "+mot),atualizadoEm:em});
-        closeModal();toast("Link cancelado");if(depois)setTimeout(depois,80)}catch(e){$("#lkcOk").disabled=false;$("#lkcErr").textContent=e.message||String(e)}}})}
+/* v237: aceita um ou vários cadastros (links duplicados): cancela todos de uma vez, com o mesmo motivo */
+function admLinkCancelar(pid,depois){const ids=[].concat(pid).filter(i=>S.locprocs?.get(i));if(!ids.length)return;const P=ids.map(i=>[i,S.locprocs.get(i)]);const mult=ids.length>1;
+  openModal({sm:1,body:`<header><h2>${mult?"Cancelar "+ids.length+" links":"Cancelar o link"}</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd"><p class="note" style="margin:0 0 8px">${P.map(([,p])=>`<b>${esc(p.ref||"")}</b>${p.cliNome?" · "+esc(p.cliNome):""}${p.criadoEm?" · enviado "+esc(dBR(String(p.criadoEm).slice(0,10))):""}`).join("<br>")}<br>${mult?"Os links deixam":"O link deixa"} de funcionar e ${mult?"os cadastros saem":"o cadastro sai"} de “Aguardando cadastro” (fica${mult?"m":""} em Desistência, com o motivo).</p>
+   <label class="f">Motivo *<select class="sel" id="lk_m">${ADM_LK_MOT.map(m=>`<option ${mult&&m==="Link duplicado"?"selected":""}>${m}</option>`).join("")}</select></label><label class="f">Observação<input class="inp" id="lk_o" placeholder="Opcional"></label><p class="err" id="lkcErr"></p><p class="note" id="lkcProg"></p></div>
+   <footer><button class="btn" data-close-btn>Voltar</button><button class="btn pri" id="lkcOk" style="background:#b42318;border-color:#b42318">${mult?"Cancelar os "+ids.length+" links":"Cancelar o link"}</button></footer>`},()=>{
+    $("#lkcOk").onclick=async()=>{const mot=[$("#lk_m").value,frase($("#lk_o").value)].filter(Boolean).join(" · ");const em=nowISO(),por=S.sessao?.nome||"";$("#lkcOk").disabled=true;let n=0;
+      try{for(const [id,p] of P){if(mult)$("#lkcProg").textContent=`Cancelando ${n+1} de ${P.length}…`;const F=locFichas(id).filter(f=>!["recebida","cancelada"].includes(f.status));
+          for(const f of F){await db.doc("fichas/"+f.id).update({status:"cancelada",expira:em,cancelada:{em,por,motivo:mot}});if(typeof fichaGuardar==="function")fichaGuardar(f.id,{status:"cancelada",expira:em})}
+          await db.doc("locprocs/"+id).update({status:"desistencia",motivo:"Link cancelado · "+mot,hist:locHist(p,"desistencia","Link cancelado · "+mot),atualizadoEm:em});n++}
+        closeModal();toast(mult?n+" links cancelados":"Link cancelado");if(depois)setTimeout(depois,80)}catch(e){$("#lkcOk").disabled=false;$("#lkcErr").textContent=(n?"Cancelei "+n+" de "+P.length+". ":"")+(e.message||String(e))}}})}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-admlkc]");if(!b)return;e.preventDefault();e.stopPropagation();closeModal();setTimeout(()=>admLinkCancelar(b.dataset.admlkc),60)},true);
 /* v228 · link repetido: mesmo imóvel (unidade e bloco) e mesmo proprietário (WhatsApp ou nome) ainda aguardando → avisa e oferece usar o link que já existe ou cancelar o anterior */
 function admLinkDup(ref,imovelId,cli){const tel=String(cli.tel||"").replace(/\D/g,"").slice(-8),nm=semAcento(cli.nome||"").trim();
   return locDupBusca("adm",{imovelId,ref}).filter(x=>{const p=x.p;if((p.status||"aberto")!=="aberto")return false;const f=locPrincipal(locFichas(x.id));if(f&&f.status==="recebida")return false;
     const pt=String(p.cliTel||"").replace(/\D/g,"").slice(-8),pn=semAcento(p.cliNome||"").trim();return (tel&&pt&&tel===pt)||(nm&&pn&&nm===pn)})}
 function admLinkDupAviso(D,segue){const box=document.createElement("div");box.className="dupov";
-  box.innerHTML=`<div class="dupbx" role="alertdialog" aria-modal="true"><h3>⚠ Este imóvel já tem um link para este proprietário</h3><p>Já existe um link aguardando o cadastro:</p>
-   ${D.map(x=>{const f=locPrincipal(locFichas(x.id));return `<div class="dupit"><b>${esc(x.p.ref||"")}</b><span>${esc([x.p.cliNome,x.p.corretor?"corretor "+x.p.corretor:"","enviado "+dBR(String(x.p.criadoEm||"").slice(0,10))].filter(Boolean).join(" · "))}</span>
-     <span class="placoes" style="margin-top:6px">${f?`<button class="btn sm pri" type="button" data-dl="usar" data-fid="${esc(f.id)}">Usar este link</button>`:""}${admLinkPodeCancelar(x.p)?`<button class="btn sm" type="button" data-dl="canc" data-pid="${esc(x.id)}" style="border-color:#b42318;color:#b42318">Cancelar este e criar o novo</button>`:""}</span></div>`}).join("")}
-   <p class="note">Use o link que já existe (é só reenviar ao proprietário) ou cancele o anterior para registrar o novo.</p><div class="dupbt"><button class="btn" type="button" data-dl="voltar">Voltar</button></div></div>`;
-  document.body.appendChild(box);box.onclick=e=>{const b=e.target.closest("[data-dl]");if(!b)return;box.remove();
+  /* v237: com mais de um link repetido, marca quais cancelar (todos vêm marcados) e cancela de uma vez antes de criar o novo */
+  const mult=D.length>1,podeC=D.filter(x=>admLinkPodeCancelar(x.p));
+  box.innerHTML=`<div class="dupbx" role="alertdialog" aria-modal="true"><h3>⚠ Este imóvel já tem ${mult?D.length+" links":"um link"} para este proprietário</h3><p>${mult?"Já existem "+D.length+" links aguardando o cadastro:":"Já existe um link aguardando o cadastro:"}</p>
+   ${D.map(x=>{const f=locPrincipal(locFichas(x.id));const pc=admLinkPodeCancelar(x.p);return `<div class="dupit">${mult&&pc?`<label class="chkl" style="margin:0 0 4px"><input type="checkbox" data-dlck="${esc(x.id)}" checked> <span>Cancelar este</span></label>`:""}<b>${esc(x.p.ref||"")}</b><span>${esc([x.p.cliNome,x.p.corretor?"corretor "+x.p.corretor:"","enviado "+dBR(String(x.p.criadoEm||"").slice(0,10))].filter(Boolean).join(" · "))}</span>
+     <span class="placoes" style="margin-top:6px">${f?`<button class="btn sm pri" type="button" data-dl="usar" data-fid="${esc(f.id)}">Usar este link</button>`:""}${!mult&&pc?`<button class="btn sm" type="button" data-dl="canc" data-pid="${esc(x.id)}" style="border-color:#b42318;color:#b42318">Cancelar este e criar o novo</button>`:""}</span></div>`}).join("")}
+   <p class="note">Use um link que já existe (é só reenviar ao proprietário) ou cancele ${mult?"os anteriores":"o anterior"} para registrar o novo.</p><div class="dupbt">${mult&&podeC.length?`<button class="btn" type="button" data-dl="cancv" style="border-color:#b42318;color:#b42318">Cancelar os marcados e criar o novo</button>`:""}<button class="btn" type="button" data-dl="voltar">Voltar</button></div></div>`;
+  document.body.appendChild(box);box.onclick=e=>{const b=e.target.closest("[data-dl]");if(!b)return;
+    if(b.dataset.dl==="cancv"){const ids=[...box.querySelectorAll("[data-dlck]:checked")].map(i=>i.dataset.dlck);if(!ids.length){toast("Marque pelo menos um link para cancelar.");return}box.remove();closeModal();setTimeout(()=>admLinkCancelar(ids,ids.length===D.length?segue:null),80);return}
+    box.remove();
     if(b.dataset.dl==="usar"){closeModal();const id=b.dataset.fid;setTimeout(()=>{const v=document.querySelector(`[data-fvlink="${id}"]`);if(v)v.click();else{const f=S.fichas?.get(id);if(f&&typeof fichaLinkDialog==="function")fichaLinkDialog({...f,papel:f.papel||"locador"},id)}},80)}
     else if(b.dataset.dl==="canc"){closeModal();setTimeout(()=>admLinkCancelar(b.dataset.pid,segue),80)}}}
 const ADM_REP_K=[["end","Endereço completo (cidade/UF)",1],["compl","Complemento (bloco, apto etc.)"],["cep","CEP"],["matr","Nº da matrícula"],["iptu","Nº de inscrição do IPTU"],["area","Área (m²)"],["vcond","Valor do condomínio (R$)"],["viptu","Valor do IPTU (R$ · uma cota)"],["sit","Situação do imóvel"],["mob","Condição (mobília)"],["desc","Descrição do imóvel",1]];
@@ -7122,8 +7164,8 @@ function ilMesclar(D){const s=ilSis();const ch=r=>r.ano+"-"+r.mes+"-"+chaveNome(
 // garantias e destinos com nomes e cores fixos (identidade Park Sul)
 const GAR_K=[["CAUCAO","Caução","#0B1628"],["FIADOR","Fiador","#C1652F"],["FIANCA","Seguro fiança","#6B7A99"],["CAPITALIZACAO","Título de capitalização","#D9C4A3"],["OUTRO","Outro / enxoval","#6F4E37"],["SEM","Sem garantia","#8e9bb5"]];
 const garK=g=>{g=String(g||"");return /CAUC/.test(g)?"CAUCAO":/FIADOR/.test(g)?"FIADOR":/FIAN/.test(g)?"FIANCA":/CAPITAL|TITULO/.test(g)?"CAPITALIZACAO":/SEM/.test(g)||!g?"SEM":"OUTRO"};
-const ACAO_K=[["LOC","Anunciado para nova locação","#0B1628"],["VENDA","Anunciado para venda (Park Sul)","#C1652F"],["DEV","Devolvido ao proprietário","#6B7A99"],["VENDIDO","Proprietário vende por conta própria","#D9C4A3"],["NI","A definir","#8e9bb5"]];
-const acaoK=a=>{a=semAcento(String(a||"")).toUpperCase();return /CONTA PROPRIA|VENDID|PROPRIETARIO VEND/.test(a)?"VENDIDO":/VENDA/.test(a)?"VENDA":/DEVOLV/.test(a)?"DEV":/LOCA/.test(a)?"LOC":"NI"};
+const ACAO_K=[["LOC","Anunciado para nova locação","#0B1628"],["VENDA","Anunciado para venda (Park Sul)","#C1652F"],["DEV","Devolvido ao proprietário","#6B7A99"],["VENDIDO","Proprietário vende / vendido pelo proprietário","#D9C4A3"],["VENDPS","Vendido pela imobiliária","#8A5A3C"],["NI","A definir","#8e9bb5"]];
+const acaoK=a=>{a=semAcento(String(a||"")).toUpperCase();return /VENDIDO PELA IMOBILIARIA/.test(a)?"VENDPS":/CONTA PROPRIA|VENDID|PROPRIETARIO VEND/.test(a)?"VENDIDO":/VENDA/.test(a)?"VENDA":/DEVOLV/.test(a)?"DEV":/LOCA/.test(a)?"LOC":"NI"};
 const condR=r=>String(r.cond||condTxt(r.end)||"").trim();
 const AN_K=[["APROVADO","Aprovado","#0B1628"],["REPROVADO","Reprovado","#C1652F"],["DESISTENCIA","Desistência","#D9C4A3"],["ANALISE","Em análise","#8e9bb5"]];
 const anK=s=>{s=semAcento(String(s||"")).toUpperCase();return /REPROV/.test(s)?"REPROVADO":/DESIST/.test(s)?"DESISTENCIA":/APROV/.test(s)?"APROVADO":"ANALISE"};
@@ -7251,7 +7293,7 @@ function aplicarAreas(){document.querySelectorAll("[data-area]").forEach(t=>{con
 /* ================= Comunicação: base de clientes, e-mail marketing, comunicados e aniversários =================
    Os clientes vêm das fichas (as novas entram sozinhas; as antigas, pela importação). Oferta só vai para quem aceitou;
    comunicado vai para o grupo escolhido (ex.: inquilinos). Todo e-mail de oferta leva o link "não quero mais receber". */
-const CLI_TIPOS=[["inquilino","Inquilinos (aprovados)"],["interessado","Locatários reprovados ou desistentes"],["proprietario","Proprietários"],["fiador","Fiadores"],["comprador","Compradores"]];
+const CLI_TIPOS=[["inquilino","Locatários"],["proprietario","Proprietários"],["fiador","Fiadores"],["comprador","Compradores"],["interessado","Clientes reprovados / desistentes"]];
 const CAMP_TIPOS=[["oferta","Oferta / e-mail marketing","Vai só para quem aceitou receber ofertas."],["comunicado","Comunicado","Aviso para um grupo (ex.: todos os inquilinos), mesmo sem aceite de ofertas."]];
 const cliNomeTipo=k=>(CLI_TIPOS.find(t=>t[0]===k)||[k,k])[1];
 const ytIdC=u=>{const m=String(u||"").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:""};
@@ -7298,12 +7340,13 @@ function ilFunil(etapas){const t=etapas[0]?.[1]||0;return `<div class="funil">${
   return `<div class="fnl"><div class="fnlr"><span class="fnll">${esc(l)}${sub?`<small>${esc(sub)}</small>`:""}</span><span class="fnlb"><i style="width:${w}%;background:${IL_COR[i%IL_COR.length]}"></i></span><b>${n}</b><em>${i?(ant?Math.round(n/ant*1000)/10+"% da etapa anterior":"—"):"100%"}</em></div></div>`}).join("")}</div>`}
 function comMetricas(){const M=S.comMet;if(!M)return `<div class="ilp"><p class="note">Carregando as métricas…</p></div>`;if(M.erro)return `<div class="ilp"><p class="err">${esc(M.erro)}</p></div>`;
   const sel=S.comMetSel||"";const Cs=M.camps||[];const L=sel?Cs.filter(c=>c.id===sel):Cs;
-  const soma=k=>L.reduce((t,c)=>t+(c[k]||0),0);const env=soma("env"),fal=soma("fal"),ua=soma("ua"),uc=soma("uc"),cl=soma("c"),ab=soma("a"),rep=soma("rep");const ent=Math.max(0,env-fal);
+  const soma=k=>L.reduce((t,c)=>t+(c[k]||0),0);const env=soma("env"),fal=soma("fal"),ua=soma("ua"),uc=soma("uc"),cl=soma("c"),ab=soma("a"),rep=soma("rep"),ds=soma("ds"),fila=soma("fila");const ent=Math.max(0,env-fal);
   const pc=(a,b)=>b?Math.round(a/b*1000)/10+"%":"—";
   const ret=sel?[]:(M.ret||[]);const retT=ret.reduce((t,r)=>t+r.base,0),retF=ret.reduce((t,r)=>t+r.ficou,0);
   let h=`<div class="ilp"><div class="agfhd"><div><h3>Métricas das campanhas</h3><p class="note">O funil mostra quantas pessoas passam de uma etapa para a outra. Cliques são exatos; aberturas são estimadas (alguns programas de e-mail bloqueiam ou abrem as imagens sozinhos).</p></div>
     <label class="f">Campanha<select class="sel" id="mt_sel"><option value="">Todas (${Cs.length})</option>${Cs.slice().reverse().map(c=>`<option value="${esc(c.id)}" ${sel===c.id?"selected":""}>${esc(c.assunto)} · ${esc(dBR(c.em))}</option>`).join("")}</select></label></div>
-   ${Cs.length?`<div class="ilkpis">${ilKpi("Taxa de abertura",pc(ua,ent),ua+" de "+ent+" entregues","ouro")}${ilKpi("Taxa de clique",pc(uc,ent),uc+" pessoas clicaram")}${ilKpi("Clique de quem abriu",pc(uc,ua),"interesse no conteúdo")}${ilKpi("Repetição",pc(rep,ua),rep+" abriram mais de uma vez")}${sel?"":ilKpi("Retenção",pc(retF,retT),"abriram a campanha seguinte também")}</div>
+   ${Cs.length?`<div class="ilkpis mktkpis">${ilKpi("Enviados",env.toLocaleString("pt-BR"),fila?fila+" ainda na fila":"e-mails disparados")}${ilKpi("Entregues",ent.toLocaleString("pt-BR"),pc(ent,env)+" dos enviados")}${ilKpi("Não receberam",(fal+fila).toLocaleString("pt-BR"),fal+" falharam"+(fila?" · "+fila+" aguardando":""))}${ilKpi("Abriram",ua.toLocaleString("pt-BR"),pc(ua,ent)+" dos entregues","ouro")}${ilKpi("Clicaram",uc.toLocaleString("pt-BR"),pc(uc,ent)+" dos entregues · "+pc(uc,ua)+" de quem abriu")}${ilKpi("Descadastraram",ds.toLocaleString("pt-BR"),pc(ds,ent)+" dos entregues")}</div>
+   <div class="ilkpis">${ilKpi("Repetição",pc(rep,ua),rep+" abriram mais de uma vez")}${ilKpi("Cliques no total",cl.toLocaleString("pt-BR"),uc?Math.round(cl/uc*10)/10+" por pessoa":"")}${sel?"":ilKpi("Retenção",pc(retF,retT),"abriram a campanha seguinte também")}</div>
    <div class="ilg2">${ilPan("Funil","Do envio ao clique",ilFunil([["Enviados",env],["Entregues",ent,fal?fal+" falharam":""],["Abriram",ua,"pessoas únicas"],["Clicaram",uc,"pessoas únicas"]]))}
    ${ilPan("Engajamento da base",sel?"Nesta campanha":"Todas as campanhas",ilFunil(sel?[["Receberam",env],["Abriram",ua],["Abriram mais de uma vez",rep],["Clicaram",uc]]:[["Alcance (pessoas que receberam)",M.alcance||0],["Engajados (abriram alguma)",M.engajados||0],["Fiéis (abriram mais de uma)",M.fieis||0]]))}</div>`:`<p class="note">Ainda não há campanhas enviadas.</p>`}</div>`;
   if(!sel&&Cs.length>1){const lab=Cs.map((c,i)=>({c:String(i+1),l:c.assunto}));
@@ -7311,7 +7354,7 @@ function comMetricas(){const M=S.comMet;if(!M)return `<div class="ilp"><p class=
     if(ret.length)h+=ilPan("Retenção entre campanhas","De quem abriu uma campanha e recebeu a seguinte, quantos abriram a seguinte também",ilProg(ret.map((r,i)=>({l:(i+1)+" → "+(i+2),sub:r.para,n:r.base?Math.round(r.ficou/r.base*100):0,cor:"#C1652F"})),"Valores em %."))}
   if(sel){const c=L[0];const D=Object.keys(c.dias||{}).sort();if(D.length)h+=ilPan("Interações por dia","Aberturas e cliques somados",ilBarras([{nome:"Interações",cor:"#0B1628",vals:D.map(d=>c.dias[d])}],D.map(d=>({c:d.slice(8,10)+"/"+d.slice(5,7),l:dBR(d)}))))
     h+=`<div class="placoes"><button class="btn" type="button" data-campres="${esc(c.id)}">Ver quem abriu e clicou</button></div>`}
-  if(Cs.length)h+=ilPan("Comparativo","",`<div class="tblwrap"><table class="iltab"><thead><tr><th>#</th><th>Campanha</th><th>Envio</th><th class="n">Entregues</th><th class="n">Abertura</th><th class="n">Clique</th><th class="n">Clique/abertura</th><th class="n">Repetição</th></tr></thead><tbody>${Cs.map((c,i)=>{const e=Math.max(0,c.env-c.fal);return `<tr><td>${i+1}</td><td>${esc(c.assunto)}</td><td>${esc(dBR(c.em))}</td><td class="n">${e}${c.fila?` <small class="s">+${c.fila} na fila</small>`:""}</td><td class="n">${pc(c.ua,e)}</td><td class="n">${pc(c.uc,e)}</td><td class="n">${pc(c.uc,c.ua)}</td><td class="n">${pc(c.rep,c.ua)}</td></tr>`}).join("")}</tbody></table></div>`);
+  if(Cs.length)h+=ilPan("Comparativo","",`<div class="tblwrap"><table class="iltab"><thead><tr><th>#</th><th>Campanha</th><th>Envio</th><th class="n">Enviados</th><th class="n">Entregues</th><th class="n">Não receberam</th><th class="n">Abertura</th><th class="n">Clique</th><th class="n">Descadastros</th></tr></thead><tbody>${Cs.map((c,i)=>{const e=Math.max(0,c.env-c.fal);return `<tr><td>${i+1}</td><td>${esc(c.assunto)}</td><td>${esc(dBR(c.em))}</td><td class="n">${c.env}</td><td class="n">${e}</td><td class="n">${c.fal+(c.fila||0)}${c.fila?` <small class="s">${c.fila} na fila</small>`:""}</td><td class="n">${pc(c.ua,e)} <small class="s">${c.ua}</small></td><td class="n">${pc(c.uc,e)} <small class="s">${c.uc}</small></td><td class="n">${c.ds||0} <small class="s">${pc(c.ds||0,e)}</small></td></tr>`}).join("")}</tbody></table></div>`);
   return h}
 async function comMetCarregar(forcar){if(S.comMetCar)return;if(S.comMet&&!forcar)return;S.comMetCar=true;try{S.comMet=await api("campMetricas")}catch(e){S.comMet={erro:e.message}}S.comMetCar=false;if(S.comAba==="met"&&!$("#v-com").hidden)renderCom()}
 
@@ -7349,7 +7392,7 @@ function comCampLigar(box){box.querySelectorAll("[data-campres]").forEach(b=>b.o
   box.querySelectorAll("[data-campdel]").forEach(b=>b.onclick=()=>{db.doc("campanhas/"+b.dataset.campdel).delete();toast("Rascunho excluído")})}
 /* ---- nova campanha ---- */
 function comPublico(C,c){const tipos=c.tipos||[];const listas=c.listas||[];const termo=c.termo!==false;
-  return C.filter(x=>x.email&&((x.tipos||[]).some(t=>tipos.includes(t))||(x.listas||[]).some(l=>listas.includes(l)))&&(c.tipo==="comunicado"?true:(comPodeOferta(x)&&(termo||x.mktOrigem!=="termo LGPD (ficha antiga)"))))}
+  return C.filter(x=>x.email&&!x.optout&&((x.tipos||[]).some(t=>tipos.includes(t))||(x.listas||[]).some(l=>listas.includes(l)))&&(c.tipo==="comunicado"?true:(comPodeOferta(x)&&(termo||x.mktOrigem!=="termo LGPD (ficha antiga)"))))}
 /* ---- e-mail diagramado: blocos (título, texto, destaque, imagem, vídeo, botão, divisor) ---- */
 const WA_ICON="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAFjklEQVR4nNSaeYhXVRTHz9g2VBKoYZmOlqXZZhTVFJMNjaJQTatpGkpBK2kDZQT9oUlMFImMRCQ1MCG2WomUVtPEUAZtUmFOm4HNUNm+TJZZNn0O772f95152+/3XjPMF76cd+/vLufc++695573GyZDHMNkiGN/KRh9fX2HIibCo30eBL+BXwesqqr6WQpCleQECo9DXAMvgMfCERmqdcOn4DqMeUdyoGIDUPwqxLVwuuRDD3wMNmPMn1ImyjYAxaci1sMJUix2wKsx4s1yKpVlAMovRrTE/Lwbdor3nn/lU0d3LzwGjvd5AjxF4rEK3pl1NjIZgOKHIdaK955bbIcPwVY6/U0ygPZ0kesrOAeeFFFkC6ynvd/T2ko1gM7ORDwLx5qftsEldLJJcoD2GxGr4RHmp7fgjDQjqlIa1yn/BFabn9bBBZUsuph+hiPuhzcYndSIBvr5I65u2kGmu4NVfhENzi5KeQVt9cKbeFxofqqFmzCwOq5urAFUuhFxnsmeS0cPyv8E2l6DuEy8hR9gGlweWycqE+XHID6DhzjZK+jgdhkA0P+liKdln6fQB2ujDr24GXhAwsp3DJTyCvp6HnGXmwXXRJXtZwDW624zx8nSvfxKSQB11sOdcLQUhxXwAyc9ifYX2UJRM3CLyb+DEflJkqGnsyq/VgoCfeo6mA/3ONlNGBF67UMG8OPBiJudrG/F2zLTMNKXDbSxRAoCRnQh2pwsPdEb3TJ2BhbA4U66hUb+kQSg8DRT517yTpbisMqk57kJa8Bi5/kv8U7INDxs0vvBc6UgMIB64n/sZIW835IBjFoNYorz2+a0d9/3kaaYbPX1n5Ri8arzPIJ+S86gOwM1ptI2SYf6Kb+YdH2GRV8u2k265AC6Bow3hVIN8HeKR5wsvU6OkeJhdSlt13lnQHEfdJ2t1Um+S4Wwd+hIA8aZQh9JBjALP4p3cgc4UfrvHLkQEQQItu2QAXtNoT7JDjWgx0lfxywsk4JAWwearF3Bg2vA56bQJMkIdYcRs2Cvk72Ujjf4UQtVYjrshd3wfCkPo0y6tEm4Bmw3hY6TMuCfmhdC9+C7CH6BwrqtvizeIleDOshbGTGycZho0l8GD0kzUJYBCox4HXGJhBf1AeI5h/bQbILvYsQEScfpJr01eBjmdG4NmCEVgHZeRNTBnRmK64F0doZyZ5l0V/BgR+UV57mO0TleKgBGvC/eqG1JKdohKc6if1+e62Rtpf3dQcIaYP2a66VC0InGh86Al4szYg42w4sp93dKU7NN+vFQP24Ca9UgDUgFIY5f4eEZOkmE78NrHEhd9SPFiyOtpN1/M9R9Q7xXUqHlR1PvB4kywK+wFLHMyZpHhSdkEIAuDRJ25DaiSyi4FnUjsy70fBkE+JerVpNt05HfB/aY9C4ZHNwjYQfzPUb/OVsoygB7Sr4mAwxG/1TxzokAejgujCob9Qo1mHS7DCBQXrfflyS8Ppv9k74fohbxp7LPD+qhYo0MEOhbXZFnJBzOVMWnxt3NbVRC/WzXicsVec4K+h0JH+Vxg4SV3wFnJQUW7BqYadLtpiP9BlYv3sVaT0g1sC1LHD8OtKkR6Wbp/21NT/OZtP19Un17kLVJeLGcI17Qqs5X/KiINjRKrWG/1qwf7OhHldXBulX6+zmKTtjou+mJsAboKZznTvshVCO6/GeV6reoT6XerUYwdJerjamvN6+7UbxFMqJkAMpPFu9jxmBBlV5ebkTDXcRpbq3ekfXbwBVwFB2p8Role1vyQT9fTaa5pkrCMe4M6NdDdX+rHYXVY1RfpNO/vEeCuqchbhMT9ouBOmIboYbQ22k310lv14DePdVZeiFJ4ST4Nyxd7GN9qgep0Tq9BnbT7ndSIHL/1WCwMeT/rfIfAAAA//9A5TYMAAAABklEQVQDAB+ztK7Ix4m9AAAAAElFTkSuQmCC";
 const EM_BLOCOS=[["titulo","Título"],["texto","Texto"],["destaque","Destaque"],["imagem","Imagem"],["video","Vídeo"],["botao","Botão"],["divisor","Divisor"]];
@@ -7374,7 +7417,7 @@ function emailHtml(c,modo){const prev=modo==="prev";const imgs=[],links=[];const
     if(b.t==="botao"){if(!b.txt||!b.url)return "";const wa=b.cor==="whats"||(!b.cor&&/wa\.me|whatsapp/i.test(b.url));return td(`<table role="presentation" cellspacing="0" cellpadding="0" align="center"><tr><td style="background:${wa?"#25D366":"#C1652F"};border-radius:999px"><a href="${lk(b.url)}" target="_blank" style="display:inline-block;padding:15px 34px;font:700 16px Arial,Helvetica,sans-serif;color:#ffffff;text-decoration:none">${wa?`<img src="${prev?WA_ICON:"cid:wa"}" width="20" height="20" alt="" style="display:inline-block;vertical-align:-4px;border:0;margin-right:8px">`:""}${emEsc(b.txt)}</a></td></tr></table>`,"6px 32px 24px")}
     if(b.t==="divisor")return td(`<div style="height:1px;background:#E6E2DA"></div>`,"6px 32px 22px");return ""}).join("");
   const anx=(c.anexos||[]).length?td(`<p style="margin:0;font:13px/1.5 Arial,Helvetica,sans-serif;color:#6B7A99">📎 Arquivos anexados: ${(c.anexos||[]).map(a=>emEsc(a.nome)).join(", ")}</p>`):"";
-  const sair=c.tipo==="oferta"?`<p style="margin:10px 0 0;font:12px/1.5 Arial,Helvetica,sans-serif;color:#9aa3b5">Você recebe este e-mail porque autorizou receber comunicações da Park Sul Imóveis. <a href="${prev?"#":"{{SAIR}}"}" style="color:#9aa3b5">Não quero mais receber ofertas</a>.</p>`:"";
+  const sair=["oferta","comunicado"].includes(c.tipo)?`<p style="margin:10px 0 0;font:12px/1.5 Arial,Helvetica,sans-serif;color:#9aa3b5">${c.tipo==="oferta"?"Você recebe este e-mail porque autorizou receber comunicações da Park Sul Imóveis.":"Você recebe este e-mail porque é cliente da Park Sul Imóveis."} <a href="${prev?"#":"{{SAIR}}"}" style="color:#9aa3b5">Descadastrar: não quero mais receber estes e-mails</a>.</p>`:"";
   const html=`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;padding:0;background:#EFEDE8">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${emEsc(c.pre||"")}</div>
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#EFEDE8"><tr><td align="center" style="padding:24px 10px">
@@ -7409,10 +7452,14 @@ function comNova(C){const ed=S.comEd&&S.campanhas?.get(S.comEd);
    <h4 class="cbt">Conteúdo do e-mail</h4><div id="cmBlocos">${c.blocos.map(bl).join("")}</div>
    <div class="cbadd">${EM_BLOCOS.map(([k,l])=>`<button type="button" class="btn sm" data-cbadd="${k}">+ ${l}</button>`).join("")}</div>
    <div class="f"><span>Arquivos anexados ao e-mail (PDF, planilha, imagem em alta…)</span><div class="cbanx">${(c.anexos||[]).map((a,i)=>`<span class="lfgchip">📎 ${esc(a.nome)} <button type="button" class="btn sm ghost" data-cbanxdel="${i}">✕</button></span>`).join("")}<label class="btn sm"><input type="file" id="cm_anx" multiple hidden>+ Anexar arquivo</label></div></div>
-   <div class="f"><span>Quem recebe</span><div class="fchks">${CLI_TIPOS.map(([k,l])=>`<label><input type="checkbox" name="cm_t" value="${k}" ${(c.tipos||[]).includes(k)?"checked":""}> ${l} (${C.filter(x=>x.email&&(x.tipos||[]).includes(k)).length})</label>`).join("")}</div></div>
-   ${(()=>{const LS=[...new Set(C.flatMap(x=>x.listas||[]))].sort();return LS.length?`<div class="f"><span>Listas importadas</span><div class="fchks">${LS.map(l=>`<label><input type="checkbox" name="cm_l" value="${esc(l)}" ${(c.listas||[]).includes(l)?"checked":""}> ${esc(l)} (${C.filter(x=>x.email&&(x.listas||[]).includes(l)).length})</label>`).join("")}</div></div>`:""})()}
+   ${(()=>{/* listas só aparecem se tiverem gente sem tipo (as do Simob já estão em Locatários e Proprietários) */const LS=[...new Set(C.flatMap(x=>x.listas||[]))].filter(l=>C.some(x=>(x.listas||[]).includes(l)&&!(x.tipos||[]).length)||(c.listas||[]).includes(l)).sort();const selT=c.tipos||[],selL=c.listas||[];const nom=[...CLI_TIPOS.filter(([k])=>selT.includes(k)).map(x=>x[1]),...selL];
+     const op=(nm,v,l,n,on)=>`<label class="cmdop"><input type="checkbox" name="${nm}" value="${esc(v)}" ${on?"checked":""}><span>${esc(l)}</span><small>${n}</small></label>`;
+     return `<div class="f"><span>Quem recebe</span><details class="cmdest" id="cmDest" ${S.cmDestAb?"open":""}><summary><span class="cmdres">${nom.length?esc(nom.join(", ")):"Escolha quem recebe"}</span><b>${pub.length} ${pub.length===1?"pessoa":"pessoas"}</b></summary>
+      <div class="cmdpop"><p class="cmdg">Tipo de cliente</p>${CLI_TIPOS.map(([k,l])=>op("cm_t",k,l,C.filter(x=>x.email&&!x.optout&&(x.tipos||[]).includes(k)).length,selT.includes(k))).join("")}
+      ${LS.length?`<p class="cmdg">Listas importadas</p>${LS.map(l=>op("cm_l",l,l,C.filter(x=>x.email&&!x.optout&&(x.listas||[]).includes(l)).length,selL.includes(l))).join("")}`:""}
+      <div class="cmdac"><button type="button" class="btn sm ghost" id="cmdLimpa">Limpar</button><button type="button" class="btn sm pri" id="cmdOk">Pronto</button></div></div></details></div>`})()}
    ${c.tipo==="oferta"?`<label class="chkl"><input type="checkbox" id="cm_termo" ${c.termo!==false?"checked":""}> <span>Incluir quem aceitou pelo termo LGPD das fichas antigas</span></label>`:""}
-   <p class="compub"><b>${pub.length}</b> ${pub.length===1?"pessoa vai":"pessoas vão"} receber${c.tipo==="oferta"?" (só quem aceita ofertas e não se descadastrou)":""}.</p>
+   <p class="compub"><b>${pub.length}</b> ${pub.length===1?"pessoa vai":"pessoas vão"} receber${c.tipo==="oferta"?" (só quem aceita ofertas e não se descadastrou)":" (quem se descadastrou não recebe)"}.</p>
    <div class="grid2"><label class="f">Enviar um teste para<input class="inp" id="cm_tpara" type="email" value="${esc(S.comTestePara||"")}" placeholder="seu e-mail"></label><div class="placoes" style="align-self:end"><button class="btn" type="button" id="cmTeste">Enviar teste</button></div></div>
    <p class="err" id="cmErr"></p><p class="note" id="cmProg"></p>
    <div class="placoes"><button class="btn" type="button" id="cmSalva">Salvar rascunho</button><button class="btn pri" type="button" id="cmEnvia" ${pub.length?"":"disabled"}>Enviar para ${pub.length}</button>${ed?`<button class="btn ghost" type="button" id="cmNova">Começar outra</button>`:""}</div>
@@ -7428,6 +7475,7 @@ function comNovaLigar(box,C){const c=S.comRasc;comPrev();let t;const pv=()=>{cle
   box.querySelectorAll("[data-cb]").forEach(el=>el.oninput=()=>{c.blocos[Number(el.dataset.cb)][el.dataset.ck]=el.value;pv()});
   $("#cm_ass").oninput=()=>{comLer();pv()};$("#cm_pre").oninput=()=>comLer();
   box.querySelectorAll("#cm_tipo,input[name=cm_t],input[name=cm_l],#cm_termo").forEach(el=>el.onchange=()=>{comLer();renderCom()});
+  const dst=$("#cmDest");if(dst){dst.ontoggle=()=>{S.cmDestAb=dst.open};$("#cmdOk").onclick=()=>{S.cmDestAb=false;dst.open=false};$("#cmdLimpa").onclick=()=>{comLer();c.tipos=[];c.listas=[];renderCom()}}
   box.querySelectorAll("[data-cbadd]").forEach(b=>b.onclick=()=>{comLer();c.blocos.push(b.dataset.cbadd==="botao"?{t:"botao",txt:"Fale com a gente no WhatsApp",url:"https://wa.me/556130262211",cor:"whats"}:{t:b.dataset.cbadd});renderCom()});
   box.querySelectorAll("[data-cbcor]").forEach(el=>el.onchange=()=>{c.blocos[Number(el.dataset.cbcor)].cor=el.value;pv()});
   box.querySelectorAll("[data-cbwa]").forEach(b=>b.onclick=()=>{comLer();Object.assign(c.blocos[Number(b.dataset.cbwa)],{url:"https://wa.me/556130262211",cor:"whats",txt:c.blocos[Number(b.dataset.cbwa)].txt||"Fale com a gente no WhatsApp"});renderCom()});
@@ -7451,16 +7499,19 @@ function comNovaLigar(box,C){const c=S.comRasc;comPrev();let t;const pv=()=>{cle
 /* ---- resultados da campanha: aberturas, cliques, repetição ---- */
 async function campResultados(id){const c=S.campanhas.get(id);if(!c)return;openModal({body:`<header><h2>Resultados · ${esc(c.assunto||"")}</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd" id="crBox"><p class="note">Carregando…</p></div>`});
   let r;try{r=await api("campStats",{id})}catch(e){$("#crBox").innerHTML=`<p class="err">${esc(e.message)}</p>`;return}
-  const env=r.enviados||0,E=r.ev||[];const A=E.filter(e=>e.t==="a"),K=E.filter(e=>e.t==="c");const uA=new Set(A.map(e=>e.p).filter(Boolean)),uK=new Set(K.map(e=>e.p).filter(Boolean));K.forEach(e=>e.p&&uA.add(e.p));
+  const env=r.enviados||0,E=r.ev||[];const A=E.filter(e=>e.t==="a"),K=E.filter(e=>e.t==="c"),SA=E.filter(e=>e.t==="s");const uA=new Set(A.map(e=>e.p).filter(Boolean)),uK=new Set(K.map(e=>e.p).filter(Boolean)),uS=new Set(SA.map(e=>e.p).filter(Boolean));K.forEach(e=>e.p&&uA.add(e.p));
+  const fal=(c.falhas||[]).length,fila=(c.fila||[]).length,ent=Math.max(0,env-fal);
   const pc=(a,b)=>b?Math.round(a/b*1000)/10+"%":"—";
   const dias=[...new Set(E.map(e=>e.em.slice(0,10)))].sort();const D=dias.map(d=>({c:d.slice(8,10)+"/"+d.slice(5,7),l:d.split("-").reverse().join("/")}));
   const links=(c.links||[]).map((u,n)=>[u,K.filter(e=>e.n===n).length,new Set(K.filter(e=>e.n===n).map(e=>e.p)).size]).sort((a,b)=>b[1]-a[1]);
-  const pess=new Map();E.forEach(e=>{if(!e.p)return;const x=pess.get(e.p)||{a:0,c:0,ult:""};x[e.t]++;if(e.em>x.ult)x.ult=e.em;pess.set(e.p,x)});
+  const pess=new Map();E.forEach(e=>{if(!e.p)return;const x=pess.get(e.p)||{a:0,c:0,s:0,ult:""};x[e.t]++;if(e.em>x.ult)x.ult=e.em;pess.set(e.p,x)});
   const rep=uA.size?Math.round(A.length/uA.size*10)/10:0;const cl=em=>S.clientes?.get(em)?.nome||em;
-  $("#crBox").innerHTML=`<div class="ilkpis">${ilKpi("Enviados",env,c.status==="enviando"?"ainda enviando":"")}${ilKpi("Abriram",uA.size,pc(uA.size,env)+" dos enviados","ouro")}${ilKpi("Clicaram",uK.size,pc(uK.size,env)+" dos enviados · "+pc(uK.size,uA.size)+" de quem abriu")}${ilKpi("Cliques",K.length,K.length&&uK.size?Math.round(K.length/uK.size*10)/10+" por pessoa":"")}${ilKpi("Repetição",rep||"—",rep?"aberturas por pessoa":"")}</div>
+  $("#crBox").innerHTML=`<div class="ilkpis mktkpis">${ilKpi("Enviados",env,c.status==="enviando"?"ainda enviando":"")}${ilKpi("Entregues",ent,pc(ent,env)+" dos enviados")}${ilKpi("Não receberam",fal+fila,fal+" falharam"+(fila?" · "+fila+" na fila":""))}${ilKpi("Abriram",uA.size,pc(uA.size,ent)+" dos entregues","ouro")}${ilKpi("Clicaram",uK.size,pc(uK.size,ent)+" dos entregues · "+pc(uK.size,uA.size)+" de quem abriu")}${ilKpi("Descadastraram",uS.size,pc(uS.size,ent)+" dos entregues")}</div>
+   <div class="ilkpis">${ilKpi("Cliques no total",K.length,K.length&&uK.size?Math.round(K.length/uK.size*10)/10+" por pessoa":"")}${ilKpi("Repetição",rep||"—",rep?"aberturas por pessoa":"")}</div>
+   ${fal?`<details class="agfh"><summary>Quem não recebeu (${fal})</summary>${(c.falhas||[]).slice(0,200).map(f=>`<div>${esc(typeof f==="string"?f:(f.email||f.e||JSON.stringify(f)))}</div>`).join("")}</details>`:""}
    ${D.length?ilPan("Aberturas e cliques por dia","",ilBarras([{nome:"Aberturas",cor:"#0B1628",vals:dias.map(d=>A.filter(e=>e.em.startsWith(d)).length)},{nome:"Cliques",cor:"#C1652F",vals:dias.map(d=>K.filter(e=>e.em.startsWith(d)).length)}],D)):`<p class="note">Ainda sem aberturas registradas.</p>`}
    ${links.length?ilPan("Links mais clicados","",`<div class="tblwrap"><table class="iltab"><thead><tr><th>Link</th><th class="n">Cliques</th><th class="n">Pessoas</th></tr></thead><tbody>${links.map(([u,n,p])=>`<tr><td style="white-space:normal;word-break:break-all">${esc(u)}</td><td class="n">${n}</td><td class="n">${p}</td></tr>`).join("")}</tbody></table></div>`):""}
-   ${pess.size?ilPan("Quem interagiu","Mais engajados primeiro",`<div class="tblwrap"><table class="iltab"><thead><tr><th>Cliente</th><th class="n">Aberturas</th><th class="n">Cliques</th><th>Último</th></tr></thead><tbody>${[...pess].sort((a,b)=>(b[1].c*3+b[1].a)-(a[1].c*3+a[1].a)).slice(0,200).map(([em,x])=>`<tr><td>${esc(cl(em))}<small class="s" style="display:block">${esc(em)}</small></td><td class="n">${x.a}</td><td class="n">${x.c}</td><td>${esc(dt(x.ult))}</td></tr>`).join("")}</tbody></table></div>`):""}
+   ${pess.size?ilPan("Quem interagiu","Mais engajados primeiro",`<div class="tblwrap"><table class="iltab"><thead><tr><th>Cliente</th><th class="n">Aberturas</th><th class="n">Cliques</th><th>Descadastrou</th><th>Último</th></tr></thead><tbody>${[...pess].sort((a,b)=>(b[1].c*3+b[1].a)-(a[1].c*3+a[1].a)).slice(0,200).map(([em,x])=>`<tr><td>${esc(cl(em))}<small class="s" style="display:block">${esc(em)}</small></td><td class="n">${x.a}</td><td class="n">${x.c}</td><td>${x.s?`<span class="nivtag">sim</span>`:"—"}</td><td>${esc(dt(x.ult))}</td></tr>`).join("")}</tbody></table></div>`):""}
    <p class="note">Aberturas são estimadas: alguns programas de e-mail bloqueiam imagens (não contam) e outros abrem sozinhos (contam a mais). Cliques são exatos.</p>`}
 
 /* ---- Importar planilha de contatos (CSV ou Excel): o sistema reconhece as colunas, cria/atualiza os clientes e guarda numa lista ---- */
@@ -7510,11 +7561,11 @@ function plConferir(R,nomeArq){const H=R[0].map(String);const D=R.slice(1);const
 function comClientes(C){const f=S.comCliF||(S.comCliF={q:"",t:"",m:""});const q=semAcento(f.q||"").toLowerCase();
   const L=C.filter(c=>(!f.t||(c.tipos||[]).includes(f.t))&&(!f.l||(c.listas||[]).includes(f.l))&&(!f.m||(f.m==="sim"?comPodeOferta(c):!comPodeOferta(c)))&&(!q||semAcento([c.nome,c.email,c.tel].join(" ")).toLowerCase().includes(q))).sort((a,b)=>String(a.nome||"").localeCompare(String(b.nome||""),"pt-BR"));
   const org=c=>/^planilha/.test(c.origem||"")?"Planilhas importadas":c.origem==="fichas antigas"?"Fichas antigas (formulários)":c.origem==="ficha"?"Fichas do sistema":c.origem==="manual"?"Cadastro manual":"Outros";
-  const comp=`<div class="ilg2">${ilPan("Base de dados",C.length.toLocaleString("pt-BR")+" cadastros · "+C.filter(comPodeOferta).length.toLocaleString("pt-BR")+" aceitam ofertas",ilSeg(contar(C,org)))}${ilPan("Por tipo","Um cliente pode ter mais de um tipo",ilRank(CLI_TIPOS.map(([k,l])=>[l,C.filter(c=>(c.tipos||[]).includes(k)).length]).filter(x=>x[1]),null,6))}</div>${(()=>{const LS=contar(C.flatMap(c=>(c.listas||[]).map(l=>({l}))),x=>x.l);return LS.length?ilPan("Listas importadas","",ilRank(LS,null,12)):""})()}`;
+  const comp=`<div class="ilg2">${ilPan("Base de dados",C.length.toLocaleString("pt-BR")+" cadastros · "+C.filter(comPodeOferta).length.toLocaleString("pt-BR")+" aceitam ofertas",ilSeg(contar(C,org)))}${ilPan("Por tipo","Um cliente pode ter mais de um tipo",ilRank(CLI_TIPOS.map(([k,l])=>[l,C.filter(c=>(c.tipos||[]).includes(k)).length]).filter(x=>x[1]),null,6))}</div>${(()=>{const LS=contar(C.filter(c=>!(c.tipos||[]).length).flatMap(c=>(c.listas||[]).map(l=>({l}))),x=>x.l);return LS.length?ilPan("Listas importadas sem tipo","",ilRank(LS,null,12)):""})()}`;
   return comp+`<div class="ilp"><h3>Base de clientes</h3><p class="note">As fichas novas entram aqui sozinhas, com a resposta sobre receber ofertas. As fichas antigas (formulários do Google) entram pela importação.</p>
    <div class="placoes"><button class="btn pri" type="button" id="cliPlan">Importar planilha (Excel ou CSV)</button><button class="btn" type="button" id="cliImp">Importar as fichas antigas</button><button class="btn" type="button" id="cliNovo">+ Cliente</button></div><div id="cliImpBox"></div>
-   <div class="ilfil"><label class="f">Buscar<input class="inp" id="cl_q" value="${esc(f.q)}" placeholder="Nome, e-mail ou telefone"></label><label class="f">Tipo<select class="sel" id="cl_t"><option value="">Todos</option>${CLI_TIPOS.map(([k,l])=>`<option value="${k}" ${f.t===k?"selected":""}>${l}</option>`).join("")}</select></label><label class="f">Lista<select class="sel" id="cl_l"><option value="">Todas</option>${[...new Set(C.flatMap(c=>c.listas||[]))].sort().map(l=>`<option ${f.l===l?"selected":""}>${esc(l)}</option>`).join("")}</select></label><label class="f">Ofertas<select class="sel" id="cl_m"><option value="">Todos</option><option value="sim" ${f.m==="sim"?"selected":""}>Aceitam</option><option value="nao" ${f.m==="nao"?"selected":""}>Não aceitam / descadastrados</option></select></label></div>
-   <p class="note">${L.length} cliente(s)</p><div class="tblwrap"><table class="iltab"><thead><tr><th>Nome</th><th>E-mail</th><th>Telefone</th><th>Aniversário</th><th>Tipo</th><th>Ofertas</th><th></th></tr></thead><tbody>${L.slice(0,S.comMais||150).map(c=>`<tr><td>${esc(c.nome||"—")}</td><td>${esc(c.email||"—")}</td><td>${esc(c.tel?fmtTelFicha(c.tel):"—")}</td><td>${c.nasc?esc(c.nasc.split("-").reverse().join("/")):"—"}</td><td>${esc((c.tipos||[]).map(cliNomeTipo).join(", "))}${(c.listas||[]).length?`<small class="s" style="display:block">${esc(c.listas.join(", "))}</small>`:""}</td><td>${c.optout?`<span class="nivtag">descadastrado</span>`:c.mkt?`✓ <small class="s">${esc(c.mktOrigem||"")}</small>`:"—"}</td><td><button class="btn sm" type="button" data-cled="${esc(c.id)}">Editar</button></td></tr>`).join("")}</tbody></table></div>
+   <div class="ilfil"><label class="f">Buscar<input class="inp" id="cl_q" value="${esc(f.q)}" placeholder="Nome, e-mail ou telefone"></label><label class="f">Tipo<select class="sel" id="cl_t"><option value="">Todos</option>${CLI_TIPOS.map(([k,l])=>`<option value="${k}" ${f.t===k?"selected":""}>${l}</option>`).join("")}</select></label><label class="f">Lista<select class="sel" id="cl_l"><option value="">Todas</option>${[...new Set(C.filter(c=>!(c.tipos||[]).length).flatMap(c=>c.listas||[]))].sort().map(l=>`<option ${f.l===l?"selected":""}>${esc(l)}</option>`).join("")}</select></label><label class="f">Ofertas<select class="sel" id="cl_m"><option value="">Todos</option><option value="sim" ${f.m==="sim"?"selected":""}>Aceitam</option><option value="nao" ${f.m==="nao"?"selected":""}>Não aceitam / descadastrados</option></select></label></div>
+   <p class="note">${L.length} cliente(s)</p><div class="tblwrap"><table class="iltab"><thead><tr><th>Nome</th><th>E-mail</th><th>Telefone</th><th>Aniversário</th><th>Tipo</th><th>Ofertas</th><th></th></tr></thead><tbody>${L.slice(0,S.comMais||150).map(c=>`<tr><td>${esc(c.nome||"—")}</td><td>${esc(c.email||"—")}</td><td>${esc(c.tel?fmtTelFicha(c.tel):"—")}</td><td>${c.nasc?esc(c.nasc.split("-").reverse().join("/")):"—"}</td><td>${esc((c.tipos||[]).map(cliNomeTipo).join(", ")||"—")}</td><td>${c.optout?`<span class="nivtag">descadastrado</span>`:c.mkt?`✓ <small class="s">${esc(c.mktOrigem||"")}</small>`:"—"}</td><td><button class="btn sm" type="button" data-cled="${esc(c.id)}">Editar</button></td></tr>`).join("")}</tbody></table></div>
    ${L.length>(S.comMais||150)?`<div class="placoes"><button class="btn" type="button" id="clMais">Mostrar mais</button></div>`:""}</div>`}
 function comCliLigar(box,C){const f=S.comCliF;let t;$("#cl_q").oninput=e=>{f.q=e.target.value;clearTimeout(t);t=setTimeout(()=>{renderCom();const el=$("#cl_q");el.focus();el.setSelectionRange(el.value.length,el.value.length)},300)};
   $("#cl_t").onchange=e=>{f.t=e.target.value;renderCom()};$("#cl_l").onchange=e=>{f.l=e.target.value;renderCom()};$("#cl_m").onchange=e=>{f.m=e.target.value;renderCom()};if($("#clMais"))$("#clMais").onclick=()=>{S.comMais=(S.comMais||150)+300;renderCom()};
@@ -7563,8 +7614,9 @@ function comAnivLigar(box){$("#anOk").onclick=()=>{const a0={ativo:$("#an_on").c
 /* ---- descadastro pelo link do e-mail ---- */
 async function mktSairTela(tok){document.documentElement.classList.add("ospub");let box=$("#osPub");if(!box){box=document.createElement("div");box.id="osPub";document.body.appendChild(box)}
   const i=tok.lastIndexOf(".");const e=tok.slice(0,i),t=tok.slice(i+1);
-  box.innerHTML=`<div class="opw"><div class="opbrand"><b>PARK SUL</b><span>IMÓVEIS</span></div><div class="opcard"><span class="opk">Comunicações por e-mail</span><h2>Não receber mais ofertas</h2><p class="note">${esc(e)}</p><p>Você deixa de receber ofertas e promoções da Park Sul Imóveis por e-mail. Avisos sobre o seu contrato continuam chegando normalmente.</p><div class="placoes"><button class="btn pri" type="button" id="msOk">Confirmar</button></div><p class="err" id="msErr"></p></div></div>`;
-  $("#msOk").onclick=async()=>{const b=$("#msOk");b.disabled=true;try{await api("mktSair",{e,t});box.querySelector(".opcard").innerHTML=`<span class="opk">Comunicações por e-mail</span><h2>Pronto</h2><p>Você não vai mais receber ofertas da Park Sul Imóveis. Se mudar de ideia, é só nos avisar.</p>`}catch(er){$("#msErr").textContent=er.message;b.disabled=false}}}
+  box.innerHTML=`<div class="opw"><div class="opbrand"><b>PARK SUL</b><span>IMÓVEIS</span></div><div class="opcard"><span class="opk">Comunicações por e-mail</span><h2>Descadastrar</h2><p class="note">${esc(e)}</p><p>Você deixa de receber as campanhas de e-mail da Park Sul Imóveis (ofertas, novidades e comunicados). Avisos sobre o seu contrato continuam chegando normalmente.</p><div class="placoes"><button class="btn pri" type="button" id="msOk">Confirmar</button></div><p class="err" id="msErr"></p></div></div>`;
+  const cTok=new URLSearchParams(location.search).get("c")||"";
+  $("#msOk").onclick=async()=>{const b=$("#msOk");b.disabled=true;try{await api("mktSair",{e,t,c:cTok});box.querySelector(".opcard").innerHTML=`<span class="opk">Comunicações por e-mail</span><h2>Pronto</h2><p>Você foi descadastrado e não vai mais receber as campanhas de e-mail da Park Sul Imóveis. Se mudar de ideia, é só nos avisar.</p>`}catch(er){$("#msErr").textContent=er.message;b.disabled=false}}}
 
 function renderIndLoc(){const box=$("#ilBox");if(!box)return;
   if(S.locErro){box.innerHTML=`<div class="ilerro"><b>Não consegui ler a planilha.</b><p>${esc(S.locErro)}</p><button class="btn" type="button" id="ilTentar">Tentar de novo</button></div>`;$("#ilTentar").onclick=()=>carregarLoc(true);return}
@@ -10991,10 +11043,11 @@ function integCarregar(){if(S.integSub){renderInteg();return}S.integSub=1;try{db
 
 /* v212 · Aviso de atualização: confere um arquivo pequeno (versao.json) publicado junto com o sistema.
    Se a versão publicada for diferente da que está aberta, mostra o aviso para a pessoa atualizar. */
-const SIS_VER="v236";
-const SIS_NOTAS="Nova abertura na tela de entrada com a logo Park Sul | Netimóveis.";
+const SIS_VER="v237";
+const SIS_NOTAS="Campanhas de e-mail: Quem recebe virou botão de múltipla escolha, novas métricas (entregues, não receberam, abriram, clicaram, descadastraram) e link de descadastro em todos os e-mails.";
 /* v226 · histórico das versões: o que mudou e quais áreas cada uma afeta (aparece no aviso e no menu lateral) */
 const SIS_HIST=[
+ {v:"v237",d:"15/12/2026",itens:[["Campanhas","Quem recebe agora é um botão: abre a lista com Locatários, Proprietários, Fiadores, Compradores, Clientes reprovados / desistentes e as listas importadas, para marcar quantos quiser."],["Métricas","Enviados, entregues, não receberam, abriram, clicaram e descadastraram, por campanha e no total."],["Descadastro","Todo e-mail de campanha leva o link Descadastrar. Quem se descadastra não recebe mais nenhuma campanha."],["Encerramento","Ação depois da saída ganhou Imóvel vendido pelo proprietário e Imóvel vendido pela imobiliária (também nos indicadores)."],["Ficha do proprietário","Primeiro escolhe pessoa física ou jurídica. Se for empresa, aparecem os dados do cartão CNPJ (CNPJ, razão social, nome fantasia, atividade e sede) e, logo abaixo, os dados da pessoa física que assina. O imóvel já vem preenchido com o cadastro inicial."],["Link repetido","Se o imóvel tiver mais de um link aguardando para o mesmo proprietário, dá para marcar e cancelar todos de uma vez antes de criar o novo."]]},
  {v:"v236",d:"14/12/2026",itens:[["Entrada","Abertura animada na tela de login: a logo Park Sul aparece, a Netimóveis cresce ao lado e vem a frase A conexão certa para quem sonha grande. Aparece uma vez por sessão e um toque pula."]]},
  {v:"v235",d:"14/12/2026",itens:[["Menu","Convidar corretor agora se chama Integração de novos membros (corretor e estagiário)."],["Integração","O seu nome, o seu time (Time 1 One ou Time Elite) e a liderança (Saulo ou Aurélio) entram sozinhos. Da pessoa convidada, só o nome, o WhatsApp e o e-mail."],["Anúncios","Baixa e ativação: as colunas ficam só com Dar baixa, Subir anúncio · Locação e Subir anúncio · Venda. Feitos e arquivados viram uma lista embaixo (últimos 30 dias), com Desfazer e Reativar."]]},
  {v:"v234",d:"14/12/2026",itens:[["Menu","Convidar corretor: qualquer corretor gera o link de cadastro para um novo corretor ou estagiário (com o nome dele, a equipe e a liderança)."],["Gestão","Cadastros de novos colaboradores: a gerência recebe o cadastro (pasta própria e privada no Drive), baixa tudo num único PDF, revisa e edita o CCI e o TCI (corretor) ou o TCI (estagiário) e baixa em PDF ou Word para assinatura. Com aceite da LGPD."]]},
@@ -11109,14 +11162,10 @@ const ATU_MOT=[["troca","Troca de proprietário","imóvel vendido ou transferido
 /* v231 · ficha da atualização: o proprietário preenche só os dados dele (pessoa física, ou empresa + pessoa física que assina).
    Os dados do imóvel (campos im:1) a equipe inclui depois, em "Incluir imóvel", e então gera o contrato de administração. */
 function atuSchema(){const L=fichaSchemaLoc("locador");const K=Object.fromEntries(L.filter(f=>f.k).map(f=>[f.k,f]));const ix=n=>L.findIndex(f=>f.sec===n);
-  const imv=L.slice(0,ix("Dados do proprietário")).map(f=>({...f,im:1}));const PJ={k:"pessoa",v:"Pessoa jurídica"};const sem=f=>{const {se,...o}=f;return o};
+  /* v237: os blocos "Em nome de quem", "Dados da empresa" e "Dados do proprietário (pessoa física)" vêm iguais aos da ficha do proprietário */
+  const imv=L.slice(0,ix("Em nome de quem será o contrato")).map(f=>({...f,im:1}));
   return [...imv,
-    {sec:"Em nome de quem será o contrato"},{...K.pessoa,l:"O contrato será em nome de"},
-    {sec:"Dados da empresa",se:PJ},sem(K.razao),{k:"fantasia",l:"Nome fantasia"},sem(K.cnpj),{k:"ie",l:"Inscrição estadual"},{k:"fund",l:"Data de fundação",t:"date"},
-    {k:"pj_end",l:"Endereço da sede, com CEP",req:1,full:1},{k:"pj_tel",l:"Telefone da empresa",t:"tel"},{k:"pj_email",l:"E-mail da empresa",t:"email"},
-    {sec:"Dados da pessoa física",nota:"O proprietário. Se o contrato for em nome de empresa, quem assina por ela (sócio ou administrador)."},
-    ...["nome","cpf","rg","nac","vinc","prof","tel","email","endAtual"].map(k=>K[k]),
-    ...L.slice(ix("Estado civil"),ix("Documentos")),
+    ...L.slice(ix("Em nome de quem será o contrato"),ix("Documentos")),
     {sec:"Documentos",doc:1,nota:"Anexe foto ou PDF de cada documento (até 5 arquivos em cada)."},
     K.ax_doc,K.ax_cas,K.ax_cjdoc,K.ax_pj,K.ax_end,
     {k:"ax_mot",l:"Documento da mudança, autenticado: formal de partilha ou escritura de inventário, cessão de direitos, escritura ou contrato de compra e venda",t:"file",full:1},
