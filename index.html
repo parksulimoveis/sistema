@@ -2840,6 +2840,34 @@ html body .admunxbtn .aubt small{font-size:12px;font-weight:500;opacity:.9}
 html body .admunxbtn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(193,101,47,.38)}
 html body .admunxbtn:hover .aubp{background:#F3EFE8}
 html body .admunxbtn:focus-visible{outline:3px solid color-mix(in srgb,#C1652F 45%,transparent);outline-offset:2px}
+/* v239 · contrato assinado → C2S */
+html body .cadass{margin-top:12px}
+html body .cadc2sh{margin:10px 0 4px;font-weight:700}
+html body .cadc2s{margin:0;padding-left:20px;display:grid;gap:12px}
+html body .cadc2s>li>b{display:block}
+html body .cadc2s>li>.note{display:block;margin:2px 0 6px}
+html body .cadc2s>li.ok>b::after{content:" ✓";color:#1a7f37}
+html body .cadc2st{width:100%;border-collapse:collapse;font-size:14px}
+html body .cadc2st td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+html body .cadc2st td:first-child{color:var(--muted,#6b7280);width:42%}
+html body .cadc2st td:last-child{text-align:right;width:1%;white-space:nowrap}
+html body .cagtag.ok{background:color-mix(in srgb,#1a7f37 14%,var(--surface));color:#1a7f37}
+@media (max-width:600px){html body .cadc2st td:first-child{width:auto}html body .cadc2st tr{display:grid;grid-template-columns:1fr auto}html body .cadc2st td:first-child{grid-column:1/-1;border:0;padding-bottom:0}}
+html body .cadass{min-width:0;max-width:100%;box-sizing:border-box;overflow:hidden}
+html body .cadass .note{white-space:normal;overflow-wrap:anywhere}
+html body .cadc2s,html body .cadc2s>li{min-width:0;max-width:100%}
+html body .cadc2s .placoes{flex-wrap:wrap}
+html body .cadc2st{table-layout:fixed}
+html body .cadc2st td{overflow-wrap:anywhere}
+html body .cadc2st td:first-child{width:38%}
+html body .cadc2st td:last-child{width:84px}
+@media (max-width:600px){html body .cadc2s{padding-left:16px}html body .cadc2st,html body .cadc2st tbody{display:block;width:100%}html body .cadc2st tr{display:grid;grid-template-columns:minmax(0,1fr) auto;border-bottom:1px solid var(--line)}html body .cadc2st td{border:0;width:auto!important}html body .cadc2st td:first-child{grid-column:1/-1;padding-bottom:0}}
+html body .cadc2sl{display:grid;gap:0;border-top:1px solid var(--line)}
+html body .cadc2sr{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr) 76px;gap:8px;align-items:center;padding:6px 4px;border-bottom:1px solid var(--line)}
+html body .cadc2sr>span{color:var(--muted,#6b7280);font-size:13px}
+html body .cadc2sr>b{overflow-wrap:anywhere;min-width:0}
+html body .cadc2sr>.btn{justify-self:end}
+@media (max-width:600px){html body .cadc2sr{grid-template-columns:minmax(0,1fr) auto}html body .cadc2sr>span{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -11116,10 +11144,11 @@ function integCarregar(){if(S.integSub){renderInteg();return}S.integSub=1;try{db
 
 /* v212 · Aviso de atualização: confere um arquivo pequeno (versao.json) publicado junto com o sistema.
    Se a versão publicada for diferente da que está aberta, mostra o aviso para a pessoa atualizar. */
-const SIS_VER="v238";
-const SIS_NOTAS="Ficha do proprietário: vários imóveis com os mesmos campos (tabelinha Imóvel 1, 2, 3), cabeçalho novo com as condições do corretor e logomarca nas páginas do cliente.";
+const SIS_VER="v239";
+const SIS_NOTAS="Cadastros de novos colaboradores: botão Contrato assinado e o passo a passo do cadastro no C2S, com os dados prontos para copiar.";
 /* v226 · histórico das versões: o que mudou e quais áreas cada uma afeta (aparece no aviso e no menu lateral) */
 const SIS_HIST=[
+ {v:"v239",d:"15/12/2026",itens:[["Cadastros de novos colaboradores","Novo botão ✓ Contrato assinado, com a data da assinatura."],["C2S","Depois de assinado, aparece o cadastro no C2S com os dados na ordem do formulário Novo usuário (equipe Time One1 ou Time Elite, nome, usuário nome.corretor, e-mail profissional, celular, visível nos relatórios, cópia de e-mail e usuário de integração do líder), com botão Copiar em cada um."],["C2S","Dois passos para marcar: usuário criado (convite enviado) e integração trocada para a pessoa. Com os dois, o cadastro vai para Arquivados."]]},
  {v:"v238",d:"15/12/2026",itens:[["Ficha do proprietário","Ordem dos campos: corretor e tipo do imóvel; depois região, condomínio, bloco e número. O botão laranja + Adicionar imóvel (mais imóveis do mesmo proprietário) fica embaixo, depois das condições. Cada imóvel extra tem os mesmos campos do primeiro (tipo, região, condomínio, bloco, unidade e endereço), já vem com os dados do imóvel 1 e tem o seu valor de anúncio."],["Ficha do proprietário","Uma tabelinha mostra Imóvel 1, Imóvel 2, Imóvel 3… O proprietário preenche uma ficha só e cada imóvel ganha o seu cadastro e o seu contrato, com a unidade e o endereço certos."],["Ficha do proprietário","O link que o proprietário abre tem cabeçalho: Cadastro do proprietário · Administração de imóvel, o imóvel e o corretor captador, um por linha. As condições de administração vêm do que o corretor preencheu (intermediação do primeiro aluguel e taxa de administração)."],["Páginas do cliente","Fichas, desocupação e descadastro mostram a logomarca Park Sul | netimóveis com CNPJ, CRECI, telefones e site."],["Ficha do proprietário","Documentos sem asterisco: o proprietário consegue enviar a ficha mesmo sem algum documento (o sistema avisa o que falta) e manda depois pelo mesmo link."]]},
  {v:"v237",d:"15/12/2026",itens:[["Campanhas","Quem recebe agora é um botão: abre a lista com Locatários, Proprietários, Fiadores, Compradores, Clientes reprovados / desistentes e as listas importadas, para marcar quantos quiser."],["Métricas","Enviados, entregues, não receberam, abriram, clicaram e descadastraram, por campanha e no total."],["Descadastro","Todo e-mail de campanha leva o link Descadastrar. Quem se descadastra não recebe mais nenhuma campanha."],["Encerramento","Ação depois da saída ganhou Imóvel vendido pelo proprietário e Imóvel vendido pela imobiliária (também nos indicadores)."],["Ficha do proprietário","Primeiro escolhe pessoa física ou jurídica. Se for empresa, aparecem os dados do cartão CNPJ (CNPJ, razão social, nome fantasia, atividade e sede) e, logo abaixo, os dados da pessoa física que assina. O imóvel já vem preenchido com o cadastro inicial."],["Link repetido","Se o imóvel tiver mais de um link aguardando para o mesmo proprietário, dá para marcar e cancelar todos de uma vez antes de criar o novo."]]},
  {v:"v236",d:"14/12/2026",itens:[["Entrada","Abertura animada na tela de login: a logo Park Sul aparece, a Netimóveis cresce ao lado e vem a frase A conexão certa para quem sonha grande. Aparece uma vez por sessão e um toque pula."]]},
@@ -11396,7 +11425,7 @@ function cadTela(){const fil=S.cadFil||"aguardando";const L=cadLista();
   const grp={aguardando:L.filter(r=>["aguardando","expirado"].includes(cadSit(r))),recebida:L.filter(r=>cadSit(r)==="recebida"),arq:L.filter(r=>["feito","cancelado"].includes(cadSit(r)))};
   const d30=(()=>{const d=new Date();d.setDate(d.getDate()-30);return d.toISOString().slice(0,10)})();const fim=r=>String(r.cadConcl?.em||r.cancelada?.em||r.recebidaEm||r.criadoEm||"");
   let V=grp[fil]||[];if(fil==="arq")V=V.filter(r=>fim(r).slice(0,10)>=d30).sort((a,b)=>fim(b).localeCompare(fim(a)));else V.sort((a,b)=>String(a.criadoEm).localeCompare(String(b.criadoEm)));
-  const tag=r=>{const s=cadSit(r);return s==="recebida"?`<span class="cagtag">Conferir e gerar os documentos</span>`:s==="expirado"?`<span class="cagtag urg">Link expirado</span>`:r.expira?`<span class="cagtag">Link até ${esc(dBR(String(r.expira).slice(0,10)))}</span>`:""};
+  const tag=r=>{const s=cadSit(r);return s==="recebida"?(r.cadAss?`<span class="cagtag">${r.cadC2s?.criado?"C2S: falta trocar a integração":"Contrato assinado · falta o C2S"}</span>`:`<span class="cagtag">Conferir, gerar e enviar para assinatura</span>`):s==="expirado"?`<span class="cagtag urg">Link expirado</span>`:r.expira?`<span class="cagtag">Link até ${esc(dBR(String(r.expira).slice(0,10)))}</span>`:""};
   const linha=r=>`<div class="cagrow" data-cad="${esc(r.id)}" role="button" tabindex="0"><small>${esc(cadPerfil(r)||"Novo cadastro")}${cadInfo(r).equipe?" · "+esc(cadInfo(r).equipe):""}</small><b>${esc(cadNome(r))}</b><span>${["convite de "+(cadInfo(r).indic||r.corretor||"—"),"enviado "+dBR(String(r.criadoEm||"").slice(0,10))].map(esc).join(" · ")}</span>${tag(r)}</div>`;
   const arq=r=>{const ok=cadSit(r)==="feito";return `<tr data-cad="${esc(r.id)}" role="button" tabindex="0"><td class="cen"><span class="ceic ${ok?"ok":"no"}" aria-label="${ok?"Concluído":"Cancelado"}">${ok?"✓":"✕"}</span><b>${esc(cadNome(r))}</b></td><td data-l="Perfil">${esc(cadPerfil(r)||"—")}</td><td data-l="Equipe">${esc(cadInfo(r).equipe||"—")}</td><td class="ced" data-l="Data">${esc(dBR(fim(r).slice(0,10)))}</td></tr>`};
   const corpo=!V.length?`<div class="empty"><b>Nada aqui</b>${fil==="aguardando"?"Nenhum link aguardando preenchimento.":fil==="recebida"?"Nenhum cadastro recebido para conferir.":"Nada concluído nos últimos 30 dias."}</div>`
@@ -11438,10 +11467,41 @@ function cadDialog(id){const r0=S.fichas?.get(id);if(!r0)return;const r={...r0,i
    ${r.dados&&DOCS.length?`<div class="atuq"><b>Documentos para assinatura</b><p class="note" style="margin:4px 0 8px">Já preenchidos com os dados da ficha e a data abaixo. Use <b>Revisar e editar</b> se precisar ajustar algo; depois baixe e envie para assinatura. O assinado vai para a pasta do Drive.</p>
      <label class="f" style="max-width:220px">Data do documento<input class="inp" type="date" id="cadData" value="${hojeISO()}"></label>
      ${DOCS.map(([k,l])=>`<div class="caddoc"><span>${esc(l)}</span><span>${r.cadTxt?.[k]?`<small class="cadedit">✎ editado</small> `:""}<button class="btn sm" type="button" data-cadedit="${k}">Revisar e editar</button> <button class="btn sm pri" type="button" data-caddoc="${k}" data-fmt="pdf">PDF</button> <button class="btn sm" type="button" data-caddoc="${k}" data-fmt="doc">Word</button></span></div>`).join("")}</div>`:""}
+   ${r.dados&&["recebida","feito"].includes(s)?cadAssHtml(r):""}
    <p class="err" id="cadErr"></p></div>`},()=>{
-    S.cadAberto=id;
+    S.cadAberto=id;cadAssLigar(id);
     const ok=$("#cadOk");if(ok)ok.onclick=async()=>{ok.disabled=true;try{const em=nowISO();await db.doc("fichas/"+id).update({cadConcl:{em,por:S.sessao?.nome||""}});fichaGuardar?.(id,{cadConcl:{em,por:S.sessao?.nome||""}});toast("Cadastro concluído");closeModal();setTimeout(cadTela,80)}catch(e){ok.disabled=false;$("#cadErr").textContent=e.message||String(e)}};
     const cc=$("#cadCanc");if(cc)cc.onclick=async()=>{if(!confirm("Cancelar este link? Ele deixa de funcionar."))return;cc.disabled=true;try{const em=nowISO(),por=S.sessao?.nome||"";await db.doc("fichas/"+id).update({status:"cancelada",expira:em,cancelada:{em,por,motivo:"Cancelado pela equipe"}});fichaGuardar?.(id,{status:"cancelada",expira:em});toast("Link cancelado");closeModal();setTimeout(cadTela,80)}catch(e){cc.disabled=false;$("#cadErr").textContent=e.message||String(e)}}})}
+
+/* ---------- v239: contrato assinado → cadastro no C2S ----------
+   Depois de assinado o contrato, o sistema mostra os dados do C2S prontos para copiar, na ordem do formulário "Novo usuário".
+   (O C2S não tem API para criar usuário; se um dia tiver, este passo vira automático.) */
+const CAD_C2S_EQ={"Time 1 One":"PARK SUL IMOVEIS - Time One1","Time Elite":"PARK SUL IMOVEIS - Time Elite"};
+const CAD_C2S_URL="https://api.contact2sale.com/webapp/sellers";
+function cadC2sDados(r){const d=r.dados||{},I=cadInfo(r);const eq=I.equipe||"";const pn=semAcento(String(d.nome||cadNome(r)).trim().split(/\s+/)[0]||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+  const est=/estagi/i.test(d.perfil||"");const cel=String(d.whats||d.tel||"").replace(/\D/g,"");
+  return [["Empresa",CAD_C2S_EQ[eq]||("PARK SUL IMOVEIS - "+(eq||"?"))],["Nome",cadTitulo(d.nome||cadNome(r))],["Usuário",pn+(est?".estagiario":".corretor")],["E-mail",d.emailProf||d.email||""],["Celular",cel.length>=10?`(${cel.slice(0,2)}) ${cel.slice(2,cel.length-4)}-${cel.slice(-4)}`:cel],
+    ["Usuário master (Gerente)","NÃO"],["Visível nos relatórios","SIM"],["Cópia ao responder lead por e-mail","SIM"],["Usuário p/ integração (por enquanto)",I.lider||CAD_EQ[eq]||""]]}
+function cadAssHtml(r){const A=r.cadAss,C=r.cadC2s||{};
+  if(!A)return `<div class="atuq cadass"><b>Contrato assinado?</b><p class="note" style="margin:4px 0 8px">Quando a pessoa assinar o contrato, marque aqui. O sistema mostra os dados para cadastrar no C2S, já na ordem do formulário.</p>
+    <div class="placoes"><label class="f" style="max-width:200px;margin:0">Data da assinatura<input class="inp" type="date" id="cadAssD" value="${hojeISO()}"></label><button class="btn pri" type="button" id="cadAssOk">✓ Contrato assinado</button></div></div>`;
+  const D=cadC2sDados(r);
+  return `<div class="atuq cadass"><b>✓ Contrato assinado em ${esc(dBR(A.data||String(A.em).slice(0,10)))}</b><span class="note"> · marcado por ${esc(A.por||"")}</span>
+   <p class="cadc2sh">Cadastro no C2S</p>
+   <ol class="cadc2s">
+    <li class="${C.criado?"ok":""}"><b>Criar o usuário e enviar o convite</b><span class="note">Abra o C2S em Usuários › Novo usuário, preencha com os dados abaixo e clique em <b>Enviar convite por E-mail e WhatsApp</b>.</span>
+     <div class="cadc2sl">${D.map(([l,v])=>`<div class="cadc2sr"><span>${esc(l)}</span><b>${esc(v||"—")}</b>${v&&!/^(SIM|NÃO)$/.test(v)?`<button class="btn sm ghost" type="button" data-cadcp="${esc(v)}">Copiar</button>`:`<i></i>`}</div>`).join("")}</div>
+     <p class="note" style="margin:6px 0 0">Se o usuário já existir no C2S, acrescente o sobrenome (ex.: ${esc(D[2][1].replace("."," .").split(" ")[0])}${esc("silva")}.corretor).</p>
+     <div class="placoes"><a class="btn sm" href="${CAD_C2S_URL}" target="_blank" rel="noopener">Abrir o C2S › Usuários</a>${C.criado?`<span class="cagtag ok">✓ criado em ${esc(dBR(String(C.criado).slice(0,10)))}</span>`:`<button class="btn sm pri" type="button" data-cadc2s="criado">Marcar: usuário criado no C2S</button>`}</div></li>
+    <li class="${C.integ?"ok":""}"><b>Trocar o usuário de integração</b><span class="note">Depois que a pessoa aceitar o convite, edite o usuário no C2S e troque o "Usuário p/ integração" de <b>${esc(D[8][1]||"o líder")}</b> para o nome dela.</span>
+     <div class="placoes">${C.integ?`<span class="cagtag ok">✓ trocado em ${esc(dBR(String(C.integ).slice(0,10)))}</span>`:`<button class="btn sm pri" type="button" data-cadc2s="integ" ${C.criado?"":"disabled title=\"Primeiro crie o usuário\""}>Marcar: integração trocada</button>`}</div></li>
+   </ol></div>`}
+function cadAssLigar(id){const box=document.querySelector("#modal .bd");if(!box)return;const r=()=>S.fichas?.get(id)||{};const err=t=>{const e=$("#cadErr");if(e)e.textContent=t};
+  const salva=async(dados,msg)=>{await db.doc("fichas/"+id).update(dados);fichaGuardar?.(id,dados);toast(msg);closeModal();setTimeout(()=>cadDialog(id),80)};
+  const ok=$("#cadAssOk");if(ok)ok.onclick=async()=>{const dt=$("#cadAssD").value||hojeISO();ok.disabled=true;try{await salva({cadAss:{em:nowISO(),data:dt,por:S.sessao?.nome||""}},"Contrato assinado")}catch(e){ok.disabled=false;err(e.message||String(e))}};
+  box.querySelectorAll("[data-cadc2s]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{const C={...(r().cadC2s||{}),[b.dataset.cadc2s]:nowISO()};const fim=C.criado&&C.integ;
+    await salva({cadC2s:C,...(fim&&!r().cadConcl?{cadConcl:{em:nowISO(),por:S.sessao?.nome||""}}:{})},fim?"C2S concluído · cadastro arquivado":"Registrado")}catch(e){b.disabled=false;err(e.message||String(e))}});
+  box.querySelectorAll("[data-cadcp]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.cadcp);b.textContent="Copiado ✓";setTimeout(()=>b.textContent="Copiar",1400)}catch(e){toast("Não consegui copiar: selecione e copie à mão")}})}
 
 /* ---------- documentos ---------- */
 const CAD_MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
