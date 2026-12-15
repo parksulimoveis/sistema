@@ -2794,6 +2794,52 @@ html body .cmdac{display:flex;justify-content:flex-end;gap:6px;margin-top:6px;pa
 html body .mktkpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 html body .cmdest>summary b{color:#fff}
 html body .cmdop{color:var(--fg)}html body .cmdest>summary{color:var(--fg)}
+/* v237 · ficha do proprietário com vários imóveis */
+html body .admunxw{display:grid;gap:10px;margin-top:4px}
+html body .admunxw>.btn{justify-self:start}
+html body .admunx{display:grid;gap:10px}
+html body .admunx-r{border:1px solid var(--line);border-left:4px solid #C1652F;border-radius:12px;padding:12px;background:var(--surface)}
+html body .admunx-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+html body .admunx-h .note{flex:1;margin:0}
+html body .admunres{border:1px solid color-mix(in srgb,#C1652F 35%,var(--line));background:color-mix(in srgb,#C1652F 6%,var(--surface));border-radius:12px;padding:10px 12px}
+html body .admunres-h{margin:0 0 6px;font-size:13px;font-weight:600}
+html body .admunres table{width:100%}
+html body .admunres td{padding:6px 8px;vertical-align:top}
+html body .admunres td:first-child{white-space:nowrap;width:1%}
+@media (max-width:600px){html body .admunres td{display:block;padding:2px 0}html body .admunres tr{display:block;padding:6px 0;border-bottom:1px solid var(--line)}html body .admunres td.n{text-align:left}}
+html body .lfbr{grid-column:1/-1;height:0;margin:-6px 0}
+html body .lfobs{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,#C1652F 8%,var(--surface));border:1px solid color-mix(in srgb,#C1652F 30%,var(--line))}
+html body .admunxbtn{background:#C1652F;border-color:#C1652F;color:#fff;font-weight:700;padding:12px 18px;border-radius:10px;box-shadow:0 4px 14px rgba(193,101,47,.28)}
+html body .admunxbtn:hover{background:#a95526;border-color:#a95526;color:#fff}
+html body .lfobs{border-left:5px solid #C1652F;background:color-mix(in srgb,#C1652F 14%,var(--surface));color:var(--fg);font-size:14px;padding:10px 14px}
+html body .lfobs b:first-child{color:#C1652F;text-transform:uppercase;letter-spacing:.04em}
+html body .admunxw,html body .admunx,html body .admunx-r,html body .admunres{min-width:0;max-width:100%;box-sizing:border-box}
+html body .admunres-h,html body .admunx-h .note{white-space:normal;overflow-wrap:anywhere}
+html body .admunxbtn{white-space:normal;text-align:left}
+@media (max-width:600px){html body .admunx-r .grid2{grid-template-columns:1fr}html body .admunxbtn{width:100%;justify-self:stretch!important}html body .admunx-h{flex-wrap:wrap}html body .admunres table,html body .admunres tbody{display:block;width:100%}}
+@media (max-width:600px){html body .admunres tr,html body .admunres td{display:block;width:auto!important;max-width:100%;white-space:normal!important;overflow-wrap:anywhere}}
+/* v238 · topo das páginas do cliente com a logomarca e os dados da empresa; cabeçalho da ficha do proprietário */
+html body .opbrand2{flex-direction:column;align-items:flex-start;gap:6px}
+html body .opbrand2 img{height:34px;width:auto;max-width:100%;display:block}
+html body .opbrand2 .opbi{font-size:11.5px;line-height:1.45;color:#c9d1de;letter-spacing:.01em}
+html body .aphead{text-align:left}
+html body .aphead .aphd{margin:4px 0 6px;font-size:16px;font-weight:600;line-height:1.35}
+html body .aphead .apln{margin:2px 0}
+html body .apcondb{margin:12px 0 0;text-align:left}
+html body .apcondh{margin:0 0 4px;font-weight:700}
+html body .apcondl{margin:0;padding-left:18px}
+html body .apcondl li{margin:2px 0}
+@media (max-width:600px){html body .opbrand2 img{height:26px}}
+/* v238 · botão Adicionar imóvel com "+" e respiro */
+html body .admunxw{margin:6px 0 22px;gap:14px}
+html body .admunxbtn{display:inline-flex;align-items:center;gap:12px;padding:12px 22px 12px 14px;border-radius:12px;transition:background .15s,transform .15s,box-shadow .15s}
+html body .admunxbtn .aubp{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;color:#C1652F;display:grid;place-items:center;font-size:22px;font-weight:800;line-height:1}
+html body .admunxbtn .aubt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
+html body .admunxbtn .aubt b{font-size:15px}
+html body .admunxbtn .aubt small{font-size:12px;font-weight:500;opacity:.9}
+html body .admunxbtn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(193,101,47,.38)}
+html body .admunxbtn:hover .aubp{background:#F3EFE8}
+html body .admunxbtn:focus-visible{outline:3px solid color-mix(in srgb,#C1652F 45%,transparent);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -3975,7 +4021,7 @@ function fichaFaltaRec(r){if(r.kind==="aut")return [];const ax=r.anexos||{};retu
 function fichaHtml(sch){let h="",aberto=false;const fecha=()=>{if(aberto){h+="</div></fieldset>";aberto=false}};
   const seA=f=>f.se?` data-se="${esc(JSON.stringify(fichaSeL(f).map(c=>[c.k,[].concat(c.v)])))}" hidden`:"";
   sch.forEach(f=>{if(f.legado)return;if(f.sec){fecha();h+=`<fieldset class="autsec ${f.doc?"fdocs":""}" ${f.casado?`data-casado hidden`:""}${seA(f)}><legend>${esc(f.sec)}</legend>${f.nota?`<p class="note" style="margin:0">${esc(f.nota)}</p>`:""}<div class="grid2">`;aberto=true;return}
-    const req=f.req?" *":"";const cls=(f.full||f.t==="txt"||f.t==="chk"||f.t==="aceite"?' style="grid-column:1/-1"':"")+(f.casado?" data-casado hidden":"")+(f.se&&!f.secSe?seA(f):"");
+    const req=f.req&&!f.semAst?" *":"";const cls=(f.full||f.t==="txt"||f.t==="chk"||f.t==="aceite"?' style="grid-column:1/-1"':"")+(f.casado?" data-casado hidden":"")+(f.se&&!f.secSe?seA(f):"");
     if(f.t==="sel")h+=`<label class="f"${cls}>${esc(f.l)}${req}<select class="sel" data-fk="${f.k}"><option value="">Selecione…</option>${f.opts.map(o=>`<option>${esc(o)}</option>`).join("")}</select></label>`;
     else if(f.t==="file")h+=`<label class="f fax"${cls}>${esc(f.l)}${req}<input class="inp" type="file" data-fk="${f.k}" accept="image/*,application/pdf" multiple></label>`;
     else if(f.t==="txt")h+=`<label class="f"${cls}>${esc(f.l)}${req}<textarea class="inp" rows="3" data-fk="${f.k}" ${f.ph?`placeholder="${esc(f.ph)}"`:""}></textarea></label>`;
@@ -4010,7 +4056,9 @@ async function fichaAnexos(files){const out=[];for(const x of files){const a=awa
 // envio comum (sistema e link): confere, avisa o que falta, gera o PDF e manda
 async function fichaSubmeter(o){const sch=o.sch||fichaSchema(o.tipo);const r=fichaLer(o.root,sch);if(o.posLer)o.posLer(r.d);const er=fichaValida(sch,r);const b=o.btn,lbl=o.lbl;
   o.err.textContent=er;o.err.classList.remove("aviso");if(er){b.dataset.conf="";b.textContent=lbl;return}
-  if(r.falta.length){o.err.innerHTML=`<b>Anexe os documentos obrigatórios:</b> ${esc(r.falta.map(f=>f.l).join(", "))}.`;o.err.classList.add("aviso");o.root.querySelector(`[data-fk="${r.falta[0].k}"]`)?.scrollIntoView({behavior:"smooth",block:"center"});return}
+  /* v238: na ficha do proprietário os documentos não têm asterisco e a ficha vai mesmo sem eles (fica como "faltam documentos" e dá para mandar depois pelo mesmo link) */
+  if(r.falta.length&&r.falta.every(f=>sch.find(x=>x.k===f.k)?.semAst)){if(b.dataset.conf!=="falta"){b.dataset.conf="falta";b.textContent=lbl+" mesmo assim";o.err.innerHTML=`<b>Faltam documentos:</b> ${esc(r.falta.map(f=>f.l).join(", "))}. Se não tiver agora, toque em <b>${esc(lbl)} mesmo assim</b>: a ficha vai e você manda os documentos depois, por este mesmo link.`;o.err.classList.add("aviso");return}}
+  else if(r.falta.length){o.err.innerHTML=`<b>Anexe os documentos obrigatórios:</b> ${esc(r.falta.map(f=>f.l).join(", "))}.`;o.err.classList.add("aviso");o.root.querySelector(`[data-fk="${r.falta[0].k}"]`)?.scrollIntoView({behavior:"smooth",block:"center"});return}
   b.disabled=true;b.textContent="Gerando a ficha…";
   try{const ax={};r.files.forEach(x=>(ax[x.campo]=ax[x.campo]||[]).push({nome:x.file.name}));
     const rec={tipo:o.tipo,ref:o.ref||"",corretor:o.corretor||"",prop:o.prop||null,dados:r.d,anexos:ax,recebidaEm:nowISO()};
@@ -4244,6 +4292,9 @@ function renderFPainel(){const el=$("#fpBox");if(!el)return;if(!podePainelFichas
   $("#fp_q").oninput=e=>{F.q=e.target.value;clearTimeout(S.fpT);S.fpT=setTimeout(()=>{renderFPainel();const i=$("#fp_q");i.focus();i.setSelectionRange(i.value.length,i.value.length)},250)};
   $("#fp_tipo").onchange=e=>{F.tipo=e.target.value;renderFPainel()};$("#fp_sit").onchange=e=>{F.sit=e.target.value;renderFPainel()};$("#fp_per").onchange=e=>{F.per=Number(e.target.value);renderFPainel()}}
 // ---- tela do cliente (link sem login)
+/* v238: topo das páginas que o cliente abre (fichas, desocupação, descadastro…): logomarca horizontal Park Sul | netimóveis e os dados da empresa */
+const PS_EMPRESA="CNPJ 18.157.109/0001-00 · CRECI 20892 · (61) 3026-2211 · WhatsApp (61) 97402-9192 · www.parksulimoveis.com";
+function opBrand(){const src=document.querySelector("#gForm img")?.src||"";return `<div class="opbrand opbrand2">${src?`<img src="${src}" alt="Park Sul Imóveis · Netimóveis">`:`<b>PARK SUL</b><span>IMÓVEIS</span>`}<small class="opbi">${PS_EMPRESA}</small></div>`}
 /* v237: ficha do proprietário · o imóvel já vem preenchido com o cadastro inicial feito pela Park Sul (tipo, unidade, bloco, condomínio, endereço e região),
    para todas as fichas do mesmo imóvel ficarem com o mesmo nome e endereço. Com o cadastro completo, os campos ficam travados. */
 function fichaImvPre(root,info){const n=(info.prop||{}).imovel||null;const P=String(info.ref||"").split(" · ").map(s=>s.trim()).filter(s=>s&&!/^cód\./i.test(s)&&!/da carteira/i.test(s));
@@ -4258,10 +4309,10 @@ function fichaImvPre(root,info){const n=(info.prop||{}).imovel||null;const P=Str
   const lg=[...root.querySelectorAll("legend")].find(l=>l.textContent==="Dados do imóvel");if(lg&&(compl||end))lg.insertAdjacentHTML("afterend",`<p class="note" style="margin:0">Imóvel já cadastrado pela Park Sul${trava?". Se algum dado estiver errado, avise o seu corretor.":": confira e complete."}</p>`)}
 async function fichaPublicaTela(t){
   document.documentElement.classList.add("autpub");let box=$("#autPub");if(!box){box=document.createElement("div");box.id="autPub";document.body.appendChild(box)}
-  box.innerHTML=`<div class="opw apw"><div class="opbrand"><b>PARK SUL</b><span>IMÓVEIS</span></div><div class="opcard" id="fpMsg"><p class="note">Carregando…</p></div></div>`;
+  box.innerHTML=`<div class="opw apw">${opBrand()}<div class="opcard" id="fpMsg"><p class="note">Carregando…</p></div></div>`;
   let info;try{info=await api("fichaInfo",{t})}catch(e){$("#fpMsg").innerHTML=`<h2>Link indisponível</h2><p class="note">${esc(e.message)}</p>`;return}
   const cadP=typeof cadEh==="function"&&cadEh(info);if(cadP)window.CAD_INFO=cadInfo(info);const tipo=info.tipo||"vendedor",atuP=!cadP&&typeof atuEh==="function"&&atuEh(info),tp=cadP?"cadcorr":atuP?"locatu":tipo,I=FICHA_INFO[tp];const schP=cadP?fichaSchema("cadcorr"):atuP?fichaSchema("locatu").filter(f=>!f.im):fichaSchema(tipo);const w=box.querySelector(".apw");
-  const fim=(h2,p)=>{w.innerHTML=`<div class="opbrand"><b>PARK SUL</b><span>IMÓVEIS</span></div><div class="opcard apfim"><div class="apok">✓</div><span class="opk">${esc(I.titulo)}</span><h2>${h2}</h2>${p}<p class="note">Pode fechar esta página.</p></div>`;box.scrollTop=0;window.scrollTo({top:0})};
+  const fim=(h2,p)=>{w.innerHTML=`${opBrand()}<div class="opcard apfim"><div class="apok">✓</div><span class="opk">${esc(I.titulo)}</span><h2>${h2}</h2>${p}<p class="note">Pode fechar esta página.</p></div>`;box.scrollTop=0;window.scrollTo({top:0})};
   if(info.status==="recebida"){
     if(!(info.faltando||[]).length){$("#fpMsg").innerHTML=`<h2>Ficha já enviada</h2><p>Os seus dados e documentos já foram recebidos pela Park Sul Imóveis.</p>`;return}
     $("#fpMsg").outerHTML=`<div class="apcond"><span class="opk">${esc(I.titulo)} · documentos</span><p style="margin:0">Olá${info.nome?", "+esc(info.nome):""}! Recebemos a sua ficha. Para concluir, falta${info.faltando.length>1?"m":""} o${info.faltando.length>1?"s":""} documento${info.faltando.length>1?"s":""} abaixo.</p></div>
@@ -4270,7 +4321,11 @@ async function fichaPublicaTela(t){
       if(!files.length){$("#fpErr").textContent="Escolha pelo menos um arquivo.";return}const b=$("#fpOk");b.disabled=true;b.textContent="Enviando…";
       try{const r=await api("fichaAnexar",{t,anexos:await fichaAnexos(files)});fim("Documentos enviados",`<p>Obrigado! Os documentos foram enviados para <b>${esc(info.corretor||"o seu corretor")}</b>, da Park Sul Imóveis.</p>${(r.faltando||[]).length?`<p class="note">Ainda falta: ${esc(r.faltando.map(f=>f.l).join(", "))}. Quando tiver, é só abrir este mesmo link.</p>`:""}`)}
       catch(e){b.disabled=false;b.textContent="Enviar documentos";$("#fpErr").textContent=e.message}};return}
-  $("#fpMsg").outerHTML=`<div class="apcond"><span class="opk">${I.mod==="loc"?esc(I.titulo):`Dados do promitente ${esc(I.quem)}(a)`}</span><p style="margin:0">${I.mod==="loc"?esc(I.intro):"Informações necessárias para a elaboração do contrato de compra e venda."}${info.ref?` Imóvel: <b>${esc(info.ref)}</b>.`:""} Corretor: <b>${esc(info.corretor||"")}</b>.</p>${info.nota?`<p class="lfcond" style="margin:10px 0 0">${esc(info.nota)}</p>`:""}</div><form class="autf" id="fpForm" novalidate>${fichaHtml(schP)}<p class="err" id="fpErr"></p><div class="autacts"><button type="submit" class="btn pri" id="fpOk">Enviar ficha ao corretor</button></div></form>`;
+  /* v238: ficha do proprietário com cabeçalho (o que é, imóvel e corretor captador, um por linha) e as condições que o corretor preencheu */
+  const ehAdm=tipo==="locador"&&!atuP&&!cadP,pp=info.prop||{};const unTxt=(String(info.nota||"").match(/Este cadastro vale para[^]*$/)||[""])[0];
+  const fpHd=ehAdm?`<div class="apcond aphead"><span class="opk">Cadastro do proprietário · Administração de imóvel</span><p class="aphd">Cadastro do imóvel e do proprietário para a administração da locação.</p>${info.ref?`<p class="apln">Imóvel: <b>${esc(info.ref)}</b></p>`:""}<p class="apln">Corretor captador: <b>${esc(info.corretor||"")}</b></p>${pp.pct||pp.adm?`<div class="lfcond apcondb">${locCondHtml(pp.pct||100,pp.adm||10)}${unTxt?`<p style="margin:6px 0 0">${esc(unTxt)}</p>`:""}</div>`:info.nota?`<p class="lfcond" style="margin:10px 0 0">${esc(info.nota)}</p>`:""}</div>`
+   :`<div class="apcond"><span class="opk">${I.mod==="loc"?esc(I.titulo):`Dados do promitente ${esc(I.quem)}(a)`}</span><p style="margin:0">${I.mod==="loc"?esc(I.intro):"Informações necessárias para a elaboração do contrato de compra e venda."}${info.ref?` Imóvel: <b>${esc(info.ref)}</b>.`:""} Corretor: <b>${esc(info.corretor||"")}</b>.</p>${info.nota?`<p class="lfcond" style="margin:10px 0 0">${esc(info.nota)}</p>`:""}</div>`;
+  $("#fpMsg").outerHTML=fpHd+`<form class="autf" id="fpForm" novalidate>${fichaHtml(schP)}<p class="err" id="fpErr"></p><div class="autacts"><button type="submit" class="btn pri" id="fpOk">Enviar ficha ao corretor</button></div></form>`;
   const f=$("#fpForm");fichaLigar(f);if(cadP&&typeof cadLigarPub==="function")cadLigarPub(f);if(tipo==="locador"&&!atuP&&!cadP)fichaImvPre(f,info);
   f.onsubmit=async ev=>{ev.preventDefault();await fichaSubmeter({tipo:tp,sch:schP,tipoServ:tipo,posLer:cadP&&typeof cadPosLer==="function"?cadPosLer:null,root:f,btn:$("#fpOk"),lbl:"Enviar ficha ao corretor",err:$("#fpErr"),acao:"fichaEnviar",ref:info.ref,corretor:info.corretor,prop:info.prop||null,payload:{t},
     ok:(res,rec,r)=>fim("Ficha enviada ao corretor",`<p>Obrigado! Os seus dados e documentos foram enviados para <b>${esc(info.corretor||"o seu corretor")}</b>, da Park Sul Imóveis. Você também vai receber uma cópia da ficha em PDF no seu e-mail.</p>${r.falta.length?`<p class="note">Ficou faltando: ${esc(r.falta.map(x=>x.l).join(", "))}. Quando tiver, abra este mesmo link para enviar.</p>`:""}`)})}}
@@ -4357,14 +4412,14 @@ function fichaSchemaLoc(tipo){
     {sec:"Conta para repasse dos aluguéis"},{k:"banco",l:"Banco",req:1},{k:"tconta",l:"Tipo de conta",t:"sel",opts:["Corrente","Poupança"],req:1},
     {k:"agencia",l:"Agência",req:1},{k:"conta",l:"Conta (com dígito)",req:1},{k:"titular",l:"Nome do titular da conta",req:1},{k:"titdoc",l:"CPF ou CNPJ do titular",req:1},{k:"pix",l:"Chave Pix",full:1},
     {sec:"Documentos",doc:1,nota:"Anexe foto ou PDF de cada documento (até 5 arquivos em cada)."},
-    {k:"ax_doc",l:"RG e CPF ou CNH do proprietário (ou de quem assina pela empresa)",t:"file",req:1,full:1},
-    {k:"ax_cas",l:"Certidão de casamento ou escritura de união estável",t:"file",casado:1,req:1,full:1},
-    {k:"ax_cjdoc",l:"RG e CPF ou CNH do cônjuge",t:"file",casado:1,req:1,full:1},
-    {k:"ax_pj",l:"Cartão CNPJ e contrato social",t:"file",req:1,full:1,se:{k:"pessoa",v:"Pessoa jurídica"}},
-    {k:"ax_end",l:"Comprovante de residência",t:"file",req:1,full:1},
-    {k:"ax_fat",l:"Faturas de água, energia e condomínio do imóvel",t:"file",req:1,full:1},
-    {k:"ax_onus",l:"Certidão de ônus atualizada do imóvel",t:"file",req:1,full:1},
-    {k:"ax_selfie",l:"Foto (selfie) segurando o documento",t:"file",req:1,full:1},
+    {k:"ax_doc",l:"RG e CPF ou CNH do proprietário (ou de quem assina pela empresa)",t:"file",req:1,semAst:1,full:1},
+    {k:"ax_cas",l:"Certidão de casamento ou escritura de união estável",t:"file",casado:1,req:1,semAst:1,full:1},
+    {k:"ax_cjdoc",l:"RG e CPF ou CNH do cônjuge",t:"file",casado:1,req:1,semAst:1,full:1},
+    {k:"ax_pj",l:"Cartão CNPJ e contrato social",t:"file",req:1,semAst:1,full:1,se:{k:"pessoa",v:"Pessoa jurídica"}},
+    {k:"ax_end",l:"Comprovante de residência",t:"file",req:1,semAst:1,full:1},
+    {k:"ax_fat",l:"Faturas de água, energia e condomínio do imóvel",t:"file",req:1,semAst:1,full:1},
+    {k:"ax_onus",l:"Certidão de ônus atualizada do imóvel",t:"file",req:1,semAst:1,full:1},
+    {k:"ax_selfie",l:"Foto (selfie) segurando o documento",t:"file",req:1,semAst:1,full:1},
     ...decl];
   if(tipo==="locpj")return [
     {sec:"Dados da empresa"},{k:"nome",l:"Razão social",req:1,full:1},{k:"fantasia",l:"Nome fantasia"},{k:"cnpj",l:"CNPJ",t:"cnpj",req:1},
@@ -4445,7 +4500,9 @@ const LOC_ADM=10; // taxa de administração (% do aluguel)
 /* v228: a taxa de administração deixa de ser fixa (ex.: 7,5%); o corretor informa ao enviar a ficha e a administração pode alterar depois */
 const admPctTxt=a=>String(Math.round((Number(a)||LOC_ADM)*100)/100).replace(".",",");
 const admLer=id=>{const v=numBR($("#"+id)?.value);return v>0&&v<=30?Math.round(v*100)/100:null};
-const locCondTxt=(pct,adm)=>`Condições da Park Sul Imóveis: intermediação de ${pct}% do primeiro aluguel, cobrada no primeiro mês (e de novo na renovação do contrato ou em uma nova locação). Nos meses seguintes, taxa de administração de ${admPctTxt(adm)}% do aluguel.`;
+const locCondTxt=(pct,adm)=>`Condições de administração: primeiro aluguel, intermediação de ${pct}% (cobrada no primeiro mês, e de novo na renovação do contrato ou em uma nova locação). Taxa de administração de ${admPctTxt(adm)}% do aluguel nos meses seguintes.`;
+/* v238: o mesmo, em lista, para o topo da ficha do proprietário (puxa o que o corretor preencheu) */
+const locCondHtml=(pct,adm)=>`<p class="apcondh">Condições de administração</p><ul class="apcondl"><li><b>Primeiro aluguel:</b> intermediação de ${esc(String(pct))}% (cobrada no primeiro mês, e de novo na renovação do contrato ou em uma nova locação).</li><li><b>Taxa de administração:</b> ${esc(admPctTxt(adm))}% do aluguel, nos meses seguintes.</li></ul>`;
 const LOC_MOT_REP=["Renda insuficiente","Restrição cadastral","Documentação incompleta","Garantia não aceita","Outro"];
 const LOC_MOT_DES=["Cliente desistiu","Escolheu outro imóvel","Proprietário desistiu","Sem retorno do cliente","Cadastro duplicado","Outro"];
 const locPode=()=>{const c=S.corr?.get(S.sessao?.id);return !!S.full||nivelDe(c)==="colaborador"||!!c?.locacao};   // quem opera: master, todos os colaboradores e quem tem "Operação de locação" no cadastro
@@ -4480,16 +4537,16 @@ function locMenu(box){const L=locVisiveis();const n=k=>L.filter(p=>locFase({...p
 function locFichaTela(box,tipo){const esc0=tipo==="loc";if(esc0)tipo="locpf";const I=FICHA_INFO[tipo],quem=I.quem;const loc=tipo==="locpf"||tipo==="locpj";
   box.innerHTML=`<div class="autf"><p class="count">${esc(I.intro)}</p>
   ${S.lfCapt?`<div class="lfaviso"><div><b>Falta a captação</b><span>${esc(S.lfCapt.ref)} não está na carteira: envie a ficha do proprietário para a Park Sul administrar.</span></div><button type="button" class="btn sm pri" id="ltCapt">Ficha do proprietário</button></div>`:""}
-  <fieldset class="autsec"><legend>Corretor, imóvel e valor <small class="s">· o corretor preenche os dados e depois envia ao ${esc(quem)}, para ele concluir com os dados dele</small></legend>
+  <fieldset class="autsec">${tipo==="locador"?`<legend>Corretor, preencha corretamente os dados cadastrais abaixo.</legend><p class="note lfobs"><b>Observação:</b> se você estiver fazendo mais de uma captação de imóvel do mesmo cliente neste momento, clique em <b>+ Adicionar imóvel</b> (embaixo, mais imóveis do mesmo proprietário) e coloque o novo endereço. O proprietário preenche uma ficha só.</p>`:`<legend>Corretor, imóvel e valor <small class="s">· o corretor preenche os dados e depois envia ao ${esc(quem)}, para ele concluir com os dados dele</small></legend>`}
    ${loc?`<div class="grid2">${lfQ("lt_pess","Qual tipo de pessoa?",[["locpf","Pessoa física"],["locpj","Pessoa jurídica"]],esc0?"":tipo)}</div>`:""}<div class="lfresto" ${loc&&esc0?"hidden":""}><div class="grid2">
    ${locCorrCampo("lt")}<span class="lfgap"></span>
-   ${tipo==="locador"?locNovoImovelHtml("lt")+admUnxHtml("lt"):locBuscaHtml("lt")}
+   ${tipo==="locador"?locNovoImovelHtml("lt"):locBuscaHtml("lt")}
    ${lfQ("lt_rep",loc?"Este imóvel já é da carteira da Park Sul (já foi alugado por nós antes)?":"Este imóvel já fez parte da carteira da Park Sul?",[["nao","Não · imóvel novo",loc?"primeira locação: a captação é do corretor captador":"primeira captação"],["sim","Sim · imóvel republicado",loc?"a captação fica com a Park Sul; o corretor recebe só a parte da locação":"volta a ser anunciado; a captação fica com a Park Sul"]],"")}<p class="note lfrepn" id="lt_repN" style="grid-column:1/-1;margin:-4px 0 0" hidden></p>
    ${loc?`${lfQ("lt_prop","Houve proposta?",[["nao","Não"],["sim","Sim"]],"")}
      <div class="lfvals" id="lt_valW" style="grid-column:1/-1" hidden><div class="grid2"><label class="f">Valor de anúncio (R$) *<input class="inp" id="lt_anun" inputmode="decimal" placeholder="Ex.: 3.500"></label>
      <label class="f" id="lt_vpW" hidden>Qual o valor da proposta? (R$) *<input class="inp" id="lt_vprop" inputmode="decimal" placeholder="Ex.: 3.200"></label></div>
      <div class="lfdif" id="lt_dif" hidden></div></div>`:""}
-   ${tipo==="locador"?`<label class="f">Atividade *<select class="sel" id="lt_at"><option>Locação</option><option>Venda e locação</option></select></label><label class="f">Valor de anúncio (R$) *<input class="inp" id="lt_anun" inputmode="decimal" placeholder="Ex.: 4.000"></label><label class="f">Intermediação (% do 1º aluguel) *<input class="inp" id="lt_pct" inputmode="numeric" value="100"></label><label class="f">Taxa de administração (% do aluguel) *<input class="inp" id="lt_adm" inputmode="decimal" value="10"><small class="note">Padrão 10%. Ex.: 7,5</small></label><p class="note lfcond" style="grid-column:1/-1" id="lt_nota"></p>`:""}
+   ${tipo==="locador"?`<label class="f">Atividade *<select class="sel" id="lt_at"><option>Locação</option><option>Venda e locação</option></select></label><label class="f">Valor de anúncio (R$) *<input class="inp" id="lt_anun" inputmode="decimal" placeholder="Ex.: 4.000"></label><label class="f">Intermediação (% do 1º aluguel) *<input class="inp" id="lt_pct" inputmode="numeric" value="100"></label><label class="f">Taxa de administração (% do aluguel) *<input class="inp" id="lt_adm" inputmode="decimal" value="10"><small class="note">Padrão 10%. Ex.: 7,5</small></label><p class="note lfcond" style="grid-column:1/-1" id="lt_nota"></p>${admUnxHtml("lt")}`:""}
    </div>
    <div class="autescolha"><button type="button" class="btn zap autbig" id="ltLink">Enviar para o ${esc(quem)} preencher</button><span class="note">O ${esc(quem)} recebe o link no WhatsApp (vale ${LINK_DIAS} dias), preenche os dados, anexa os documentos e envia. A ficha chega aqui no sistema, em PDF.</span>
    <button type="button" class="autjunto" id="ltJunto">Preencher junto com o ${esc(quem)} agora</button></div></div></fieldset>
@@ -4520,8 +4577,8 @@ function locFichaTela(box,tipo){const esc0=tipo==="loc";if(esc0)tipo="locpf";con
     const m=DATA.locprocs||(DATA.locprocs=new Map());m.set(pid,{...pd});avisar(new Set(["locprocs"]));
     try{const r=await locCriarFicha(pid,tipo,tipo,{ref:x.ref,corretor:x.corretor,corrEmail:x.corrEmail,nome:cli.nome||"",tel:cli.tel||"",em:cli.em||""},{prop:propInfo,...(nota?{nota}:{}),procOp:{path:"locprocs/"+pid,data:pd}});if(ux.length)await admUnxCriar(pid,pd,ux);return r}
     catch(e){m.delete(pid);avisar(new Set(["locprocs"]));throw e}};
-  $("#ltLink").onclick=()=>{let x;try{$("#ltErr").textContent="";x=ler()}catch(e){$("#ltErr").textContent=e.message;return}
-    openModal({sm:1,body:`<header><h2>Enviar para o ${esc(quem)}</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd"><p class="note" style="margin:0 0 8px">${esc(x.ref)}</p><div class="grid2">${locCliCampos("lk",quem)}</div><p class="err" id="lkErr"></p></div>
+  $("#ltLink").onclick=()=>{let x,uxp=[];try{$("#ltErr").textContent="";x=ler();if(tipo==="locador")uxp=admUnxLer("lt",x)}catch(e){$("#ltErr").textContent=e.message;return}
+    openModal({sm:1,body:`<header><h2>Enviar para o ${esc(quem)}</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd">${uxp.length?`<p class="note" style="margin:0 0 8px"><b>${uxp.length+1} imóveis, uma ficha só:</b><br>${[x.ref,...uxp.map(u=>u.ref)].map((r,i)=>"Imóvel "+(i+1)+" · "+esc(r)).join("<br>")}</p>`:`<p class="note" style="margin:0 0 8px">${esc(x.ref)}</p>`}<div class="grid2">${locCliCampos("lk",quem)}</div><p class="err" id="lkErr"></p></div>
     <footer><button class="btn" data-close-btn>Cancelar</button><button class="btn pri" id="lkOk">Gerar o link</button></footer>`},()=>{$("#lkOk").onclick=async()=>{const tel=$("#lk_ctel").value.replace(/\D/g,"");if(tel.length<10||tel.length>13){$("#lkErr").textContent="Informe o WhatsApp com DDD, para enviar o link.";return}
       const em=$("#lk_cemail").value.trim();if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){$("#lkErr").textContent="E-mail inválido.";return}const bt=$("#lkOk");bt.disabled=true;bt.textContent="Gerando o link…";
       try{const r=await criar(x,{nome:nomePessoa($("#lk_cnome").value),tel,em});closeModal();renderLocFic();fichaLinkDialog({...r.data,papel:tipo},r.id)}catch(er){bt.disabled=false;bt.textContent="Gerar o link";if(er.dupLink){admLinkDupAviso(er.dupLink,()=>{S.lkDupSegue=1;$("#ltLink").click()});return}$("#lkErr").textContent=er.message}}})};
@@ -6156,7 +6213,7 @@ const lfQval=id=>$("#"+id)?.value||"";
 function lfQligar(id,cb){const g=$("#"+id);if(!g)return;g.onchange=()=>cb&&cb(g.value)}
 // captação (ficha do proprietário): o imóvel é novo, não está na carteira; os campos seguem a ficha de locação
 const LOC_COND_TIPOS=["Apartamento","Sala","Loja"];
-function locNovoImovelHtml(pre){return `<label class="f">Tipo do imóvel *<select class="sel" id="${pre}_ntipo"><option value="">Selecione…</option>${LOC_UF_TIPOS.map(t=>`<option>${t}</option>`).join("")}</select></label>
+function locNovoImovelHtml(pre){return `<label class="f">Tipo do imóvel *<select class="sel" id="${pre}_ntipo"><option value="">Selecione…</option>${LOC_UF_TIPOS.map(t=>`<option>${t}</option>`).join("")}</select></label>${/^lt/.test(pre)?`<span class="lfbr" aria-hidden="true"></span>`:""}
   <label class="f">Região *<input class="inp" id="${pre}_nreg" list="${pre}_nregL" autocomplete="off" placeholder="Ex.: Park Sul"><datalist id="${pre}_nregL">${REGIOES.map(r=>`<option value="${esc(r)}">`).join("")}</datalist></label>
   <label class="f" data-tp="ap,com,casa" data-condl>Condomínio / residencial *<input class="inp" id="${pre}_ncond" list="${pre}_ncondL" autocomplete="off" placeholder="Ex.: Prime Residence"><datalist id="${pre}_ncondL">${condOpts().map(c=>`<option value="${esc(c)}">`).join("")}</datalist></label><label class="f" data-tp="ap,com">Bloco / torre<input class="inp" id="${pre}_nbloco" placeholder="Ex.: E"></label>
   <label class="f" data-tp="ap,com" data-unl id="${pre}_nunL">Nº do apartamento<input class="inp" id="${pre}_nun" placeholder="Ex.: 708"></label><label class="f" data-tp="casa,lote">Quadra<input class="inp" id="${pre}_nquadra" placeholder="Ex.: SMPW Quadra 26"></label><label class="f" data-tp="casa,lote" data-lotel>Lote / conjunto<input class="inp" id="${pre}_nlote" placeholder="Ex.: Conjunto 4, Lote 12"></label><label class="f" data-tp="casa,lote">Endereço / complemento<input class="inp" id="${pre}_nend" placeholder="Ex.: Park Way, Brasília/DF"></label>`}
@@ -6408,23 +6465,37 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-admcond]")
 /* v228: um proprietário com várias unidades · replica o cadastro (mesmo proprietário e mesmas condições) para outro imóvel; cada unidade gera o seu contrato */
 /* v228: mais de um imóvel do mesmo proprietário já no envio da ficha · mesmas condições, só muda a unidade/endereço.
    Ao enviar: um contrato de administração para cada imóvel. Quando a ficha chega, cada unidade recebe a sua cópia da ficha (cada uma gera o seu contrato e o seu anúncio). */
-function admUnxHtml(pre){return `<div id="${pre}_unx" class="admunx" style="grid-column:1/-1"></div><button type="button" class="btn sm" id="${pre}_unAdd" style="grid-column:1/-1;justify-self:start">+ Adicionar outro imóvel do mesmo proprietário</button>`}
-function admUnxLigar(pre){const box=$(`#${pre}_unx`),add=$(`#${pre}_unAdd`);if(!box||!add)return;
-  const num=()=>[...box.querySelectorAll(".admunx-r")].forEach((r,i)=>{r.querySelector(".admunx-t").textContent="Imóvel "+(i+2)+" · mesmo proprietário e mesmas condições"});
-  add.onclick=()=>{const r=document.createElement("div");r.className="admunx-r";r.innerHTML=`<div class="admunx-h"><b class="admunx-t"></b><button type="button" class="btn sm ghost admunx-x" aria-label="Remover este imóvel">✕</button></div><div class="grid2"><label class="f">Bloco / torre<input class="inp ux-bl" placeholder="Igual ao 1º, se for o mesmo"></label><label class="f">Nº da unidade *<input class="inp ux-un" placeholder="Ex.: 403"></label><label class="f" style="grid-column:1/-1">Endereço (só se for diferente do 1º)<input class="inp ux-end" placeholder="Deixe em branco se for o mesmo endereço"></label><label class="f">Valor de anúncio (R$) *<input class="inp ux-an" inputmode="decimal" placeholder="Ex.: 4.000"></label></div>`;
-    r.querySelector(".admunx-x").onclick=()=>{r.remove();num()};box.appendChild(r);num();r.querySelector(".ux-un").focus()}}
-function admUnxLer(pre,x){const R=[...document.querySelectorAll(`#${pre}_unx .admunx-r`)];const nv=x.novo||{};const vistos=new Set([semAcento(x.ref)]);
-  return R.map((r,i)=>{const g=c=>frase(r.querySelector(c).value||"");const un=g(".ux-un"),bl=g(".ux-bl")||nv.bloco||"",end=g(".ux-end")||nv.end||"",an=numBR(r.querySelector(".ux-an").value);
-    if(!un)throw new Error("Informe o nº da unidade do imóvel "+(i+2)+".");if(!(an>0))throw new Error("Informe o valor de anúncio do imóvel "+(i+2)+".");
-    const novo={...nv,bloco:bl,unidade:un,end};const ref=[novo.tipo?novo.tipo+" "+un:un,bl?"Bloco "+bl.replace(/^bloco\s*/i,""):"",novo.cond,end,novo.reg].filter(Boolean).join(" · ");
-    if(vistos.has(semAcento(ref)))throw new Error("O imóvel "+(i+2)+" está repetido.");vistos.add(semAcento(ref));return {ref,novo,anun:an}})}
+/* v237: os imóveis extras ficam embaixo (depois das condições) e têm os mesmos campos do imóvel 1 (tipo, região, condomínio, bloco, unidade, endereço) + o valor de anúncio.
+   Uma tabelinha mostra Imóvel 1, Imóvel 2, Imóvel 3… O proprietário preenche uma ficha só; cada imóvel vira o seu cadastro e o seu contrato. */
+function admUnxHtml(pre){return `<div class="admunxw" style="grid-column:1/-1"><div id="${pre}_unRes" class="admunres" hidden></div><div id="${pre}_unx" class="admunx"></div><button type="button" class="btn admunxbtn" id="${pre}_unAdd"><span class="aubp" aria-hidden="true">+</span><span class="aubt"><b>Adicionar imóvel</b><small>Mais imóveis do mesmo proprietário</small></span></button></div>`}
+function admUnxLigar(pre){const box=$(`#${pre}_unx`),add=$(`#${pre}_unAdd`),res=$(`#${pre}_unRes`);if(!box||!add)return;let seq=0;
+  const linhas=()=>[...box.querySelectorAll(".admunx-r")];
+  const tabela=()=>{const R=linhas();if(!R.length){res.hidden=true;res.innerHTML="";return}const um=locLerNovoImovel(pre);
+    const it=[[1,um.erro?"":um.ref,um.erro?"Preencha o imóvel 1 acima":"",numBR($(`#${pre}_anun`)?.value||"")],...R.map((r,i)=>{const n=locLerNovoImovel(r.dataset.rp);return [i+2,n.erro?"":n.ref,n.erro||"",numBR(r.querySelector(".ux-an").value)]})];
+    res.hidden=false;res.innerHTML=`<p class="admunres-h">Imóveis deste cadastro · ${it.length} · o proprietário preenche uma ficha só e cada imóvel ganha o seu contrato</p><table class="tbl"><tbody>${it.map(([n,ref,er,an])=>`<tr><td><b>Imóvel ${n}</b></td><td>${ref?esc(ref):`<span class="s">${esc(er)}</span>`}</td><td class="n">${an>0?brlV(an):"—"}</td></tr>`).join("")}</tbody></table>`};
+  const num=()=>{linhas().forEach((r,i)=>{r.querySelector(".admunx-t").textContent="Imóvel "+(i+2)});tabela()};
+  add.onclick=()=>{const rp=pre+"u"+(++seq);const r=document.createElement("div");r.className="admunx-r";r.dataset.rp=rp;
+    r.innerHTML=`<div class="admunx-h"><b class="admunx-t"></b><span class="note">mesmo proprietário e mesmas condições</span><button type="button" class="btn sm ghost admunx-x" aria-label="Remover este imóvel">✕</button></div><div class="grid2">${locNovoImovelHtml(rp)}<label class="f">Valor de anúncio (R$) *<input class="inp ux-an" inputmode="decimal" placeholder="Ex.: 4.000"></label></div>`;
+    box.appendChild(r);
+    /* já vem com o tipo, a região, o condomínio e o endereço do imóvel 1 (é só trocar a unidade) */
+    ["ntipo","nreg","ncond","nbloco","nquadra","nlote","nend"].forEach(k=>{const o=$(`#${pre}_${k}`),d=$(`#${rp}_${k}`);if(o&&d&&o.value)d.value=o.value});
+    tipoLigar(rp+"_ntipo");r.querySelector(".admunx-x").onclick=()=>{r.remove();num()};r.addEventListener("input",tabela);r.addEventListener("change",tabela);num();($(`#${rp}_nun`)&&!$(`#${rp}_nun`).closest("[hidden]")?$(`#${rp}_nun`):r.querySelector(".ux-an")).focus()};
+  const fs=box.closest("fieldset");if(fs){fs.addEventListener("input",e=>{if(!e.target.closest(".admunx-r"))tabela()});fs.addEventListener("change",e=>{if(!e.target.closest(".admunx-r"))tabela()})}}
+function admUnxLer(pre,x){const R=[...document.querySelectorAll(`#${pre}_unx .admunx-r`)];const vistos=new Set([semAcento(x.ref)]);
+  return R.map((r,i)=>{const n=locLerNovoImovel(r.dataset.rp);if(n.erro)throw new Error("Imóvel "+(i+2)+": "+n.erro);const an=numBR(r.querySelector(".ux-an").value);
+    if(!(an>0))throw new Error("Informe o valor de anúncio do imóvel "+(i+2)+".");
+    if(vistos.has(semAcento(n.ref)))throw new Error("O imóvel "+(i+2)+" está repetido.");vistos.add(semAcento(n.ref));return {ref:n.ref,novo:n.novo,anun:an}})}
 async function admUnxCriar(pid,pd,ux){const em=nowISO(),por=S.sessao?.nome||"";
   for(const u of ux){const ref=db.collection("locprocs").doc();const d={};["atividade","pct","adm","corretor","corrEmail","cliNome","cliTel","cliEmail","republicado","proposta","deProc","carteira"].forEach(k=>{if(pd[k]!=null&&pd[k]!=="")d[k]=pd[k]});
     await ref.set({...d,kind:"adm",ref:u.ref,imovelId:"",imovel:u.novo,valor:u.anun,anuncio:u.anun,status:"aberto",fichaDe:pid,unidades:pd.unidades,criadoEm:em,por:S.sessao?.id||"",porNome:por,hist:[{em,por,st:"aberto",obs:"Captação criada junto com "+pd.ref+" · mesmo proprietário e mesmas condições (a ficha é a mesma)"}]})}}
 /* quando a ficha do 1º imóvel chega, cada unidade irmã recebe a sua cópia (com a unidade e o endereço dela) */
 function admUnxSync(){if(!S.sessao||!locPode()||!S.locprocs||!S.fichas)return;
   for(const [pid,p] of S.locprocs){if(p.kind!=="adm"||!p.fichaDe||locFichas(pid).length)continue;const m=locPrincipal(locFichas(p.fichaDe));if(!m||m.status!=="recebida")continue;const fid="un_"+pid;if(S.fichas.get(fid))continue;
-    const nv=p.imovel||{};const dados={...(m.dados||{}),compl:[nv.cond,nv.bloco?"Bloco "+String(nv.bloco).replace(/^bloco\s*/i,""):"",nv.unidade?(nv.tipo||"Unidade")+" "+nv.unidade:""].filter(Boolean).join(" · ")||m.dados?.compl||""};if(nv.end)dados.end=nv.end;
+    /* v237: mesmo formato do imóvel 1 (complemento "Apartamento 403, Bloco B"; endereço "condomínio, endereço, região"), com os dados do cadastro inicial de cada imóvel */
+    const nv=p.imovel||{};const dados={...(m.dados||{}),compl:[nv.unidade?(nv.tipo||"Unidade")+" "+nv.unidade:"",nv.bloco?"Bloco "+String(nv.bloco).replace(/^bloco\s*/i,""):""].filter(Boolean).join(", ")||m.dados?.compl||""};
+    {const n1=S.locprocs.get(p.fichaDe)?.imovel||{};const e2=[nv.cond,nv.end,nv.reg].filter(Boolean).join(", ");
+      /* mesmo condomínio/endereço do imóvel 1: fica o endereço completo que o proprietário escreveu; se for outro lugar, usa o do cadastro inicial */
+      if(e2&&((nv.cond||"")!==(n1.cond||"")||(nv.end||"")!==(n1.end||"")))dados.end=e2;if(nv.tipo)dados.tipo=nv.tipo}
     ["matr","iptu","area"].forEach(k=>{dados[k]=""});const fd={};Object.keys(m).forEach(k=>{if(!["id","t"].includes(k))fd[k]=m[k]});Object.assign(fd,{procId:pid,ref:p.ref,dados,replicadaDe:m.id});
     S.fichas.set(fid,fd);db.doc("fichas/"+fid).set(fd).catch(()=>{S.fichas.delete(fid)});
     db.doc("locprocs/"+pid).update({unConferir:true,hist:locHist(p,p.status,"Ficha do proprietário recebida (cópia da ficha de "+(S.locprocs.get(p.fichaDe)?.ref||"")+") · conferir matrícula, IPTU e área desta unidade"),atualizadoEm:nowISO()}).catch(()=>{})}}
@@ -6948,7 +7019,7 @@ function arqB64(f){if(/^image\//.test(f.type))return fotoB64(f).then(b=>({nome:f
 async function autPublicaTela(t){
   S.autPub=true;document.documentElement.classList.add("autpub");
   let box=$("#autPub");if(!box){box=document.createElement("div");box.id="autPub";document.body.appendChild(box)}
-  box.innerHTML=`<div class="opw apw"><div class="opbrand"><b>PARK SUL</b><span>IMÓVEIS</span></div><div class="opcard" id="apMsg"><p class="note">Carregando…</p></div></div>`;
+  box.innerHTML=`<div class="opw apw">${opBrand()}<div class="opcard" id="apMsg"><p class="note">Carregando…</p></div></div>`;
   let info;try{info=await api("autInfo",{t})}catch(e){$("#apMsg").innerHTML=`<h2>Link indisponível</h2><p class="note">${esc(e.message)}</p>`;return}
   if(info.status!=="aguardando"){$("#apMsg").innerHTML=`<h2>Autorização já enviada</h2><p>Os seus dados já foram recebidos pela Park Sul Imóveis. O corretor ${esc(info.cond.corretor)} vai entrar em contato.</p>`;return}
   const c=info.cond;$("#apMsg").remove();
@@ -6976,7 +7047,7 @@ async function autPublicaTela(t){
     try{const anexos=[];for(const k of ["doc","iptu","esc"])for(const f of [...($("#aut_ax_"+k).files||[])].slice(0,4)){const x=await arqB64(f);anexos.push({campo:k,...x})}
       const {anexos:_,corrEmail,exc,prazo,com,corretor,creci,...dados}=a;dados.lgpd="Sim · termo LGPD versão "+LGPD_VER+" · "+new Date().toLocaleString("pt-BR");dados.mkt=$("#ap_mkt")?.checked?"Sim":"Não";
       await api("autEnviar",{t,dados,anexos,assin});
-      box.innerHTML=`<div class="opw apw"><div class="opbrand"><b>PARK SUL</b><span>IMÓVEIS</span></div><div class="opcard apfim"><div class="apok">✓</div><span class="opk">Autorização de venda</span><h2>Documento assinado e enviado ao corretor</h2><p>Obrigado! A sua autorização foi assinada e enviada para <b>${esc(c.corretor)}</b>, da Park Sul Imóveis.</p><p>Assim que o corretor assinar, você recebe a autorização completa no seu e-mail.</p><p class="note">Pode fechar esta página.</p></div></div>`;box.scrollTop=0;window.scrollTo({top:0})}
+      box.innerHTML=`<div class="opw apw">${opBrand()}<div class="opcard apfim"><div class="apok">✓</div><span class="opk">Autorização de venda</span><h2>Documento assinado e enviado ao corretor</h2><p>Obrigado! A sua autorização foi assinada e enviada para <b>${esc(c.corretor)}</b>, da Park Sul Imóveis.</p><p>Assim que o corretor assinar, você recebe a autorização completa no seu e-mail.</p><p class="note">Pode fechar esta página.</p></div></div>`;box.scrollTop=0;window.scrollTo({top:0})}
     catch(e){b.disabled=false;b.textContent="Assinar e enviar ao corretor";$("#autErr").textContent=e.message}};
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-lpcl]");if(!b)return;e.preventDefault();e.stopPropagation();clDialog(b.dataset.lpcl)},true);
@@ -7614,7 +7685,7 @@ function comAnivLigar(box){$("#anOk").onclick=()=>{const a0={ativo:$("#an_on").c
 /* ---- descadastro pelo link do e-mail ---- */
 async function mktSairTela(tok){document.documentElement.classList.add("ospub");let box=$("#osPub");if(!box){box=document.createElement("div");box.id="osPub";document.body.appendChild(box)}
   const i=tok.lastIndexOf(".");const e=tok.slice(0,i),t=tok.slice(i+1);
-  box.innerHTML=`<div class="opw"><div class="opbrand"><b>PARK SUL</b><span>IMÓVEIS</span></div><div class="opcard"><span class="opk">Comunicações por e-mail</span><h2>Descadastrar</h2><p class="note">${esc(e)}</p><p>Você deixa de receber as campanhas de e-mail da Park Sul Imóveis (ofertas, novidades e comunicados). Avisos sobre o seu contrato continuam chegando normalmente.</p><div class="placoes"><button class="btn pri" type="button" id="msOk">Confirmar</button></div><p class="err" id="msErr"></p></div></div>`;
+  box.innerHTML=`<div class="opw">${opBrand()}<div class="opcard"><span class="opk">Comunicações por e-mail</span><h2>Descadastrar</h2><p class="note">${esc(e)}</p><p>Você deixa de receber as campanhas de e-mail da Park Sul Imóveis (ofertas, novidades e comunicados). Avisos sobre o seu contrato continuam chegando normalmente.</p><div class="placoes"><button class="btn pri" type="button" id="msOk">Confirmar</button></div><p class="err" id="msErr"></p></div></div>`;
   const cTok=new URLSearchParams(location.search).get("c")||"";
   $("#msOk").onclick=async()=>{const b=$("#msOk");b.disabled=true;try{await api("mktSair",{e,t,c:cTok});box.querySelector(".opcard").innerHTML=`<span class="opk">Comunicações por e-mail</span><h2>Pronto</h2><p>Você foi descadastrado e não vai mais receber as campanhas de e-mail da Park Sul Imóveis. Se mudar de ideia, é só nos avisar.</p>`}catch(er){$("#msErr").textContent=er.message;b.disabled=false}}}
 
@@ -9303,7 +9374,9 @@ const ENC_MOTIVOS=["Desistência","Quebra de contrato","Encerramento do contrato
 const tipoGrupo=t=>({Apartamento:"ap","Sala comercial":"com",Sala:"com",Loja:"com",Casa:"casa",Lote:"lote","Galpão":"lote","Prédio":"lote"}[t]||(t?"out":""));
 const condOpts=()=>{try{return [...new Set([...(S.conds?S.conds.values():[])].map(c=>c.nome).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR"))}catch(x){return []}};
 function tipoLigar(selId){const sel=$("#"+selId);if(!sel)return;const root=sel.closest(".bd,.opcard,form,section")||document;const UN={ap:"Nº do apartamento *",com:"Nº da sala / loja *",out:"Unidade (se houver)"};
-  const ap=()=>{const g=tipoGrupo(sel.value);root.querySelectorAll("[data-tp]").forEach(l=>{l.hidden=!g||!(g==="out"||l.dataset.tp.split(",").includes(g))});root.querySelectorAll("[data-unl]").forEach(x=>x.firstChild.textContent=UN[g]||"Unidade");root.querySelectorAll("[data-condl]").forEach(x=>x.firstChild.textContent=g==="casa"?"Condomínio (se for casa em condomínio)":g==="com"?"Edifício / condomínio *":"Residencial / condomínio *");root.querySelectorAll("[data-lotel]").forEach(x=>x.firstChild.textContent=g==="casa"?"Casa nº":"Lote / conjunto")};
+  /* v237: cada imóvel extra (.admunx-r) tem o seu próprio tipo; um não mexe nos campos do outro */
+  const meu=sel.closest(".admunx-r"),q=s=>[...root.querySelectorAll(s)].filter(x=>x.closest(".admunx-r")===meu);
+  const ap=()=>{const g=tipoGrupo(sel.value);q("[data-tp]").forEach(l=>{l.hidden=!g||!(g==="out"||l.dataset.tp.split(",").includes(g))});q("[data-unl]").forEach(x=>x.firstChild.textContent=UN[g]||"Unidade");q("[data-condl]").forEach(x=>x.firstChild.textContent=g==="casa"?"Condomínio (se for casa em condomínio)":g==="com"?"Edifício / condomínio *":"Residencial / condomínio *");q("[data-lotel]").forEach(x=>x.firstChild.textContent=g==="casa"?"Casa nº":"Lote / conjunto")};
   sel.addEventListener("change",ap);ap()}
 const endQL=(q,l,e,g)=>[q?(/^(quadra|qd)/i.test(q)?q:"Quadra "+q):"",l?(/^(lote|casa|conj)/i.test(l)?l:(g==="casa"?"Casa ":"Lote ")+l):"",e].filter(Boolean).join(" · ");
 const EP_TIPOS=["Apartamento","Casa","Sala comercial","Loja","Lote","Galpão","Outro"];   // mesmos tipos da ficha de locação
@@ -9330,8 +9403,8 @@ function solNovaEquipe(){openModal({body:`<header><h2>Nova solicitação de deso
   <footer><button class="btn" data-close-btn>Cancelar</button><button class="btn pri" id="epEqOk">Incluir solicitação</button></footer>`},()=>{const ler=epLigar();$("#epEqOk").onclick=async()=>{const d=ler();if(d.erro){$("#epErr").textContent=d.erro;return}const b=$("#epEqOk");b.disabled=true;b.textContent="Incluindo…";
     try{await api("encPedidoEquipe",d);await sincronizar(false);closeModal();toast("Solicitação incluída");S.encFil="novas";renderEncerr()}catch(er){$("#epErr").textContent=er.message;b.disabled=false;b.textContent="Incluir solicitação"}}})}
 async function encPedidoTela(sol){document.documentElement.classList.add("ospub");let box=$("#osPub");if(!box){box=document.createElement("div");box.id="osPub";document.body.appendChild(box)}
-  if(sol&&sol!=="1"){box.innerHTML=`<div class="opw"><div class="opbrand"><b>PARK SUL</b><span>IMÓVEIS</span></div><div class="opcard"><p class="note">Carregando…</p></div></div>`;try{await api("encSolInfo",{sol})}catch(er){box.querySelector(".opcard").innerHTML=`<h2 style="margin:0">Link indisponível</h2><p>${esc(er.message)}</p>`;return}}
-  box.innerHTML=`<div class="opw"><div class="opbrand"><b>PARK SUL</b><span>IMÓVEIS</span></div><div class="opcard" id="epCard"><h2 style="margin:0">Pedido de desocupação do imóvel</h2><p class="note" style="margin:0">Preencha para formalizar o encerramento da locação. A data e o horário do envio ficam registrados como a data oficial do seu pedido.</p>
+  if(sol&&sol!=="1"){box.innerHTML=`<div class="opw">${opBrand()}<div class="opcard"><p class="note">Carregando…</p></div></div>`;try{await api("encSolInfo",{sol})}catch(er){box.querySelector(".opcard").innerHTML=`<h2 style="margin:0">Link indisponível</h2><p>${esc(er.message)}</p>`;return}}
+  box.innerHTML=`<div class="opw">${opBrand()}<div class="opcard" id="epCard"><h2 style="margin:0">Pedido de desocupação do imóvel</h2><p class="note" style="margin:0">Preencha para formalizar o encerramento da locação. A data e o horário do envio ficam registrados como a data oficial do seu pedido.</p>
 ${epCampos("Seus dados")}
    <p class="err" id="epErr"></p><button class="btn pri" type="button" id="epOk" style="justify-self:stretch">Enviar pedido</button></div></div>`;
   const ler=epLigar();
@@ -9513,7 +9586,7 @@ async function osPublicaTela(t,previa){
   document.documentElement.classList.add("ospub");
   let box=$("#osPub");if(!box){box=document.createElement("div");box.id="osPub";document.body.appendChild(box)}
   const fechar=previa?`<button class="btn sm" type="button" id="osPubFechar">✕ Fechar a prévia</button>`:"";
-  box.innerHTML=`<div class="opw"><div class="opbrand"><b>PARK SUL</b><span>IMÓVEIS</span></div>${fechar}<div class="opcard"><p class="note">Carregando…</p></div></div>`;
+  box.innerHTML=`<div class="opw">${opBrand()}${fechar}<div class="opcard"><p class="note">Carregando…</p></div></div>`;
   if(previa)$("#osPubFechar").onclick=()=>{box.remove();document.documentElement.classList.remove("ospub")};
   let info;try{info=await api("osInfo",{t})}catch(e){box.querySelector(".opcard").innerHTML=`<h2>Link inválido</h2><p class="note">${esc(e.message)}</p>`;return}
   const card=box.querySelector(".opcard");
@@ -11043,10 +11116,11 @@ function integCarregar(){if(S.integSub){renderInteg();return}S.integSub=1;try{db
 
 /* v212 · Aviso de atualização: confere um arquivo pequeno (versao.json) publicado junto com o sistema.
    Se a versão publicada for diferente da que está aberta, mostra o aviso para a pessoa atualizar. */
-const SIS_VER="v237";
-const SIS_NOTAS="Campanhas de e-mail: Quem recebe virou botão de múltipla escolha, novas métricas (entregues, não receberam, abriram, clicaram, descadastraram) e link de descadastro em todos os e-mails.";
+const SIS_VER="v238";
+const SIS_NOTAS="Ficha do proprietário: vários imóveis com os mesmos campos (tabelinha Imóvel 1, 2, 3), cabeçalho novo com as condições do corretor e logomarca nas páginas do cliente.";
 /* v226 · histórico das versões: o que mudou e quais áreas cada uma afeta (aparece no aviso e no menu lateral) */
 const SIS_HIST=[
+ {v:"v238",d:"15/12/2026",itens:[["Ficha do proprietário","Ordem dos campos: corretor e tipo do imóvel; depois região, condomínio, bloco e número. O botão laranja + Adicionar imóvel (mais imóveis do mesmo proprietário) fica embaixo, depois das condições. Cada imóvel extra tem os mesmos campos do primeiro (tipo, região, condomínio, bloco, unidade e endereço), já vem com os dados do imóvel 1 e tem o seu valor de anúncio."],["Ficha do proprietário","Uma tabelinha mostra Imóvel 1, Imóvel 2, Imóvel 3… O proprietário preenche uma ficha só e cada imóvel ganha o seu cadastro e o seu contrato, com a unidade e o endereço certos."],["Ficha do proprietário","O link que o proprietário abre tem cabeçalho: Cadastro do proprietário · Administração de imóvel, o imóvel e o corretor captador, um por linha. As condições de administração vêm do que o corretor preencheu (intermediação do primeiro aluguel e taxa de administração)."],["Páginas do cliente","Fichas, desocupação e descadastro mostram a logomarca Park Sul | netimóveis com CNPJ, CRECI, telefones e site."],["Ficha do proprietário","Documentos sem asterisco: o proprietário consegue enviar a ficha mesmo sem algum documento (o sistema avisa o que falta) e manda depois pelo mesmo link."]]},
  {v:"v237",d:"15/12/2026",itens:[["Campanhas","Quem recebe agora é um botão: abre a lista com Locatários, Proprietários, Fiadores, Compradores, Clientes reprovados / desistentes e as listas importadas, para marcar quantos quiser."],["Métricas","Enviados, entregues, não receberam, abriram, clicaram e descadastraram, por campanha e no total."],["Descadastro","Todo e-mail de campanha leva o link Descadastrar. Quem se descadastra não recebe mais nenhuma campanha."],["Encerramento","Ação depois da saída ganhou Imóvel vendido pelo proprietário e Imóvel vendido pela imobiliária (também nos indicadores)."],["Ficha do proprietário","Primeiro escolhe pessoa física ou jurídica. Se for empresa, aparecem os dados do cartão CNPJ (CNPJ, razão social, nome fantasia, atividade e sede) e, logo abaixo, os dados da pessoa física que assina. O imóvel já vem preenchido com o cadastro inicial."],["Link repetido","Se o imóvel tiver mais de um link aguardando para o mesmo proprietário, dá para marcar e cancelar todos de uma vez antes de criar o novo."]]},
  {v:"v236",d:"14/12/2026",itens:[["Entrada","Abertura animada na tela de login: a logo Park Sul aparece, a Netimóveis cresce ao lado e vem a frase A conexão certa para quem sonha grande. Aparece uma vez por sessão e um toque pula."]]},
  {v:"v235",d:"14/12/2026",itens:[["Menu","Convidar corretor agora se chama Integração de novos membros (corretor e estagiário)."],["Integração","O seu nome, o seu time (Time 1 One ou Time Elite) e a liderança (Saulo ou Aurélio) entram sozinhos. Da pessoa convidada, só o nome, o WhatsApp e o e-mail."],["Anúncios","Baixa e ativação: as colunas ficam só com Dar baixa, Subir anúncio · Locação e Subir anúncio · Venda. Feitos e arquivados viram uma lista embaixo (últimos 30 dias), com Desfazer e Reativar."]]},
