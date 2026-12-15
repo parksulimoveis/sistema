@@ -2751,6 +2751,37 @@ html:not(.ehfull) .gtcad{display:none!important}
 html body .cadconv{display:flex;flex-direction:column;gap:2px;margin:0 0 12px;padding:10px 12px;border-radius:10px;border:1px solid color-mix(in srgb,#C1652F 40%,var(--line));background:color-mix(in srgb,#C1652F 7%,var(--surface))}
 html body .cadta{width:100%;min-height:58vh;font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap}
 html body .cadedit{color:#C1652F;font-weight:700}
+/* v235 · anúncios: 3 colunas + lista de feitos e arquivados */
+html body .anucols3{grid-template-columns:repeat(3,minmax(240px,1fr))}
+html body .ceic.in{background:#2563eb;color:#fff}
+html body .anufeitos td:last-child{white-space:nowrap;text-align:right}
+@media (max-width:760px){html body .anufeitos td:last-child{text-align:left;white-space:normal}html body .anufeitos{width:100%;min-width:0}}
+/* v236 · abertura animada (entrada) */
+#gIntro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 40%,#13233d 0%,#0B1628 60%,#070f1c 100%);color:#F3EFE8;font-family:Jost,Archivo,system-ui,sans-serif;overflow:hidden;cursor:pointer;transition:opacity .6s ease,transform .6s ease}
+#gIntro.gi-sai{opacity:0;transform:scale(1.04);pointer-events:none}
+body.gi-on #gate .gbox{opacity:0}
+#gate .gbox{transition:opacity .6s ease .1s}
+#gIntro .gi-wrap{text-align:center;padding:24px}
+#gIntro .gi-ola{margin:0 0 14px;font-size:clamp(15px,3.6vw,20px);letter-spacing:.04em;opacity:0;animation:giUp .7s ease .15s forwards}
+#gIntro .gi-psi{display:flex;justify-content:center;gap:clamp(6px,1.6vw,14px);font-weight:700;font-size:clamp(64px,18vw,128px);line-height:1;height:1.15em;align-items:flex-end}
+#gIntro .gi-l{display:inline-block;position:relative;opacity:0}
+#gIntro .gi-p{animation:giEsq .75s cubic-bezier(.2,.9,.3,1.2) .8s forwards}
+#gIntro .gi-s{animation:giCima .75s cubic-bezier(.2,.9,.3,1.2) .95s forwards;color:#C1652F}
+#gIntro .gi-i{animation:giDir .75s cubic-bezier(.2,.9,.3,1.2) 1.1s forwards}
+#gIntro .gi-psi{animation:giPulo .5s ease 1.75s}
+#gIntro .gi-dot{position:absolute;left:50%;top:-.42em;width:.2em;height:.2em;margin-left:-.1em;border-radius:50%;background:#C1652F;box-shadow:0 0 18px rgba(193,101,47,.65);opacity:0;animation:giBola 1s cubic-bezier(.3,0,.4,1) 1.85s forwards}
+#gIntro .gi-nome{margin:18px 0 6px;font-size:clamp(20px,5vw,30px);font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:0;animation:giUp .7s ease 2.55s forwards}
+#gIntro .gi-tag{margin:0;font-size:clamp(14px,3.4vw,18px);color:#d9cdbb;opacity:0;animation:giUp .7s ease 2.95s forwards}
+#gIntro .gi-sub{margin:10px 0 0;font-size:clamp(13px,3.2vw,16px);color:#F3EFE8;opacity:0;animation:giUp .7s ease 3.4s forwards}
+#gIntro .gi-cta{margin:26px 0 0;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#C1652F;opacity:0;animation:giUp .6s ease 3.95s forwards}
+#gIntro .gi-pular{position:absolute;right:16px;bottom:16px;background:transparent;border:1px solid rgba(243,239,232,.35);color:#F3EFE8;border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer}
+@keyframes giUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes giEsq{from{opacity:0;transform:translateX(-60vw) rotate(-20deg)}to{opacity:1;transform:none}}
+@keyframes giDir{from{opacity:0;transform:translateX(60vw) rotate(20deg)}to{opacity:1;transform:none}}
+@keyframes giCima{from{opacity:0;transform:translateY(-60vh)}to{opacity:1;transform:none}}
+@keyframes giPulo{0%,100%{transform:none}40%{transform:translateY(-.14em) scale(1.03)}70%{transform:translateY(.03em)}}
+@keyframes giBola{0%{opacity:0;transform:translateY(-1.6em)}35%{opacity:1;transform:translateY(0)}55%{transform:translateY(-.45em)}75%{transform:translateY(0)}87%{transform:translateY(-.12em)}100%{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){#gIntro{display:none}}
 </style>
 </head>
 <body>
@@ -2836,7 +2867,7 @@ html body .cadedit{color:#C1652F;font-weight:700}
       <button class="mtile finAdmTile finAdmMenu" type="button" data-goto="fin" data-area="fin" data-finmodo="adm" hidden><span class="mbadge" id="hbFinAdm2"></span><span class="mic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.6"/><path d="M6 10v5M18 10v5"/></svg></span><span class="mk">Contratos</span><b>Financeiro</b><span class="md">Pagamentos aos corretores: comissões para lançar, impostos, programação e relatórios.</span></button>
       <button class="mtile mincl" type="button" id="btnInclHome"><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M12 11v6M9 14h6"/></svg></span><span class="mk">Locação · Venda</span><b>Incluir imóvel</b><span class="md">Cadastre um imóvel captado para locação, venda ou os dois.</span></button>
       <button class="mtile" type="button" data-goto="plantao"><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.7.8 2.7 2.5 3 5.2"/></svg></span><span class="mk">Corretores</span><b>Plantão</b><span class="md">Escala da semana: escolha os seus plantões.</span></button>
-      <button class="mtile" type="button" data-cadconv><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c.8-4 3.7-6 7-6s6.2 2 7 6"/><path d="M19 8v6M16 11h6"/></svg></span><span class="mk">Equipe</span><b>Convidar corretor</b><span class="md">Link de cadastro para um novo corretor ou estagiário.</span></button>
+      <button class="mtile" type="button" data-cadconv><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c.8-4 3.7-6 7-6s6.2 2 7 6"/><path d="M19 8v6M16 11h6"/></svg></span><span class="mk">Corretor e estagiário</span><b>Integração de novos membros</b><span class="md">Gere o link de cadastro e envie para quem vai entrar na equipe.</span></button>
       <button class="mtile" type="button" data-goto="meu"><span class="mbadge" id="meuBadge" hidden></span><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></span><span class="mk"><span class="mkl">Desempenho · financeiro</span><span class="mks">Desempenho</span></span><b>Meu painel</b><span class="md">Seu desempenho, recebíveis, check-in e agenda num lugar só.</span></button>
       <button class="mtile" type="button" data-goto="com"><span class="mbadge" id="hbMkt"></span><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></span><span class="mk">Fotos · vídeos</span><b>Marketing</b><span class="md">Agenda de fotos e vídeos dos imóveis, e-mail marketing e comunicados.</span></button>
       <button class="mtile" type="button" data-osabrir><span class="mbadge" id="hbOs"></span><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><span class="mk">Manutenção</span><b>Abrir O.S.</b><span class="md">Abrir chamado de manutenção do imóvel.</span></button>
@@ -10569,10 +10600,19 @@ function renderAnuncios(){const box=$("#anuBox");if(!box)return;const L=anuItens
   box.innerHTML=`<div class="kbhead anuhead"><p class="note">Em cima, o que fazer <b>nos próximos 5 dias úteis</b> (prazo que cai no fim de semana vem para a sexta) (o que passou do dia fica em <b>Atrasados</b>). Embaixo, <b>todos os anúncios</b> por situação. Dar baixa: imóvel alugado (chaves entregues) ou vendido. Subir anúncio: encerramento (até 1 dia antes da vistoria de saída), administração assinada ou avulso.</p>
     ${anuPode()?`<button class="btn pri anunovo" type="button" id="anuNovo">＋ Subir anúncio</button>`:""}</div>
     <div class="kbcols anusem">${col("⚠ Atrasados","prazo vencido",atr,"atras")}${dias.map((d,i)=>{const D=anuDia(d);return col(d===hj?"Hoje":D.dw.charAt(0).toUpperCase()+D.dw.slice(1),D.dm+(d===hj?" · "+D.dw:""),semana(d),d===hj?"hoje":"dia")}).join("")}</div>
-    <h3 class="subt" style="margin-top:20px">Todos os anúncios</h3>${arqFiltroHtml("anu","Feitos e arquivados",FT.length+A.length)}
-    <div class="kbcols anucols">${col("Dar baixa","alugado ou vendido",ord(pend.filter(x=>x.acao==="baixar")),"baixar")}${col("Subir anúncio · Locação","nova administração, encerramento, avulso",ord(pend.filter(x=>x.acao==="subir"&&anuEhLoc(x))),"subir")}${col("Subir anúncio · Venda","autorização de venda, encerramento, avulso",ord(pend.filter(x=>x.acao==="subir"&&anuEhVenda(x))),"subirv")}${col("Feitos","baixas e publicações",FT,"feito")}<section class="kbcol anucol c-arq"><header><b>Arquivados</b><span class="kbn">${A.length}</span><small>anúncios baixados · dá para reativar</small></header><div class="kblist">${A.map(anuArqCard).join("")||`<p class="kbvz">Nenhum anúncio arquivado no período</p>`}</div></section></div>`;
+    <h3 class="subt" style="margin-top:20px">Todos os anúncios</h3>
+    <div class="kbcols anucols anucols3">${col("Dar baixa","alugado ou vendido",ord(pend.filter(x=>x.acao==="baixar")),"baixar")}${col("Subir anúncio · Locação","nova administração, encerramento, avulso",ord(pend.filter(x=>x.acao==="subir"&&anuEhLoc(x))),"subir")}${col("Subir anúncio · Venda","autorização de venda, encerramento, avulso",ord(pend.filter(x=>x.acao==="subir"&&anuEhVenda(x))),"subirv")}</div>
+    <h3 class="subt" style="margin-top:20px">Feitos e arquivados</h3>${arqFiltroHtml("anu","Feitos e arquivados",FT.length+A.length)}${anuFeitosLista(FT,A)}`;
   if($("#anuNovo"))$("#anuNovo").onclick=anuNovo}
 function anuNovo(){anuFichaDialog(null)}
+/* v235: feitos e arquivados saem das colunas e viram lista (últimos 30 dias pelo filtro acima) · ✓ feito · ! arquivado */
+function anuFeitosLista(FT,A){const pode=anuPode();const R=[...FT.map(x=>({x,em:String(x.feito.em||""),arq:false})),...A.map(x=>({x,em:String(x.a.em||""),arq:true}))].sort((a,b)=>b.em.localeCompare(a.em));
+  if(!R.length)return `<p class="note" style="margin:8px 0">Nada feito ou arquivado no período.</p>`;const tudo=S.anuTudo||R.length<=6;const V=tudo?R:R.slice(0,5);
+  const lin=({x,em,arq})=>{const sit=arq?`Arquivado · ${x.fin==="venda"?"venda":"locação"}${x.a.mot?" · "+x.a.mot:""}`:(x.acao==="baixar"?"Baixa feita":"Publicado")+(x.fins?" · "+x.fins:"");const por=arq?x.a.por:x.feito.por;const pt=arq?x.a.portais:x.feito.portais;
+    const bt=!pode?"":arq?`<button class="btn sm bt-okv" type="button" data-anureat="${esc(x.id)}" data-fin="${esc(x.fin)}">↺ Reativar</button>`:`<button class="btn sm ghost" type="button" data-anuok="${esc(x.k)}">Desfazer</button>`;
+    return `<tr><td class="cen"><span class="ceic ${arq?"in":"ok"}" aria-label="${arq?"Arquivado":"Feito"}">${arq?"!":"✓"}</span><b>${esc(x.tit)}</b><small class="s" style="display:block">${esc(arq?[x.cod,x.bairro].filter(Boolean).join(" · "):x.sub||"")}</small></td><td data-l="Situação">${esc(sit)}${pt?`<small class="s" style="display:block">${esc(anuPortTxt(pt))}</small>`:""}</td><td class="ced" data-l="Data">${esc(dBR(em.slice(0,10)))}${por?" · "+esc(String(por).split(" ")[0]):""}</td><td data-l="Ação">${bt}</td></tr>`};
+  return `<div class="cetabw"><table class="cetab anufeitos"><thead><tr><th>Imóvel</th><th>Situação</th><th>Data</th><th></th></tr></thead><tbody>${V.map(lin).join("")}</tbody></table></div>${R.length>6?`<button class="btn sm ghost" type="button" data-anutudo style="margin-top:6px">${tudo?"Mostrar menos":"Ver lista completa ("+R.length+")"}</button>`:""}`}
+document.addEventListener("click",e=>{if(!e.target.closest("[data-anutudo]"))return;S.anuTudo=!S.anuTudo;renderAnuncios()});
 /* v202: publicar (subir anúncio) → cadastra/atualiza o imóvel em Imóveis disponíveis, com link do Netimóveis e o que o sistema já sabe */
 function anuPre(x){const [src,...r]=x.k.split(":");const id=r.join(":");const I=x.info||{};const num=v=>{const n=typeof clNum==="function"?clNum(v):Number(String(v||"").replace(/\./g,"").replace(",","."));return n>0?n:null};
   const ft=semAcento(String(x.fins||"")+" "+String(x.fin||I.fin||"")).toLowerCase();const fin=/ambos|venda e loca/.test(ft)?"ambos":/venda/.test(ft)?"venda":"locacao";
@@ -10959,10 +10999,11 @@ function integCarregar(){if(S.integSub){renderInteg();return}S.integSub=1;try{db
 
 /* v212 · Aviso de atualização: confere um arquivo pequeno (versao.json) publicado junto com o sistema.
    Se a versão publicada for diferente da que está aberta, mostra o aviso para a pessoa atualizar. */
-const SIS_VER="v234";
-const SIS_NOTAS="Novos cadastros de corretor e estagiário, com os documentos CCI e TCI prontos para assinatura.";
+const SIS_VER="v235";
+const SIS_NOTAS="Integração de novos membros com time e liderança automáticos e Anúncios com Feitos e arquivados em lista.";
 /* v226 · histórico das versões: o que mudou e quais áreas cada uma afeta (aparece no aviso e no menu lateral) */
 const SIS_HIST=[
+ {v:"v235",d:"14/12/2026",itens:[["Menu","Convidar corretor agora se chama Integração de novos membros (corretor e estagiário)."],["Integração","O seu nome, o seu time (Time 1 One ou Time Elite) e a liderança (Saulo ou Aurélio) entram sozinhos. Da pessoa convidada, só o nome, o WhatsApp e o e-mail."],["Anúncios","Baixa e ativação: as colunas ficam só com Dar baixa, Subir anúncio · Locação e Subir anúncio · Venda. Feitos e arquivados viram uma lista embaixo (últimos 30 dias), com Desfazer e Reativar."]]},
  {v:"v234",d:"14/12/2026",itens:[["Menu","Convidar corretor: qualquer corretor gera o link de cadastro para um novo corretor ou estagiário (com o nome dele, a equipe e a liderança)."],["Gestão","Cadastros de novos colaboradores: a gerência recebe o cadastro (pasta própria e privada no Drive), baixa tudo num único PDF, revisa e edita o CCI e o TCI (corretor) ou o TCI (estagiário) e baixa em PDF ou Word para assinatura. Com aceite da LGPD."]]},
  {v:"v233",d:"14/12/2026",itens:[["Locação · Anúncios","Ao marcar Baixa do anúncio solicitada no checklist da locação, o imóvel vai na hora para Baixa e ativação › Dar baixa, sem esperar a entrega das chaves."]]},
  {v:"v232",d:"14/12/2026",itens:[["Menu lateral","O botão de menu (☰) agora aparece para toda a equipe, não só para a gerência. Cada pessoa vê só as opções que tem acesso."]]},
@@ -11197,7 +11238,8 @@ const CAD_MODELOS={"cci": "#T CONTRATO DE PARCERIA E MÚTUA COLABORAÇÃO ENTRE\
    Ficha própria (tipo "cadcorr"), independente das fichas de imóvel. Link enviado ao novo corretor/estagiário.
    Equipe: Sniper Team One (liderança Saulo) ou Team Elite (liderança Aurélio). Sem a opção "Snipers".
    Quando chega: ver a ficha, cobrar documentos e gerar os documentos para assinatura (corretor: CCI + TCI; estagiário: TCI). */
-const CAD_EQ={"Sniper Team One":"Saulo","Team Elite":"Aurélio"};
+const CAD_EQ={"Time 1 One":"Saulo","Time Elite":"Aurélio"}; /* v235: só os dois times (sem Sniper), com os nomes do cadastro da equipe */
+const cadEuTime=()=>{const id=S.sessao?.id||"";const c=S.corr?.get(id)||[...(S.corr||new Map()).entries()].map(([k,v])=>({...v,_id:k})).find(x=>semAcento(x.nome||"")===semAcento(S.sessao?.nome||""))||null;const k=c?(c._id||id):"";const t=c?(c.time||(typeof LOC_TIME_PADRAO!=="undefined"&&LOC_TIME_PADRAO[k])||""):"";return CAD_EQ[t]?t:""};
 const CAD_LGPD="Autorizo a Park Sul Imóveis a tratar os meus dados pessoais e documentos informados nesta ficha (Lei nº 13.709/2018 · LGPD) para o meu cadastro, a formalização da parceria ou contratação, a criação dos meus acessos aos sistemas, o cadastro na rede Netimóveis e o cumprimento de obrigações legais. Os dados ficam guardados com segurança, com acesso restrito, pelo tempo necessário a essas finalidades e aos prazos legais. Posso pedir acesso, correção ou exclusão dos meus dados pelo e-mail da Park Sul.";
 const CAD_SEMIND="Ninguém, vim por conta própria";
 FICHA_INFO.cadcorr={mod:"cad",titulo:"Novos cadastros · Corretor e estagiário",quem:"novo corretor ou estagiário",intro:"Ficha de cadastro para quem está ingressando na Park Sul Imóveis. Preencha com atenção e com dados atualizados.",sub:"FICHA DE CADASTRO · CORRETOR E ESTAGIÁRIO",msg:"o seu cadastro na Park Sul Imóveis",cob:"o seu cadastro"};
@@ -11246,21 +11288,21 @@ function cadTela(){const fil=S.cadFil||"aguardando";const L=cadLista();
     :`<div class="caglist">${V.map(linha).join("")}</div>`;
   openModal({reabrir:"cadTela",body:`<header><h2>Cadastros de novos colaboradores</h2><button class="btn ghost x" data-close-btn>Fechar</button></header>
   <div class="bd"><p class="note" style="margin:0 0 10px">Ficha de cadastro de quem está ingressando na Park Sul. Vocês mandam o link, a pessoa preenche e anexa os documentos. Quando chega, é só conferir e <b>gerar os documentos para assinatura</b> (corretor: CCI e TCI · estagiário: TCI).</p>
-   <div class="seg" role="group" aria-label="Tipo de integração" style="margin:0 0 10px"><button type="button" aria-pressed="true">Corretor e estagiário</button><button type="button" disabled title="Em breve">Colaborador · em breve</button></div><div class="placoes"><button class="btn pri" type="button" id="cadNova">+ Convidar corretor ou estagiário</button></div>
+   <div class="seg" role="group" aria-label="Tipo de integração" style="margin:0 0 10px"><button type="button" aria-pressed="true">Corretor e estagiário</button><button type="button" disabled title="Em breve">Colaborador · em breve</button></div><div class="placoes"><button class="btn pri" type="button" id="cadNova">+ Integração de novo membro</button></div>
    <div class="seg" role="group" aria-label="Situação" style="margin:10px 0">${[["aguardando","Aguardando"],["recebida","Recebidos"],["arq","Arquivados"]].map(([k,l])=>`<button type="button" data-cadfil="${k}" aria-pressed="${fil===k}">${l} (${grp[k].length})</button>`).join("")}</div>
    ${corpo}</div>`},()=>{$("#cadNova").onclick=cadNova})}
 
-function cadNova(){const eu=S.sessao?.nome||"";const eqAt=S.cadEq||"";openModal({sm:1,body:`<header><h2>Convidar corretor ou estagiário</h2><button class="btn ghost x" data-close-btn>Fechar</button></header>
-  <div class="bd"><p class="note" style="margin:0 0 8px">Preencha os seus dados e os da pessoa convidada. Depois é só enviar o link para ela.</p><div class="grid2">
-   <label class="f full">Seu nome (quem está convidando) *<input class="inp" id="cn_ind" value="${esc(eu)}"></label>
+function cadNova(){const eu=S.sessao?.nome||"";const eqAt=cadEuTime()||S.cadEq||"";openModal({sm:1,body:`<header><h2>Integração de novos membros</h2><button class="btn ghost x" data-close-btn>Fechar</button></header>
+  <div class="bd"><p class="note" style="margin:0 0 8px"><b>Corretor e estagiário.</b> O seu nome, o seu time e a liderança já vêm preenchidos. Coloque o nome, o WhatsApp e o e-mail da pessoa, gere o link e envie para ela.</p><div class="grid2">
+   <label class="f full">Seu nome *<input class="inp" id="cn_ind" value="${esc(eu)}" ${S.full?"":"readonly"}></label>
    <label class="f">Sua equipe *<select class="sel" id="cn_eq"><option value="">Selecione…</option>${Object.keys(CAD_EQ).map(k=>`<option ${k===eqAt?"selected":""}>${k}</option>`).join("")}</select></label>
    <label class="f">Sua liderança<input class="inp" id="cn_lid" value="${esc(CAD_EQ[eqAt]||"")}" readonly tabindex="-1"></label>
-   <label class="f full">Nome completo da pessoa convidada *<input class="inp" id="cn_nome" autocomplete="off"></label>
+   <label class="f full">Nome da pessoa convidada *<input class="inp" id="cn_nome" autocomplete="off" placeholder="Só o nome: o restante ela preenche no link"></label>
    <label class="f">WhatsApp dela *<input class="inp" id="cn_tel" inputmode="tel" placeholder="(61) 9 9999-9999"></label><label class="f">E-mail dela<input class="inp" id="cn_em" inputmode="email"></label></div>
    <p class="err" id="cnErr"></p></div>
   <footer><button class="btn" data-close-btn>Cancelar</button><button class="btn pri" id="cnOk">Gerar o link</button></footer>`},()=>{
   $("#cn_eq").onchange=()=>{$("#cn_lid").value=CAD_EQ[$("#cn_eq").value]||""};
-  $("#cnOk").onclick=async()=>{const err=t=>{$("#cnErr").textContent=t};err("");const ind=nomePessoa($("#cn_ind").value);const eq=$("#cn_eq").value;if(!ind)return err("Informe o seu nome.");if(!eq)return err("Escolha a sua equipe.");S.cadEq=eq;const nome=nomePessoa($("#cn_nome").value);if(!nome||nome.split(" ").length<2)return err("Informe o nome completo da pessoa convidada.");
+  $("#cnOk").onclick=async()=>{const err=t=>{$("#cnErr").textContent=t};err("");const ind=nomePessoa($("#cn_ind").value);const eq=$("#cn_eq").value;if(!ind)return err("Informe o seu nome.");if(!eq)return err("Escolha a sua equipe.");S.cadEq=eq;const nome=nomePessoa($("#cn_nome").value);if(!nome)return err("Informe o nome da pessoa convidada.");
     const tel=$("#cn_tel").value.replace(/\D/g,"");if(tel.length<10||tel.length>13)return err("Informe o WhatsApp com DDD.");const em=$("#cn_em").value.trim();if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return err("E-mail inválido.");
     const b=$("#cnOk");b.disabled=true;b.textContent="Gerando o link…";const eu=[...(S.contatos||new Map()).values()].find(x=>semAcento(x.nome)===semAcento(S.sessao?.nome||""));
     try{const r=await api("fichaLink",{tipo:"cadcorr",nota:cadNotaDe(ind,eq),ref:"Cadastro · "+nome,corretor:S.sessao?.nome||"",corrEmail:eu?.email||"",clienteNome:nome,clienteEmail:em,clienteTel:tel,papel:"cadcorr",prop:{cad:true,indicador:ind,equipe:eq,lider:CAD_EQ[eq]}});
