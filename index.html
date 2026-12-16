@@ -3023,6 +3023,13 @@ html body .mfsel{max-width:340px;margin:0 0 12px}
 html body .mfcorr{font-size:11px;font-weight:700;color:var(--muted,#6b7280);background:var(--line);border-radius:999px;padding:1px 8px}
 html body .arqd.ok summary{color:#1a7f37}
 html body .mfkpi{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* v246 · filtros logo abaixo da linha laranja do quadro */
+html body .mfsub{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 10px}
+html body .mfsub button{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;display:inline-flex;gap:5px;align-items:center;cursor:pointer}
+html body .mfsub button i{font-style:normal;background:var(--line);border-radius:999px;padding:0 6px;font-size:11px}
+html body .mfsub button.on{background:#0B1628;border-color:#0B1628;color:#fff}html body .mfsub button.on i{background:rgba(255,255,255,.22)}
+html body .mfsub button.ok.on{background:#1a7f37;border-color:#1a7f37}html body .mfsub button.arq.on{background:#6b7280;border-color:#6b7280}
+@media (max-width:600px){html body .mfsub{margin-top:0}}
 </style>
 </head>
 <body>
@@ -8238,10 +8245,11 @@ function homeHero(hj,h){const eu=S.sessao||{};const nomeC=eu.nome||"";const kn=c
   for(const p of (S.locprocs||new Map()).values()){if(p.kind==="atu"||["concluido","cancelado","desistencia","reprovado"].includes(p.status))continue;if(!todos&&chaveNome(p.corretor)!==kn)continue;const k=typeof locSub==="function"?locSub(p):"";if(k&&FR[k])cont[k]=(cont[k]||0)+1}
   ORD.forEach(k=>{if(cont[k])T.push({t:(!todos&&FRc[k]?FRc[k]:FR[k])(cont[k]),go:"loc",n:cont[k]})});
   if(!todos){const nv=[...(S.autz||new Map()).values()].filter(a=>a?.status==="assinada"&&!a.anPub&&chaveNome(a.cond?.corretor||a.corretor)===kn).length;if(nv)T.push({t:nn(nv,"Confira se seu anúncio de venda está no ar","Confira se seus # anúncios de venda estão no ar"),go:"imv",n:nv})}
+  try{mfResumoHero().reverse().forEach(x=>T.unshift({t:x.t,go:"mfk",mfab:x.aba,mfsub:x.sub||""}))}catch(e){}
   if(S.full||c.financeiro){try{const nb=bolPendentes().filter(x=>!x.feito).length;if(nb)T.push({t:nn(nb,"Falta gerar 1 boleto","Faltam # boletos para gerar"),go:"fin",n:nb})}catch(e){}}
   const fr=[];if(niver)fr.push("Feliz aniversário! A equipe toda deseja um ótimo dia para você 🎉");if(turno)fr.push(`Hoje você está de plantão no turno ${turno.toLowerCase()}.`);
   if(!fr.length&&!T.length)fr.push(h<12?"Tudo em dia por aqui. Bom trabalho!":h<18?"Tudo em dia por aqui. Boa tarde!":"Tudo em dia por aqui. Bom descanso!");
-  $("#hMsg").innerHTML=(fr.length?`<span class="hmsgt">${esc(fr.join(" "))}</span>`:"")+(T.length?`<span class="hfaz">${T.slice(0,4).map(x=>`<button type="button" class="hfazi" data-goto="${x.go}"><b aria-hidden="true"></b><span>${esc(x.t)}</span><i aria-hidden="true">›</i></button>`).join("")}${T.length>4?`<small class="hfazm">e mais ${T.length-4} ${T.length-4===1?"pendência":"pendências"}</small>`:""}</span>`:"");
+  $("#hMsg").innerHTML=(fr.length?`<span class="hmsgt">${esc(fr.join(" "))}</span>`:"")+(T.length?`<span class="hfaz">${T.slice(0,6).map(x=>`<button type="button" class="hfazi" data-goto="${x.go}"${x.go==="mfk"?` data-mfab="${esc(x.mfab||"")}" data-mfsubv="${esc(x.mfsub||"")}"`:""}><b aria-hidden="true"></b><span>${esc(x.t)}</span><i aria-hidden="true">›</i></button>`).join("")}${T.length>6?`<small class="hfazm">e mais ${T.length-6} ${T.length-6===1?"pendência":"pendências"}</small>`:""}</span>`:"");
   let ver=false;try{ver=localStorage.getItem("ps_verval")==="1"}catch(e){}
   const dest=meus.length||c.tipo==="corretor"||!c.tipo;
   $("#hDest").innerHTML=dest?`<div class="hdest"><div class="hdtx"><span>Comissões a receber</span><b id="hDestV">${ver?dsBRL(aRec):"R$ •••••"}</b><small>${meus.length?(prox?"Próximo pagamento "+new Date(prox+"T12:00:00").toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}):"Lançado no Financeiro"):"Nada lançado no momento"}</small></div>
@@ -11345,10 +11353,11 @@ function integCarregar(){if(S.integSub){renderInteg();return}S.integSub=1;try{db
 
 /* v212 · Aviso de atualização: confere um arquivo pequeno (versao.json) publicado junto com o sistema.
    Se a versão publicada for diferente da que está aberta, mostra o aviso para a pessoa atualizar. */
-const SIS_VER="v245";
-const SIS_NOTAS="O botão Meu painel saiu do menu para todos: fica só a faixa Seu painel acima do menu.";
+const SIS_VER="v246";
+const SIS_NOTAS="Minhas fichas: Em andamento, Concluídas e Canceladas e arquivadas viram botões logo abaixo do título de cada quadro.";
 /* v226 · histórico das versões: o que mudou e quais áreas cada uma afeta (aparece no aviso e no menu lateral) */
 const SIS_HIST=[
+ {v:"v246",d:"16/12/2026",itens:[["Minhas fichas","Em cada quadro, logo abaixo da linha laranja do título, três botões: Em andamento, Concluídas e Canceladas e arquivadas, cada um com a quantidade. Tocar troca a lista ali mesmo, sem descer a tela."],["Início · saudação","Na caixa Boa tarde, Fulano. aparecem primeiro as fichas da própria pessoa: falta o locatário preencher, falta o proprietário, falta a sua assinatura, envie as fotos, links vencidos. Tocar abre Minhas fichas no quadro certo."]]},
  {v:"v245",d:"16/12/2026",itens:[["Início","O botão Meu painel saiu do menu (para todos). No lugar fica a faixa grande acima do menu: Seu painel, corretor (corretores) ou Seu painel (equipe interna)."],["Meu painel · Minhas fichas","Botão Minhas fichas (venda e locação) ao lado de Meu desempenho, para todos. O gestor escolhe o corretor (ou Todos). Cada quadro mostra as fichas em andamento com a barra de etapas e, recolhidas, as Concluídas e as Canceladas e arquivadas. Números no topo: em andamento, aguardando o cliente, concluídas, canceladas e arquivadas."]]},
  {v:"v244",d:"16/12/2026",itens:[["Início do corretor","A faixa grande Seu painel, corretor substitui o botão Meu painel do menu (para o corretor). Para a equipe interna o menu continua igual."],["Meu painel","O botão voltou a se chamar Minhas fichas; dentro ficam os quadros de autorizações, captações, locatários e fichas de venda."],["Anúncios · venda","No cartão Subir anúncio · Venda aparecem, à vista, as fotos enviadas pelo corretor (botão que abre a pasta no Drive) e os links de referência, clicáveis."],["Confirmações","Ao salvar os links de referência o corretor vê a contagem e o aviso Link enviado com sucesso, como nas demais ações de envio."]]},
  {v:"v243",d:"16/12/2026",itens:[["Início do corretor","Faixa em destaque acima do menu: Corretor, aqui está o seu painel de desempenho, com quantas fichas estão em andamento e aguardando o cliente. Toque abre o Meu painel."],["Meu painel","O botão passou a se chamar Minhas fichas enviadas, com os quatro quadros: Autorizações de venda, Captações para administração, Locatários e Fichas de venda (vendedor e comprador)."]]},
@@ -11810,7 +11819,7 @@ function mfBarra(T,i,o={}){const n=T.length;const x=o.parou?"x":"";
   return `<div class="mfbar" style="--n:${n}" role="img" aria-label="${esc("Etapa: "+T[i]+(o.fim?" (concluído)":""))}">${T.map((t,j)=>`<span class="${j<i||o.fim?"ok":j===i?(x||"at"):""}"><i></i><small>${esc(t)}</small></span>`).join("")}</div>`}
 /* v245: o gestor escolhe o corretor (ou Todos); o corretor vê só as dele */
 const mfGestor=()=>!!S.sessao&&!mfSo();
-const mfEu=()=>{if(mfGestor()){const n=S.mfCorr||"";if(n==="*")return {todos:true};const c=[...(S.corr||new Map()).entries()].find(([,x])=>x.nome===n);return {id:c?.[0]||"",nome:semAcento(n).toLowerCase().trim(),email:String(c?.[1]?.email||"").toLowerCase()}}
+const mfEu=()=>{if(mfGestor()&&!S.mfSelf){const n=S.mfCorr||"";if(n==="*")return {todos:true};const c=[...(S.corr||new Map()).entries()].find(([,x])=>x.nome===n);return {id:c?.[0]||"",nome:semAcento(n).toLowerCase().trim(),email:String(c?.[1]?.email||"").toLowerCase()}}
   return {id:S.sessao?.id||"",nome:semAcento(S.sessao?.nome||"").toLowerCase().trim(),email:String(S.sessao?.email||"").toLowerCase()}};
 const mfMeu=(por,corr,mail)=>{const e=mfEu();if(e.todos)return true;return (por&&por===e.id)||(corr&&e.nome&&semAcento(corr).toLowerCase().trim()===e.nome)||(mail&&e.email&&String(mail).toLowerCase()===e.email)};
 function mfItens(){const out=[];const F=[...(S.fichas||new Map()).entries()].map(([id,r])=>({id,...r}));const dias=d=>(Date.now()-new Date(d||0))/864e5;
@@ -11846,10 +11855,12 @@ function renderMinhas(){const el=$("#hMinhas");if(!el)return;const g=mfGestor();
    <div class="mfkpi">${kp.map(([t,n,c])=>`<div class="${n&&c==="al"?"al":""}"><span>${t}</span><b>${n}</b></div>`).join("")}</div>
    <div class="mfabas">${MF_COLS.map(([k,t,f])=>`<button type="button" class="${k===ab?"on":""}" data-mfaba="${k}">${({venda:"Venda",aut:"Autorizações",capt:"Captações",loc:"Locatários"})[k]} <i>${L.filter(f).filter(ativo).length}</i></button>`).join("")}</div>
    <div class="mfk">${MF_COLS.map(([k,t,f,sub])=>{const C0=L.filter(f),C=C0.filter(ativo),OK=C0.filter(x=>x.ok),A=C0.filter(x=>x.x||x.al);
-     return `<section class="mfkc ${k===ab?"on":""}" data-mfcol="${k}"><header><b>${t}</b><small>${esc(sub)}</small><i>${C.length}</i></header><div class="mfkl">${C.length?C.map(mfCard).join(""):`<p class="note mfvazio">Nenhuma ficha em andamento.</p>`}
-       ${OK.length?`<details class="arqd ok"><summary><span class="arqseta">▸</span> Concluídas <i>${OK.length}</i></summary><div class="arqlist">${OK.map(mfCard).join("")}</div></details>`:""}
-       ${arqHtml(A,mfCard,"canceladas, desistências e links vencidos")}</div></section>`}).join("")}</div>`;
+     const aba=(S.mfSub||{})[k]||"";const lst=aba==="ok"?OK:aba==="arq"?A:C;
+     return `<section class="mfkc ${k===ab?"on":""}" data-mfcol="${k}"><header><b>${t}</b><small>${esc(sub)}</small><i>${C.length}</i></header>
+       <div class="mfsub"><button type="button" class="${aba?"":"on"}" data-mfsub="${k}" data-v="">Em andamento <i>${C.length}</i></button><button type="button" class="ok ${aba==="ok"?"on":""}" data-mfsub="${k}" data-v="ok">✓ Concluídas <i>${OK.length}</i></button><button type="button" class="arq ${aba==="arq"?"on":""}" data-mfsub="${k}" data-v="arq">Canceladas e arquivadas <i>${A.length}</i></button></div>
+       <div class="mfkl">${lst.length?lst.map(mfCard).join(""):`<p class="note mfvazio">${aba==="ok"?"Nenhuma ficha concluída.":aba==="arq"?"Nenhuma ficha cancelada ou arquivada.":"Nenhuma ficha em andamento."}</p>`}</div></section>`}).join("")}</div>`;
   el.querySelectorAll("[data-mfaba]").forEach(b=>b.onclick=()=>{S.mfAba=b.dataset.mfaba;renderMinhas()});
+  el.querySelectorAll("[data-mfsub]").forEach(b=>b.onclick=()=>{S.mfSub={...(S.mfSub||{}),[b.dataset.mfsub]:b.dataset.v};renderMinhas()});
   const sel=$("#mfCorr");if(sel)sel.onchange=()=>{S.mfCorr=sel.value;renderMinhas()}}
 /* venda: a Secretaria de Vendas marca as etapas (contrato enviado, assinado, imóvel anunciado) no painel de fichas */
 function fvEtapasHtml(r){if(r.kind==="aut"||r.status!=="recebida")return "";const t=fvTrilhaDe(r);const E=r.vEt||{};const NM={env:"Contrato enviado",ass:"Contrato assinado",anu:"Imóvel anunciado"};
@@ -11935,6 +11946,20 @@ function lembreteBtn(o){const tel=String(o.tel||"").replace(/\D/g,"");const d=le
   return `<a class="lembwa${tel?"":" sem"}${d!=null&&d<=1?" urg":""}" href="${esc(href)}" target="_blank" rel="noopener" title="${esc(tit)}" aria-label="${esc(tit)}">${typeof ZAP_SVG!=="undefined"?ZAP_SVG:"WA"}${d!=null&&d>=0?`<i>${d}d</i>`:""}</a>`}
 function lembreteFicha(r){const I=FICHA_INFO[r.tipo||"vendedor"]||{};return lembreteBtn({nome:r.clienteNome,tel:r.clienteTel,expira:r.expira,ref:r.ref,doc:"a sua ficha de "+(I.quem||"cadastro"),url:fichaUrl(r.t)})}
 function lembreteAut(r){return lembreteBtn({nome:r.cond?.propNome,tel:r.cond?.propTel,expira:r.expira,ref:r.cond?.imovel,doc:"a sua autorização de venda",url:autUrl(r.t)})}
+
+/* v246 · resumo das fichas do próprio usuário para a saudação do Início ("Boa tarde, Jefferson.") */
+function mfResumoHero(){let L=[];S.mfSelf=true;try{L=mfItens()}catch(e){}finally{S.mfSelf=false}
+  const nn=(n,um,v)=>n===1?um:v.replace("#",n);const out=[];
+  const ass=L.filter(x=>/falta a sua assinatura/i.test(x.sit)).length;if(ass)out.push({t:nn(ass,"1 autorização sua: falta a sua assinatura","# autorizações suas: falta a sua assinatura"),aba:"aut"});
+  const ag=(re,ab,um,v)=>{const n=L.filter(x=>!x.al&&!x.x&&!x.ok&&/^Aguardando/.test(x.sit)&&re.test(x.sit)).length;if(n)out.push({t:nn(n,um,v),aba:ab})};
+  ag(/locat/i,"loc","1 ficha sua enviada: falta o locatário preencher","# fichas suas enviadas: faltam os locatários preencher");
+  ag(/propriet[aá]rio preencher$/i,"capt","1 captação sua: falta o proprietário preencher","# captações suas: faltam os proprietários preencher");
+  ag(/preencher e assinar/i,"aut","1 autorização sua: falta o proprietário preencher e assinar","# autorizações suas: faltam os proprietários preencher e assinar");
+  ag(/vendedor|comprador/i,"venda","1 ficha de venda sua: falta o cliente preencher","# fichas de venda suas: faltam os clientes preencher");
+  const fot=L.filter(x=>/envie as fotos/i.test(x.sit)).length;if(fot)out.push({t:nn(fot,"Envie as fotos de 1 imóvel para o anúncio","Envie as fotos de # imóveis para o anúncio"),aba:"aut"});
+  const ven=L.filter(x=>x.al).length;if(ven)out.push({t:nn(ven,"1 link seu venceu · reenvie ao cliente","# links seus venceram · reenvie aos clientes"),aba:"",sub:"arq"});
+  return out}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-mfab]");if(!b)return;S.mfAba=b.dataset.mfab||S.mfAba;if(b.dataset.mfsubv){const k=b.dataset.mfab||MF_COLS[0][0];S.mfSub={...(S.mfSub||{}),[k]:b.dataset.mfsubv}}if(mfGestor())S.mfCorr=S.sessao?.nome||"*"},true);
 </script>
 
 </body>
