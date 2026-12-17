@@ -3157,6 +3157,12 @@ html body .camplk:hover{color:#C1652F}
 html body .campvbd{display:flex;flex-direction:column}
 html body .campvf{width:100%;height:min(72vh,900px);border:1px solid var(--line,#e3e7ee);border-radius:10px;background:#fff}
 html body #v-com #comVolta{display:none}
+/* v253 · botão Início ao lado da lua */
+html body .temabtn.inibtn{width:auto;border-radius:19px!important;padding:0 13px 0 11px;display:inline-flex;align-items:center;gap:6px;font:600 13px/1 inherit;font-family:inherit;letter-spacing:.02em}
+html body .temabtn.inibtn span{font-size:13px;font-weight:600}
+html.inicio body .temabtn.inibtn{display:none}
+@media (max-width:420px){html body .temabtn.inibtn{width:38px;padding:0;justify-content:center}html body .temabtn.inibtn span{display:none}}
+@media (max-width:480px){html body .brand .logo{min-width:0;flex:1 1 0!important;max-width:none;width:0;height:22px!important}html body .brand .temabtn{width:36px;height:36px}}
 </style>
 </head>
 <body>
@@ -3214,7 +3220,7 @@ html body #v-com #comVolta{display:none}
         <div id="sbFim"></div>
       </nav></span><span class="avwrap"><button class="avatar" id="btnAvatar" aria-haspopup="true" aria-expanded="false" title="Sua conta" hidden>?</button>
           <div class="menupanel avpanel" id="avPainel" hidden><p class="avnome" id="avNome"></p><p class="mtitle" id="avFunc"></p><button class="tab" id="btnPk" type="button">Rosto ou digital</button><button class="tab" id="btnMinhaSenha" type="button">Trocar minha senha</button><button class="tab sairtab" id="btnSair">Sair</button></div></span></div>
-      <button class="temabtn" id="btnTema" type="button" aria-label="Mudar para o modo escuro" title="Modo claro / escuro"><svg class="ic-lua" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sol" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><span id="whoRole" class="role" hidden>Conectando…</span>
+      <button class="temabtn inibtn" id="btnInicio" type="button" data-goto="home" title="Menu inicial" aria-label="Ir para o menu inicial"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg><span>Início</span></button><button class="temabtn" id="btnTema" type="button" aria-label="Mudar para o modo escuro" title="Modo claro / escuro"><svg class="ic-lua" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sol" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><span id="whoRole" class="role" hidden>Conectando…</span>
       <img class="logo" data-logo1 src="" alt="Park Sul Imóveis · Netimóveis" width="1080" height="140">
     </div>
     <div class="voltarbar"><button class="btn voltarbtn" id="btnVoltar" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Voltar ao início</button><h2 class="subtit" id="subTitulo"></h2></div>
@@ -11565,10 +11571,11 @@ function integCarregar(){if(S.integSub){renderInteg();return}S.integSub=1;try{db
 
 /* v212 · Aviso de atualização: confere um arquivo pequeno (versao.json) publicado junto com o sistema.
    Se a versão publicada for diferente da que está aberta, mostra o aviso para a pessoa atualizar. */
-const SIS_VER="v252";
-const SIS_NOTAS="Marketing: o botão grande do topo volta para a tela anterior. Criativos abrem na hora.";
+const SIS_VER="v253";
+const SIS_NOTAS="O botão laranja agora volta para a página anterior, em todas as telas. Novo botão Início no topo, ao lado da lua.";
 /* v226 · histórico das versões: o que mudou e quais áreas cada uma afeta (aparece no aviso e no menu lateral) */
 const SIS_HIST=[
+ {v:"v253",d:"17/12/2026",itens:[["Navegação","Em todas as telas, o botão laranja \"Voltar à página anterior\" volta exatamente para onde você estava antes."],["Navegação","Novo botão \"Início\" no topo, ao lado da lua, que leva direto ao menu inicial de qualquer tela."]]},
  {v:"v252",d:"17/12/2026",itens:[["Marketing · navegação","Dentro do Marketing, o botão grande do topo agora volta para a tela anterior (\"Voltar ao Marketing\" ou \"Voltar às Campanhas\"), e não direto para o início."],["Marketing · Criativos","A lista de pastas aparece na hora (a última guardada no aparelho) e se atualiza sozinha em seguida."]]},
  {v:"v251",d:"17/12/2026",itens:[["Campanhas de e-mail","Em Métricas (Comparativo) e nos Resultados, tocar no nome da campanha abre o e-mail que foi enviado, do jeito que o cliente viu."]]},
  {v:"v250",d:"17/12/2026",itens:[["Reserva de chave","A reserva é gravada e entra na agenda da chave antes do e-mail ao condomínio. Aparece \"Chave reservada com sucesso\". Se o e-mail de autorização de entrada não sair (por exemplo, limite de e-mails do dia), surge um pop-up com o nome do corretor pedindo para solicitar à recepção o envio da autorização."]]},
@@ -11623,7 +11630,7 @@ function voltarAlvo(){const v=S.viewAtual;if(["aut","fvend","fpainel"].includes(
 const VOLTAR_TXT={"com:menu":"Voltar ao Marketing","com:email":"Voltar às Campanhas",home:"Voltar ao início",meu:"Voltar ao Meu painel",dash:"Voltar aos Dashboards",mdes:"Voltar ao Meu desempenho",fvenda:"Voltar às Fichas de venda"};
 function voltarRotulo(){const b=$("#btnVoltar");if(!b)return;const t=[...b.childNodes].reverse().find(n=>n.nodeType===3);const txt=VOLTAR_TXT[voltarAlvo()]||"Voltar";if(t)t.textContent=txt;else b.append(txt)}
 document.addEventListener("click",e=>{const g=e.target.closest("[data-goto]");if(!g)return;if(g.closest("#v-meu"))S.viaMeu=true;else if(g.closest("#v-home")||g.closest(".menuwrap,#menu"))S.viaMeu=false},true);
-if($("#btnVoltar"))$("#btnVoltar").onclick=()=>{const a=voltarAlvo();if(a.startsWith("com:")){S.comTela=a.slice(4);if(S.comTela==="email")S.comAba="camp";renderCom();window.scrollTo({top:0});return}setView(a)};
+function voltarFixo(){const a=voltarAlvo();if(a.startsWith("com:")){S.comTela=a.slice(4);if(S.comTela==="email")S.comAba="camp";renderCom();window.scrollTo({top:0});return}setView(a)}
 
 /* v215 · cartões compactos: mostram só o essencial; a setinha abre os detalhes (empurra os demais para baixo) e fecha de novo.
    Uso: classe "cx" no cartão, data-cxk="chave", botão .cxtog[data-cxtog] e o conteúdo extra dentro de .cxbody. */
@@ -11643,6 +11650,21 @@ function cetabMais(){document.querySelectorAll(".cetabw").forEach(w=>{const rows
   const b=document.createElement("button");b.type="button";b.className="btn sm cetmais";const txt=()=>w.classList.contains("aberto")?"▲ Fechar lista":"▼ Ver lista completa ("+rows.length+")";b.textContent=txt();
   b.onclick=()=>{const o=!w.classList.contains("aberto");w.classList.toggle("aberto",o);if(o)S.cetAb.add(k);else S.cetAb.delete(k);b.textContent=txt()};w.after(b)})}
 (function(){let t=0;const go=()=>{clearTimeout(t);t=setTimeout(cetabMais,70)};const ini=()=>{cetabMais();new MutationObserver(go).observe(document.body,{childList:true,subtree:true})};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ini);else ini()})();
+
+/* v253 · O botão laranja volta para a PÁGINA ANTERIOR de verdade (guarda o caminho que a pessoa fez).
+   Para ir direto ao início há o botão "Início", no topo, ao lado da lua. */
+S.navPilha=[];S.navAtual=null;let navVoltando=false;
+function navEstado(){const v=S.viewAtual||"home";return {v,t:v==="com"?(S.comTela||"menu"):"",a:v==="com"?(S.comAba||""):""}}
+function navIgual(a,b){return !!(a&&b&&a.v===b.v&&a.t===b.t)}
+function navObservar(){if(navVoltando)return;const c=navEstado();if(c.v==="home"){S.navPilha=[];S.navAtual=c;return}if(S.navAtual&&!navIgual(c,S.navAtual)){S.navPilha.push(S.navAtual);if(S.navPilha.length>40)S.navPilha.shift()}S.navAtual=c}
+(function(){const _sv=setView;setView=function(){const r=_sv.apply(this,arguments);try{navObservar();voltarRotulo()}catch(e){}return r};
+  if(typeof renderCom==="function"){const _rc=renderCom;renderCom=function(){const r=_rc.apply(this,arguments);try{navObservar()}catch(e){}return r}}})();
+voltarRotulo=function(){const b=$("#btnVoltar");if(!b)return;const t=[...b.childNodes].reverse().find(n=>n.nodeType===3);const txt="Voltar à página anterior";if(t)t.textContent=txt;else b.append(txt)};
+function navVoltar(){const cur=navEstado();let p=S.navPilha.pop();while(p&&navIgual(p,cur))p=S.navPilha.pop();
+  if(!p){voltarFixo();return}
+  navVoltando=true;try{if(p.v==="com"){S.comTela=p.t||"menu";if(p.a)S.comAba=p.a;if(S.viewAtual==="com")renderCom();else setView("com")}else setView(p.v)}finally{navVoltando=false}
+  S.navAtual=navEstado();window.scrollTo({top:0});voltarRotulo()}
+if($("#btnVoltar"))$("#btnVoltar").onclick=navVoltar;
 
 /* v226 · Menu lateral: o botão de menu abre uma barra à esquerda com todas as opções do início,
    a consulta, as atualizações (versão no ar e o que mudou), o tema e o sair.
