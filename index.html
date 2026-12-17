@@ -3156,6 +3156,7 @@ html body .camplk{border:0;background:none;padding:0;font:inherit;color:#0B1628;
 html body .camplk:hover{color:#C1652F}
 html body .campvbd{display:flex;flex-direction:column}
 html body .campvf{width:100%;height:min(72vh,900px);border:1px solid var(--line,#e3e7ee);border-radius:10px;background:#fff}
+html body #v-com #comVolta{display:none}
 </style>
 </head>
 <body>
@@ -11564,10 +11565,11 @@ function integCarregar(){if(S.integSub){renderInteg();return}S.integSub=1;try{db
 
 /* v212 · Aviso de atualização: confere um arquivo pequeno (versao.json) publicado junto com o sistema.
    Se a versão publicada for diferente da que está aberta, mostra o aviso para a pessoa atualizar. */
-const SIS_VER="v251";
-const SIS_NOTAS="Campanhas: toque no nome da campanha para ver o e-mail que foi enviado.";
+const SIS_VER="v252";
+const SIS_NOTAS="Marketing: o botão grande do topo volta para a tela anterior. Criativos abrem na hora.";
 /* v226 · histórico das versões: o que mudou e quais áreas cada uma afeta (aparece no aviso e no menu lateral) */
 const SIS_HIST=[
+ {v:"v252",d:"17/12/2026",itens:[["Marketing · navegação","Dentro do Marketing, o botão grande do topo agora volta para a tela anterior (\"Voltar ao Marketing\" ou \"Voltar às Campanhas\"), e não direto para o início."],["Marketing · Criativos","A lista de pastas aparece na hora (a última guardada no aparelho) e se atualiza sozinha em seguida."]]},
  {v:"v251",d:"17/12/2026",itens:[["Campanhas de e-mail","Em Métricas (Comparativo) e nos Resultados, tocar no nome da campanha abre o e-mail que foi enviado, do jeito que o cliente viu."]]},
  {v:"v250",d:"17/12/2026",itens:[["Reserva de chave","A reserva é gravada e entra na agenda da chave antes do e-mail ao condomínio. Aparece \"Chave reservada com sucesso\". Se o e-mail de autorização de entrada não sair (por exemplo, limite de e-mails do dia), surge um pop-up com o nome do corretor pedindo para solicitar à recepção o envio da autorização."]]},
  {v:"v249",d:"17/12/2026",itens:[["Marketing · Criativos","A tela fica leve: mostra as pastas do Drive do marketing (uma por pessoa ou assunto, ex.: o aniversário da Jacqueline) com o botão Abrir no Drive. Os arquivos abrem e baixam direto no Drive, sem pesar o sistema."],["Materiais do corretor","O crachá e o cartão de visita ficam no Meu painel de cada pessoa (Design gráfico · Materiais do corretor): cada um cria os seus e baixa o PDF para a gráfica. O botão saiu do Marketing."],["Aniversariante do dia","No dia do aniversário de alguém da equipe, o marketing recebe o aviso no início (e no botão Criativos): tocando, abre a pasta daquela pessoa no Drive."],["Anúncios · agenda","Anúncio novo cai primeiro em Todos os anúncios. A Mariane ou o Samuel tocam em 📅 Agendar e escolhem o dia; só então ele sobe para a agenda dos próximos dias. Dá para reagendar ou tirar da agenda."]]},
@@ -11617,11 +11619,11 @@ async function atuChecar(silencioso){if(location.protocol==="file:")return;
   try{const r=await fetch(location.pathname.replace(/[^/]*$/,"")+"versao.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json();if(j&&j.v&&atuNum(j.v)>atuNum(SIS_VER)){S.atuNova={v:j.v,notas:j.notas,hist:j.hist};document.documentElement.classList.add("temAtu");if(!silencioso&&!(S.atuAdiado&&Date.now()-S.atuAdiado<30*60*1000))atuAviso(j.v,j.notas,j.hist)}}catch(e){}}
 setTimeout(atuChecar,4000);setInterval(atuChecar,3*60*1000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)atuChecar()});
 /* v212 · "Voltar" leva para a tela anterior do mesmo grupo (ex.: Meu desempenho → Meu painel; Dashboard Locação → Dashboards) */
-function voltarAlvo(){const v=S.viewAtual;if(["aut","fvend","fpainel"].includes(v))return "fvenda";if(v==="dashv")return "dash";if(v==="painel")return "mdes";if(["mdes","pres","agenda","fin"].includes(v)&&S.viaMeu)return "meu";if(v==="mfk"||v==="mat")return "meu";return "home"}
-const VOLTAR_TXT={home:"Voltar ao início",meu:"Voltar ao Meu painel",dash:"Voltar aos Dashboards",mdes:"Voltar ao Meu desempenho",fvenda:"Voltar às Fichas de venda"};
+function voltarAlvo(){const v=S.viewAtual;if(["aut","fvend","fpainel"].includes(v))return "fvenda";if(v==="dashv")return "dash";if(v==="painel")return "mdes";if(["mdes","pres","agenda","fin"].includes(v)&&S.viaMeu)return "meu";if(v==="mfk"||v==="mat")return "meu";if(v==="com"&&typeof mktPode==="function"&&mktPode()&&S.comTela&&S.comTela!=="menu")return S.comTela==="campres"?"com:email":"com:menu";return "home"}
+const VOLTAR_TXT={"com:menu":"Voltar ao Marketing","com:email":"Voltar às Campanhas",home:"Voltar ao início",meu:"Voltar ao Meu painel",dash:"Voltar aos Dashboards",mdes:"Voltar ao Meu desempenho",fvenda:"Voltar às Fichas de venda"};
 function voltarRotulo(){const b=$("#btnVoltar");if(!b)return;const t=[...b.childNodes].reverse().find(n=>n.nodeType===3);const txt=VOLTAR_TXT[voltarAlvo()]||"Voltar";if(t)t.textContent=txt;else b.append(txt)}
 document.addEventListener("click",e=>{const g=e.target.closest("[data-goto]");if(!g)return;if(g.closest("#v-meu"))S.viaMeu=true;else if(g.closest("#v-home")||g.closest(".menuwrap,#menu"))S.viaMeu=false},true);
-if($("#btnVoltar"))$("#btnVoltar").onclick=()=>setView(voltarAlvo());
+if($("#btnVoltar"))$("#btnVoltar").onclick=()=>{const a=voltarAlvo();if(a.startsWith("com:")){S.comTela=a.slice(4);if(S.comTela==="email")S.comAba="camp";renderCom();window.scrollTo({top:0});return}setView(a)};
 
 /* v215 · cartões compactos: mostram só o essencial; a setinha abre os detalhes (empurra os demais para baixo) e fecha de novo.
    Uso: classe "cx" no cartão, data-cxk="chave", botão .cxtog[data-cxtog] e o conteúdo extra dentro de .cxbody. */
@@ -12324,17 +12326,20 @@ function comCriativos(){const L=S.criLista;const cats=L?[...new Set(L.map(f=>f.c
    <div class="crihdb">${S.criRaiz?`<a class="btn sm ghost" href="${esc(S.criRaiz)}" target="_blank" rel="noopener">📂 Pasta Criativos ↗</a>`:""}<button class="btn sm ghost" type="button" id="criAtual">↻ Atualizar</button></div></div>
    ${L&&cats.length>1?`<div class="cricats" role="group" aria-label="Pasta">${[["","Todos",L.length],...cats.map(c=>[c,c,L.filter(f=>f.cat===c).length])].map(([k,t,n])=>`<button type="button" data-cricat="${esc(k)}" aria-pressed="${cat===k}">${esc(t)} <small>${n}</small></button>`).join("")}</div>`:""}
    ${busca?`<div class="criniv">🎂 <span>Aniversário de hoje: <b>${esc(criNomeCurto(busca))}</b>${L&&!F.length?" · o marketing ainda não colocou a pasta no Drive":""}</span><button class="btn sm ghost" type="button" id="criTodos">Ver todas as pastas</button></div>`:""}
-   <div id="criBox">${!L?`<p class="note">Carregando as pastas do Drive do marketing…</p>`:!F.length?`<div class="crivazio"><b>Nenhuma pasta ${cat?"em "+esc(cat):"ainda"}.</b><span>O que o marketing colocar nas pastas Criativos e Materiais dos corretores do Drive aparece aqui.</span></div>`:
+   <div id="criBox">${!L?`<p class="note">Carregando as pastas do Drive do marketing… (leva alguns segundos)</p>`:!F.length?`<div class="crivazio"><b>Nenhuma pasta ${cat?"em "+esc(cat):"ainda"}.</b><span>O que o marketing colocar nas pastas Criativos e Materiais dos corretores do Drive aparece aqui.</span></div>`:
     [...grupos].map(([g,it])=>`<section class="crigr"><h4>${criIco(g)} ${esc(g)}<small>${it.length} pasta${it.length>1?"s":""}</small></h4><div class="crilin">${it.map(f=>{const fm=[...new Set((f.arqs||[]).map(a=>CRI_FMT(a.nome)).filter(Boolean))];
       return `<div class="crili cripa"><span class="crific">📁</span><div class="crinf"><b>${esc(f.nome)}</b><small>${f.n} arquivo${f.n>1?"s":""}${fm.length?" · "+esc(fm.join(", ")):""}${f.em?" · atualizado em "+esc(dt(f.em).slice(0,10)):""}</small></div><a class="btn sm zap" href="${esc(f.url)}" target="_blank" rel="noopener">Abrir no Drive ↗</a></div>`}).join("")}</div></section>`).join("")}</div><p class="err" id="criErr"></p>`}
-async function criCarregar(forcar){if(S.criLista&&!forcar)return;try{const r=await api("criativos",{acao:"lista"});
+// v252: mostra na hora a última lista guardada neste aparelho e atualiza por trás (o Drive leva alguns segundos)
+function criCache(){try{const c=JSON.parse(localStorage.getItem("qc_cri")||"null");if(c&&Array.isArray(c.p)){S.criLista=c.p;S.criRaiz=c.r||"";S.criCacheEm=c.t||0;return true}}catch(e){}return false}
+async function criCarregar(forcar){if(S.criLista&&!forcar&&!S.criCacheEm)return;if(S.criBusy)return;S.criBusy=true;if(!S.criLista&&criCache()&&S.comTela==="criativos"&&$("#comBox"))renderCom();
+  try{const r=await api("criativos",{acao:"lista"});S.criCacheEm=0;try{if(r.pastas)localStorage.setItem("qc_cri",JSON.stringify({p:r.pastas,r:r.pasta||"",t:Date.now()}))}catch(e){}
     if(!r.pastas){S.criLista=[];S.criErro="O servidor ainda está na versão anterior. Avise a gerência.";}else{S.criLista=r.pastas;S.criRaiz=r.pasta||"";if(r.semAcesso?.length)S.criErro="Sem acesso a: "+r.semAcesso.join(", ")+"."}}
-  catch(e){S.criLista=[];S.criErro=/desconhecid|inválid/i.test(e.message||"")?"O servidor ainda não tem a tela de criativos. Avise a gerência.":(e.message||String(e))}
-  if(S.comTela==="criativos"&&$("#comBox"))renderCom()}
-function comCriativosLigar(box){if(!S.criLista)criCarregar();
+  catch(e){S.criCacheEm=0;if(!S.criLista)S.criLista=[];S.criErro=/desconhecid|inválid/i.test(e.message||"")?"O servidor ainda não tem a tela de criativos. Avise a gerência.":(e.message||String(e))}
+  S.criBusy=false;if(S.comTela==="criativos"&&$("#comBox"))renderCom()}
+function comCriativosLigar(box){if(!S.criLista||S.criCacheEm)criCarregar();
   if(S.criErro){$("#criErr").textContent=S.criErro;S.criErro=""}
   box.querySelectorAll("[data-cricat]").forEach(b=>b.onclick=()=>{S.criCat=b.dataset.cricat;renderCom()});
-  $("#criAtual").onclick=()=>{S.criLista=null;renderCom()};
+  $("#criAtual").onclick=()=>{S.criCacheEm=1;criCarregar(true);toast("Atualizando as pastas…")};
   if($("#criTodos"))$("#criTodos").onclick=()=>{S.criBusca="";renderCom()}}
 /* ---------- aniversariante do dia: aviso para o marketing; tocando, abre a pasta da pessoa no Drive (ou a lista filtrada) ---------- */
 function criAnivHoje(){if(typeof mktPode!=="function"||!mktPode())return [];const [dd,mm]=ymd.format(new Date()).split("-").reverse();return (S.aniv||[]).filter(a=>a.dia&&a.dia.slice(0,2)===dd&&a.dia.slice(3,5)===mm)}
@@ -12353,6 +12358,9 @@ function campVer(id){const c=S.campanhas?.get(id);if(!c){toast("Campanha não en
     <iframe class="campvf" title="E-mail da campanha" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe></div>
     <footer><button class="btn" data-close-btn>Fechar</button></footer>`},()=>{const f=document.querySelector(".campvf");if(f)f.srcdoc=html})}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-campver]");if(!b)return;e.preventDefault();campVer(b.dataset.campver)},true);
+
+/* v252 · o botão grande do topo volta para a tela anterior do Marketing (e não direto para o início) */
+if(typeof renderCom==="function"){const _rc=renderCom;renderCom=function(){const r=_rc.apply(this,arguments);try{voltarRotulo()}catch(e){}return r}}
 </script>
 
 </body>
