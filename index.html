@@ -3072,6 +3072,53 @@ html body .crisub{font-weight:400;font-size:.75rem;opacity:.65;background:#f3f1e
 html body .crith{position:relative}
 html body .crith.vd{aspect-ratio:9/16}
 html body .criplay{position:absolute;inset:auto auto 8px 8px;width:30px;height:30px;border-radius:50%;background:rgba(8,23,46,.75);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8rem}
+/* v248 · Meus materiais (crachá e cartão) */
+@font-face{font-family:MatMont;font-weight:400;src:url(materiais/Montserrat-400.ttf)}
+@font-face{font-family:MatMont;font-weight:700;src:url(materiais/Montserrat-700.ttf)}
+@font-face{font-family:MatMont;font-weight:900;src:url(materiais/Montserrat-900.ttf)}
+html body .matwrap{max-width:1100px}
+html body .matgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:22px;align-items:start}
+html body .matform{display:flex;flex-direction:column;gap:10px}
+html body .matform .f small{display:block;margin-top:3px}
+html body .matfoto{border:1px solid var(--line,#e3e7ee);border-radius:14px;padding:12px;background:#fff;display:flex;flex-direction:column;gap:8px}
+html body .matfoto .note{margin:0}
+html body .matcrop{position:relative;width:200px;aspect-ratio:79.487/101.724;overflow:hidden;border-radius:6px;background:repeating-conic-gradient(#eef0f4 0 25%,#fff 0 50%) 0 0/16px 16px;cursor:grab;touch-action:none;user-select:none;border:2px solid #0B1628;align-self:center}
+html body .matcrop.arr{cursor:grabbing}
+html body .matcrop img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0}
+html body .matcrop span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.8rem;color:#6B7A99;padding:10px}
+html body .matzoom{display:flex;align-items:center;gap:8px;max-width:260px;align-self:center;width:100%}
+html body .matzoom input{flex:1}
+html body .matprev{display:flex;flex-direction:column;gap:8px;position:sticky;top:12px}
+html body .matcap{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6B7A99;margin-top:4px}
+html body .matcr{position:relative;width:220px;align-self:center;box-shadow:0 6px 22px rgba(8,23,46,.18);border-radius:10px;overflow:hidden;background:#fff}
+html body .matcr>img{display:block;width:100%}
+html body .matcrf{position:absolute;background-size:cover;background-position:center}
+html body .matcrn{position:absolute;left:0;right:0;text-align:center;color:#fff;font-family:MatMont,Montserrat,sans-serif;font-weight:900;line-height:1;padding:0 4%}
+html body .matcrc{position:absolute;color:#4a1a8c;font-family:MatMont,Montserrat,sans-serif;font-weight:400;white-space:nowrap;transform:rotate(-90deg);transform-origin:0 100%;line-height:1}
+html body .matca{position:relative;width:100%;box-shadow:0 4px 16px rgba(8,23,46,.14);border-radius:6px;overflow:hidden;background:#fff}
+html body .matca>img{display:block;width:100%}
+html body .matcat span{position:absolute;white-space:nowrap;font-family:MatMont,Montserrat,sans-serif;line-height:1}
+html body .matcat .n{font-weight:700;color:#5d2a91}
+html body .matcat .t{font-weight:400;color:#58595b}
+html body .matbts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+@media (max-width:860px){html body .matgrid{grid-template-columns:1fr}html body .matprev{position:static}html body .matbts .btn{flex:1 1 100%}}
+/* v248 · resultados da campanha em tela grande */
+html body .crhd{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;background:#fff;border:1px solid var(--line,#e3e7ee);border-radius:16px;padding:16px 18px;margin:6px 0 14px}
+html body .crhd h2{margin:4px 0 4px;font-size:1.35rem}
+html body .crhd .crbar{display:block;max-width:520px;margin-top:10px;height:8px}
+html body .crhdb{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+html body .crfun{display:flex;flex-direction:column;gap:10px}
+html body .crfl{display:grid;grid-template-columns:90px 1fr 60px 60px;gap:10px;align-items:center}
+html body .crfl span{font-size:.85rem;color:#6B7A99}
+html body .crfb{height:22px;background:#f1efe9;border-radius:6px;overflow:hidden}
+html body .crfb i{display:block;height:100%;border-radius:6px;transition:width .6s}
+html body .crfl b{text-align:right;font-size:1rem}
+html body .crfl small{color:#6B7A99;text-align:right}
+html body .crlist{max-height:420px;overflow:auto}
+html body .crbts{margin:6px 0 10px}
+html body .crok{color:#1c7c46;font-weight:600}
+@media (max-width:640px){html body .crhd{flex-direction:column}html body .crfl{grid-template-columns:70px 1fr 40px}html body .crfl small{display:none}}
+html body .matcrop span[hidden],html body .matcrop img[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -3208,6 +3255,7 @@ html body .criplay{position:absolute;inset:auto auto 8px 8px;width:30px;height:3
   <section id="v-meu" hidden><div class="hgrid meugrid">
       <button class="mtile" type="button" data-goto="mdes"><span class="mbadge" id="hbPainel"></span><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></span><span class="mk">Dashboard</span><b>Meu desempenho</b><span class="md">Captações, locações, vendas, VGL, VGV e regiões.</span></button>
       <button class="mtile mfTile" type="button" data-goto="mfk"><span class="mbadge" id="hbMf"></span><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="9.5" y="4" width="5" height="11" rx="1"/><rect x="16" y="4" width="5" height="7" rx="1"/></svg></span><span class="mk">Venda e locação</span><b>Minhas fichas</b><span class="md">Fichas enviadas: em que etapa cada uma está, concluídas e canceladas.</span></button>
+      <button class="mtile" type="button" data-goto="mat"><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17c.8-1.8 2.3-2.7 4-2.7s3.2.9 4 2.7"/><path d="M10 5h4"/></svg></span><span class="mk">Crachá e cartão de visita</span><b>Meus materiais</b><span class="md">Gere o seu crachá e o seu cartão de visita no padrão da Park Sul, em PDF para a gráfica.</span></button>
       <button class="mtile" type="button" data-goto="agenda"><span class="mbadge" id="hbAg"></span><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18M8 15h3"/></svg></span><span class="mk">Reservas · Visitas</span><b>Agenda de visitas</b><span class="md">Reservas de chave, liberação de acesso e chaves fora.</span></button>
       <button class="mtile" type="button" data-goto="fin" data-finmodo="meu"><span class="mbadge" id="hbFin"></span><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.6"/><path d="M6 10v5M18 10v5"/></svg></span><span class="mk">Boletos e comissões</span><b>Financeiro</b><span class="md">As suas comissões: valores, imposto, próximos pagamentos e pagamentos recebidos.</span></button>
       <button class="mtile" type="button" data-goto="os"><span class="mbadge" id="hbMinhasOs"></span><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><span class="mk">Manutenção</span><b>Minhas O.S.</b><span class="md">As O.S. que você abriu e em que etapa cada uma está.</span></button>
@@ -3215,6 +3263,7 @@ html body .criplay{position:absolute;inset:auto auto 8px 8px;width:30px;height:3
   </div></section>
   <section id="v-mdes" hidden><div id="mdBox" class="dsbox"></div></section>
   <section id="v-mfk" hidden><div id="hMinhas" class="mfwrap"></div></section>
+  <section id="v-mat" hidden><div id="matBox"></div></section>
   <section id="v-dash" hidden><div class="hgrid dshub">
       <button class="mtile" type="button" data-dstipo="loc"><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span class="mk">Dashboard</span><b>Locação</b><span class="md">Captações, locações efetivadas, VGL, corretores, equipes e regiões.</span></button>
       <button class="mtile" type="button" data-dstipo="ven"><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><span class="mk">Dashboard</span><b>Vendas</b><span class="md">Captações de venda, vendas efetivadas, VGV, corretores, equipes e regiões.</span></button>
@@ -7723,7 +7772,7 @@ async function comMetCarregar(forcar){if(S.comMetCar)return;if(S.comMet&&!forcar
 
 // Marketing: menu (como as fichas) → Agendar fotos e vídeos · Campanhas de e-mail (nova, campanhas, métricas, clientes, aniversários)
 function renderCom(){const box=$("#comBox");if(!box)return;const pode=mktPode();let tela=S.comTela||"menu";if(!pode)tela="agenda";
-  $("#subTitulo").textContent=tela==="agenda"?"Marketing · Fotos e vídeos":tela==="email"?"Marketing · Campanhas de e-mail":tela==="design"?"Marketing · Materiais corretores":tela==="criativos"?"Marketing · Criativos":"Marketing";
+  $("#subTitulo").textContent=tela==="agenda"?"Marketing · Fotos e vídeos":tela==="email"?"Marketing · Campanhas de e-mail":tela==="design"?"Marketing · Materiais corretores":tela==="criativos"?"Marketing · Criativos":tela==="campres"?"Marketing · Resultados da campanha":"Marketing";
   if(tela==="menu"){const pend=agfLista().filter(a=>(a.status||"solicitado")==="solicitado").length;const cam=[...(S.campanhas||new Map()).values()];const env=cam.filter(c=>c.status==="enviando").length;
     const CB=[...(S.clientes||new Map()).values()];const nO=CB.filter(comPodeOferta).length;
     box.innerHTML=`<div class="mktbase"><div><span>Base de dados</span><b>${CB.length.toLocaleString("pt-BR")}</b><small>cadastros</small></div><div><span>Com e-mail</span><b>${CB.filter(c=>c.email).length.toLocaleString("pt-BR")}</b></div><div><span>Aceitam ofertas</span><b>${nO.toLocaleString("pt-BR")}</b><small>${CB.length?Math.round(nO/CB.length*100)+"%":""}</small></div>${CLI_TIPOS.map(([k,l])=>`<div><span>${esc(l)}</span><b>${CB.filter(c=>(c.tipos||[]).includes(k)).length.toLocaleString("pt-BR")}</b></div>`).join("")}</div>
@@ -7733,6 +7782,7 @@ function renderCom(){const box=$("#comBox");if(!box)return;const pode=mktPode();
      <button class="mtile" type="button" data-comtela="design"><span class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 21h10"/><path d="M12 17v4"/><path d="M7 9h6"/><path d="M7 12h4"/></svg></span><span class="mk">Design</span><b>Materiais corretores</b><span class="md">Cartão de visita, crachá e os demais materiais da equipe, prontos para imprimir.</span></button></div>`;
     box.querySelectorAll("[data-comtela]").forEach(b=>b.onclick=()=>{S.comTela=b.dataset.comtela;if(S.comTela==="email"&&!S.comAba)S.comAba="nova";renderCom();window.scrollTo({top:0})});return}
   const volta=pode?`<button type="button" class="btn sm ghost lfvolta" id="comVolta">‹ Marketing</button>`:"";
+  if(tela==="campres"){box.innerHTML=volta.replace("‹ Marketing","‹ Campanhas")+campResTela();if($("#comVolta"))$("#comVolta").onclick=()=>{S.comTela="email";S.comAba="camp";renderCom()};campResCarregar();return}
   if(tela==="criativos"){box.innerHTML=volta+comCriativos();comCriativosLigar(box);if($("#comVolta"))$("#comVolta").onclick=()=>{S.comTela="menu";renderCom()};return}
   if(tela==="design"){box.innerHTML=volta+comDesign();comDesignLigar(box);if($("#comVolta"))$("#comVolta").onclick=()=>{S.comTela="menu";renderCom()};return}
   if(tela==="agenda"){box.innerHTML=volta+comAgenda();comAgendaLigar(box);if($("#comVolta"))$("#comVolta").onclick=()=>{S.comTela="menu";renderCom()};return}
@@ -7864,8 +7914,17 @@ function comNovaLigar(box,C){const c=S.comRasc;comPrev();let t;const pv=()=>{cle
       try{const id=await comSalvar();for(let i=0;i<40&&pendente();i++)await new Promise(r=>setTimeout(r,250));const r=await api("campEnviar",{id,para:pub.map(x=>x.email)});closeModal();toast(`Enviando: ${r.enviadosAgora} agora${r.total>r.enviadosAgora?`, ${r.total-r.enviadosAgora} nos próximos ciclos`:""}`);S.comRasc=null;S.comEd=null;S.comAba="camp";S.comMet=null;sincronizar();renderCom()}
       catch(e){b.disabled=false;b.textContent="Enviar";toast(e.message)}}})}}
 /* ---- resultados da campanha: aberturas, cliques, repetição ---- */
-async function campResultados(id){const c=S.campanhas.get(id);if(!c)return;openModal({body:`<header><h2>Resultados · ${esc(c.assunto||"")}</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd" id="crBox"><p class="note">Carregando…</p></div>`});
-  let r;try{r=await api("campStats",{id})}catch(e){$("#crBox").innerHTML=`<p class="err">${esc(e.message)}</p>`;return}
+// v248 · os resultados abrem numa tela grande (dashboard) dentro do Marketing, não mais numa janelinha
+function campResultados(id){if(!S.campanhas?.get(id))return;S.comCampRes=id;S.comTela="campres";setView("com");renderCom();window.scrollTo({top:0})}
+function campResTela(){const id=S.comCampRes;const c=S.campanhas?.get(id);if(!c)return `<p class="note">Campanha não encontrada.</p>`;const env=(c.enviados||[]).length,tot=c.total||0;
+  return `<div class="crhd"><div><span class="lfpap">${esc((CAMP_TIPOS.find(t=>t[0]===c.tipo)||[])[1]||"Campanha")} · ${esc(dt(c.criadaEm))}${c.por?" · "+esc(c.por):""}</span><h2>${esc(c.assunto||"(sem assunto)")}</h2>
+    <small class="s">${c.status==="enviando"?`Enviando · ${env} de ${tot} · o restante sai sozinho nos próximos ciclos da cota diária`:c.status==="enviada"?`Envio concluído${c.concluidaEm?" em "+esc(dt(c.concluidaEm)):""}`:esc(c.status||"")}</small>${tot?`<span class="ccbar crbar"><i style="width:${Math.round(env/tot*100)}%"></i></span>`:""}</div>
+    <div class="crhdb"><button class="btn sm ghost" type="button" id="crAtual">↻ Atualizar</button><button class="btn sm" type="button" data-campab="${esc(id)}">Abrir / reenviar</button></div></div>
+   <div id="crBox"><p class="note">Carregando os resultados…</p></div>`}
+async function campResCarregar(){const id=S.comCampRes;const c=S.campanhas?.get(id);if(!c||!$("#crBox"))return;
+  if($("#crAtual"))$("#crAtual").onclick=()=>{S.crForca=true;sincronizar();campResCarregar()};document.querySelectorAll("#comBox [data-campab]").forEach(b=>b.onclick=()=>{S.comEd=b.dataset.campab;S.comRasc=null;S.comAba="nova";S.comTela="email";renderCom()});
+  let r=S.crUlt&&S.crUlt.id===id&&Date.now()-S.crUlt.t<90000&&!S.crForca?S.crUlt.r:null;S.crForca=false;
+  if(!r){try{r=await api("campStats",{id});S.crUlt={id,r,t:Date.now()}}catch(e){$("#crBox").innerHTML=`<p class="err">${esc(e.message)}</p>`;return}}if(S.comCampRes!==id||!$("#crBox"))return;
   const env=r.enviados||0,E=r.ev||[];const A=E.filter(e=>e.t==="a"),K=E.filter(e=>e.t==="c"),SA=E.filter(e=>e.t==="s");const uA=new Set(A.map(e=>e.p).filter(Boolean)),uK=new Set(K.map(e=>e.p).filter(Boolean)),uS=new Set(SA.map(e=>e.p).filter(Boolean));K.forEach(e=>e.p&&uA.add(e.p));
   const fal=(c.falhas||[]).length,fila=(c.fila||[]).length,ent=Math.max(0,env-fal);
   const pc=(a,b)=>b?Math.round(a/b*1000)/10+"%":"—";
@@ -7875,11 +7934,19 @@ async function campResultados(id){const c=S.campanhas.get(id);if(!c)return;openM
   const rep=uA.size?Math.round(A.length/uA.size*10)/10:0;const cl=em=>S.clientes?.get(em)?.nome||em;
   $("#crBox").innerHTML=`<div class="ilkpis mktkpis">${ilKpi("Enviados",env,c.status==="enviando"?"ainda enviando":"")}${ilKpi("Entregues",ent,pc(ent,env)+" dos enviados")}${ilKpi("Não receberam",fal+fila,fal+" falharam"+(fila?" · "+fila+" na fila":""))}${ilKpi("Abriram",uA.size,pc(uA.size,ent)+" dos entregues","ouro")}${ilKpi("Clicaram",uK.size,pc(uK.size,ent)+" dos entregues · "+pc(uK.size,uA.size)+" de quem abriu")}${ilKpi("Descadastraram",uS.size,pc(uS.size,ent)+" dos entregues")}</div>
    <div class="ilkpis">${ilKpi("Cliques no total",K.length,K.length&&uK.size?Math.round(K.length/uK.size*10)/10+" por pessoa":"")}${ilKpi("Repetição",rep||"—",rep?"aberturas por pessoa":"")}</div>
-   ${fal?`<details class="agfh"><summary>Quem não recebeu (${fal})</summary>${(c.falhas||[]).slice(0,200).map(f=>`<div>${esc(typeof f==="string"?f:(f.email||f.e||JSON.stringify(f)))}</div>`).join("")}</details>`:""}
+   ${(()=>{const fun=[["Enviados",env,"#0B1628"],["Entregues",ent,"#2B3D5B"],["Abriram",uA.size,"#BD9060"],["Clicaram",uK.size,"#C1652F"]];const mx=Math.max(1,env);
+     return ilPan("Funil da campanha","Do envio ao clique",`<div class="crfun">${fun.map(([t,n,cor])=>`<div class="crfl"><span>${t}</span><div class="crfb"><i style="width:${Math.max(n?2:0,Math.round(n/mx*100))}%;background:${cor}"></i></div><b>${n}</b><small>${pc(n,env)}</small></div>`).join("")}</div>`)})()}
+   ${(()=>{const em=f=>typeof f==="string"?f:(f.email||f.e||"");const F=(c.falhas||[]).map(f=>({e:em(f),m:typeof f==="string"?"":(f.erro||f.motivo||f.m||"")})).filter(x=>x.e),Q=(c.fila||[]).map(em).filter(Boolean);
+     if(!F.length&&!Q.length)return env?`<p class="note crok">✓ Todos os ${env} destinatários já receberam.</p>`:"";
+     const lin=(x,mot)=>`<tr><td>${esc(cl(x))}<small class="s" style="display:block">${esc(x)}</small></td><td>${esc(mot)}</td></tr>`;
+     return ilPan("Quem ainda não recebeu",`${Q.length} na fila · ${F.length} com falha`,`${Q.length?`<p class="note">Os da fila recebem sozinhos nos próximos ciclos (a conta tem limite de e-mails por dia). Não precisa fazer nada.</p>`:""}
+       ${F.length?`<p class="note">Os que falharam podem ser reenviados: o sistema manda só para quem ainda não recebeu.</p><div class="crbts"><button class="btn sm zap" type="button" data-campab="${esc(id)}">Reenviar para quem não recebeu</button></div>`:""}
+       <div class="tblwrap crlist"><table class="iltab"><thead><tr><th>Cliente</th><th>Situação</th></tr></thead><tbody>${Q.slice(0,300).map(x=>lin(x,"Na fila · sai no próximo ciclo")).join("")}${F.slice(0,300).map(x=>lin(x.e,"Falhou"+(x.m?" · "+x.m:""))).join("")}</tbody></table></div>`)})()}
    ${D.length?ilPan("Aberturas e cliques por dia","",ilBarras([{nome:"Aberturas",cor:"#0B1628",vals:dias.map(d=>A.filter(e=>e.em.startsWith(d)).length)},{nome:"Cliques",cor:"#C1652F",vals:dias.map(d=>K.filter(e=>e.em.startsWith(d)).length)}],D)):`<p class="note">Ainda sem aberturas registradas.</p>`}
    ${links.length?ilPan("Links mais clicados","",`<div class="tblwrap"><table class="iltab"><thead><tr><th>Link</th><th class="n">Cliques</th><th class="n">Pessoas</th></tr></thead><tbody>${links.map(([u,n,p])=>`<tr><td style="white-space:normal;word-break:break-all">${esc(u)}</td><td class="n">${n}</td><td class="n">${p}</td></tr>`).join("")}</tbody></table></div>`):""}
    ${pess.size?ilPan("Quem interagiu","Mais engajados primeiro",`<div class="tblwrap"><table class="iltab"><thead><tr><th>Cliente</th><th class="n">Aberturas</th><th class="n">Cliques</th><th>Descadastrou</th><th>Último</th></tr></thead><tbody>${[...pess].sort((a,b)=>(b[1].c*3+b[1].a)-(a[1].c*3+a[1].a)).slice(0,200).map(([em,x])=>`<tr><td>${esc(cl(em))}<small class="s" style="display:block">${esc(em)}</small></td><td class="n">${x.a}</td><td class="n">${x.c}</td><td>${x.s?`<span class="nivtag">sim</span>`:"—"}</td><td>${esc(dt(x.ult))}</td></tr>`).join("")}</tbody></table></div>`):""}
-   <p class="note">Aberturas são estimadas: alguns programas de e-mail bloqueiam imagens (não contam) e outros abrem sozinhos (contam a mais). Cliques são exatos.</p>`}
+   <p class="note">Aberturas são estimadas: alguns programas de e-mail bloqueiam imagens (não contam) e outros abrem sozinhos (contam a mais). Cliques são exatos.</p>`;
+  $("#crBox").querySelectorAll("[data-campab]").forEach(b=>b.onclick=()=>{S.comEd=b.dataset.campab;S.comRasc=null;S.comAba="nova";S.comTela="email";renderCom()})}
 
 /* ---- Importar planilha de contatos (CSV ou Excel): o sistema reconhece as colunas, cria/atualiza os clientes e guarda numa lista ---- */
 const PL_CAMPOS=[["","Ignorar"],["nome","Nome"],["email","E-mail"],["tel","Telefone / WhatsApp"],["nasc","Aniversário / nascimento"],["tipo","Tipo (inquilino, proprietário…)"]];
@@ -10758,12 +10825,12 @@ $("#hCorr").addEventListener("change",renderHist);$("#aq").addEventListener("inp
 document.querySelectorAll("#pfSit button").forEach(b=>b.onclick=()=>{const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);if(![...document.querySelectorAll("#pfSit [aria-pressed=true]")].length)document.querySelector('#pfSit [data-sit="ativo"]').setAttribute("aria-pressed","true");renderCorr()});$("#hq").addEventListener("input",renderHist);
 $("#btnPin").onclick=()=>changePin("pin");$("#btnPinSt").onclick=()=>changePin("pinStatus");
 $("#btnAddCorr").onclick=()=>pessoaDialog(null);
-const SUBT={integ:"Integrações · APIs",meu:"Meu painel",mfk:"Meu painel · Minhas fichas",mdes:"Meu desempenho",dash:"Dashboards",dashv:"Dashboard",oskb:"Manutenção · Painel das O.S.",anun:"Anúncios · baixa e ativação",gestor:"Painel de gestão",painel:"Meu painel",fin:"Financeiro",com:"Marketing",cren:"Contratos · Renovação",cenc:"Contratos · Encerramento",cvis:"Vistoria · entrada e saída",centr:"Contratos · Locação",locfic:"Fichas · Locação",indloc:"Indicadores de locação",fpainel:"Painel de fichas",fvend:"Ficha do vendedor",fvenda:"Fichas · Venda",os:"O.S. · Ordem de serviço",pres:"Check-in de presença",aut:"Autorização de venda",ind:"Indicadores de locação",agenda:"Agenda de visitas",plantao:"Plantão de corretores",cad:"Cadastros de acesso",fora:"Chaves fora",hist:"Histórico",corr:"Equipe e usuários",caut:"Chaves em cautela",arq:"Baixados"};
+const SUBT={integ:"Integrações · APIs",meu:"Meu painel",mfk:"Meu painel · Minhas fichas",mat:"Meu painel · Meus materiais",mdes:"Meu desempenho",dash:"Dashboards",dashv:"Dashboard",oskb:"Manutenção · Painel das O.S.",anun:"Anúncios · baixa e ativação",gestor:"Painel de gestão",painel:"Meu painel",fin:"Financeiro",com:"Marketing",cren:"Contratos · Renovação",cenc:"Contratos · Encerramento",cvis:"Vistoria · entrada e saída",centr:"Contratos · Locação",locfic:"Fichas · Locação",indloc:"Indicadores de locação",fpainel:"Painel de fichas",fvend:"Ficha do vendedor",fvenda:"Fichas · Venda",os:"O.S. · Ordem de serviço",pres:"Check-in de presença",aut:"Autorização de venda",ind:"Indicadores de locação",agenda:"Agenda de visitas",plantao:"Plantão de corretores",cad:"Cadastros de acesso",fora:"Chaves fora",hist:"Histórico",corr:"Equipe e usuários",caut:"Chaves em cautela",arq:"Baixados"};
 function setView(v){if(S.sessao&&!S.full&&typeof AREA_VIEW!=="undefined"&&AREA_VIEW[v]&&v!=="com"&&!temArea(AREA_VIEW[v])){toast("Você não tem acesso a essa área. Fale com a gestão.");v="home"}if(v==="oskb"&&S.sessao&&!S.master)v="os";if(v==="cloc"||v==="cadm"){S.ceKind=v==="cloc"?"loc":"adm";S.ceFil=S.ceFil||"novos";v="centr"}if(v==="centr")SUBT.centr=S.ceKind==="adm"?"Contratos · Administração":"Contratos · Locação";if(S.sessao&&!S.full&&["dash","dashv","ind","indloc","fora","hist","corr","arq","caut","cad"].includes(v))v="home";if(S.sessao&&S.master&&!S.full&&!S.sessao.fichas&&["fvenda","fvend","aut","fpainel"].includes(v))v="home";if(v!=="plantao"&&S.plPrev){S.plPrev=false;S.plantao=S.plantaoReal||S.plantao}const sub=!!SUBT[v];document.documentElement.classList.toggle("subtela",sub);$("#subTitulo").textContent=SUBT[v]||"";document.documentElement.classList.toggle("inicio",v==="home");// v195: ao voltar para o início (ou para o menu das fichas), volta para o ponto onde a pessoa estava, sem precisar rolar de novo
   S.rolDe=S.rolDe||{};if(S.viewAtual&&S.viewAtual!==v)S.rolDe[S.viewAtual]=window.scrollY;const volta=(v==="home"||v==="fvenda")&&S.viewAtual&&S.viewAtual!==v&&S.rolDe[v]!=null?S.rolDe[v]:null;
   if((sub||v==="home")&&S.viewAtual!==v)window.scrollTo({top:0});S.viewAtual=v;try{voltarRotulo()}catch(e){}if(volta!=null){const y=volta;requestAnimationFrame(()=>requestAnimationFrame(()=>window.scrollTo({top:y})));setTimeout(()=>{if(Math.abs(window.scrollY-y)>40)window.scrollTo({top:y})},250)}if(v==="home"&&S.ready){renderHome();setTimeout(()=>{try{renderMeu()}catch(x){}},0)}if(v==="agenda"&&S.ready)renderAgenda();if(v==="pres"&&S.ready)renderPres();if(v==="fpainel"&&!podePainelFichas())v="home";if(v==="locfic"&&document.documentElement.classList.contains("secvenda"))v="home";if(v==="locfic"){if(!S.lfManter)S.lfTela="menu";renderLocFic()}if(v==="centr"&&document.documentElement.classList.contains("secvenda"))v="home";if(v==="centr"){if($("#ceBusca"))$("#ceBox").innerHTML="";renderEntrada()}if(["cren","cenc","cvis"].includes(v)&&document.documentElement.classList.contains("secvenda"))v="home";if(v==="cren")renderRenov();if(v==="cenc")renderEncerr();if(v==="cvis")renderVist();if(v==="gestor"&&S.sessao&&!S.full)v="home";if(v==="gestor"){SUBT.gestor="Painel de gestão";$("#subTitulo").textContent=SUBT.gestor;if(S.ready)renderGestor()}if(v==="painel"&&S.ready)renderPainel();if(v==="fin"&&S.ready){SUBT.fin=(typeof finAdm==="function"&&finAdm())?"Financeiro":"Financeiro · meus recebíveis";$("#subTitulo").textContent=SUBT.fin;renderFin()}if(v==="com"&&S.ready){S.comTela=mktPode()?(S.comTela||"menu"):"agenda";renderCom()}if(v==="fvend")prepFicha();if(v==="fpainel")renderFPainel();if(v==="os"&&S.ready)renderOS();if(v==="ind"&&S.ready)renderInd();if(v==="indloc"&&S.ready)renderIndLoc();if(v==="aut")prepAut();
   if(v==="loc"||v==="ven"){document.documentElement.dataset.fin=v;$("#btnNovoTop").dataset.new=v==="ven"?"venda":"locacao";if(S.ready)renderStats()}document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.v===v));
-  ["integ","meu","mdes","dash","dashv","home","aut","ind","indloc","agenda","loc","ven","fora","hist","corr","arq","caut","cad","plantao","pres","os","fvenda","fvend","fpainel","locfic","centr","cren","cenc","cvis","com","fin","painel","gestor","oskb","anun","mfk"].forEach(x=>$("#v-"+x).hidden=x!==v);if(v==="mfk"&&S.ready)renderMinhas();if(v==="oskb"&&S.ready)renderOSKanban();if(v==="integ"){if(S.sessao&&!S.master){v="home";$("#v-integ").hidden=true;$("#v-home").hidden=false}else integCarregar()}if(v==="meu")renderMeu();if(v==="mdes"&&S.ready)renderMeuDes();if(v==="dashv"&&S.ready){SUBT.dashv="Dashboard · "+(S.dsTipo==="ven"?"Vendas":"Locação");$("#subTitulo").textContent=SUBT.dashv;renderDash()}if(v==="anun"&&S.ready)renderAnuncios();document.querySelectorAll(".indtab").forEach(b=>b.setAttribute("aria-selected",b.dataset.it===v));try{localStorage.setItem("qc_view2",v)}catch{}try{selFab()}catch{}}
+  ["integ","meu","mdes","dash","dashv","home","aut","ind","indloc","agenda","loc","ven","fora","hist","corr","arq","caut","cad","plantao","pres","os","fvenda","fvend","fpainel","locfic","centr","cren","cenc","cvis","com","fin","painel","gestor","oskb","anun","mfk","mat"].forEach(x=>$("#v-"+x).hidden=x!==v);if(v==="mfk"&&S.ready)renderMinhas();if(v==="mat"&&S.ready)renderMat();if(v==="oskb"&&S.ready)renderOSKanban();if(v==="integ"){if(S.sessao&&!S.master){v="home";$("#v-integ").hidden=true;$("#v-home").hidden=false}else integCarregar()}if(v==="meu")renderMeu();if(v==="mdes"&&S.ready)renderMeuDes();if(v==="dashv"&&S.ready){SUBT.dashv="Dashboard · "+(S.dsTipo==="ven"?"Vendas":"Locação");$("#subTitulo").textContent=SUBT.dashv;renderDash()}if(v==="anun"&&S.ready)renderAnuncios();document.querySelectorAll(".indtab").forEach(b=>b.setAttribute("aria-selected",b.dataset.it===v));try{localStorage.setItem("qc_view2",v)}catch{}try{selFab()}catch{}}
 try{const v=localStorage.getItem("qc_view2");if((v==="loc"||v==="ven")&&!(SO_LOCACAO&&v==="ven"))document.documentElement.dataset.fin=v}catch{}
 (function(){let t="light";try{t=localStorage.getItem("qc_tema")||"light"}catch{}document.documentElement.dataset.theme=t;
   const b=$("#btnTema");const upd=()=>b&&b.setAttribute("aria-label",document.documentElement.dataset.theme==="dark"?"Mudar para o modo claro":"Mudar para o modo escuro");upd();
@@ -11419,10 +11486,11 @@ function integCarregar(){if(S.integSub){renderInteg();return}S.integSub=1;try{db
 
 /* v212 · Aviso de atualização: confere um arquivo pequeno (versao.json) publicado junto com o sistema.
    Se a versão publicada for diferente da que está aberta, mostra o aviso para a pessoa atualizar. */
-const SIS_VER="v247";
-const SIS_NOTAS="Secretaria e Assistente de Vendas: Anúncios liberado; PDF assinado, documentos e fotos da autorização abrem pelo próprio sistema.";
+const SIS_VER="v248";
+const SIS_NOTAS="Meus materiais: crachá e cartão de visita no padrão da Park Sul, gerados em PDF para a gráfica. Resultados das campanhas em tela grande.";
 /* v226 · histórico das versões: o que mudou e quais áreas cada uma afeta (aparece no aviso e no menu lateral) */
 const SIS_HIST=[
+ {v:"v248",d:"17/12/2026",itens:[["Meus materiais","Novo botão no Meu painel: cada pessoa gera o seu crachá e o seu cartão de visita no molde oficial da Park Sul. Preenche nome e sobrenome, CRECI, e-mail profissional e telefone, escolhe Corretor ou Corretora, coloca a foto e ajusta o enquadramento com zoom. O PDF sai no tamanho certo, com marcas de corte e a faca do crachá, pronto para a gráfica."],["Marketing · Design","O marketing gera o crachá e o cartão de qualquer pessoa da equipe no mesmo molde."],["Campanhas de e-mail","Resultados abrem numa tela grande: funil (enviados, entregues, abriram, clicaram), quem ainda está na fila, quem falhou e o botão para reenviar a quem não recebeu."]]},
  {v:"v247",d:"17/12/2026",itens:[["Anúncios","Secretaria e Assistente de Vendas passam a ver Anúncios · baixa e ativação."],["Autorização de venda","PDF assinado, documentos do proprietário e fotos do imóvel abrem pelo próprio sistema, sem precisar de acesso à pasta do Drive. As fotos aparecem numa galeria: toque numa para baixar, ou Baixar todas."],["Autorização de venda · PDF","A autorização assinada ficou mais organizada: campos vazios não aparecem mais e as cláusulas começam logo na página 1, sem espaço em branco; as assinaturas vêm logo depois da data."],["Assistente de Vendas, Samuel e Júlio","Recebem por e-mail cada autorização assinada e têm acesso de leitura no Drive ao PDF assinado e à pasta de fotos (não à pasta inteira do proprietário). Os documentos pessoais do proprietário ficam só com a diretoria e o corretor."],["Marketing · Design","Novo botão Materiais corretores: cartão de visita (frente e verso) e crachá com foto, com os dados do cadastro de cada pessoa; gera para uma pessoa ou várias de uma vez, pronto para imprimir ou salvar em PDF."],["Marketing · Criativos","Novo botão Criativos no Marketing: mostra direto do Drive do marketing as pastas Criativos (criativos estáticos, aniversariante do mês, campanhas e vídeos) e Materiais dos corretores. A Kharyna e a diretoria veem em tamanho real, baixam e compartilham no Instagram e no WhatsApp pelo celular, sem precisar entrar na conta do marketing."],["Locação · trocar o imóvel","Na ficha de locação, Alterar o imóvel e o valor agora aceita informar o imóvel à mão, para imóvel da carteira que ainda não foi anunciado (ou que não aparece na busca)."]]},
  {v:"v246",d:"16/12/2026",itens:[["Minhas fichas","Em cada quadro, logo abaixo da linha laranja do título, três botões: Em andamento, Concluídas e Canceladas e arquivadas, cada um com a quantidade. Tocar troca a lista ali mesmo, sem descer a tela."],["Início · saudação","Na caixa Boa tarde, Fulano. aparecem primeiro as fichas da própria pessoa: falta o locatário preencher, falta o proprietário, falta a sua assinatura, envie as fotos, links vencidos. Tocar abre Minhas fichas no quadro certo."]]},
  {v:"v245",d:"16/12/2026",itens:[["Início","O botão Meu painel saiu do menu (para todos). No lugar fica a faixa grande acima do menu: Seu painel, corretor (corretores) ou Seu painel (equipe interna)."],["Meu painel · Minhas fichas","Botão Minhas fichas (venda e locação) ao lado de Meu desempenho, para todos. O gestor escolhe o corretor (ou Todos). Cada quadro mostra as fichas em andamento com a barra de etapas e, recolhidas, as Concluídas e as Canceladas e arquivadas. Números no topo: em andamento, aguardando o cliente, concluídas, canceladas e arquivadas."]]},
@@ -11468,7 +11536,7 @@ async function atuChecar(silencioso){if(location.protocol==="file:")return;
   try{const r=await fetch(location.pathname.replace(/[^/]*$/,"")+"versao.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json();if(j&&j.v&&atuNum(j.v)>atuNum(SIS_VER)){S.atuNova={v:j.v,notas:j.notas,hist:j.hist};document.documentElement.classList.add("temAtu");if(!silencioso&&!(S.atuAdiado&&Date.now()-S.atuAdiado<30*60*1000))atuAviso(j.v,j.notas,j.hist)}}catch(e){}}
 setTimeout(atuChecar,4000);setInterval(atuChecar,3*60*1000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)atuChecar()});
 /* v212 · "Voltar" leva para a tela anterior do mesmo grupo (ex.: Meu desempenho → Meu painel; Dashboard Locação → Dashboards) */
-function voltarAlvo(){const v=S.viewAtual;if(["aut","fvend","fpainel"].includes(v))return "fvenda";if(v==="dashv")return "dash";if(v==="painel")return "mdes";if(["mdes","pres","agenda","fin"].includes(v)&&S.viaMeu)return "meu";if(v==="mfk")return "meu";return "home"}
+function voltarAlvo(){const v=S.viewAtual;if(["aut","fvend","fpainel"].includes(v))return "fvenda";if(v==="dashv")return "dash";if(v==="painel")return "mdes";if(["mdes","pres","agenda","fin"].includes(v)&&S.viaMeu)return "meu";if(v==="mfk"||v==="mat")return "meu";return "home"}
 const VOLTAR_TXT={home:"Voltar ao início",meu:"Voltar ao Meu painel",dash:"Voltar aos Dashboards",mdes:"Voltar ao Meu desempenho",fvenda:"Voltar às Fichas de venda"};
 function voltarRotulo(){const b=$("#btnVoltar");if(!b)return;const t=[...b.childNodes].reverse().find(n=>n.nodeType===3);const txt=VOLTAR_TXT[voltarAlvo()]||"Voltar";if(t)t.textContent=txt;else b.append(txt)}
 document.addEventListener("click",e=>{const g=e.target.closest("[data-goto]");if(!g)return;if(g.closest("#v-meu"))S.viaMeu=true;else if(g.closest("#v-home")||g.closest(".menuwrap,#menu"))S.viaMeu=false},true);
@@ -12047,48 +12115,120 @@ async function autFotosVer(id){const r=S.autz?.get(id);if(!r)return;const tit=[r
     catch(e){const box=$("#afvBox");if(box)box.innerHTML="";const er=$("#afvErr");if(er)er.textContent=/desconhecid|inválid/i.test(e.message||"")?"O servidor ainda não tem esta função. Avise a gerência.":(e.message||String(e))}})}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-autfotosver]");if(!b)return;e.preventDefault();e.stopPropagation();autFotosVer(b.dataset.autfotosver)},true);
 
-/* v247 · Marketing › Design · Materiais corretores: cartão de visita e crachá de cada pessoa da equipe, prontos para imprimir ou salvar em PDF.
-   Os dados vêm do cadastro (nome, CRECI, WhatsApp, e-mail profissional, foto). */
-const MAT_TIPOS=[["cartao","Cartão de visita","9 × 5 cm · frente e verso"],["cracha","Crachá","5,4 × 8,6 cm · com foto"]];
-function matPessoa(id){const c=S.corr?.get(id)||{};const k=semAcento(c.nome||"").toLowerCase().trim();const ct=(S.contatos||DATA.contatos||new Map()).get?.(k)?.data||(S.contatos||DATA.contatos||new Map()).get?.(k)||{};
-  const tel=String(c.whats||ct.whats||"").replace(/\D/g,"");const fmt=tel.length>=10?`(${tel.slice(0,2)}) ${tel.slice(2,tel.length-4)}-${tel.slice(-4)}`:"";
-  const cargo=c.cargo||({corretor:"Corretor(a) de imóveis",estagiario:"Estagiário(a)",colaborador:"Equipe Park Sul",diretor:"Diretor",diretora:"Diretora",gerente:"Gerente"})[c.tipo||"corretor"]||"Corretor(a) de imóveis";
-  return {nome:c.nome||"",cargo,creci:c.creci||ct.creci||"",tel:fmt,email:c.emailProf||"",foto:c.foto?.url||"",time:c.time||""}}
-const matLogoClaro=()=>document.querySelector("#gForm img")?.src||"";
-function matCartaoHtml(p){const lg=matLogoClaro();return `<div class="mc mcf"><div class="mcl">${lg?`<img src="${lg}" alt="">`:`<b>PARK SUL</b>`}</div><div class="mcn"><b>${esc(p.nome||"Nome do corretor")}</b><span>${esc(p.cargo)}${p.creci?" · CRECI "+esc(p.creci):""}</span></div></div>
-  <div class="mc mcv"><div class="mcv1"><img src="${AUT_LOGO}" alt=""></div><ul>${p.tel?`<li><i>WhatsApp</i>${esc(p.tel)}</li>`:""}${p.email?`<li><i>E-mail</i>${esc(p.email)}</li>`:""}<li><i>Site</i>www.parksulimoveis.com</li><li><i>Endereço</i>SGCV Lote 22, Mezanino L2 · Park Sul · Brasília/DF</li></ul><small>CRECI 20892 · CNPJ 18.157.109/0001-00</small></div>`}
-function matCrachaHtml(p){const lg=matLogoClaro();const ini=(p.nome||"?").split(" ").filter(Boolean);return `<div class="mk2"><div class="mk2t">${lg?`<img src="${lg}" alt="">`:`<b>PARK SUL</b>`}</div><div class="mk2f">${p.foto?`<img src="${esc(p.foto)}" alt="">`:`<span>${esc(((ini[0]||"")[0]||"")+((ini.length>1?ini[ini.length-1]:"")[0]||"")).toUpperCase()}</span>`}</div>
-  <div class="mk2n"><b>${esc(p.nome||"Nome")}</b><span>${esc(p.cargo)}</span>${p.creci?`<small>CRECI ${esc(p.creci)}</small>`:""}</div><div class="mk2r">${p.time?esc(p.time)+" · ":""}parksulimoveis.com</div></div>`}
-const MAT_CSS=`.mc{width:90mm;height:50mm;border-radius:3mm;overflow:hidden;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;position:relative}
-.mcf{background:linear-gradient(120deg,#0B1628 0%,#1b2f52 62%,#C1652F 140%);color:#fff;padding:6mm 6mm;display:flex;flex-direction:column;justify-content:space-between}
-.mcl img{height:9mm;max-width:70mm;object-fit:contain;object-position:left}.mcl b{font-size:14pt;letter-spacing:.1em}
-.mcn b{display:block;font-size:13pt;line-height:1.15}.mcn span{display:block;font-size:7.5pt;opacity:.85;margin-top:1mm;letter-spacing:.03em}
-.mcv{background:#fff;color:#0B1628;padding:5mm 6mm;border:.3mm solid #e4dccd;display:flex;flex-direction:column;gap:2mm}
-.mcv1 img{height:7mm}.mcv ul{list-style:none;margin:0;padding:0;font-size:7.6pt;line-height:1.45}.mcv li i{font-style:normal;color:#C1652F;font-weight:700;display:inline-block;width:15mm;font-size:6.6pt;text-transform:uppercase;letter-spacing:.05em}
-.mcv small{margin-top:auto;font-size:6pt;color:#6B7A99}
-.mk2{width:54mm;height:86mm;border-radius:3mm;overflow:hidden;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;background:#fff;border:.3mm solid #e4dccd;display:flex;flex-direction:column;align-items:center;text-align:center}
-.mk2t{width:100%;background:#0B1628;padding:4mm 3mm 9mm;display:grid;place-items:center}.mk2t img{height:7mm;max-width:46mm;object-fit:contain}.mk2t b{color:#fff;letter-spacing:.1em}
-.mk2f{width:26mm;height:26mm;border-radius:50%;overflow:hidden;margin-top:-7mm;border:1mm solid #fff;box-shadow:0 0 0 .5mm #C1652F;background:#f3ede4;display:grid;place-items:center}.mk2f img{width:100%;height:100%;object-fit:cover}.mk2f span{font-size:18pt;font-weight:800;color:#C1652F}
-.mk2n{padding:4mm 3mm 0}.mk2n b{display:block;font-size:11.5pt;line-height:1.15;color:#0B1628}.mk2n span{display:block;font-size:7.5pt;color:#C1652F;font-weight:700;margin-top:1.2mm;text-transform:uppercase;letter-spacing:.05em}.mk2n small{display:block;font-size:7pt;color:#6B7A99;margin-top:1mm}
-.mk2r{margin-top:auto;width:100%;background:#C1652F;color:#fff;font-size:6.5pt;padding:2mm;letter-spacing:.04em}`;
-function matDoc(tipo,P){const pag=tipo==="cartao"?"90mm 50mm":"54mm 86mm";const peca=tipo==="cartao"?p=>matCartaoHtml(p).replace('<div class="mc mcv">','</div><div class="pg"><div class="mc mcv">'):matCrachaHtml;
-  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>${tipo==="cartao"?"Cartões de visita":"Crachás"} · Park Sul</title><style>@page{size:${pag};margin:0}body{margin:0;background:#e9e6e0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.bar{position:sticky;top:0;background:#0B1628;color:#fff;padding:10px 16px;display:flex;gap:10px;justify-content:center;align-items:center;font:14px Arial;z-index:2}.bar button{font:700 14px Arial;padding:10px 18px;border-radius:10px;border:0;background:#C1652F;color:#fff;cursor:pointer}
-.pg{width:${tipo==="cartao"?"90mm":"54mm"};height:${tipo==="cartao"?"50mm":"86mm"};margin:14px auto;box-shadow:0 6px 18px rgba(0,0,0,.15)}.pg+.pg{break-before:page}${MAT_CSS}
-@media print{body{background:#fff}.bar{display:none}.pg{margin:0;box-shadow:none}}</style></head><body><div class="bar">${P.length} ${tipo==="cartao"?"cartão(ões) · frente e verso":"crachá(s)"} · <button onclick="window.print()">Imprimir / salvar em PDF</button></div>
-${P.map(p=>`<div class="pg">${peca(p)}</div>`).join("")}</body></html>`}
-function matAbrir(tipo,ids){const P=ids.map(matPessoa).filter(p=>p.nome);if(!P.length){toast("Escolha pelo menos uma pessoa");return}const u=URL.createObjectURL(new Blob([matDoc(tipo,P)],{type:"text/html"}));const w=window.open(u,"_blank");if(!w){const a=document.createElement("a");a.href=u;a.download=(tipo==="cartao"?"Cartoes de visita":"Crachas")+".html";document.body.appendChild(a);a.click();a.remove()}}
-function comDesign(){const L=[...(S.corr||new Map()).entries()].filter(([,c])=>c.ativo!==false&&c.nome).sort((a,b)=>a[1].nome.localeCompare(b[1].nome,"pt-BR"));const sel=S.matSel||(L[0]?.[0]||"");const p=matPessoa(sel);
-  return `<style>${MAT_CSS}.matprev{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;margin:12px 0}.matprev .mc,.matprev .mk2{box-shadow:0 6px 18px rgba(0,0,0,.12)}.matcol{display:flex;flex-direction:column;gap:8px}.matcol>b{font-size:13px}</style>
-   <p class="note" style="margin:0 0 10px">Os materiais saem com os dados do cadastro de cada pessoa (nome, CRECI, WhatsApp, e-mail profissional e foto). Para corrigir algum dado, ajuste o cadastro da pessoa.</p>
-   <label class="f" style="max-width:360px">Pessoa<select class="sel" id="matSel">${L.map(([id,c])=>`<option value="${esc(id)}" ${id===sel?"selected":""}>${esc(c.nome)}</option>`).join("")}</select></label>
-   <div class="matprev"><div class="matcol"><b>Cartão de visita · frente e verso</b>${matCartaoHtml(p)}<button class="btn pri" type="button" data-matabre="cartao">Gerar cartão de visita</button></div>
-    <div class="matcol"><b>Crachá</b>${matCrachaHtml(p)}<button class="btn pri" type="button" data-matabre="cracha">Gerar crachá</button></div></div>
-   <details class="arqd"><summary><span class="arqseta">▸</span> Gerar para várias pessoas de uma vez</summary><div style="padding:6px 2px 12px"><div class="matmult">${L.map(([id,c])=>`<label class="chk" style="display:flex;gap:6px;align-items:center;font-size:14px;margin:3px 0"><input type="checkbox" value="${esc(id)}"> ${esc(c.nome)}</label>`).join("")}</div>
-    <div class="placoes" style="margin-top:8px"><button class="btn" type="button" data-matmult="cartao">Cartões dos marcados</button><button class="btn" type="button" data-matmult="cracha">Crachás dos marcados</button></div></div></details>`}
-function comDesignLigar(box){const s=$("#matSel");if(s)s.onchange=()=>{S.matSel=s.value;renderCom()};
-  box.querySelectorAll("[data-matabre]").forEach(b=>b.onclick=()=>matAbrir(b.dataset.matabre,[$("#matSel").value]));
-  box.querySelectorAll("[data-matmult]").forEach(b=>b.onclick=()=>matAbrir(b.dataset.matmult,[...box.querySelectorAll(".matmult input:checked")].map(i=>i.value)))}
+/* v248 · Meus materiais: crachá e cartão de visita no padrão oficial da Park Sul (moldes do marketing),
+   gerados em PDF pronto para a gráfica. O corretor preenche nome e sobrenome, CRECI, e-mail profissional e telefone,
+   escolhe Corretor/Corretora, coloca a foto e ajusta o enquadramento (zoom e posição). O resto do molde não muda.
+   Arquivos do molde ficam em /materiais (moldes sem dados pessoais, fontes Montserrat e as bibliotecas de PDF). */
+const MAT_DIR="materiais/";
+// coordenadas do molde em pontos (origem no canto de baixo à esquerda, como no PDF do Illustrator)
+const MAT_CR={W:155.905,H:240.945,cx:76.05,nomeY:36.3223,nomeTam:13,nomeMax:128,creciX:11.9023,creciY:124.2354,creciTam:5,foto:{x:36.261,y:66.956,w:79.487,h:101.724}};
+const MAT_CA={W:321.118,H:207.732,trim:{x:33,y:33,w:255.118,h:141.732},x:51.5923,nomeY:138.1636,nomeTam:11,l1Y:123.5679,l2Y:111.3519,l3Y:97.3519,txtTam:8,max:150};
+const MAT_COR={roxo:[.742,.984,.012,.004],cinza:[0,0,0,.7],branco:[0,0,0,0],creci:[.75,1,0,0]};
+function matScript(src){return new Promise((ok,er)=>{if(document.querySelector(`script[data-mat="${src}"]`))return ok();const s=document.createElement("script");s.src=MAT_DIR+src;s.dataset.mat=src;s.onload=ok;s.onerror=()=>er(new Error("Não consegui carregar "+src+". Verifique a internet."));document.head.appendChild(s)})}
+async function matLibs(){if(!window.PDFLib)await matScript("pdf-lib.min.js");if(!window.fontkit)await matScript("fontkit.umd.min.js")}
+const matBin=async n=>{const r=await fetch(MAT_DIR+n,{cache:"force-cache"});if(!r.ok)throw new Error("Molde não encontrado ("+n+").");return new Uint8Array(await r.arrayBuffer())};
+// nome e sobrenome: duas palavras, em maiúsculas no material
+function matNome2(s){const p=String(s||"").trim().replace(/\s+/g," ").split(" ").filter(Boolean);return p.length>=2?[p[0],p[p.length-1]]:p}
+const matTel=s=>{const d=String(s||"").replace(/\D/g,"").replace(/^55(?=\d{10,11}$)/,"");return d.length===11?`${d.slice(0,2)}. ${d.slice(2,7)}.${d.slice(7)}`:d.length===10?`${d.slice(0,2)}. ${d.slice(2,6)}.${d.slice(6)}`:""};
+const matCreci=s=>String(s||"").replace(/\D/g,"").slice(0,7);
+function matPessoa(id){const c=S.corr?.get(id)||{};const k=semAcento(c.nome||"").toLowerCase().trim();const cts=S.contatos||DATA.contatos||new Map();const ct=cts.get?.(k)?.data||cts.get?.(k)||{};
+  const n2=matNome2(c.nome);return {id,nome:n2.join(" "),genero:c.genero||(/a$/i.test(n2[0]||"")?"a":"o"),creci:matCreci(c.creci||ct.creci),email:String(c.emailProf||"").trim().toLowerCase(),tel:String(c.whats||ct.whats||"").replace(/\D/g,"")}}
+function matDados(){const g=id=>($("#"+id)?.value||"").trim();return {nome:matNome2(g("matNome")).join(" "),genero:$("#matGen")?.value||"o",creci:matCreci(g("matCreci")),email:g("matEmail").toLowerCase(),tel:g("matTel").replace(/\D/g,"")}}
+function matErros(d,tipo){const e=[];const p=matNome2($("#matNome")?.value);if(p.length<2)e.push("Informe nome e sobrenome.");if(!/^\d{3,7}$/.test(d.creci))e.push("Informe o número do CRECI (só os números).");
+  if(tipo==="cracha"&&!S.matFoto)e.push("Coloque a sua foto e ajuste o enquadramento.");
+  if(tipo==="cartao"){if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email))e.push("Informe o e-mail profissional.");if(!matTel(d.tel))e.push("Informe o telefone de atendimento com DDD.")}return e}
+/* ---------- tela ---------- */
+function matTela(p,o={}){const P=p||{};return `<div class="matwrap">
+  ${o.sel||""}
+  <p class="note" style="margin:0 0 12px">Preencha os seus dados, coloque a foto e ajuste o enquadramento. O sistema monta o crachá e o cartão de visita no padrão da Park Sul e gera o PDF pronto para mandar à gráfica.</p>
+  <div class="matgrid"><div class="matform">
+    <label class="f">Nome e sobrenome *<input class="inp" id="matNome" maxlength="40" value="${esc(P.nome||"")}" placeholder="Ex.: Ari Alves" autocomplete="off"><small class="note">Só o primeiro nome e um sobrenome, como vai no crachá.</small></label>
+    <div class="grid2"><label class="f">Cargo no cartão<select class="inp" id="matGen"><option value="o"${P.genero!=="a"?" selected":""}>Corretor</option><option value="a"${P.genero==="a"?" selected":""}>Corretora</option></select></label>
+    <label class="f">CRECI (só o número) *<input class="inp" id="matCreci" inputmode="numeric" maxlength="14" value="${esc(P.creci||"")}" placeholder="32715"></label></div>
+    <label class="f">E-mail profissional (cartão)<input class="inp" id="matEmail" type="email" maxlength="60" value="${esc(P.email||"")}" placeholder="nome.corretor@gmail.com"></label>
+    <label class="f">Telefone de atendimento (cartão)<input class="inp" id="matTel" inputmode="tel" maxlength="20" value="${esc(matTel(P.tel)||P.tel||"")}" placeholder="61 99999-9999"></label>
+    <div class="matfoto"><b>Foto do crachá</b><p class="note">De preferência de frente, com fundo branco ou liso. Arraste para posicionar e use o zoom para enquadrar o rosto e os ombros.</p>
+      <div class="matcrop" id="matCrop"><img id="matImg" alt="" draggable="false" hidden><span id="matSem">Nenhuma foto escolhida</span></div>
+      <div class="matzoom"><span>−</span><input type="range" id="matZoom" min="1" max="4" step="0.01" value="1" disabled aria-label="Zoom da foto"><span>+</span></div>
+      <label class="btn zap fotosel" style="display:inline-flex;gap:6px;align-items:center;cursor:pointer">📷 ${S.matFoto?"Trocar foto":"Escolher foto"}<input type="file" id="matArq" accept="image/*" hidden></label></div>
+  </div>
+  <div class="matprev"><div class="matcap">Crachá · 5,5 × 8,5 cm</div>
+    <div class="matcr" id="matCr"><img src="${MAT_DIR}m_cracha.jpg" alt=""><div class="matcrf" id="matCrF"></div><b class="matcrn" id="matCrN"></b><span class="matcrc" id="matCrC"></span></div>
+    <div class="matcap">Cartão de visita · 9 × 5 cm · frente e verso</div>
+    <div class="matca"><img src="${MAT_DIR}m_cartao_frente.jpg" alt=""></div>
+    <div class="matca" id="matCa"><img src="${MAT_DIR}m_cartao_verso.jpg" alt=""><div class="matcat" id="matCaT"></div></div>
+  </div></div>
+  <p class="err" id="matErr"></p>
+  <div class="matbts"><button class="btn zap" type="button" id="matGerCr">⬇ Gerar crachá (PDF)</button><button class="btn zap" type="button" id="matGerCa">⬇ Gerar cartão de visita (PDF)</button></div>
+  <p class="note" style="margin-top:8px">O PDF já sai no tamanho certo, com as marcas de corte e a faca do crachá. É só enviar o arquivo para a gráfica.</p></div>`}
+// pré-visualização em HTML sobre a imagem do molde (o PDF final é gerado em vetor, com as mesmas posições)
+function matPrevAtual(){const d=matDados();const nm=(d.nome||"NOME SOBRENOME").toUpperCase();
+  const cr=$("#matCr");if(cr){const k=cr.clientWidth/MAT_CR.W;const n=$("#matCrN");n.textContent=nm;n.style.fontSize=(MAT_CR.nomeTam*k)+"px";n.style.bottom=((MAT_CR.nomeY-2.6)*k)+"px";
+    let fs=MAT_CR.nomeTam;n.style.whiteSpace="nowrap";while(n.scrollWidth>MAT_CR.nomeMax*k&&fs>8.5){fs-=.25;n.style.fontSize=(fs*k)+"px"}
+    const c=$("#matCrC");c.textContent="CJ 20892 | CRECI "+(d.creci||"00000");c.style.fontSize=(MAT_CR.creciTam*k)+"px";c.style.left=((MAT_CR.creciX+1)*k)+"px";c.style.bottom=(MAT_CR.creciY*k)+"px";
+    const F=MAT_CR.foto,f=$("#matCrF");f.style.left=(F.x*k)+"px";f.style.bottom=(F.y*k)+"px";f.style.width=(F.w*k)+"px";f.style.height=(F.h*k)+"px";f.style.backgroundImage=S.matFotoUrl?`url(${S.matFotoUrl})`:"none"}
+  const ca=$("#matCa");if(ca){const T=MAT_CA.trim,k=ca.clientWidth/T.w;const t=$("#matCaT");
+    const l=(txt,y,tam,cls)=>`<span class="${cls}" style="left:${(MAT_CA.x-T.x)*k}px;bottom:${(y-T.y-tam*.2)*k}px;font-size:${tam*k}px">${esc(txt)}</span>`;
+    t.innerHTML=l(nm,MAT_CA.nomeY,MAT_CA.nomeTam,"n")+l(`Corretor${d.genero==="a"?"a":""} I CRECI ${d.creci||"00000"}`,MAT_CA.l1Y,MAT_CA.txtTam,"t")+l(d.email||"email.profissional@gmail.com",MAT_CA.l2Y,MAT_CA.txtTam,"t")+l(matTel(d.tel)||"61. 99999.9999",MAT_CA.l3Y,MAT_CA.txtTam,"t")}}
+/* ---------- foto: arrastar e dar zoom ---------- */
+function matCropLigar(){const box=$("#matCrop"),img=$("#matImg"),z=$("#matZoom");if(!box)return;const st=S.matCropSt||(S.matCropSt={z:1,x:0,y:0});
+  const aplica=()=>{if(!img.naturalWidth)return;const W=box.clientWidth,H=box.clientHeight;const base=Math.max(W/img.naturalWidth,H/img.naturalHeight);const s=base*st.z;
+    const w=img.naturalWidth*s,h=img.naturalHeight*s;st.x=Math.min(0,Math.max(W-w,st.x));st.y=Math.min(0,Math.max(H-h,st.y));
+    img.style.width=w+"px";img.style.height=h+"px";img.style.transform=`translate(${st.x}px,${st.y}px)`;clearTimeout(S.matCropT);S.matCropT=setTimeout(matCropGerar,120)};
+  if(S.matFoto){img.src=S.matFoto;img.hidden=false;$("#matSem").hidden=true;z.disabled=false;z.value=st.z;img.onload=aplica;if(img.complete)aplica()}
+  z.oninput=()=>{const W=box.clientWidth/2,H=box.clientHeight/2;const ant=st.z;st.z=+z.value;const r=st.z/ant;st.x=W-(W-st.x)*r;st.y=H-(H-st.y)*r;aplica()};
+  let arr=null;box.onpointerdown=e=>{if(!S.matFoto)return;arr={x:e.clientX,y:e.clientY,ox:st.x,oy:st.y};box.setPointerCapture(e.pointerId);box.classList.add("arr")};
+  box.onpointermove=e=>{if(!arr)return;st.x=arr.ox+(e.clientX-arr.x);st.y=arr.oy+(e.clientY-arr.y);aplica()};
+  box.onpointerup=box.onpointercancel=()=>{arr=null;box.classList.remove("arr")};
+  box.onwheel=e=>{if(!S.matFoto)return;e.preventDefault();z.value=Math.min(4,Math.max(1,st.z*(e.deltaY<0?1.06:1/1.06)));z.oninput()};
+  $("#matArq").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{S.matFoto=r.result;S.matCropSt={z:1,x:0,y:0};const box2=$("#matBox")||$("#comBox");matMontar()};r.readAsDataURL(f)}}
+// recorte final da foto em alta (proporção do quadro do crachá), usado na prévia e no PDF
+function matCropGerar(){const box=$("#matCrop"),img=$("#matImg");if(!box||!img?.naturalWidth)return;const st=S.matCropSt;const W=box.clientWidth,H=box.clientHeight;
+  const base=Math.max(W/img.naturalWidth,H/img.naturalHeight)*st.z;const sx=-st.x/base,sy=-st.y/base,sw=W/base,sh=H/base;
+  const c=document.createElement("canvas");c.width=1000;c.height=Math.round(1000*MAT_CR.foto.h/MAT_CR.foto.w);const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality="high";
+  g.drawImage(img,sx,sy,sw,sh,0,0,c.width,c.height);S.matFotoUrl=c.toDataURL("image/jpeg",.93);matPrevAtual()}
+/* ---------- PDF ---------- */
+async function matFontes(doc){const fk=window.fontkit;doc.registerFontkit(fk);const [r,b,k]=await Promise.all(["Montserrat-400.ttf","Montserrat-700.ttf","Montserrat-900.ttf"].map(matBin));
+  return {reg:await doc.embedFont(r,{subset:true}),bold:await doc.embedFont(b,{subset:true}),black:await doc.embedFont(k,{subset:true})}}
+const matCmyk=a=>PDFLib.cmyk(a[0],a[1],a[2],a[3]);
+function matCabe(font,txt,tam,max,min){let t=tam;while(font.widthOfTextAtSize(txt,t)>max&&t>min)t-=.1;return t}
+async function matPdfCracha(d){await matLibs();const doc=await PDFLib.PDFDocument.load(await matBin("cracha_base.pdf"));const F=await matFontes(doc);const pg=doc.getPage(0);
+  const fo=MAT_CR.foto;const jpg=await doc.embedJpg(S.matFotoUrl);
+  pg.drawImage(jpg,{x:fo.x,y:fo.y,width:fo.w,height:fo.h});
+  const nm=d.nome.toUpperCase();const t=matCabe(F.black,nm,MAT_CR.nomeTam,MAT_CR.nomeMax,8.5);const w=F.black.widthOfTextAtSize(nm,t);
+  pg.drawText(nm,{x:MAT_CR.cx-w/2,y:MAT_CR.nomeY,size:t,font:F.black,color:matCmyk(MAT_COR.branco)});
+  pg.drawText("CJ 20892 | CRECI "+d.creci,{x:MAT_CR.creciX,y:MAT_CR.creciY,size:MAT_CR.creciTam,font:F.reg,color:matCmyk(MAT_COR.creci),rotate:PDFLib.degrees(90)});
+  doc.setTitle("Crachá · "+d.nome);doc.setAuthor("Park Sul Imóveis");return doc.save()}
+async function matPdfCartao(d){await matLibs();const doc=await PDFLib.PDFDocument.load(await matBin("cartao_base.pdf"));const F=await matFontes(doc);const pg=doc.getPage(1);const C=MAT_CA;
+  const nm=d.nome.toUpperCase();pg.drawText(nm,{x:C.x,y:C.nomeY,size:matCabe(F.bold,nm,C.nomeTam,C.max,8),font:F.bold,color:matCmyk(MAT_COR.roxo)});
+  const L=[[`Corretor${d.genero==="a"?"a":""} I CRECI ${d.creci}`,C.l1Y],[d.email,C.l2Y],[matTel(d.tel),C.l3Y]];
+  L.forEach(([t,y])=>pg.drawText(t,{x:C.x,y,size:matCabe(F.reg,t,C.txtTam,C.max,6.5),font:F.reg,color:matCmyk(MAT_COR.cinza)}));
+  doc.setTitle("Cartão de visita · "+d.nome);doc.setAuthor("Park Sul Imóveis");return doc.save()}
+async function matGerar(tipo,btn){const d=matDados();const er=matErros(d,tipo);$("#matErr").textContent=er.join(" ");if(er.length)return;
+  if(tipo==="cracha")matCropGerar();btn.disabled=true;const pg=envProg(tipo==="cracha"?"Gerando o crachá":"Gerando o cartão de visita");
+  try{pg.etapa(25,"Carregando o molde…");const bytes=tipo==="cracha"?await matPdfCracha(d):await matPdfCartao(d);pg.etapa(90,"Montando o PDF…");
+    const nome=(tipo==="cracha"?"Cracha":"Cartao de visita")+" - "+d.nome+".pdf";arqBaixar(new Blob([bytes],{type:"application/pdf"}),nome);
+    try{localStorage.setItem("qc_mat",JSON.stringify({...d,id:S.matPara||""}))}catch(e){}
+    await pg.ok(tipo==="cracha"?"Crachá gerado com sucesso":"Cartão de visita gerado com sucesso",`O arquivo <b>${esc(nome)}</b> foi baixado neste aparelho. É só enviar para a gráfica.`)}
+  catch(e){pg.erro();$("#matErr").textContent=e.message||String(e)}finally{btn.disabled=false}}
+function matLigar(){["matNome","matGen","matCreci","matEmail","matTel"].forEach(id=>{const el=$("#"+id);if(el)el.oninput=el.onchange=()=>{if(id==="matCreci")el.value=matCreci(el.value);matPrevAtual()}});
+  matCropLigar();$("#matGerCr").onclick=e=>matGerar("cracha",e.currentTarget);$("#matGerCa").onclick=e=>matGerar("cartao",e.currentTarget);
+  requestAnimationFrame(matPrevAtual);window.addEventListener("resize",matPrevAtual,{once:true})}
+// dados iniciais: o que a pessoa já preencheu neste aparelho, senão o cadastro
+function matIni(id){let s=null;try{s=JSON.parse(localStorage.getItem("qc_mat")||"null")}catch(e){}const p=matPessoa(id);return s&&(s.id||"")===(id||"")?{...p,...s}:p}
+function matMontar(){const box=S.matOnde==="com"?$("#comBox"):$("#matBox");if(!box)return;
+  if(S.matOnde==="com"){const sel=`<label class="f" style="max-width:420px">Pessoa da equipe<select class="inp" id="matQuem">${[...(S.corr||new Map()).entries()].filter(([,c])=>c.ativo!==false).sort((a,b)=>String(a[1].nome).localeCompare(String(b[1].nome),"pt-BR")).map(([id,c])=>`<option value="${esc(id)}"${id===S.matPara?" selected":""}>${esc(c.nome)}</option>`).join("")}</select></label>`;
+    const vol=`<button type="button" class="btn sm ghost lfvolta" id="comVolta">‹ Marketing</button>`;box.innerHTML=vol+matTela(S.matDados||matIni(S.matPara),{sel});$("#comVolta").onclick=()=>{S.comTela="menu";renderCom()};
+    $("#matQuem").onchange=e=>{S.matPara=e.target.value;S.matDados=matPessoa(S.matPara);S.matFoto=null;S.matFotoUrl=null;matMontar()}}
+  else box.innerHTML=matTela(S.matDados||matIni(S.sessao?.id||""));
+  matLigar();S.matDados=null}
+// Meu painel › Meus materiais (cada pessoa gera os seus)
+function renderMat(){S.matOnde="mat";S.matPara=S.sessao?.id||"";matMontar()}
+// Marketing › Design · Materiais corretores (o marketing gera para qualquer pessoa da equipe)
+function comDesign(){S.matOnde="com";if(!S.matPara)S.matPara=S.sessao?.id||[...(S.corr||new Map()).keys()][0]||"";return `<div id="matTmp"></div>`}
+function comDesignLigar(){matMontar()}
+// guarda os dados digitados antes de trocar de tela
+document.addEventListener("input",e=>{if(e.target.closest?.(".matwrap"))S.matDados={...matDados(),nome:$("#matNome")?.value||""}},true);
 
 /* ---------- v247 · Marketing › Criativos: lê o Drive do marketing (pastas "Criativos" e "Materiais dos corretores") pelo sistema ---------- */
 // A conta do sistema só tem acesso de Leitor às pastas. Ninguém acessa a conta do marketing: tudo é visto e baixado aqui.
