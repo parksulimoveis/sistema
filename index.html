@@ -3151,6 +3151,11 @@ html body .cfpop h3{margin:0;text-align:center;font-size:18px}
 html body .cfpop p{margin:0;font-size:14px;line-height:1.45}
 html body .cfok{width:52px;height:52px;border-radius:50%;background:#25D366;color:#fff;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center;align-self:center}
 html body .cfal{background:#fff4e6;border:1px solid #f3c99a;border-radius:10px;padding:9px 11px;color:#7a3e0c}
+/* v251 · ver o e-mail da campanha */
+html body .camplk{border:0;background:none;padding:0;font:inherit;color:#0B1628;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:#C1652F;text-underline-offset:3px}
+html body .camplk:hover{color:#C1652F}
+html body .campvbd{display:flex;flex-direction:column}
+html body .campvf{width:100%;height:min(72vh,900px);border:1px solid var(--line,#e3e7ee);border-radius:10px;background:#fff}
 </style>
 </head>
 <body>
@@ -7812,7 +7817,7 @@ function comMetricas(){const M=S.comMet;if(!M)return `<div class="ilp"><p class=
     if(ret.length)h+=ilPan("Retenção entre campanhas","De quem abriu uma campanha e recebeu a seguinte, quantos abriram a seguinte também",ilProg(ret.map((r,i)=>({l:(i+1)+" → "+(i+2),sub:r.para,n:r.base?Math.round(r.ficou/r.base*100):0,cor:"#C1652F"})),"Valores em %."))}
   if(sel){const c=L[0];const D=Object.keys(c.dias||{}).sort();if(D.length)h+=ilPan("Interações por dia","Aberturas e cliques somados",ilBarras([{nome:"Interações",cor:"#0B1628",vals:D.map(d=>c.dias[d])}],D.map(d=>({c:d.slice(8,10)+"/"+d.slice(5,7),l:dBR(d)}))))
     h+=`<div class="placoes"><button class="btn" type="button" data-campres="${esc(c.id)}">Ver quem abriu e clicou</button></div>`}
-  if(Cs.length)h+=ilPan("Comparativo","",`<div class="tblwrap"><table class="iltab"><thead><tr><th>#</th><th>Campanha</th><th>Envio</th><th class="n">Enviados</th><th class="n">Entregues</th><th class="n">Não receberam</th><th class="n">Abertura</th><th class="n">Clique</th><th class="n">Descadastros</th></tr></thead><tbody>${Cs.map((c,i)=>{const e=Math.max(0,c.env-c.fal);return `<tr><td>${i+1}</td><td>${esc(c.assunto)}</td><td>${esc(dBR(c.em))}</td><td class="n">${c.env}</td><td class="n">${e}</td><td class="n">${c.fal+(c.fila||0)}${c.fila?` <small class="s">${c.fila} na fila</small>`:""}</td><td class="n">${pc(c.ua,e)} <small class="s">${c.ua}</small></td><td class="n">${pc(c.uc,e)} <small class="s">${c.uc}</small></td><td class="n">${c.ds||0} <small class="s">${pc(c.ds||0,e)}</small></td></tr>`}).join("")}</tbody></table></div>`);
+  if(Cs.length)h+=ilPan("Comparativo","",`<div class="tblwrap"><table class="iltab"><thead><tr><th>#</th><th>Campanha</th><th>Envio</th><th class="n">Enviados</th><th class="n">Entregues</th><th class="n">Não receberam</th><th class="n">Abertura</th><th class="n">Clique</th><th class="n">Descadastros</th></tr></thead><tbody>${Cs.map((c,i)=>{const e=Math.max(0,c.env-c.fal);return `<tr><td>${i+1}</td><td><button type="button" class="camplk" data-campver="${esc(c.id)}" title="Ver o e-mail enviado">${esc(c.assunto)} <span aria-hidden="true">👁</span></button></td><td>${esc(dBR(c.em))}</td><td class="n">${c.env}</td><td class="n">${e}</td><td class="n">${c.fal+(c.fila||0)}${c.fila?` <small class="s">${c.fila} na fila</small>`:""}</td><td class="n">${pc(c.ua,e)} <small class="s">${c.ua}</small></td><td class="n">${pc(c.uc,e)} <small class="s">${c.uc}</small></td><td class="n">${c.ds||0} <small class="s">${pc(c.ds||0,e)}</small></td></tr>`}).join("")}</tbody></table></div>`);
   return h}
 async function comMetCarregar(forcar){if(S.comMetCar)return;if(S.comMet&&!forcar)return;S.comMetCar=true;try{S.comMet=await api("campMetricas")}catch(e){S.comMet={erro:e.message}}S.comMetCar=false;if(S.comAba==="met"&&!$("#v-com").hidden)renderCom()}
 
@@ -7964,7 +7969,7 @@ function campResultados(id){if(!S.campanhas?.get(id))return;S.comCampRes=id;S.co
 function campResTela(){const id=S.comCampRes;const c=S.campanhas?.get(id);if(!c)return `<p class="note">Campanha não encontrada.</p>`;const env=(c.enviados||[]).length,tot=c.total||0;
   return `<div class="crhd"><div><span class="lfpap">${esc((CAMP_TIPOS.find(t=>t[0]===c.tipo)||[])[1]||"Campanha")} · ${esc(dt(c.criadaEm))}${c.por?" · "+esc(c.por):""}</span><h2>${esc(c.assunto||"(sem assunto)")}</h2>
     <small class="s">${c.status==="enviando"?`Enviando · ${env} de ${tot} · o restante sai sozinho nos próximos ciclos da cota diária`:c.status==="enviada"?`Envio concluído${c.concluidaEm?" em "+esc(dt(c.concluidaEm)):""}`:esc(c.status||"")}</small>${tot?`<span class="ccbar crbar"><i style="width:${Math.round(env/tot*100)}%"></i></span>`:""}</div>
-    <div class="crhdb"><button class="btn sm ghost" type="button" id="crAtual">↻ Atualizar</button><button class="btn sm" type="button" data-campab="${esc(id)}">Abrir / reenviar</button></div></div>
+    <div class="crhdb"><button class="btn sm ghost" type="button" data-campver="${esc(id)}">👁 Ver o e-mail</button><button class="btn sm ghost" type="button" id="crAtual">↻ Atualizar</button><button class="btn sm" type="button" data-campab="${esc(id)}">Abrir / reenviar</button></div></div>
    <div id="crBox"><p class="note">Carregando os resultados…</p></div>`}
 async function campResCarregar(){const id=S.comCampRes;const c=S.campanhas?.get(id);if(!c||!$("#crBox"))return;
   if($("#crAtual"))$("#crAtual").onclick=()=>{S.crForca=true;sincronizar();campResCarregar()};document.querySelectorAll("#comBox [data-campab]").forEach(b=>b.onclick=()=>{S.comEd=b.dataset.campab;S.comRasc=null;S.comAba="nova";S.comTela="email";renderCom()});
@@ -11559,10 +11564,11 @@ function integCarregar(){if(S.integSub){renderInteg();return}S.integSub=1;try{db
 
 /* v212 · Aviso de atualização: confere um arquivo pequeno (versao.json) publicado junto com o sistema.
    Se a versão publicada for diferente da que está aberta, mostra o aviso para a pessoa atualizar. */
-const SIS_VER="v250";
-const SIS_NOTAS="Reserva de chave sempre confirmada, mesmo quando o e-mail ao condomínio não sai; nesse caso o corretor é avisado para pedir à recepção.";
+const SIS_VER="v251";
+const SIS_NOTAS="Campanhas: toque no nome da campanha para ver o e-mail que foi enviado.";
 /* v226 · histórico das versões: o que mudou e quais áreas cada uma afeta (aparece no aviso e no menu lateral) */
 const SIS_HIST=[
+ {v:"v251",d:"17/12/2026",itens:[["Campanhas de e-mail","Em Métricas (Comparativo) e nos Resultados, tocar no nome da campanha abre o e-mail que foi enviado, do jeito que o cliente viu."]]},
  {v:"v250",d:"17/12/2026",itens:[["Reserva de chave","A reserva é gravada e entra na agenda da chave antes do e-mail ao condomínio. Aparece \"Chave reservada com sucesso\". Se o e-mail de autorização de entrada não sair (por exemplo, limite de e-mails do dia), surge um pop-up com o nome do corretor pedindo para solicitar à recepção o envio da autorização."]]},
  {v:"v249",d:"17/12/2026",itens:[["Marketing · Criativos","A tela fica leve: mostra as pastas do Drive do marketing (uma por pessoa ou assunto, ex.: o aniversário da Jacqueline) com o botão Abrir no Drive. Os arquivos abrem e baixam direto no Drive, sem pesar o sistema."],["Materiais do corretor","O crachá e o cartão de visita ficam no Meu painel de cada pessoa (Design gráfico · Materiais do corretor): cada um cria os seus e baixa o PDF para a gráfica. O botão saiu do Marketing."],["Aniversariante do dia","No dia do aniversário de alguém da equipe, o marketing recebe o aviso no início (e no botão Criativos): tocando, abre a pasta daquela pessoa no Drive."],["Anúncios · agenda","Anúncio novo cai primeiro em Todos os anúncios. A Mariane ou o Samuel tocam em 📅 Agendar e escolhem o dia; só então ele sobe para a agenda dos próximos dias. Dá para reagendar ou tirar da agenda."]]},
  {v:"v248",d:"17/12/2026",itens:[["Meus materiais","Novo botão no Meu painel: cada pessoa gera o seu crachá e o seu cartão de visita no molde oficial da Park Sul. Preenche nome e sobrenome, CRECI, e-mail profissional e telefone, escolhe Corretor ou Corretora, coloca a foto e ajusta o enquadramento com zoom. O PDF sai no tamanho certo, com marcas de corte e a faca do crachá, pronto para a gráfica."],["Marketing · Design","O marketing gera o crachá e o cartão de qualquer pessoa da equipe no mesmo molde."],["Campanhas de e-mail","Resultados abrem numa tela grande: funil (enviados, entregues, abriram, clicaram), quem ainda está na fila, quem falhou e o botão para reenviar a quem não recebeu."]]},
@@ -12337,6 +12343,16 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-cribusca]"
   S.comTela="criativos";S.criCat="";S.criBusca=nome},true);
 // já deixa a lista pronta para o marketing (para o aviso do aniversário abrir a pasta com um toque)
 setTimeout(()=>{try{if(S.sessao&&criAnivHoje().length)criCarregar()}catch(e){}},8000);
+/* ---------- v251 · ver o e-mail que foi enviado numa campanha (HTML leve, montado na hora a partir dos blocos salvos) ---------- */
+function campVer(id){const c=S.campanhas?.get(id);if(!c){toast("Campanha não encontrada");return}
+  let html="";try{html=emailHtml(c,"prev").html}catch(e){html=c.html||""}
+  if(!html){toast("Não há conteúdo salvo para esta campanha");return}
+  const env=(c.enviados||[]).length;
+  openModal({body:`<header><h2>${esc(c.assunto||"(sem assunto)")}</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd campvbd">
+    <p class="note" style="margin:0 0 8px">E-mail enviado${c.criadaEm?" em "+esc(dt(c.criadaEm)):""}${c.por?" por "+esc(c.por):""}${env?" · "+env+" destinatário"+(env>1?"s":""):""}. Os nomes e links aparecem como exemplo.</p>
+    <iframe class="campvf" title="E-mail da campanha" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe></div>
+    <footer><button class="btn" data-close-btn>Fechar</button></footer>`},()=>{const f=document.querySelector(".campvf");if(f)f.srcdoc=html})}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-campver]");if(!b)return;e.preventDefault();campVer(b.dataset.campver)},true);
 </script>
 
 </body>
