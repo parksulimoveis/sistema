@@ -10949,12 +10949,17 @@ function guardarCache(){try{const o={};Object.entries(DATA).forEach(([c,m])=>{if
 function lerCache(){try{const x=JSON.parse(localStorage.getItem("qc_cache")||"null");if(x&&x.u===S.sessao?.id){Object.entries(x.cols).forEach(([c,rows])=>DATA[c]=new Map(rows.map(r=>[r.id,r.data])));avisar();return true}}catch{}return false}
 async function sincronizar(forcar){
   if(!API.tk||!API_URL||pendente())return;
-  try{const j=await api("sync",{ver:forcar?undefined:API.ver});
+  try{const vAntes=API.ver;const j=await api("sync",{ver:forcar?undefined:API.ver});
     if(pendente())return;
-    if(!j.igual)aplicarCols(j.cols,j.ver)
+    if(!j.igual){aplicarCols(j.cols,j.ver);if(j.parcial&&vAntes)reconfAgendar(vAntes)}
     if(j.sessao===null){toast("Seu acesso foi desativado.");sair()}
     else if(j.sessao&&S.sessao&&(j.sessao.master!==S.sessao.master||j.sessao.nome!==S.sessao.nome||(j.sessao.full!==undefined&&!!j.sessao.full!==!!S.sessao.full))){S.sessao={...S.sessao,...j.sessao};gravarSessao(S.sessao);aplicarPerfil();schedule()}
   }catch(e){if(e.code==="rede")$("#whoRole")&&($("#whoRole").textContent="Sem conexão")}}
+/* v254 · Conferência: quando algo muda (ex.: uma ficha que o cliente acabou de enviar), o sistema confere de novo 45 s depois,
+   lendo direto da planilha. Assim uma leitura feita no mesmo instante da gravação nunca deixa a tela presa no estado antigo. */
+function reconfAgendar(v){if(API.reconfV!=null&&API.reconfV<=v)return;API.reconfV=v;clearTimeout(API.reconfT);API.reconfT=setTimeout(reconfRodar,45000)}
+async function reconfRodar(){const v=API.reconfV;if(v==null)return;if(!API.tk||!API_URL||pendente()){API.reconfT=setTimeout(reconfRodar,15000);return}
+  API.reconfV=null;try{const j=await api("sync",{ver:v});if(!pendente()&&j&&j.parcial&&j.cols&&Object.keys(j.cols).length)aplicarCols(j.cols,Math.max(Number(API.ver)||0,Number(j.ver)||0))}catch(e){}}
 function iniciarSync(){clearInterval(API.timer);API.timer=setInterval(()=>{if(document.visibilityState==="visible")sincronizar()},20000)}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")sincronizar()});
 let ligado=false;
@@ -11571,10 +11576,11 @@ function integCarregar(){if(S.integSub){renderInteg();return}S.integSub=1;try{db
 
 /* v212 · Aviso de atualização: confere um arquivo pequeno (versao.json) publicado junto com o sistema.
    Se a versão publicada for diferente da que está aberta, mostra o aviso para a pessoa atualizar. */
-const SIS_VER="v253";
-const SIS_NOTAS="O botão laranja agora volta para a página anterior, em todas as telas. Novo botão Início no topo, ao lado da lua.";
+const SIS_VER="v254";
+const SIS_NOTAS="Fichas enviadas pelos clientes aparecem sempre como recebidas (o sistema confere de novo logo depois de cada mudança).";
 /* v226 · histórico das versões: o que mudou e quais áreas cada uma afeta (aparece no aviso e no menu lateral) */
 const SIS_HIST=[
+ {v:"v254",d:"17/12/2026",itens:[["Fichas","Quando um cliente envia a ficha, ela aparece como recebida em todas as telas. O sistema confere de novo, 45 segundos depois de cada mudança, direto na planilha."]]},
  {v:"v253",d:"17/12/2026",itens:[["Navegação","Em todas as telas, o botão laranja \"Voltar à página anterior\" volta exatamente para onde você estava antes."],["Navegação","Novo botão \"Início\" no topo, ao lado da lua, que leva direto ao menu inicial de qualquer tela."]]},
  {v:"v252",d:"17/12/2026",itens:[["Marketing · navegação","Dentro do Marketing, o botão grande do topo agora volta para a tela anterior (\"Voltar ao Marketing\" ou \"Voltar às Campanhas\"), e não direto para o início."],["Marketing · Criativos","A lista de pastas aparece na hora (a última guardada no aparelho) e se atualiza sozinha em seguida."]]},
  {v:"v251",d:"17/12/2026",itens:[["Campanhas de e-mail","Em Métricas (Comparativo) e nos Resultados, tocar no nome da campanha abre o e-mail que foi enviado, do jeito que o cliente viu."]]},
