@@ -3163,6 +3163,8 @@ html body .temabtn.inibtn span{font-size:13px;font-weight:600}
 html.inicio body .temabtn.inibtn{display:none}
 @media (max-width:420px){html body .temabtn.inibtn{width:38px;padding:0;justify-content:center}html body .temabtn.inibtn span{display:none}}
 @media (max-width:480px){html body .brand .logo{min-width:0;flex:1 1 0!important;max-width:none;width:0;height:22px!important}html body .brand .temabtn{width:36px;height:36px}}
+html body .crinant{display:block;margin-top:4px;color:var(--mut,#6b7280)}
+html body .anuautb{margin-left:6px}html body #aaZap.off{opacity:.55}
 </style>
 </head>
 <body>
@@ -11125,7 +11127,7 @@ function anuArqCard(x){return `<div class="anucard arq"><span class="anutag arq"
 function anuCard(x){const pode=anuPode();const atras=!x.feito&&x.quando&&(x.prazo?x.quando<=hojeISO():x.quando<hojeISO());
   const cxk="anu:"+x.k;const ab=cxAberto(cxk);
   return `<div class="anucard cx${ab?" aberto":""}${x.feito?" ok":""}${atras?" atras":""}" data-cxk="${esc(cxk)}"><button type="button" class="cxtog" data-cxtog aria-expanded="${ab}" aria-label="${ab?"Fechar detalhes":"Ver detalhes"}"></button>${x.fins?`<span class="anufin">${esc(x.fins)}</span>`:""}<span class="anutag ${x.acao}">${x.feito?(x.acao==="baixar"?"✓ Baixa feita":"✓ Publicado"):x.acao==="baixar"?(x.sol?"Baixa solicitada":"Dar baixa"):"Subir anúncio"}</span>${x.acao==="subir"?(anuRepub(x)?`<span class="anunovo rep">↻ Imóvel republicado</span>`:`<span class="anunovo">★ Novo imóvel</span>`):""}
-    <b>${esc(x.tit)}</b><small class="s">${esc(x.sub)}</small>${!x.feito?(()=>{const ag=anuAg(x);return `<div class="anuag${ag?" on":""}">${ag?`<span>📅 ${x.acao==="baixar"?"Baixa agendada":"Agendado"} para <b>${esc(dBR(ag))}</b>${anuAgPor(x)?" · "+esc(anuAgPor(x)):""}</span>`:`<span>Sem data na agenda</span>`}${pode?`<button class="btn sm ${ag?"ghost":"pri"}" type="button" data-anuagd="${esc(x.k)}">📅 ${ag?"Reagendar":"Agendar"}</button>`:""}</div>`})():""}<div class="cxbody">${x.acao==="subir"?anuFichaHtml(x):""}${x.src==="aut"?anuAutExtra(x):""}${x.prazo&&!x.feito?`<small class="anupz${x.prazo<=hojeISO()?" urg":""}">Subir até <b>${esc(dBR(x.prazo))}</b> · 1 dia antes da ${x.pzVist===false?"saída (vistoria ainda não agendada)":"vistoria de saída"}${x.prazo<hojeISO()?" · atrasado":x.prazo===hojeISO()?" · é hoje":""}</small>`:""}
+    <b>${esc(x.tit)}</b><small class="s">${esc(x.sub)}</small>${!x.feito?(()=>{const ag=anuAg(x);return `<div class="anuag${ag?" on":""}">${ag?`<span>📅 ${x.acao==="baixar"?"Baixa agendada":"Agendado"} para <b>${esc(dBR(ag))}</b>${anuAgPor(x)?" · "+esc(anuAgPor(x)):""}</span>`:`<span>${x.acao==="baixar"?"Incluir data para dar baixa":"Incluir data para subir o anúncio"}</span>`}${pode?`<button class="btn sm ${ag?"ghost":"pri"}" type="button" data-anuagd="${esc(x.k)}">📅 ${ag?"Reagendar":x.acao==="baixar"?"Dar baixa":"Subir anúncio"}</button>`:""}</div>`})():""}<div class="cxbody">${x.acao==="subir"?anuFichaHtml(x):""}${x.src==="aut"?anuAutExtra(x):""}${x.prazo&&!x.feito?`<small class="anupz${x.prazo<=hojeISO()?" urg":""}">Subir até <b>${esc(dBR(x.prazo))}</b> · 1 dia antes da ${x.pzVist===false?"saída (vistoria ainda não agendada)":"vistoria de saída"}${x.prazo<hojeISO()?" · atrasado":x.prazo===hojeISO()?" · é hoje":""}</small>`:""}
     
     ${x.quando&&!x.feito?`<small class="anuq">${x.acao==="baixar"?(x.src==="imv"?"Desde":"Chaves entregues"):"Previsto"}: <b>${esc(dBR(x.quando))}</b>${atras?(x.acao==="baixar"?" · baixa pendente nos portais":" · atrasado"):""}</small>`:""}
     ${x.feito?`<small class="s">${esc(dBR(String(x.feito.em).slice(0,10)))} · ${esc(String(x.feito.por||"").split(" ")[0])}</small>${x.feito.portais?`<small class="anupt">${esc(anuPortTxt(x.feito.portais))}</small>`:""}`:""}
@@ -11228,7 +11230,7 @@ function anuAutDialog(id){const r=S.autz?.get(id);if(!r){toast("Autorização n�
    <h3 class="subt">Imóvel</h3>${infoLinhas([["Tipo",d.tipo||c.tipo||""],["Endereço",end],["Bairro / cidade",loc],["CEP",d.cep||""],["Área",d.area?d.area+" m²":""],["Quartos",d.quartos||""],["Suítes",d.suites||""],["Banheiros",d.banh||""],["Salas",d.salas||""],["Vagas",d.vagas||""]])}
    <h3 class="subt">Condições</h3>${infoLinhas([["Valor de venda",d.valor||c.valor?brlV(clNum(d.valor||c.valor)):""],["Comissão",c.com?String(c.com).replace(".",",")+(/%/.test(c.com)?"":"%"):""],["Prazo",c.prazo?c.prazo+(/\D/.test(String(c.prazo))?"":" dias"):""],["Exclusividade",/^(com|sim|true)$/i.test(String(c.exc))?"Com exclusividade":/^(sem|n[aã]o|false)$/i.test(String(c.exc))?"Sem exclusividade":String(c.exc||"")],["Corretor",c.corretor||""],["CRECI",c.creci||""]])}
    ${P.map((p,i)=>`<h3 class="subt">Proprietário${P.length>1?" "+(i+1):""}</h3>${infoLinhas([["Nome",p.nome||""],["CPF",p.cpf||""],["RG",p.rg||""],["Estado civil",p.ec||""],["Cônjuge",p.conjNome?p.conjNome+(p.conjCpf?" · CPF "+p.conjCpf:""):""],["Telefone",p.tel||""],["E-mail",p.email||""],["Endereço",p.end||""]])}`).join("")}
-   <h3 class="subt">Documentos anexados</h3>${nAx&&!(S.full||r.por===S.sessao?.id||semAcento(c.corretor||"").toLowerCase()===semAcento(S.sessao?.nome||"").toLowerCase())?`<p class="note">${nAx} documento(s) do proprietário · ficam só com a diretoria e o corretor.</p>`:nAx?`<div class="aadocs">${AX.map(([k,t])=>(ax[k]||[]).map((f,i)=>`<button class="btn sm" type="button" data-autarq="${esc(id)}" data-url="${esc(f.url)}">${esc(t)}${(ax[k]||[]).length>1?" "+(i+1):""}</button>`).join("")).join("")}</div>`:`<p class="note">Nenhum documento anexado pelo proprietário.</p>`}
+   <h3 class="subt">Documentos anexados</h3>${nAx&&!(S.full||r.por===S.sessao?.id||semAcento(c.corretor||"").toLowerCase()===semAcento(S.sessao?.nome||"").toLowerCase()||ANU_RESP.includes(semAcento(S.sessao?.nome||"").toLowerCase().trim()))?`<p class="note">${nAx} documento(s) do proprietário · ficam só com a diretoria, o corretor e a equipe de anúncios.</p>`:nAx?`<div class="aadocs">${AX.map(([k,t])=>(ax[k]||[]).map((f,i)=>`<button class="btn sm" type="button" data-autarq="${esc(id)}" data-url="${esc(f.url)}">${esc(t)}${(ax[k]||[]).length>1?" "+(i+1):""}</button>`).join("")).join("")}</div>`:`<p class="note">Nenhum documento anexado pelo proprietário.</p>`}
    </div>
    <footer><button class="btn" data-close-btn>Fechar</button></footer>`},()=>{$("#aaPdf").onclick=async()=>{const b=$("#aaPdf");
     if(r.pdfUrl){await autArqAbrir(id,r.pdfUrl,b);return}
@@ -11258,7 +11260,7 @@ function anuFalta(x,F){F=F||anuFicha(x);const fin=x.fin||x.info?.fin||"";return 
 function anuValTxt(k,v){if(!v)return "";if(["valor","valorVenda","cond","iptu"].includes(k)){const n=typeof clNum==="function"?clNum(v):Number(v);return n>0?brlV(n):String(v)}if(k==="area")return v+" m²";if(k==="assEm")return dBR(v);return String(v)}
 function anuFichaHtml(x){const F=anuFicha(x);const fal=anuFalta(x,F);const L=ANU_F.find.bind(ANU_F);const lab=k=>{const f=L(z=>z[0]===k);const CUR={rep:"Carteira",tipo:"Tipo",end:"Condomínio",bairro:"Bairro",vagas:"Vagas",carac:"Outras",capt:"Captador",propTel:"Telefone",ass:"Assinado",assEm:"Data"};return k==="valor"?(x.fin==="venda"||x.info?.fin==="venda"?"Valor de venda":"Valor de locação"):CUR[k]||f[1].replace(/ \(R\$.*\)| \(m²\)/,"")};
   const linhas=ANU_GRUPOS.map(([g,ks])=>{const it=ks.filter(k=>F[k]&&!(k==="valorVenda"&&x.fin!=="ambos")).map(k=>[lab(k),anuValTxt(k,F[k])]);return it.length?(g?`<p class="anugr">${g}</p>`:"")+infoLinhas(it):""}).join("");
-  return `<div class="anufic">${fal.length?`<p class="anufal"><b>Falta para subir:</b> ${esc(fal.map(k=>lab(k)).join(", "))}</p>`:`<p class="anuok">✓ Informações completas</p>`}${linhas}${anuPode()?`<button class="btn sm bt-info" type="button" data-anuinfo="${esc(x.k)}">${fal.length?"Completar informações":"Editar informações"}</button>`:""}</div>`}
+  return `<div class="anufic">${fal.length?`<p class="anufal"><b>Falta para subir:</b> ${esc(fal.map(k=>lab(k)).join(", "))}</p>`:`<p class="anuok">✓ Informações completas</p>`}${linhas}${anuPode()?`<button class="btn sm bt-info" type="button" data-anuinfo="${esc(x.k)}">${fal.length?"Completar informações":"Editar informações"}</button>${x.acao==="subir"&&!x.feito?`<button class="btn sm vzap anuautb" type="button" data-anuaut="${esc(x.k)}">📲 Pedir autorização ao proprietário</button>`:""}`:""}</div>`}
 function anuFichaDialog(k){const x=k?anuItens().find(z=>z.k===k):null;const novo=!x;const F=x?anuFicha(x):{};const fin=x?(x.fin||x.info?.fin||"locacao"):"locacao";
   const fld=([key,l,t,op])=>{const req=ANU_REQ.includes(key);const v=F[key]||"";const lb=`${l}${req?" *":""}`;
     if(t==="sel")return `<label class="f">${lb}<select class="sel" id="af_${key}"><option value="">Selecione…</option>${op.map(o=>`<option ${o===v?"selected":""}>${esc(o)}</option>`).join("")}</select></label>`;
@@ -11289,7 +11291,7 @@ function anuRepub(x){try{const F=anuFicha(x);if(F.rep)return /^sim/i.test(F.rep)
 function anuAgDialog(k){const x=anuItens().find(i=>i.k===k);if(!x||!anuPode())return;const ag=anuAg(x);const hj=hojeISO();
   const util=n=>{const d=new Date(hj+"T12:00");let c=0;while(c<n){d.setDate(d.getDate()+1);const w=d.getDay();if(w!==0&&w!==6)c++}return d.toISOString().slice(0,10)};
   const op=[["Hoje",hj],["Próximo dia útil",util(1)],["Em 2 dias úteis",util(2)],["Em 3 dias úteis",util(3)]];
-  openModal({sm:1,body:`<header><h2>${x.acao==="baixar"?"Agendar a baixa":"Agendar a publicação"}</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd">
+  openModal({sm:1,body:`<header><h2>${x.acao==="baixar"?"Em que dia dar a baixa?":"Em que dia subir o anúncio?"}</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd">
    <p class="note" style="margin:0 0 8px"><b>${esc(x.tit)}</b><br>${esc(x.sub)}</p>${x.prazo?`<p class="note" style="margin:0 0 8px">Prazo: subir até <b>${esc(dBR(x.prazo))}</b> (1 dia antes da vistoria de saída).</p>`:""}
    <div class="anuagop">${op.map(([t,d])=>`<button type="button" class="btn sm" data-anuagq="${d}">${t}<small>${esc(dBR(d))}</small></button>`).join("")}</div>
    <label class="f">Ou escolha o dia<input class="inp" type="date" id="anuAgDia" value="${esc(ag||"")}" min="${hj}"></label><p class="err" id="anuAgErr"></p></div>
@@ -11304,6 +11306,28 @@ function anuAgDialog(k){const x=anuItens().find(i=>i.k===k);if(!x||!anuPode())re
     $("#anuAgOk").onclick=()=>{const d=$("#anuAgDia").value;if(!d){$("#anuAgErr").textContent="Escolha o dia.";return}salva(d)};
     if($("#anuAgTira"))$("#anuAgTira").onclick=()=>salva("")})}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-anuagd]");if(!b)return;e.preventDefault();e.stopPropagation();anuAgDialog(b.dataset.anuagd)},true);
+
+/* v256 · Anúncio a subir: pedir ao proprietário, pelo WhatsApp, a autorização para anunciar e os dados que faltam (valor, condomínio, IPTU…) */
+const ANU_AUT_PEDE={valor:"Valor do aluguel",valorVenda:"Valor de venda",cond:"Valor do condomínio",iptu:"Valor do IPTU",tipo:"Tipo do imóvel",un:"Unidade / bloco",quartos:"Quantidade de quartos",vagas:"Vagas de garagem"};
+function anuAutMsg(x,F,nome){const fin=x.fin||x.info?.fin||"locacao";const venda=/venda/.test(fin)&&!/loc/.test(fin);
+  const imv=[x.tit,F.bloco?"bloco "+F.bloco:"",F.un&&!String(x.tit).includes(F.un)?"unidade "+F.un:""].filter(Boolean).join(", ");
+  const falta=anuFalta(x,F).filter(k=>ANU_AUT_PEDE[k]&&!(venda&&k==="valor")).map(k=>ANU_AUT_PEDE[k]);if(venda&&!F.valorVenda&&!falta.includes(ANU_AUT_PEDE.valorVenda))falta.unshift(ANU_AUT_PEDE.valorVenda);
+  const pn=String(nome||"").trim().split(/\s+/)[0]||"";const n=pn?pn.charAt(0).toUpperCase()+pn.slice(1).toLowerCase():"";
+  return `Olá${n?", "+n:""}! Espero que esteja bem.\n\nAqui é a equipe da Park Sul Imóveis. Estamos preparando o anúncio de ${venda?"venda":"locação"} do seu imóvel ${imv}.\n\nPara publicarmos, gostaríamos da sua autorização${falta.length?" e da confirmação destes dados:\n"+falta.map(t=>"• "+t).join("\n"):"."}\n\nPodemos seguir com o anúncio?`}
+function anuAutDialog(k){const x=anuItens().find(z=>z.k===k);if(!x){toast("Anúncio não encontrado");return}const F=anuFicha(x);
+  openModal({sm:1,body:`<header><h2>Pedir autorização ao proprietário</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd">
+    <p class="note" style="margin:0 0 8px">${esc(x.tit)} · a mensagem pede a autorização para anunciar e os dados que ainda faltam no card.</p>
+    <div class="grid2"><label class="f">Nome do proprietário<input class="inp" id="aa_nome" value="${esc(F.prop||"")}" placeholder="Ex.: João da Silva"></label>
+    <label class="f">WhatsApp do proprietário<input class="inp" id="aa_tel" inputmode="tel" value="${esc(F.propTel||"")}" placeholder="61 99999-9999"></label></div>
+    <label class="f" style="margin-top:8px">Mensagem<textarea class="inp" id="aa_msg" rows="11" style="width:100%;resize:vertical"></textarea></label></div>
+    <footer><button class="btn" type="button" id="aaCopia">Copiar mensagem</button><a class="btn pri vzap" id="aaZap" target="_blank" rel="noopener">Abrir no WhatsApp</a></footer>`},()=>{
+    const m=$("#aa_msg"),nm=$("#aa_nome"),tl=$("#aa_tel"),z=$("#aaZap");let mexeu=false;
+    const link=()=>{let t=String(tl.value||"").replace(/\D/g,"");if(t&&t.length<=11)t="55"+t;z.href="https://wa.me/"+t+"?text="+encodeURIComponent(m.value);z.classList.toggle("off",t.length<12)};
+    const gera=()=>{if(!mexeu)m.value=anuAutMsg(x,F,nm.value);link()};gera();
+    nm.oninput=gera;tl.oninput=link;m.oninput=()=>{mexeu=true;link()};
+    z.onclick=e=>{if(String(tl.value||"").replace(/\D/g,"").length<10){e.preventDefault();toast("Informe o WhatsApp do proprietário (ou copie a mensagem).");tl.focus()}};
+    $("#aaCopia").onclick=async()=>{try{await navigator.clipboard.writeText(m.value);toast("Mensagem copiada")}catch(e){m.select();toast("Selecione e copie a mensagem")}}})}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-anuaut]");if(!b)return;e.preventDefault();e.stopPropagation();anuAutDialog(b.dataset.anuaut)},true);
 
 /* v204 · Meu painel (corretor) e Dashboards (gestão): tudo lido do próprio sistema
    (histórico importado da planilha + o que é lançado aqui). Nada lê a planilha. */
@@ -11576,10 +11600,12 @@ function integCarregar(){if(S.integSub){renderInteg();return}S.integSub=1;try{db
 
 /* v212 · Aviso de atualização: confere um arquivo pequeno (versao.json) publicado junto com o sistema.
    Se a versão publicada for diferente da que está aberta, mostra o aviso para a pessoa atualizar. */
-const SIS_VER="v254";
-const SIS_NOTAS="Fichas enviadas pelos clientes aparecem sempre como recebidas (o sistema confere de novo logo depois de cada mudança).";
+const SIS_VER="v256";
+const SIS_NOTAS="Anúncios: botão para pedir, pelo WhatsApp, a autorização do proprietário e os dados que faltam. Criativos: só os do mês.";
 /* v226 · histórico das versões: o que mudou e quais áreas cada uma afeta (aparece no aviso e no menu lateral) */
 const SIS_HIST=[
+ {v:"v256",d:"18/12/2026",itens:[["Autorização de venda · documentos","A equipe de anúncios (Mariane e Samuel) passa a abrir os documentos do proprietário anexados à autorização (RG, IPTU, escritura), além do PDF assinado e das fotos."],["Anúncios · agenda","No card sem data aparece \"Incluir data para dar baixa\" com o botão \"📅 Dar baixa\" (ou \"📅 Subir anúncio\"): ele pergunta o dia e coloca no cronograma."],["Anúncios","Novo botão \"Pedir autorização ao proprietário\" no card do anúncio a subir: monta a mensagem de WhatsApp pedindo a autorização para anunciar e os dados que ainda faltam (valor, condomínio, IPTU, quartos, vagas)."]]},
+ {v:"v255",d:"17/12/2026",itens:[["Marketing · Criativos","Aparecem só os criativos do mês atual (aniversários, comunicados, posts, flyers). Quando o mês vira, os anteriores saem sozinhos da tela e continuam guardados no Drive. Os moldes de crachá e cartão ficam sempre."]]},
  {v:"v254",d:"17/12/2026",itens:[["Fichas","Quando um cliente envia a ficha, ela aparece como recebida em todas as telas. O sistema confere de novo, 45 segundos depois de cada mudança, direto na planilha."]]},
  {v:"v253",d:"17/12/2026",itens:[["Navegação","Em todas as telas, o botão laranja \"Voltar à página anterior\" volta exatamente para onde você estava antes."],["Navegação","Novo botão \"Início\" no topo, ao lado da lua, que leva direto ao menu inicial de qualquer tela."]]},
  {v:"v252",d:"17/12/2026",itens:[["Marketing · navegação","Dentro do Marketing, o botão grande do topo agora volta para a tela anterior (\"Voltar ao Marketing\" ou \"Voltar às Campanhas\"), e não direto para o início."],["Marketing · Criativos","A lista de pastas aparece na hora (a última guardada no aparelho) e se atualiza sozinha em seguida."]]},
@@ -12347,14 +12373,21 @@ const CRI_FMT=n=>{n=String(n||"");return /stories|1080x1920/i.test(n)?"Stories":
 const criNomeCurto=n=>{const p=String(n||"").trim().split(/\s+/);return p.length>1?p[0]+" "+p[p.length-1]:p[0]||""};
 const criCasa=(f,nome)=>{const t=semAcento([f.nome,f.sub,f.cat].join(" ")).toLowerCase();const p=semAcento(String(nome||"")).toLowerCase().split(/\s+/).filter(x=>x.length>2);return p.length>0&&p.filter(x=>t.includes(x)).length>=Math.min(2,p.length)};
 const criIco=c=>/v[ií]deo/i.test(c)?"🎬":/materia/i.test(c)?"🪪":/comunic/i.test(c)?"📣":/campanh/i.test(c)?"📢":"📁";
-function comCriativos(){const L=S.criLista;const cats=L?[...new Set(L.map(f=>f.cat))]:[];let cat=S.criCat||"";if(L&&cat&&!cats.includes(cat))cat="";
+/* v255 · no sistema aparecem só os criativos do mês atual; os de meses anteriores somem sozinhos daqui e continuam guardados no Drive.
+   Os moldes de "Materiais dos corretores" (crachá, cartão) ficam sempre. O mês vem da data no começo do nome (2026-12-17 – …) ou da última atualização da pasta. */
+const CRI_MESES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const criMesAtual=()=>ymd.format(new Date()).slice(0,7);
+function criMesDe(f){const m=/^(\d{4})-(\d{2})/.exec(String(f.nome||"").trim());if(m)return m[1]+"-"+m[2];const e=f.em?new Date(f.em):null;return e&&!isNaN(e)?ymd.format(e).slice(0,7):""}
+const criFixa=f=>/materia/i.test(String(f.cat||""));
+function criDoMes(L){if(!L)return L;const mes=criMesAtual();return L.filter(f=>criFixa(f)||criMesDe(f)===mes)}
+function comCriativos(){const L0=S.criLista,L=criDoMes(L0),antigas=L0?L0.length-L.length:0,mesNome=CRI_MESES[Number(criMesAtual().slice(5,7))-1];const cats=L?[...new Set(L.map(f=>f.cat))]:[];let cat=S.criCat||"";if(L&&cat&&!cats.includes(cat))cat="";
   const busca=S.criBusca||"";const F=L?L.filter(f=>(!cat||f.cat===cat)&&(!busca||criCasa(f,busca))):[];
   const grupos=new Map();[...F].sort((a,b)=>String(b.em||"").localeCompare(String(a.em||""))).forEach(f=>{const g=[f.cat,f.sub].filter(Boolean).join(" › ");if(!grupos.has(g))grupos.set(g,[]);grupos.get(g).push(f)});
-  return `<div class="crihd"><div><h3>Criativos</h3><p class="note">As pastas do Drive do marketing. Toque em <b>Abrir no Drive</b> para ver e baixar os arquivos daquela pasta.</p></div>
+  return `<div class="crihd"><div><h3>Criativos</h3><p class="note">As pastas do Drive do marketing. Aqui ficam só os criativos de <b>${esc(mesNome)}</b>. Toque em <b>Abrir no Drive</b> para ver e baixar os arquivos daquela pasta.${antigas?` <span class="crinant">${antigas} pasta${antigas>1?"s":""} de meses anteriores ${antigas>1?"continuam":"continua"} guardada${antigas>1?"s":""} no Drive, na Pasta Criativos.</span>`:""}</p></div>
    <div class="crihdb">${S.criRaiz?`<a class="btn sm ghost" href="${esc(S.criRaiz)}" target="_blank" rel="noopener">📂 Pasta Criativos ↗</a>`:""}<button class="btn sm ghost" type="button" id="criAtual">↻ Atualizar</button></div></div>
    ${L&&cats.length>1?`<div class="cricats" role="group" aria-label="Pasta">${[["","Todos",L.length],...cats.map(c=>[c,c,L.filter(f=>f.cat===c).length])].map(([k,t,n])=>`<button type="button" data-cricat="${esc(k)}" aria-pressed="${cat===k}">${esc(t)} <small>${n}</small></button>`).join("")}</div>`:""}
    ${busca?`<div class="criniv">🎂 <span>Aniversário de hoje: <b>${esc(criNomeCurto(busca))}</b>${L&&!F.length?" · o marketing ainda não colocou a pasta no Drive":""}</span><button class="btn sm ghost" type="button" id="criTodos">Ver todas as pastas</button></div>`:""}
-   <div id="criBox">${!L?`<p class="note">Carregando as pastas do Drive do marketing… (leva alguns segundos)</p>`:!F.length?`<div class="crivazio"><b>Nenhuma pasta ${cat?"em "+esc(cat):"ainda"}.</b><span>O que o marketing colocar nas pastas Criativos e Materiais dos corretores do Drive aparece aqui.</span></div>`:
+   <div id="criBox">${!L?`<p class="note">Carregando as pastas do Drive do marketing… (leva alguns segundos)</p>`:!F.length?`<div class="crivazio"><b>Nenhuma pasta ${cat?"em "+esc(cat)+" ":""}neste mês.</b><span>O que o marketing colocar este mês nas pastas Criativos e Materiais dos corretores do Drive aparece aqui. Os meses anteriores ficam guardados no Drive.</span></div>`:
     [...grupos].map(([g,it])=>`<section class="crigr"><h4>${criIco(g)} ${esc(g)}<small>${it.length} pasta${it.length>1?"s":""}</small></h4><div class="crilin">${it.map(f=>{const fm=[...new Set((f.arqs||[]).map(a=>CRI_FMT(a.nome)).filter(Boolean))];
       return `<div class="crili cripa"><span class="crific">📁</span><div class="crinf"><b>${esc(f.nome)}</b><small>${f.n} arquivo${f.n>1?"s":""}${fm.length?" · "+esc(fm.join(", ")):""}${f.em?" · atualizado em "+esc(dt(f.em).slice(0,10)):""}</small></div><a class="btn sm zap" href="${esc(f.url)}" target="_blank" rel="noopener">Abrir no Drive ↗</a></div>`}).join("")}</div></section>`).join("")}</div><p class="err" id="criErr"></p>`}
 // v252: mostra na hora a última lista guardada neste aparelho e atualiza por trás (o Drive leva alguns segundos)
