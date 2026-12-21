@@ -3199,6 +3199,22 @@ html body .lfestb{margin-left:6px;border-color:#C1652F;color:#C1652F}
 html body .lfidg .c b,html body .lfcard b,html body .lfref,html body .it b,html body .lfidg .c b *{overflow-wrap:break-word!important;word-break:normal!important;hyphens:none}
 html body .lfidg .c b{line-height:1.35}
 html body .lfidg .c{align-content:start}
+/* v260 · etapas do cadastro de colaborador */
+html body .cadstep{list-style:none;display:flex;gap:6px;margin:4px 0 12px;padding:0;flex-wrap:wrap}
+html body .cadstep li{flex:1 1 0;display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;padding:8px 10px;border-radius:10px;background:#F3EEE7;color:#6b5a45;min-width:0}
+html body .cadstep li i{grid-row:span 2;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:.78rem;background:#fff;color:#6b5a45;border:1.5px solid #d9cbb8}
+html body .cadstep li b{font-size:.8rem;line-height:1.2}
+html body .cadstep li small{font-size:.7rem;opacity:.8}
+html body .cadstep li.ok{background:#E7F4EC;color:#1E6B3F}
+html body .cadstep li.ok i{background:#1E8E4F;border-color:#1E8E4F;color:#fff}
+html body .cadstep li.now{background:#FBEDE3;color:#8a3f17;box-shadow:inset 0 0 0 1.5px #C1652F}
+html body .cadstep li.now i{background:#C1652F;border-color:#C1652F;color:#fff}
+@media (max-width:560px){html body .cadstep li{flex:1 1 40%}}
+/* v260 · encerramento cancelado: o inquilino desistiu, o contrato continua */
+html body .enccanc{display:grid;gap:3px;margin:0 0 10px;padding:10px 12px;border-radius:10px;background:#E7F4EC;border:1px solid #b7dfc6;color:#1E6B3F}
+html body .enccanc b{font-size:.92rem}
+html body .enccanc span{font-size:.82rem;color:#2d5b40}
+html body .lfid.st-cancelado{border-left-color:#1E8E4F}
 </style>
 </head>
 <body>
@@ -5165,7 +5181,7 @@ const ENC_KB=[["aviso","Aviso recebido · notificar","#e0a526"],["notificado","N
 const encKb=e=>e.status==="concluido"?"concluido":e.vistReal?"feita":encSit(e);
 const REN_KB=[["avencer","A vencer","#e0a526"],["negociacao","Em negociação","#2f6fdb"],["renovado","Renovado","#1e8a4c"],["naorenova","Não renova → encerramento","#b42318"]];
 const REN_ST={avencer:"A vencer",negociacao:"Em negociação",renovado:"Renovado · em conclusão",concluido:"Concluído",naorenova:"Não renova"};
-const ENC_ST={aviso:"Aviso de saída",notificado:"Notificado",agendada:"Vistoria agendada",concluido:"Concluído"};
+const ENC_ST={aviso:"Aviso de saída",notificado:"Notificado",agendada:"Vistoria agendada",concluido:"Concluído",cancelado:"Desocupação cancelada · contrato continua"};
 const dBR=x=>x?String(x).slice(0,10).split("-").reverse().join("/"):"—";
 const diasAte=x=>x?Math.round((new Date(String(x).slice(0,10)+"T12:00:00")-new Date(hojeISO()+"T12:00:00"))/864e5):null;
 const hojeISO=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
@@ -5325,14 +5341,14 @@ function renAcao(id,ac){const r=S.renovacoes?.get(id);if(!r||!locPode())return;c
       up({status:"naorenova",saida:sai,motivo:mot,quem,encId:ref.id,avisoPor:$("#rx_por").value,avisoEm:$("#rx_em").value||hojeISO(),decididoEm:nowISO()},"Não renova ("+quem.toLowerCase()+", aviso por "+$("#rx_por").value.toLowerCase()+") · saída "+dBR(sai)+" · enviado para encerramento");closeModal();toast("Enviado para Encerramento");setTimeout(()=>{try{if(envLink)encPedidoLinkDialog({nome:r.inquilino||"",tel:r.telInq||"",ref:[r.imovel,blTxt(r.bloco),r.empreendimento].filter(Boolean).join(" · "),encId:ref.id});else encDialog(ref.id)}catch(x){renDialog(id)}},300)}})}
 
 /* ---------- Encerramento ---------- */
-function encSit(e){return e.status==="concluido"?"concluido":vistDe(e)?"agendada":e.notif30||e.notif10||e.notif20?"notificado":"aviso"}
+function encSit(e){return e.status==="cancelado"?"cancelado":e.status==="concluido"?"concluido":vistDe(e)?"agendada":e.notif30||e.notif10||e.notif20?"notificado":"aviso"}
 const vistDe=e=>e.vist?.quando||"";
 function renderEncerr(){const box=$("#cencBox");if(!box)return;const pode=locPode();const L=encLista();const f=S.encFil||"andamento";const mes=hojeISO().slice(0,7);
-  const ab=L.filter(e=>encSit(e)!=="concluido");const mesS=L.filter(e=>String(e.saida||"").startsWith(mes));const semV=ab.filter(e=>!vistDe(e));const porA=a=>L.filter(e=>e.acao===a).length;
+  const ab=L.filter(e=>!["concluido","cancelado"].includes(encSit(e)));const mesS=L.filter(e=>String(e.saida||"").startsWith(mes));const semV=ab.filter(e=>!vistDe(e));const porA=a=>L.filter(e=>e.acao===a).length;
   const SOL=[...(S.encsolic?S.encsolic.entries():[])].map(([id,x])=>({id,...x})).filter(x=>["link","aguardando","nova","analise","atendida"].includes(x.status)).sort((a,b)=>String(b.validadoEm||b.criadoEm).localeCompare(String(a.validadoEm||a.criadoEm)));
   const SOLV=10,solVence=r=>{const d=new Date(r.criadoEm);d.setDate(d.getDate()+SOLV);return d},LNK=SOL.filter(x=>x.status==="link"),ATD=SOL.filter(x=>x.status==="atendida"),NOV=SOL.filter(x=>x.status!=="link"&&x.status!=="atendida");
-  const fil=[["links","Link enviado"],["novas","Nova solicitação"],["atendidas","Atendidas"],["andamento","Em andamento"],["semvist","Sem vistoria agendada"],["agendada","Vistoria agendada"],["concluido","Concluídos"],["todas","Todos"]];
-  const ok=(e,k)=>k==="todas"||(k==="andamento"?encSit(e)!=="concluido":k==="semvist"?encSit(e)!=="concluido"&&!vistDe(e):encSit(e)===k);
+  const fil=[["links","Link enviado"],["novas","Nova solicitação"],["atendidas","Atendidas"],["andamento","Em andamento"],["semvist","Sem vistoria agendada"],["agendada","Vistoria agendada"],["concluido","Concluídos"],["cancelado","Cancelados (contrato continua)"],["todas","Todos"]];
+  const ok=(e,k)=>k==="todas"||(k==="andamento"?!["concluido","cancelado"].includes(encSit(e)):k==="semvist"?!["concluido","cancelado"].includes(encSit(e))&&!vistDe(e):encSit(e)===k);
   ARQ_RENDER.enc=renderEncerr;const etx=e=>[e.imovel,e.bloco,e.empreendimento,e.inquilino,e.proprietario,e.regiao].filter(Boolean).join(" ");
   const vis=L.filter(e=>ok(e,f)&&(f!=="concluido"||arqOk("enc",e.concluidoEm||e.saida,etx(e)))).sort((a,b)=>f==="concluido"?String(b.concluidoEm||b.saida||"").localeCompare(String(a.concluidoEm||a.saida||"")):String(a.saida||"9").localeCompare(String(b.saida||"9")));
   const atr=ab.filter(e=>{const pr=encProxNotif(e);return pr&&pr.em&&pr.em<=hojeISO()}).length;
@@ -5758,7 +5774,7 @@ function encPropVenc(e){const n=x=>semAcento(String(x||"")).toLowerCase().replac
 function encDialog(id){const e=S.encerramentos?.get(id);if(!e)return;const pode=locPode();const st=encSit({id,...e});const B=(a,l,p)=>`<button class="btn${p?" pri":""}" type="button" data-encac="${a}" data-id="${esc(id)}">${l}</button>`;const C=(l,v)=>`<div class="c"><span>${l}</span><b>${v}</b></div>`;
   const pas=ENC_NOTIF.map(([d,k])=>[k,"Aviso de "+d+" dias",d]);
   openModal({reabrir:()=>encDialog(id),body:`<header><h2>Encerramento · ${esc(e.imovel||"")}</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd">
-   <div class="lfid st-${st}"><div class="lfidtop"><span class="lfst">${esc(ENC_ST[st])}</span><span class="lfcorr">Saída <b>${dBR(e.saida)}</b></span></div><div class="lfidg">
+   ${st==="cancelado"?`<div class="enccanc"><b>↩ Desocupação cancelada · a unidade continua com o contrato</b><span>Inquilino desistiu da saída${e.cancelado?.data?" em "+esc(dBR(e.cancelado.data)):""}${e.cancelado?.por?" · registrado por "+esc(e.cancelado.por):""}.${e.cancelado?.obs?" "+esc(e.cancelado.obs):""}</span></div>`:""}<div class="lfid st-${st}"><div class="lfidtop"><span class="lfst">${esc(ENC_ST[st])}</span><span class="lfcorr">Saída <b>${dBR(e.saida)}</b></span></div><div class="lfidg">
     ${C("Inquilino",esc(e.inquilino||"—")+(e.tel?" · "+esc(fmtTelFicha(e.tel)):"")+(e.email?"<br>"+esc(e.email):` <span class="nivtag">sem e-mail</span>`))}${C("Proprietário",esc(e.proprietario||"—"))}${C("Imóvel",esc([e.imovel,blTxt(e.bloco),e.empreendimento].filter(Boolean).join(" · ")))}${C("Região",esc(e.regiao||"—"))}${C("Garantia",esc(e.garantia||"—"))}${(()=>{const pv=encPropVenc(e);return pv?C("Proporcional da entrada (vencido)",esc(pv.dias+" dia"+(pv.dias>1?"s":"")+(pv.valor?" · ≈ "+brlV(Math.round(pv.valor*100)/100):"")+" · cobrar neste acerto")):""})()}${e.inqNotif?C("Inquilino notificado",esc(dBR(e.inqNotif))+(e.multa>0?" · multa "+esc(brlV(e.multa)):" · sem multa")):""}
     ${C("Ação",esc(e.acao||"a definir")+(e.valorAnuncio?" · "+esc(brlV(Number(e.valorAnuncio))):""))}${e.motivo?C("Motivo",esc(e.motivo)):""}${e.obs?C("Observação",esc(e.obs)):""}</div></div>
    <h3 class="subt">Fechamento do contrato</h3>${encFechHtml(id,e,pode)}
@@ -5773,7 +5789,7 @@ function encDialog(id){const e=S.encerramentos?.get(id);if(!e)return;const pode=
    ${pode?`<div class="placoes lfacoes" style="margin-top:14px">${st!=="concluido"?B("concluir","Concluir encerramento",!!e.vistReal):B("reabrir","Reabrir")}${B("editar","Editar dados")}</div>`:""}
    ${e.renId?`<p class="note" style="margin-top:10px">Veio da renovação: <button type="button" class="btn sm" data-ren="${esc(e.renId)}">Ver renovação</button></p>`:""}
    <details class="lfhistd" open><summary><b>Linha do tempo</b> <span class="note">${(e.hist||[]).length} registros · do pedido à entrega das chaves</span></summary>${linhaTempo(e.hist)}</details></div>
-  <footer>${pode?`<button class="btn" type="button" data-encac="excluir" data-id="${esc(id)}" style="margin-right:auto;color:#b42318">Excluir</button>`:""}<button class="btn pri" data-close-btn>Fechar</button></footer>`})}
+  <footer>${pode?`<button class="btn" type="button" data-encac="excluir" data-id="${esc(id)}" style="margin-right:auto;color:#b42318">Excluir</button>`:""}${pode&&!["concluido","cancelado"].includes(st)?`<button class="btn" type="button" data-encac="desist" data-id="${esc(id)}">↩ Inquilino desistiu · contrato continua</button>`:""}${pode&&st==="cancelado"?`<button class="btn" type="button" data-encac="reabrir" data-id="${esc(id)}">Reabrir o encerramento</button>`:""}<button class="btn pri" data-close-btn>Fechar</button></footer>`})}
 // 10 etapas operacionais (Em andamento): cada uma com andamento, responsável, data e observações; algumas se marcam sozinhas
 const ENC_ETAPAS=[["agend","Agendamento da vistoria"],["confirm","Confirmação do agendamento com o inquilino"],["prop","Comunicação ao proprietário"],["realiz","Realização da vistoria"],["result","Registro do resultado da vistoria"],["pend","Pendências, reparos e débitos"],["chaves","Recebimento das chaves"],["entrega","Data efetiva de entrega do imóvel"],["encerr","Encerramento definitivo do contrato"],["baixa","Baixa do imóvel na locação"]];
 function encEtapaAuto(e,k){const c=e.status==="concluido";return {agend:vistDe(e)?"Agendada para "+dt(vistDe(e)):"",confirm:e.vist?.conf?"Confirmado":e.avisoVist?"Inquilino avisado em "+dBR(e.avisoVist):"",prop:e.propNotif?"Notificado em "+dBR(e.propNotif):"",realiz:e.vistReal?"Realizada em "+dt(e.vistReal.em):"",result:e.vistReal?(e.vistReal.pendencia==="com"?"Com pendência":"Sem pendência")+(e.vistReal.obs?" · "+e.vistReal.obs:""):"",chaves:c?"Chaves devolvidas em "+dBR(e.concluidoEm):"",entrega:c?dBR(e.concluidoEm):"",encerr:c?"Concluído em "+dBR(e.concluidoEm):""}[k]||""}
@@ -5787,6 +5803,15 @@ function encEtapa(id,k){const e=S.encerramentos?.get(id);if(!e)return;const l=(E
    <footer><button class="btn" data-close-btn>Cancelar</button><button class="btn pri" id="etOk">Salvar</button></footer>`},()=>{$("#etOk").onclick=()=>{const n={st:$("#et_st").value,resp:$("#et_resp").value.trim(),data:$("#et_data").value,obs:$("#et_obs").value.trim(),em:nowISO(),por:S.sessao?.nome||""};
     const lbl={pendente:"pendente",andamento:"em andamento",concluida:"concluída"}[n.st];db.doc("encerramentos/"+id).update({etapas:{...(e.etapas||{}),[k]:n},hist:rhist(e,l+": "+lbl+(n.resp?" · resp. "+n.resp:"")+(n.obs?" · "+n.obs:"")),atualizadoEm:nowISO()});e.etapas={...(e.etapas||{}),[k]:n};closeModal();toast("Etapa registrada");setTimeout(()=>encDialog(id),60)}})}
 function encAcao(id,ac){const e=S.encerramentos?.get(id);if(!e||!locPode())return;const up=(d,h)=>db.doc("encerramentos/"+id).update({...d,hist:rhist(e,h),atualizadoEm:nowISO()});const volta=()=>{closeModal();setTimeout(()=>encDialog(id),60)};
+  if(ac==="desist")return openModal({sm:1,body:`<header><h2>Inquilino desistiu da saída</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd">
+     <p class="note" style="margin:0 0 8px">${esc([e.imovel,blTxt(e.bloco),e.empreendimento].filter(Boolean).join(" · "))} · ${esc(e.inquilino||"")}<br>O pedido de desocupação é <b>cancelado</b> e a unidade <b>continua com o contrato</b>. O encerramento sai das listas de andamento, da agenda de vistorias, do financeiro e dos anúncios, e fica em <b>Cancelados</b> com todo o histórico.</p>
+     <div class="grid2"><label class="f">Data da desistência<input class="inp" type="date" id="ds_d" value="${hojeISO()}"></label></div>
+     <label class="f">Observação<input class="inp" id="ds_o" placeholder="Ex.: renovou por mais 12 meses com o mesmo valor" maxlength="300"></label><p class="err" id="dsErr"></p></div>
+     <footer><button class="btn" data-close-btn>Voltar</button><button class="btn pri" id="dsOk">Cancelar a desocupação</button></footer>`},()=>{$("#dsOk").onclick=async()=>{const b=$("#dsOk");b.disabled=true;b.textContent="Salvando…";const data=$("#ds_d").value||hojeISO(),obs=$("#ds_o").value.trim();
+       try{await up({status:"cancelado",statusAntes:e.status||"aviso",cancelado:{em:nowISO(),data,por:S.sessao?.nome||"",obs}},"Desocupação cancelada: inquilino desistiu, a unidade continua com o contrato"+(obs?" · "+obs:""));
+         const rv=[...(S.renovacoes||new Map()).entries()].find(([,r])=>r.encId===id);if(rv)try{await db.doc("renovacoes/"+rv[0]).update({hist:rhist(rv[1],"Desocupação cancelada: inquilino desistiu e o contrato continua"),atualizadoEm:nowISO()})}catch(x){}
+         toast("Desocupação cancelada · contrato continua");volta()}catch(er){$("#dsErr").textContent=er.message||String(er);b.disabled=false;b.textContent="Cancelar a desocupação"}}});
+  if(ac==="reabrir"){if(!confirmar("Reabrir este encerramento? Ele volta para as listas de andamento."))return;return up({status:e.statusAntes&&e.statusAntes!=="cancelado"?e.statusAntes:"aviso",cancelado:null,reaberto:{em:nowISO(),por:S.sessao?.nome||""}},"Encerramento reaberto (estava cancelado)").then(()=>{toast("Encerramento reaberto");volta()})}
   if(ac==="ck")return ckDialog(id);
   if(ac==="ckpdf")return ckPdf(id);
   if(ac==="term")return encTermDialog(id);
@@ -5858,7 +5883,7 @@ function gDemandas(){const hoje=hojeISO(),L=[];const add=(t,et,tit,sub,data,atr,
     let fase=[st,LOC_ST[st]||st];try{fase=locFase({id,...p})}catch(e){}
     add(adm?"administracao":"contrato",adm?(st==="aberto"?"Ficha do proprietário":LOC_ST[st]||"Administração"):(st==="aberto"?"Ficha do locatário":LOC_ST[st]||"Locação"),p.ref||"—",[p.cliNome,p.corretor?"corretor "+p.corretor:"",typeof fase[1]==="string"?fase[1]:""].filter(Boolean).join(" · "),p.atualizadoEm||p.criadoEm,parado(p.atualizadoEm||p.criadoEm,adm?10:7),"loc:"+id)}
   for(const [id,r] of (S.renovacoes||new Map())){const s=renSit(r);if(!["avencer","negociacao"].includes(s))continue;add("contrato","Renovação · "+REN_ST[s],[r.imovel,blTxt(r.bloco),r.empreendimento].filter(Boolean).join(" · "),(r.inquilino||"")+" · vence "+dBR(r.vigencia),r.vigencia,r.vigencia&&r.vigencia<hoje,"ren:"+id)}
-  for(const [id,e] of (S.encerramentos||new Map())){if(e.status==="concluido")continue;const f=e.fech||{};const nm=[e.imovel,blTxt(e.bloco),e.empreendimento].filter(Boolean).join(" · ");
+  for(const [id,e] of (S.encerramentos||new Map())){if(e.status==="concluido"||e.status==="cancelado")continue;const f=e.fech||{};const nm=[e.imovel,blTxt(e.bloco),e.empreendimento].filter(Boolean).join(" · ");
     if(e.vistReal&&!f.docsOk)add("recepcao","Documentos do encerramento",nm,(e.inquilino||"")+" · CNDs e consumo final",e.vistReal.em||e.saida,false,"enc:"+id);
     if(f.docsOk&&!f.calcOk)add("contrato","Cálculos rescisórios",nm,(e.inquilino||"")+" · documentos recebidos em "+dBR(f.docsOk.em),f.docsOk.em,false,"enc:"+id);
     add("contrato","Encerramento",[e.imovel,blTxt(e.bloco),e.empreendimento].filter(Boolean).join(" · "),(e.inquilino||"")+" · saída "+dBR(e.saida),e.saida,e.saida&&e.saida<hoje,"enc:"+id)}
@@ -5883,7 +5908,7 @@ function gJornadas(){const J=[],hoje=hojeISO();
     const temCom=finRecs().some(r=>r.procId===id),vistOk=!!p.passos?.vistoria,bol=!!S.boletos?.get("loc_"+id);const st=p.status||"aberto";
     if(bol&&temCom)continue;const i=bol?7:st==="concluido"?6:vistOk?5:["aprovado","andamento"].includes(st)?4:st==="analise"?2:1;
     J.push({tit:"Locação nova",ref:p.ref,sub:p.cliNome||"",ab:"loc:"+id,quando:p.atualizadoEm||p.criadoEm,i,et:[["Recepção","Ficha"],["Contrato","Análise"],["Contrato","Aprovada"],["Vistoria","Entrada"],["Contrato","Concluído"],["Financeiro","Resumo"],["Financeiro","Comissão"]]})}
-  for(const [id,e] of (S.encerramentos||new Map())){const bol=!!S.boletos?.get("enc_"+id);if(e.status==="concluido"&&bol)continue;const i=bol?6:encFechEtapa(e);
+  for(const [id,e] of (S.encerramentos||new Map())){if(e.status==="cancelado")continue;const bol=!!S.boletos?.get("enc_"+id);if(e.status==="concluido"&&bol)continue;const i=bol?6:encFechEtapa(e);
     J.push({tit:"Encerramento de locação",ref:[e.imovel,blTxt(e.bloco),e.empreendimento].filter(Boolean).join(" · "),sub:e.inquilino||"",ab:"enc:"+id,quando:e.atualizadoEm||e.criadoEm,i,et:[["Contrato","Aviso"],["Vistoria","Saída"],["Recepção","Documentos"],["Contrato","Cálculos"],["Financeiro","Acerto e boletos"],["Contrato","Encerrado"]]})}
   for(const [id,r] of (S.renovacoes||new Map())){const s=renSit(r);if(!["negociacao","renovado"].includes(s)||(s==="renovado"&&r.termoEnviadoEm))continue;const i=s==="renovado"?3:2;
     J.push({tit:"Renovação",ref:[r.imovel,blTxt(r.bloco),r.empreendimento].filter(Boolean).join(" · "),sub:r.inquilino||"",ab:"ren:"+id,quando:r.atualizadoEm||r.criadoEm,i,et:[["Contrato","A vencer"],["Contrato","Negociação"],["Contrato","Renovado"],["Contrato","Termo enviado"]]})}
@@ -6087,7 +6112,7 @@ function bolPendentes(){const B=S.boletos||new Map(),L=[];
     L.push({k,tipo:"loc",src:id,feito:B.get(k)||null,tit:p.ref||"—",quem:c.inquilino||p.cliNome||"",prop:c.proprietario||"",aluguel:Number(a.valor||p.valor)||0,quando:a.inicio||"",r,chegou:p.passos?.seguro?.em||"",
       cks:[["Início",a.inicio?dBR(a.inicio):"—"],["1º boleto",a.pg1?dBR(a.pg1):"—"],["Vencimento",r.venc?"dia "+r.venc:"—"],["Garantia",a.garantia||"—"],["Seguro incêndio",a.seguro?brlV(Number(a.seguro)):"—"],["Pagamento",a.pgMod?(PG_MOD[a.pgMod]||a.pgMod).split(" · ")[0]:"—"]],
       info:[a.inicio?"Início "+dBR(a.inicio):"",a.pgMod?(PG_MOD[a.pgMod]||"").split(" · ")[0]+(a.pg1?" · 1º boleto "+dBR(a.pg1):""):"",r.venc?"vencimento dia "+r.venc:"",a.garantia?"Garantia: "+a.garantia:"",a.seguro?"Seguro incêndio "+brlV(Number(a.seguro)):""].filter(Boolean).join(" · ")})}
-  for(const [id,e] of (S.encerramentos||new Map())){if(e.status!=="concluido"&&!e.fech?.calcOk)continue;const k="enc_"+id;
+  for(const [id,e] of (S.encerramentos||new Map())){if(e.status==="cancelado"||(e.status!=="concluido"&&!e.fech?.calcOk))continue;const k="enc_"+id;
     L.push({k,tipo:"enc",src:id,feito:B.get(k)||null,tit:[e.imovel,blTxt(e.bloco),e.empreendimento].filter(Boolean).join(" · "),quem:e.inquilino||"",prop:e.proprietario||"",aluguel:Number(e.aluguel)||0,quando:e.saida||"",info:[e.saida?"Saída "+dBR(e.saida):"",e.garantia?"Garantia: "+e.garantia:"",e.acao?"Depois da saída: "+e.acao:""].filter(Boolean).join(" · ")})}
   return L.sort((a,b)=>(!!a.feito-!!b.feito)||(a.feito?String(b.quando).localeCompare(String(a.quando)):String(a.chegou||a.quando).localeCompare(String(b.chegou||b.quando))))} // pendentes: quem chegou primeiro em cima
 /* v183: o Financeiro gera os boletos um a um e confirma; ao confirmar todos, volta para a locação (Gerados ✓) */
@@ -6456,7 +6481,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-fincanc]")
 function vistTodas(){const out=[];
   for(const [id,p] of (S.locprocs||new Map())){if((p.kind||"loc")!=="loc"||!["aprovado","concluido"].includes(p.status))continue;const F=locFichas(id);const m=locPrincipal(F);
     out.push({k:"loc:"+id,src:"loc",id,tipo:"entrada",quando:p.aprov?.vist||"",dur:p.aprov?.vistDur||VIST_DUR,vistoriador:p.aprov?.vistoriador||"",ref:p.ref,pessoa:m?.dados?.nome||p.cliNome||"",feita:p.passos?.vistoria||null,pendencia:p.passos?.vistoria?.pendencia||"",reag:p.aprov?.vistReag||[],conf:p.aprov?.vistConf||null,sug:p.aprov?.inicio||"",por:p.aprov?.vistPor||""})}
-  for(const [id,e] of (S.encerramentos||new Map())){if(e.status==="concluido"&&!e.vist)continue;out.push({k:"enc:"+id,src:"enc",id,tipo:"saida",quando:e.vist?.quando||"",dur:e.vist?.dur||VIST_DUR,vistoriador:e.vist?.vistoriador||"",ref:[e.imovel,blTxt(e.bloco),e.empreendimento].filter(Boolean).join(" · "),pessoa:e.inquilino||"",feita:e.vistReal||null,pendencia:e.vistReal?.pendencia||"",saida:e.saida,reag:e.vist?.reag||[],conf:e.vist?.conf||null,sug:e.saida||"",por:e.vist?.por||""})}
+  for(const [id,e] of (S.encerramentos||new Map())){if(e.status==="cancelado"||(e.status==="concluido"&&!e.vist))continue;out.push({k:"enc:"+id,src:"enc",id,tipo:"saida",quando:e.vist?.quando||"",dur:e.vist?.dur||VIST_DUR,vistoriador:e.vist?.vistoriador||"",ref:[e.imovel,blTxt(e.bloco),e.empreendimento].filter(Boolean).join(" · "),pessoa:e.inquilino||"",feita:e.vistReal||null,pendencia:e.vistReal?.pendencia||"",saida:e.saida,reag:e.vist?.reag||[],conf:e.vist?.conf||null,sug:e.saida||"",por:e.vist?.por||""})}
   return out}
 const semanaIni=off=>{const d=new Date();d.setHours(0,0,0,0);if(d.getDay()===0)d.setDate(d.getDate()+1);if(d.getDay()===6)d.setDate(d.getDate()+2);const w=(d.getDay()+6)%7;d.setDate(d.getDate()-w+7*(off||0));return d};
 const isoLocal=d=>{const z=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate())+"T"+z(d.getHours())+":"+z(d.getMinutes())};
@@ -11674,10 +11699,11 @@ function integCarregar(){if(S.integSub){renderInteg();return}S.integSub=1;try{db
 
 /* v212 · Aviso de atualização: confere um arquivo pequeno (versao.json) publicado junto com o sistema.
    Se a versão publicada for diferente da que está aberta, mostra o aviso para a pessoa atualizar. */
-const SIS_VER="v259";
-const SIS_NOTAS="Locação: valor de anúncio travado quando o imóvel é da carteira, link do anúncio na ficha e mudar estágio de imóvel fora do sistema. Contratos: confirmação ao salvar e só ler.";
+const SIS_VER="v260";
+const SIS_NOTAS="Encerramento: inquilino desistiu, contrato continua. Cadastros de colaboradores por etapas.";
 /* v226 · histórico das versões: o que mudou e quais áreas cada uma afeta (aparece no aviso e no menu lateral) */
 const SIS_HIST=[
+ {v:"v260",d:"21/12/2026",itens:[["Encerramentos · desistência","Novo botão \"↩ Inquilino desistiu · contrato continua\": cancela o pedido de desocupação, registra que a unidade continua com o contrato e tira o encerramento do andamento, da agenda de vistorias, do financeiro e dos anúncios. Ele fica em Cancelados, com o histórico, e pode ser reaberto."],["Cadastros de novos colaboradores","Cada cadastro agora anda por etapas, como na administração: ficha recebida → análise de documentos → enviado para assinatura → assinado (acessos no C2S) → concluído. As abas mostram quantos há em cada etapa e a ficha mostra o caminho com as datas."]]},
  {v:"v259",d:"21/12/2026",itens:[["Fichas · organização","Nos quadros de dados das fichas, contratos, encerramentos e renovações nenhuma palavra é cortada no meio: o e-mail quebra só antes do @, e nome, telefone e e-mail ficam um por linha quando não cabem juntos."],["Locação · nova ficha","Quando o corretor escolhe um imóvel da carteira, o valor de anúncio vem do cadastro e fica travado. Ele só informa o valor da proposta."],["Locação · ficha recebida","Ao lado do valor de anúncio aparece \"Ver anúncio ↗\", que abre o anúncio do imóvel para conferir se o valor ainda é o mesmo."],["Locação · imóvel fora do sistema","Nas locações de imóvel fora da carteira (sem contrato de administração no sistema), a gestão tem o botão \"⇄ Mudar estágio\": cadastro recebido, em andamento, fase de contrato, concluído, reprovado ou desistência."]]},
  {v:"v258",d:"21/12/2026",itens:[["Contratos · salvar","Ao clicar em Salvar no contrato aparece a confirmação: check verde \"Contrato salvo\" e a escolha entre continuar editando ou sair."],["Contratos","Na janela Editar contrato (contrato já enviado ou assinado) há o botão \"📄 Só ler o contrato\": abre o contrato só para leitura, sem pedir motivo e sem alterar nada."]]},
  {v:"v257",d:"21/12/2026",itens:[["Cadastros de novos colaboradores","Quando chega uma ficha nova, o botão mostra \"🔔 1 nova ficha\" piscando. Ao abrir, a tela já vai direto nos recebidos, e o aviso some para quem já viu."],["Topo · sua foto","Quem tem foto no cadastro da Equipe passa a ver o próprio rosto no botão da conta, no alto de todas as telas, e no Olá da tela inicial (antes: só as iniciais)."],["Início · Aniversariantes do mês","Cada aniversariante aparece com a miniatura do rosto: no destaque de hoje, ao lado do bolo, e na lista do mês. Quem ainda não tem foto aparece com as iniciais. A lista continua com o mês inteiro, inclusive quem já fez aniversário."]]},
@@ -11999,20 +12025,27 @@ function cadSit(r){if(r.cadConcl)return "feito";if(r.status==="cancelada")return
 const cadNome=r=>r.dados?.nome||r.clienteNome||"Sem nome";
 const cadPerfil=r=>r.dados?.perfil||r.prop?.perfil||"";
 const cadPend=()=>cadLista().filter(r=>["aguardando","recebida"].includes(cadSit(r))).length;
+/* v260 · etapas do cadastro de colaborador, como na administração: ficha recebida → análise de documentos → enviado para assinatura → assinado (acessos) → concluído */
+const CAD_ET=[["aguardando","Aguardando"],["recebida","Ficha recebida"],["analise","Análise de documentos"],["assin","Enviado para assinatura"],["c2s","Assinado · acessos"],["arq","Arquivados"]];
+function cadEtapa(r){const s=cadSit(r);if(["aguardando","expirado"].includes(s))return "aguardando";if(["feito","cancelado"].includes(s))return "arq";if(r.cadAss)return "c2s";if(r.cadEnvAss)return "assin";if(r.cadAnalise)return "analise";return "recebida"}
+function cadStepper(r){const et=cadEtapa(r),ord=["recebida","analise","assin","c2s","feito"],LB={recebida:"Ficha recebida",analise:"Análise de documentos",assin:"Enviado para assinatura",c2s:"Assinado · acessos",feito:"Concluído"};
+  const at=et==="arq"?(cadSit(r)==="feito"?4:-1):ord.indexOf(et);if(at<0)return "";
+  const quando={recebida:r.recebidaEm,analise:r.cadAnalise?.em,assin:r.cadEnvAss?.em,c2s:r.cadAss?.em,feito:r.cadConcl?.em};
+  return `<ol class="cadstep">${ord.map((k,i)=>`<li class="${i<at||(k==="feito"&&at===4)?"ok":i===at?"now":""}"><i>${i<at||(k==="feito"&&at===4)?"✓":i+1}</i><b>${LB[k]}</b>${quando[k]?`<small>${esc(dBR(String(quando[k]).slice(0,10)))}</small>`:""}</li>`).join("")}</ol>`}
 function cadTela(){const fil=S.cadFil||"aguardando";const L=cadLista();
-  const grp={aguardando:L.filter(r=>["aguardando","expirado"].includes(cadSit(r))),recebida:L.filter(r=>cadSit(r)==="recebida"),arq:L.filter(r=>["feito","cancelado"].includes(cadSit(r)))};
+  const grp={};CAD_ET.forEach(([k])=>grp[k]=L.filter(r=>cadEtapa(r)===k));
   const d30=(()=>{const d=new Date();d.setDate(d.getDate()-30);return d.toISOString().slice(0,10)})();const fim=r=>String(r.cadConcl?.em||r.cancelada?.em||r.recebidaEm||r.criadoEm||"");
   let V=grp[fil]||[];if(fil==="arq")V=V.filter(r=>fim(r).slice(0,10)>=d30).sort((a,b)=>fim(b).localeCompare(fim(a)));else V.sort((a,b)=>String(a.criadoEm).localeCompare(String(b.criadoEm)));
-  const tag=r=>{const s=cadSit(r);return s==="recebida"?(r.cadAss?`<span class="cagtag">${r.cadC2s?.criado?"C2S: falta trocar a integração":"Contrato assinado · falta o C2S"}</span>`:`<span class="cagtag">Conferir, gerar e enviar para assinatura</span>`):s==="expirado"?`<span class="cagtag urg">Link expirado</span>`:r.expira?`<span class="cagtag">Link até ${esc(dBR(String(r.expira).slice(0,10)))}</span>`:""};
+  const tag=r=>{const s=cadSit(r);const et=cadEtapa(r);const nf=(r.faltando||[]).length;return s==="recebida"?(et==="c2s"?`<span class="cagtag">${r.cadC2s?.criado?"C2S: falta trocar a integração":"Contrato assinado · falta o C2S"}</span>`:et==="assin"?`<span class="cagtag">Aguardando a assinatura desde ${esc(dBR(String(r.cadEnvAss.em).slice(0,10)))}</span>`:et==="analise"?`<span class="cagtag${nf?" urg":""}">${nf?"Conferir documentos · falta"+(nf>1?"m":"")+" "+nf:"Conferir documentos, gerar e enviar para assinatura"}</span>`:`<span class="cagtag">Nova · começar a análise</span>`):s==="expirado"?`<span class="cagtag urg">Link expirado</span>`:r.expira?`<span class="cagtag">Link até ${esc(dBR(String(r.expira).slice(0,10)))}</span>`:""};
   const linha=r=>`<div class="cagrow" data-cad="${esc(r.id)}" role="button" tabindex="0"><small>${esc(cadPerfil(r)||"Novo cadastro")}${cadInfo(r).equipe?" · "+esc(cadInfo(r).equipe):""}</small><b>${esc(cadNome(r))}</b><span>${["convite de "+(cadInfo(r).indic||r.corretor||"—"),"enviado "+dBR(String(r.criadoEm||"").slice(0,10))].map(esc).join(" · ")}</span>${tag(r)}</div>`;
   const arq=r=>{const ok=cadSit(r)==="feito";return `<tr data-cad="${esc(r.id)}" role="button" tabindex="0"><td class="cen"><span class="ceic ${ok?"ok":"no"}" aria-label="${ok?"Concluído":"Cancelado"}">${ok?"✓":"✕"}</span><b>${esc(cadNome(r))}</b></td><td data-l="Perfil">${esc(cadPerfil(r)||"—")}</td><td data-l="Equipe">${esc(cadInfo(r).equipe||"—")}</td><td class="ced" data-l="Data">${esc(dBR(fim(r).slice(0,10)))}</td></tr>`};
-  const corpo=!V.length?`<div class="empty"><b>Nada aqui</b>${fil==="aguardando"?"Nenhum link aguardando preenchimento.":fil==="recebida"?"Nenhum cadastro recebido para conferir.":"Nada concluído nos últimos 30 dias."}</div>`
+  const corpo=!V.length?`<div class="empty"><b>Nada aqui</b>${fil==="aguardando"?"Nenhum link aguardando preenchimento.":fil==="arq"?"Nada concluído nos últimos 30 dias.":"Nenhum cadastro nesta etapa."}</div>`
     :fil==="arq"?`<p class="note celper"><b>Últimos 30 dias</b> · ${V.length} registro${V.length===1?"":"s"}</p><div class="cetabw"><table class="cetab"><thead><tr><th>Nome</th><th>Perfil</th><th>Equipe</th><th>Data</th></tr></thead><tbody>${V.map(arq).join("")}</tbody></table></div>`
     :`<div class="caglist">${V.map(linha).join("")}</div>`;
   openModal({reabrir:"cadTela",body:`<header><h2>Cadastros de novos colaboradores</h2><button class="btn ghost x" data-close-btn>Fechar</button></header>
   <div class="bd"><p class="note" style="margin:0 0 10px">Ficha de cadastro de quem está ingressando na Park Sul. Vocês mandam o link, a pessoa preenche e anexa os documentos. Quando chega, é só conferir e <b>gerar os documentos para assinatura</b> (corretor: CCI e TCI · estagiário: TCI).</p>
    <div class="seg" role="group" aria-label="Tipo de integração" style="margin:0 0 10px"><button type="button" aria-pressed="true">Corretor e estagiário</button><button type="button" disabled title="Em breve">Colaborador · em breve</button></div><div class="placoes"><button class="btn pri" type="button" id="cadNova">+ Integração de novo membro</button></div>
-   <div class="seg" role="group" aria-label="Situação" style="margin:10px 0">${[["aguardando","Aguardando"],["recebida","Recebidos"],["arq","Arquivados"]].map(([k,l])=>`<button type="button" data-cadfil="${k}" aria-pressed="${fil===k}">${l} (${grp[k].length})</button>`).join("")}</div>
+   <div class="seg" role="group" aria-label="Situação" style="margin:10px 0">${CAD_ET.map(([k,l])=>`<button type="button" data-cadfil="${k}" aria-pressed="${fil===k}">${l} (${grp[k].length})</button>`).join("")}</div>
    ${corpo}</div>`},()=>{$("#cadNova").onclick=cadNova})}
 
 function cadNova(){const eu=S.sessao?.nome||"";const eqAt=cadEuTime()||S.cadEq||"";openModal({sm:1,body:`<header><h2>Integração de novos membros</h2><button class="btn ghost x" data-close-btn>Fechar</button></header>
@@ -12036,18 +12069,19 @@ function cadDialog(id){const r0=S.fichas?.get(id);if(!r0)return;const r={...r0,i
   const SIT={aguardando:"Aguardando o preenchimento",expirado:"Link expirado",recebida:"Recebido · conferir",feito:"Concluído",cancelado:"Cancelado"};const fs=r.dados?fichaSit(r):null;
   const DOCS=cor?[["cci","CCI · Contrato de Parceria do Corretor de Imóveis"],["tci","TCI · Termo de Responsabilidade do Corretor"]]:d.perfil?[["tcie","TCI · Termo de Responsabilidade do Estagiário"]]:[];
   openModal({body:`<header><h2>${esc(cadNome(r))}</h2><button class="btn ghost x" data-close-btn>Fechar</button></header>
-  <div class="bd"><p class="note" style="margin:0 0 10px">${(()=>{const I=cadInfo(r);return esc(d.perfil||"Novo cadastro")+(I.equipe?` · ${esc(I.equipe)} · liderança <b>${esc(I.lider||CAD_EQ[I.equipe]||"")}</b>`:"")+(I.indic?` · convite de ${esc(I.indic)}`:"")})()}<br>Situação: <b>${esc(SIT[s]||s)}</b>${d.creci?` · CRECI ${esc(d.creci)}`:""}</p>
+  <div class="bd"><p class="note" style="margin:0 0 10px">${(()=>{const I=cadInfo(r);return esc(d.perfil||"Novo cadastro")+(I.equipe?` · ${esc(I.equipe)} · liderança <b>${esc(I.lider||CAD_EQ[I.equipe]||"")}</b>`:"")+(I.indic?` · convite de ${esc(I.indic)}`:"")})()}<br>Situação: <b>${esc(s==="recebida"?(CAD_ET.find(x=>x[0]===cadEtapa(r))||[,""])[1]:(SIT[s]||s))}</b>${d.creci?` · CRECI ${esc(d.creci)}`:""}</p>${r.dados?cadStepper(r):""}
    <div class="oscb" style="flex-wrap:wrap;gap:8px;margin-bottom:10px">
     ${["aguardando","expirado"].includes(s)?`<button class="btn sm zap" type="button" data-fvlink="${esc(id)}">Link</button><button class="btn sm ghost" type="button" id="cadCanc">Cancelar link</button>`:""}
     ${r.dados?`<button class="btn sm" type="button" data-fvdoc="${esc(id)}">Ver ficha</button><button class="btn sm pri" type="button" data-fvpdf="${esc(id)}">Baixar tudo (ficha e documentos)</button>`:""}
     ${fs&&fs[0]==="pendente"?`<button class="btn sm" type="button" data-fpfalta="${esc(id)}">Cobrar documentos</button>`:""}
-    ${s==="recebida"?`<button class="btn sm" type="button" id="cadOk">✓ Concluir</button>`:""}</div>
-   ${r.dados&&DOCS.length?`<div class="atuq"><b>Documentos para assinatura</b><p class="note" style="margin:4px 0 8px">Já preenchidos com os dados da ficha e a data abaixo. Use <b>Revisar e editar</b> se precisar ajustar algo; depois baixe e envie para assinatura. O assinado vai para a pasta do Drive.</p>
+    ${s==="recebida"&&cadEtapa(r)==="recebida"?`<button class="btn sm pri" type="button" id="cadAnal">▶ Começar a análise dos documentos</button>`:""}${s==="recebida"&&cadEtapa(r)==="analise"?`<button class="btn sm pri" type="button" id="cadEnvA">📨 Enviado para assinatura</button>`:""}${s==="recebida"?`<button class="btn sm" type="button" id="cadOk">✓ Concluir</button>`:""}</div>
+   ${r.dados&&DOCS.length&&cadEtapa(r)!=="recebida"?`<div class="atuq"><b>Documentos para assinatura</b><p class="note" style="margin:4px 0 8px">Já preenchidos com os dados da ficha e a data abaixo. Use <b>Revisar e editar</b> se precisar ajustar algo; depois baixe e envie para assinatura. O assinado vai para a pasta do Drive.</p>
      <label class="f" style="max-width:220px">Data do documento<input class="inp" type="date" id="cadData" value="${hojeISO()}"></label>
      ${DOCS.map(([k,l])=>`<div class="caddoc"><span>${esc(l)}</span><span>${r.cadTxt?.[k]?`<small class="cadedit">✎ editado</small> `:""}<button class="btn sm" type="button" data-cadedit="${k}">Revisar e editar</button> <button class="btn sm pri" type="button" data-caddoc="${k}" data-fmt="pdf">PDF</button> <button class="btn sm" type="button" data-caddoc="${k}" data-fmt="doc">Word</button></span></div>`).join("")}</div>`:""}
-   ${r.dados&&["recebida","feito"].includes(s)?cadAssHtml(r):""}
+   ${r.dados&&["recebida","feito"].includes(s)&&["assin","c2s","arq"].includes(cadEtapa(r))?cadAssHtml(r):""}
    <p class="err" id="cadErr"></p></div>`},()=>{
-    S.cadAberto=id;cadAssLigar(id);
+    S.cadAberto=id;cadAssLigar(id);const etp=async(campo,msg,b)=>{b.disabled=true;try{const v={em:nowISO(),por:S.sessao?.nome||""};await db.doc("fichas/"+id).update({[campo]:v});fichaGuardar?.(id,{[campo]:v});toast(msg);closeModal();setTimeout(()=>cadDialog(id),80)}catch(e){b.disabled=false;$("#cadErr").textContent=e.message||String(e)}};
+    const an=$("#cadAnal");if(an)an.onclick=()=>etp("cadAnalise","Análise dos documentos iniciada",an);const ea=$("#cadEnvA");if(ea)ea.onclick=()=>etp("cadEnvAss","Marcado: enviado para assinatura",ea);
     const ok=$("#cadOk");if(ok)ok.onclick=async()=>{ok.disabled=true;try{const em=nowISO();await db.doc("fichas/"+id).update({cadConcl:{em,por:S.sessao?.nome||""}});fichaGuardar?.(id,{cadConcl:{em,por:S.sessao?.nome||""}});toast("Cadastro concluído");closeModal();setTimeout(cadTela,80)}catch(e){ok.disabled=false;$("#cadErr").textContent=e.message||String(e)}};
     const cc=$("#cadCanc");if(cc)cc.onclick=async()=>{if(!confirm("Cancelar este link? Ele deixa de funcionar."))return;cc.disabled=true;try{const em=nowISO(),por=S.sessao?.nome||"";await db.doc("fichas/"+id).update({status:"cancelada",expira:em,cancelada:{em,por,motivo:"Cancelado pela equipe"}});fichaGuardar?.(id,{status:"cancelada",expira:em});toast("Link cancelado");closeModal();setTimeout(cadTela,80)}catch(e){cc.disabled=false;$("#cadErr").textContent=e.message||String(e)}}})}
 
