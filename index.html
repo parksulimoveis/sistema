@@ -3165,6 +3165,18 @@ html.inicio body .temabtn.inibtn{display:none}
 @media (max-width:480px){html body .brand .logo{min-width:0;flex:1 1 0!important;max-width:none;width:0;height:22px!important}html body .brand .temabtn{width:36px;height:36px}}
 html body .crinant{display:block;margin-top:4px;color:var(--mut,#6b7280)}
 html body .anuautb{margin-left:6px}html body #aaZap.off{opacity:.55}
+/* v257 · miniatura do rosto de cada aniversariante (sem foto: iniciais) */
+html body .hpainel .hanv .hjbtn .anvav.hjav{width:58px;height:58px;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.18);font-size:1.05rem;margin-left:-4px}
+html body .hpainel .hanv .pp .anvav.ppav{width:30px;height:30px;border-width:2px;font-size:.68rem}
+html body .hpainel .hanv .pp.hj .anvav.ppav{border-color:#C1652F}
+html body .hpainel .hanv .pp.ps .anvav.ppav{filter:grayscale(.4)}
+html body .hpainel .hanv .ppl{gap:7px!important}
+html body #btnAvatar.comfoto{padding:0;overflow:hidden}html body #btnAvatar.comfoto img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+/* v257 · aviso de nova ficha no botão Cadastros de novos colaboradores */
+html body .gtile .mbadge.cadnova{background:#C1652F;color:#fff;font-size:.72rem;padding:4px 10px;box-shadow:0 0 0 0 rgba(193,101,47,.55);animation:cadPulse 1.8s ease-out infinite}
+html body .gtile.tnova{border-color:#C1652F!important;box-shadow:0 0 0 2px rgba(193,101,47,.25)}
+@keyframes cadPulse{0%{box-shadow:0 0 0 0 rgba(193,101,47,.55)}70%{box-shadow:0 0 0 9px rgba(193,101,47,0)}100%{box-shadow:0 0 0 0 rgba(193,101,47,0)}}
+@media (prefers-reduced-motion:reduce){html body .gtile .mbadge.cadnova{animation:none}}
 </style>
 </head>
 <body>
@@ -8253,6 +8265,11 @@ document.addEventListener("change",e=>{if(e.target.closest("#indPer,#indDe,#indA
 document.addEventListener("click",e=>{const b=e.target.closest("#indFin button");if(b){S.indFin=b.dataset.f;renderInd()}});
 /* ---------- Tela inicial e agenda ---------- */
 const MESES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+/* v257 · miniatura do rosto do aniversariante: foto do cadastro da pessoa em Equipe (corretores/…foto); sem foto, as iniciais */
+function anivFoto(nome){const k=semAcento(String(nome||"")).toLowerCase().replace(/\s+/g," ").trim();if(!k)return "";const ps=k.split(" ");let quase="";
+  for(const [,c] of (S.corr||new Map())){const n=semAcento(String(c.nome||"")).toLowerCase().replace(/\s+/g," ").trim();const fu=c.foto?.url||(typeof c.foto==="string"?c.foto:"");if(!fu||!n)continue;if(n===k)return fu;const q=n.split(" ");if(!quase&&q[0]===ps[0]&&q[q.length-1]===ps[ps.length-1])quase=fu}return quase}
+function anivAvatar(nome,cls){const f=anivFoto(nome);const ini=String(nome||"").split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join("").toUpperCase();
+  return f?`<img class="anvav ${cls}" src="${esc(f)}" alt="" loading="lazy">`:`<span class="anvav ini ${cls}" aria-hidden="true">${esc(ini)}</span>`}
 function renderMural(hj){
   const [dd,mm]=ymd.format(hj).split("-").reverse();
   const doMes=(S.aniv||[]).filter(a=>a.dia&&a.dia.slice(3,5)===mm).sort((a,b)=>a.dia.localeCompare(b.dia));
@@ -8264,8 +8281,8 @@ function renderMural(hj){
   const pass=a=>a.dia.slice(0,2)<dd;
   $("#hAniv").innerHTML=doMes.length?`<div class="hanv">
     <div class="ttl">${bolo}<div><span class="hpk">Aniversariantes do mês</span><b>${MESES[Number(mm)-1].replace(/^./,c=>c.toUpperCase())}</b></div></div>
-    ${hoje.length?`<div class="hjs">${hoje.map(a=>{const p1=esc(String(a.nome).split(" ")[0]);return `<a class="hjbtn" href="${wa(a)}" target="_blank" rel="noopener" title="Mandar parabéns para ${p1} no WhatsApp"><span class="zp">${bolo}</span><span><b>${esc(a.nome)}</b><small>Hoje · mande os parabéns</small></span><span class="wabol" aria-hidden="true">${zap}</span></a>`}).join("")}</div>`:""}
-    <div class="cal"><div class="ppl">${doMes.map(a=>{const h=a.dia.slice(0,2)===dd;const u=wa(a);const inner=`<i>${esc(a.dia.slice(0,2))}</i>${esc(a.nome)}${h?`<span class="wabol sm" aria-hidden="true">${zap}</span>`:""}`;return (u&&(h||a.whats))?`<a class="pp${h?" hj":pass(a)?" ps":""}" href="${u}" target="_blank" rel="noopener" title="Mandar parabéns no WhatsApp">${inner}</a>`:`<span class="pp${h?" hj":pass(a)?" ps":""}">${inner}</span>`}).join("")}</div></div>
+    ${hoje.length?`<div class="hjs">${hoje.map(a=>{const p1=esc(String(a.nome).split(" ")[0]);return `<a class="hjbtn" href="${wa(a)}" target="_blank" rel="noopener" title="Mandar parabéns para ${p1} no WhatsApp"><span class="zp">${bolo}</span>${anivAvatar(a.nome,"hjav")}<span><b>${esc(a.nome)}</b><small>Hoje · mande os parabéns</small></span><span class="wabol" aria-hidden="true">${zap}</span></a>`}).join("")}</div>`:""}
+    <div class="cal"><div class="ppl">${doMes.map(a=>{const h=a.dia.slice(0,2)===dd;const u=wa(a);const inner=`<i>${esc(a.dia.slice(0,2))}</i>${anivAvatar(a.nome,"ppav")}${esc(a.nome)}${h?`<span class="wabol sm" aria-hidden="true">${zap}</span>`:""}`;return (u&&(h||a.whats))?`<a class="pp${h?" hj":pass(a)?" ps":""}" href="${u}" target="_blank" rel="noopener" title="Mandar parabéns no WhatsApp">${inner}</a>`:`<span class="pp${h?" hj":pass(a)?" ps":""}">${inner}</span>`}).join("")}</div></div>
   </div>`:`<div class="hanv"><div class="ttl">${bolo}<div><span class="hpk">Aniversariantes do mês</span><b>${MESES[Number(mm)-1].replace(/^./,c=>c.toUpperCase())}</b></div></div><p class="sub" style="margin:0">Nenhum aniversariante neste mês.</p></div>`;
   // quem está de plantão hoje
   const iso=ymd.format(hj);const dias=S.plantao?diasDaSemana(0):[];const dHoje=dias.find(d=>d.iso===iso);
@@ -8413,7 +8430,7 @@ function avAuto(hoje){const a=+hoje.slice(0,4),mes=hoje.slice(0,7);const dm=d=>d
 /* v214 · topo do início que conversa com a pessoa: foto/iniciais, função e time, uma frase sobre o dia dela e um destaque pessoal
    (comissões a receber, com o olho para esconder o valor). Tudo vem dos dados do sistema e muda sozinho. */
 function homeHero(hj,h){const eu=S.sessao||{};const nomeC=eu.nome||"";const kn=chaveNome(nomeC);const meuId=eu.id||"";const c=S.corr?.get(meuId)||{};
-  const ini=nomeC.split(" ").filter(Boolean);$("#hAv").innerHTML=c.foto?.url?`<img src="${esc(c.foto.url)}" alt="">`:esc(((ini[0]||"")[0]||"")+((ini.length>1?ini[ini.length-1]:"")[0]||"")).toUpperCase();
+  const ini=nomeC.split(" ").filter(Boolean);$("#hAv").innerHTML=(c.foto?.url||typeof c.foto==="string"&&c.foto)?`<img src="${esc(c.foto?.url||c.foto)}" alt="">`:esc(((ini[0]||"")[0]||"")+((ini.length>1?ini[ini.length-1]:"")[0]||"")).toUpperCase();
   const tm=c.time||(typeof LOC_TIME_PADRAO!=="undefined"?LOC_TIME_PADRAO[meuId]:"")||"";const lid=tm&&typeof timeLider==="function"&&chaveNome(timeLider(tm))===kn;
   $("#hFun").textContent=tm?(lid?"Líder do "+tm:tm):"";
   // o que é dela hoje
@@ -9548,7 +9565,7 @@ function aplicarPerfil(){
   document.documentElement.classList.toggle("usuario",!S.master);
   document.documentElement.classList.toggle("podeincluir",!S.master&&!!S.podeGravar&&souCorretorPl());
   { const av=$("#btnAvatar");av.hidden=!S.sessao;
-    if(S.sessao){const pn=S.sessao.nome.split(" ");av.textContent=(pn[0][0]+(pn[1]?pn[1][0]:(pn[0][1]||""))).toUpperCase();
+    if(S.sessao){const pn=S.sessao.nome.split(" ");av.textContent=(pn[0][0]+(pn[1]?pn[1][0]:(pn[0][1]||""))).toUpperCase();av.dataset.fu="";avFotoAtualizar();
       $("#avNome").textContent=S.sessao.nome;const c=S.corr.get(S.sessao.id);$("#avFunc").textContent=[c?TIPO_LBL[c.tipo||"corretor"]:(S.sessao.tipoConta==="parceiro"?"Parceiro":""),"Acesso "+(S.full?"master":S.master?"colaborador":"corretor")].filter(Boolean).join(" · ");}
     $("#avPainel").hidden=true;av.setAttribute("aria-expanded","false"); }
   {const ok=S.full?null:["home","aut","fvenda","fvend","fpainel","agenda","loc","ven","plantao","pres","os","anun"];
@@ -9560,6 +9577,12 @@ try{localStorage.removeItem("qc_previa_usuario")}catch{}
 
 // v207: preenche usuário e senha guardados no navegador (quando o navegador permite), sem entrar sozinho
 (async()=>{try{if(!window.PasswordCredential||!navigator.credentials?.get)return;const c=await navigator.credentials.get({password:true,mediation:"optional"});if(c&&c.password&&$("#gNome")&&$("#gSenha")&&!$("#gSenha").value){$("#gNome").value=c.id||$("#gNome").value;$("#gSenha").value=c.password}}catch{}})();
+
+/* v257 · foto da pessoa no botão da conta (topo de todas as telas); atualiza quando o cadastro da Equipe chega ou muda */
+function avFotoAtualizar(){const av=$("#btnAvatar");if(!av||!S.sessao)return;const cc=S.corr?.get(S.sessao.id);const fu=(cc&&(cc.foto?.url||(typeof cc.foto==="string"?cc.foto:"")))||"";
+  if(av.dataset.fu===fu)return;av.dataset.fu=fu;av.classList.toggle("comfoto",!!fu);
+  if(fu)av.innerHTML=`<img src="${esc(fu)}" alt="">`;else{const pn=String(S.sessao.nome||"").split(" ");av.textContent=((pn[0]||"?")[0]+(pn[1]?pn[1][0]:((pn[0]||"")[1]||""))).toUpperCase()}}
+if(typeof renderAll==="function"){const _rAll=renderAll;renderAll=function(){const r=_rAll.apply(this,arguments);try{avFotoAtualizar()}catch(e){}return r}}
 
 /* ---------- Quadros do topo filtram a lista ---------- */
 const QK={loc:{disp:["disponivel",""],anal:["analise",""],alug:["alugado",""],indi:["indisponivel",""],fora:["","fora"],total:["",""]},
@@ -11600,10 +11623,11 @@ function integCarregar(){if(S.integSub){renderInteg();return}S.integSub=1;try{db
 
 /* v212 · Aviso de atualização: confere um arquivo pequeno (versao.json) publicado junto com o sistema.
    Se a versão publicada for diferente da que está aberta, mostra o aviso para a pessoa atualizar. */
-const SIS_VER="v256";
-const SIS_NOTAS="Anúncios: botão para pedir, pelo WhatsApp, a autorização do proprietário e os dados que faltam. Criativos: só os do mês.";
+const SIS_VER="v257";
+const SIS_NOTAS="Aviso de nova ficha nos Cadastros de novos colaboradores. Fotos da equipe no topo e nos aniversariantes.";
 /* v226 · histórico das versões: o que mudou e quais áreas cada uma afeta (aparece no aviso e no menu lateral) */
 const SIS_HIST=[
+ {v:"v257",d:"21/12/2026",itens:[["Cadastros de novos colaboradores","Quando chega uma ficha nova, o botão mostra \"🔔 1 nova ficha\" piscando. Ao abrir, a tela já vai direto nos recebidos, e o aviso some para quem já viu."],["Topo · sua foto","Quem tem foto no cadastro da Equipe passa a ver o próprio rosto no botão da conta, no alto de todas as telas, e no Olá da tela inicial (antes: só as iniciais)."],["Início · Aniversariantes do mês","Cada aniversariante aparece com a miniatura do rosto: no destaque de hoje, ao lado do bolo, e na lista do mês. Quem ainda não tem foto aparece com as iniciais. A lista continua com o mês inteiro, inclusive quem já fez aniversário."]]},
  {v:"v256",d:"18/12/2026",itens:[["Autorização de venda · documentos","A equipe de anúncios (Mariane e Samuel) passa a abrir os documentos do proprietário anexados à autorização (RG, IPTU, escritura), além do PDF assinado e das fotos."],["Anúncios · agenda","No card sem data aparece \"Incluir data para dar baixa\" com o botão \"📅 Dar baixa\" (ou \"📅 Subir anúncio\"): ele pergunta o dia e coloca no cronograma."],["Anúncios","Novo botão \"Pedir autorização ao proprietário\" no card do anúncio a subir: monta a mensagem de WhatsApp pedindo a autorização para anunciar e os dados que ainda faltam (valor, condomínio, IPTU, quartos, vagas)."]]},
  {v:"v255",d:"17/12/2026",itens:[["Marketing · Criativos","Aparecem só os criativos do mês atual (aniversários, comunicados, posts, flyers). Quando o mês vira, os anteriores saem sozinhos da tela e continuam guardados no Drive. Os moldes de crachá e cartão ficam sempre."]]},
  {v:"v254",d:"17/12/2026",itens:[["Fichas","Quando um cliente envia a ficha, ela aparece como recebida em todas as telas. O sistema confere de novo, 45 segundos depois de cada mudança, direto na planilha."]]},
@@ -12042,7 +12066,16 @@ document.addEventListener("click",e=>{
   const f=e.target.closest("[data-cadfil]");if(f){S.cadFil=f.dataset.cadfil;closeModal();cadTela();return}
   const r=e.target.closest("[data-cad]");if(r){e.preventDefault();cadDialog(r.dataset.cad)}});
 document.addEventListener("keydown",e=>{if(e.key!=="Enter")return;const r=e.target.closest?.("[data-cad]");if(r){e.preventDefault();cadDialog(r.dataset.cad)}});
-setInterval(()=>{const b=document.getElementById("hbCad");if(b&&S.fichas){const n=cadPend();b.textContent=n||""}},4000);
+/* v257 · aviso de "nova ficha" no botão: fichas recebidas que esta pessoa ainda não viu; some quando ela abre a tela de Cadastros */
+const cadVistoK=()=>"qc_cadvisto_"+(S.sessao?.id||"");
+const cadVisto=()=>{try{return Number(localStorage.getItem(cadVistoK()))||0}catch(e){return 0}};
+const cadNovas=()=>{const v=cadVisto();return cadLista().filter(r=>cadSit(r)==="recebida"&&!r.cadAss&&(Date.parse(r.recebidaEm||r.atualizadaEm||r.criadoEm||0)||0)>v).length};
+{const _ct=cadTela;cadTela=function(){if(!S.cadFilMexeu&&cadNovas())S.cadFil="recebida";try{localStorage.setItem(cadVistoK(),String(Date.now()))}catch(e){}const r=_ct.apply(this,arguments);cadBadge();return r}}
+document.addEventListener("click",e=>{if(e.target.closest("[data-cadfil]"))S.cadFilMexeu=true},true);
+function cadBadge(){const b=document.getElementById("hbCad");if(!b||!S.fichas)return;const nv=cadNovas();
+  if(nv){b.innerHTML=`🔔 ${nv} nova${nv>1?"s":""} ficha${nv>1?"s":""}`;b.classList.add("cadnova");b.closest(".gtile")?.classList.add("tnova")}
+  else{const n=cadPend();b.textContent=n||"";b.classList.remove("cadnova");b.closest(".gtile")?.classList.remove("tnova")}}
+setInterval(cadBadge,4000);
 
 /* revisar e editar o documento antes de baixar: o texto editado fica salvo no cadastro */
 const cadTexto=(k,r,iso)=>{const t=r.cadTxt?.[k];const base=t||CAD_MODELOS[k];return cadPreencher(base,cadVars(r,iso))};
