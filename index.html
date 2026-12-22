@@ -4574,6 +4574,8 @@ function fichaCaptBox(r,E){const p=r.prop||{},pr=(r.procId&&S.locprocs?.get(r.pr
 // PDF único: a ficha e, embaixo, todos os documentos anexados (PDF e fotos), na ordem da ficha
 const PDFLIB="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js";
 const carregarJs=u=>new Promise((ok,er)=>{if(window.PDFLib)return ok();const t=document.createElement("script");t.src=u;t.onload=ok;t.onerror=()=>er(new Error("Não foi possível carregar o gerador de PDF. Verifique a internet."));document.head.appendChild(t)});
+/* v265: o servidor só libera os anexos para colaboradores da locação quando o pedido diz o tipo da ficha (locador, locpf, locpj, fiador; sócio de PJ vai como locpj) */
+const arqTipo=r=>{const t=String(r?.tipo||"");return ["locador","locpf","locpj","fiador","cadcorr"].includes(t)?t:(r?.papel==="socio"||t==="socio"?"locpj":t)};
 const b64Bytes=b=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
 async function fichaPdfUnico(id){const r=S.fichas?.get(id);if(!r)return;
   openModal({sm:1,body:`<header><h2>PDF completo</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd"><p class="note" style="margin:0 0 6px">Juntando a ficha e os documentos num PDF só, um embaixo do outro.</p><p id="fpuSt"><b>Gerando a ficha…</b></p><div class="fpubar"><i id="fpuPr" style="width:4%"></i></div><p class="err" id="fpuErr"></p></div>`});
@@ -4581,11 +4583,11 @@ async function fichaPdfUnico(id){const r=S.fichas?.get(id);if(!r)return;
   try{await carregarJs(PDFLIB);const {PDFDocument,StandardFonts,rgb}=window.PDFLib;const sch=fichaSchema(fichaTp(r)||"vendedor")||[];
     const fichaUri=await gerarPdfHtml(fichaDoc({...r,id}));pr(15);
     const out=await PDFDocument.create();const fpdf=await PDFDocument.load(b64Bytes(fichaUri.split(",")[1]));(await out.copyPages(fpdf,fpdf.getPageIndices())).forEach(p=>out.addPage(p));
-    st("Buscando a lista de documentos…");const ls=await api("fichaArqs",{id});
+    st("Buscando a lista de documentos…");const ls=await api("fichaArqs",{id,tipo:arqTipo(r)});
     const ordem=sch.filter(f=>f.t==="file").map(f=>f.k);const L=[...(ls.lista||[])].sort((a,b)=>{const x=ordem.indexOf(a.campo),y=ordem.indexOf(b.campo);return (x<0?99:x)-(y<0?99:y)||a.i-b.i});
     const fora=[];const font=await out.embedFont(StandardFonts.HelveticaBold);const asc=t=>String(t).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^\x20-\x7E]/g," ");
     for(let k=0;k<L.length;k++){const d=L[k];const rot=d.rotulo||sch.find(f=>f.k===d.campo)?.l||d.campo;st(`Documento ${k+1} de ${L.length}: ${rot}`);pr(15+80*k/Math.max(1,L.length));
-      try{const a=await api("fichaArqs",{id,i:d.i});if(a.grande){fora.push(rot+" · "+d.nome+" (arquivo muito grande)");continue}
+      try{const a=await api("fichaArqs",{id,i:d.i,tipo:arqTipo(r)});if(a.grande){fora.push(rot+" · "+d.nome+" (arquivo muito grande)");continue}
         const by=b64Bytes(a.b64),tp=String(a.tipo||"").toLowerCase();
         if(tp.includes("pdf")){const src=await PDFDocument.load(by,{ignoreEncryption:true});(await out.copyPages(src,src.getPageIndices())).forEach(p=>out.addPage(p))}
         else if(/jpe?g|png/.test(tp)){const img=tp.includes("png")?await out.embedPng(by):await out.embedJpg(by);const W=595.28,H=841.89,M=28,T=22;
@@ -4621,10 +4623,10 @@ async function locPdfUnico(pid){const pr0=S.locprocs?.get(pid);if(!pr0)return;co
     for(let n=0;n<F.length;n++){const r=F[n];const id=r.id;const pap=LOC_PAPEL[r.papel||r.tipo]||"Ficha";const sch=fichaSchema(fichaTp(r)||"vendedor")||[];const base=8+90*n/tot,passo=90/tot;
       st(`${pap}: ficha de ${(r.dados?.nome||"").split(" ")[0]||"cliente"}`);
       try{const u=await gerarPdfHtml(fichaDoc({...r,id}),{leve:1});await pdfJuntar(out,b64Bytes(u.split(",")[1]))}catch(e){fora.push(pap+" · ficha ("+(e.message||"não gerou")+")")}
-      let L=[];try{L=(await api("fichaArqs",{id})).lista||[]}catch(e){fora.push(pap+" · lista de documentos ("+(e.message||"falhou")+")")}
+      let L=[];try{L=(await api("fichaArqs",{id,tipo:arqTipo(r)})).lista||[]}catch(e){fora.push(pap+" · lista de documentos ("+(e.message||"falhou")+")")}
       const ordem=[...sch.filter(f=>f.t==="file").map(f=>f.k),"ax_ufc"];L=[...L].sort((a,b)=>{const x=ordem.indexOf(a.campo),y=ordem.indexOf(b.campo);return (x<0?99:x)-(y<0?99:y)||a.i-b.i});
       st(`${pap}: baixando ${L.length} documento${L.length===1?"":"s"}…`);let feitos=0;
-      const ARQ=await pdfPool(L,4,d=>api("fichaArqs",{id,i:d.i}).then(a=>a,e=>({erro:e})).finally(()=>{feitos++;pr(base+passo*0.8*feitos/Math.max(1,L.length))})); // v207: baixa 4 de cada vez
+      const ARQ=await pdfPool(L,4,d=>api("fichaArqs",{id,i:d.i,tipo:arqTipo(r)}).then(a=>a,e=>({erro:e})).finally(()=>{feitos++;pr(base+passo*0.8*feitos/Math.max(1,L.length))})); // v207: baixa 4 de cada vez
       for(let k=0;k<L.length;k++){const d=L[k];const rot=pap+" · "+(d.campo==="ax_ufc"?"Análise de crédito (FC)":(d.rotulo||sch.find(f=>f.k===d.campo)?.l||d.campo));st(rot);pr(base+passo*(0.8+0.2*(k+1)/Math.max(1,L.length)));
         try{const a=ARQ[k];if(a.erro)throw a.erro;if(a.grande){fora.push(rot+" · "+d.nome+" (arquivo muito grande)");continue}let by=b64Bytes(a.b64),tp=String(a.tipo||"").toLowerCase();
           if(tp.includes("pdf"))await pdfJuntar(out,by);
@@ -11739,10 +11741,11 @@ function integCarregar(){if(S.integSub){renderInteg();return}S.integSub=1;try{db
 
 /* v212 · Aviso de atualização: confere um arquivo pequeno (versao.json) publicado junto com o sistema.
    Se a versão publicada for diferente da que está aberta, mostra o aviso para a pessoa atualizar. */
-const SIS_VER="v264";
-const SIS_NOTAS="Novo: Parceiros e indicação, com link fixo de cada corretor e bonificação no Financeiro.";
+const SIS_VER="v265";
+const SIS_NOTAS="PDF único completo também para a equipe de locação.";
 /* v226 · histórico das versões: o que mudou e quais áreas cada uma afeta (aparece no aviso e no menu lateral) */
 const SIS_HIST=[
+ {v:"v265",d:"22/12/2026",itens:[["PDF único e PDF completo","A equipe de locação (colaboradores) agora baixa o PDF com todos os documentos anexados, igual ao master. Antes o servidor recusava os anexos para quem não é master e o PDF saía só com as páginas geradas."]]},
  {v:"v264",d:"22/12/2026",itens:[["Imóveis disponíveis","Novo campo obrigatório Endereço do imóvel no cadastro e na edição (quadra ou SGCV, lote, condomínio, bloco e número do apartamento). Aparece na ficha do imóvel, na lista e entra na busca."],["Parceiros e indicação","Novo menu Parceiros · Indicação: cada corretor tem um link fixo (não expira) para mandar ao parceiro, que pode indicar quantas vezes quiser. A indicação chega com o nome do corretor e segue as etapas: indicação recebida → em tratativa → captado (aluguel ou venda · com ou sem exclusividade) → anunciado (com o link do anúncio) → alugado ou vendido."],["Parceiros e indicação","Bonificação automática: anunciado R$ 100; alugado + R$ 100; vendido 0,10% do valor (abaixo de R$ 1 milhão) ou R$ 1.100 (a partir de R$ 1 milhão). O parceiro ganha uma vez por proprietário, mesmo com vários imóveis do mesmo proprietário."],["Financeiro","Nova aba Indicações · parceiros: valores a pagar a cada parceiro (PIX e banco, imóvel, corretor, etapa) e Marcar pago com a data."]]},
  {v:"v263",d:"21/12/2026",itens:[["Baixar PDF","Ao terminar de baixar o PDF completo (ficha e documentos), o PDF único e o PDF do encerramento, a barra laranja completa até o fim, a janela mostra ✓ Concluído · download realizado com sucesso, com botão OK, e fecha sozinha em alguns segundos."],["Documentos faltando","Ao anexar um documento recebido: mostra o arquivo escolhido, o botão virou 📤 Enviar documento e, depois do envio, a janela mostra ✓ Documento enviado, o que ainda falta e o botão 💾 Salvar e fechar. Se tentar fechar com arquivo escolhido e não anexado, o sistema avisa antes."],["Cadastros de novos colaboradores","Novo botão 📧 Cobrar o que falta na ficha recebida: lista os documentos e os dados que faltam (ex.: comprovante de residência, CEP, banco, agência, aceite da LGPD) e monta a mensagem da gerência, para enviar por e-mail ou WhatsApp. Os documentos vão pelo link da ficha; os dados, respondendo a mensagem."],["Cadastros de novos colaboradores","A aba Concluído e a Visão geral mostram só os cadastros concluídos. Links cancelados (duplicados ou que não seguiram) não entram na contagem e ficam à parte, no botão Links cancelados, dentro de Concluído."]]},
  {v:"v262",d:"21/12/2026",itens:[["Locação · orçamento","A sugestão da garantia (caução: 3×; título de capitalização: 6×) soma o aluguel, o IPTU/TLP com o valor da cota como está no campo e o condomínio. Antes o IPTU entrava pela metade. A assinatura digital não entra."],["Locação · orçamento","Novo Somar na garantia: desmarque IPTU/TLP e/ou Condomínio se o locatário contestar; a garantia é recalculada só com o que ficar marcado. Orçamento já salvo com o cálculo antigo é corrigido ao abrir; valor digitado à mão é mantido."]]},
