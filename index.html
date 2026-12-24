@@ -3333,6 +3333,37 @@ html body .recdocs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;paddin
 html body .recdocs a{font-size:.86rem}
 html body .recpag{padding-left:30px;max-width:320px}
 html body .encsetor{margin:8px 0 4px;padding:8px 12px;border-radius:10px;background:#eef4ff;border:1px solid #c9d8f5;color:#0f2140}
+
+/* v268 · kanban da recepção */
+html body #recBox .kbcols{grid-template-columns:repeat(4,minmax(230px,1fr))}
+html body .reckc{display:flex;flex-direction:column;gap:4px;background:var(--surface,#fff);border:1px solid var(--line);border-left:4px solid #C1652F;border-radius:12px;padding:10px 12px;cursor:pointer;min-width:0}
+html body .reckc:hover{box-shadow:0 4px 14px rgba(11,22,40,.08)}
+html body .reckc small{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+html body .reckc b{font-size:14px;line-height:1.25}html body .reckc>span{font-size:12.5px;overflow-wrap:anywhere}
+html body .reckc .recbar{display:block;height:5px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:4px}html body .reckc .recbar i{display:block;height:100%;background:#C1652F}
+html body .reckc .recn{font-size:11.5px;font-weight:700;color:#C1652F}
+html body .reckc .recac{font-size:12px;font-weight:600;color:#2f6fdb}
+html body .reckc .btn{margin-top:6px;align-self:flex-start}
+@media (max-width:720px){html body #recBox .kbcols{grid-template-columns:repeat(4,84vw)}}
+
+/* v269 · termo de devolução de chaves */
+html body .reckc .recbts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}html body .reckc .recbts .btn{margin:0}
+html body .tcst{font-size:11.5px;font-weight:600;color:#8a6a4f}html body .tcst.ok{color:#1e8a4c}
+html body .tcbox{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 2px;padding:8px 10px;border-radius:9px;border:1px dashed color-mix(in srgb,#C1652F 50%,var(--line));background:color-mix(in srgb,#C1652F 6%,var(--surface));font-size:12.5px}
+html body .tcbox.ok{border-style:solid;border-color:color-mix(in srgb,#1e8a4c 45%,var(--line));background:color-mix(in srgb,#1e8a4c 7%,var(--surface))}html body .tcbox .tcbt{display:flex;gap:6px;flex-wrap:wrap}
+html body .tcpub{display:grid;gap:12px}
+html body .tckpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}html body .tckpi div{border:1px solid var(--line);border-left:4px solid #C1652F;border-radius:8px;padding:6px 10px}html body .tckpi span{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:#8a6a4f;font-weight:700}html body .tckpi b{font-size:14px}
+html body .tctxt{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface-2,#f6f3ee);font-size:13px;line-height:1.55}html body .tctxt p{margin:0 0 8px;text-align:justify}
+html body .tcpad{position:relative;border:2px dashed #C1652F;border-radius:12px;background:#fff;height:170px}html body .tcpad canvas{width:100%;height:100%;display:block;border-radius:10px;cursor:crosshair}html body .tcpad small{position:absolute;left:12px;bottom:8px;color:#9aa3b5;font-size:11px;pointer-events:none}
+html body .tcok{display:flex;gap:8px;align-items:flex-start;font-size:13px}html body .tcok input{margin-top:3px;width:18px;height:18px;flex:0 0 auto}
+
+html body .vrchv{margin-top:12px;padding:10px 12px;border:1px solid color-mix(in srgb,#C1652F 40%,var(--line));border-radius:10px;background:color-mix(in srgb,#C1652F 5%,var(--surface));display:grid;gap:6px}
+html body .vrfts{display:flex;flex-wrap:wrap;gap:6px}html body .vrft{position:relative}html body .vrft img{width:84px;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}html body .vrft .btn{position:absolute;top:2px;right:2px;min-height:0;padding:0 6px;background:#fff}
+html body .vrup{justify-self:start}
+html body .recchv{font-size:12px;color:#0B1628;background:color-mix(in srgb,#C1652F 8%,var(--surface));border-radius:7px;padding:4px 7px}
+html body .tcchv{display:grid;gap:6px;border:1px solid var(--line);border-left:4px solid #C1652F;border-radius:10px;padding:10px 12px}html body .tcchv span{font-size:13.5px}
+html body .tcfts{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px}html body .tcfts img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+html body .tcfoot{flex-wrap:wrap;gap:6px}
 </style>
 </head>
 <body>
@@ -5999,7 +6030,7 @@ function encAcao(id,ac){const e=S.encerramentos?.get(id);if(!e||!locPode())retur
   if(ac==="wavist")return encAviso(id,"Confirmação da vistoria de saída",encMsgVist(e),via=>{up({avisoVist:hojeISO()},"Inquilino avisado do horário da vistoria de saída ("+via+")");setTimeout(()=>{if(!$("#wm_msg"))encDialog(id)},400)});
   if(/^wa_\d+$/.test(ac)){const d=Number(ac.slice(3));return encAviso(id,"Lembrete da vistoria de saída",encMsg(e,d,""),via=>{up({["notif"+d]:hojeISO()},"Aviso de "+d+" dias enviado ("+via+")");setTimeout(()=>{if(!$("#wm_msg"))encDialog(id)},400)},d)}
   if(ac==="vist"){const v=vistTodas().find(x=>x.k==="enc:"+id)||{src:"enc",id,k:"enc:"+id,tipo:"saida",ref:e.imovel,pessoa:e.inquilino};closeModal();return v.quando&&!v.feita?vistReagendar(v):vistAgendarDe(v)}
-  if(ac==="vreal")return vistRealizada((p,obs)=>{up({vistReal:{em:nowISO(),pendencia:p,obs}},"Vistoria de saída realizada "+(p==="com"?"com pendência":"sem pendência")+(obs?" · "+obs:""));volta()});
+  if(ac==="vreal")return vistRealizada((p,obs,chv)=>{up({vistReal:{em:nowISO(),pendencia:p,obs,...(chv?{chaves:chv}:{})}},"Vistoria de saída realizada "+(p==="com"?"com pendência":"sem pendência")+(obs?" · "+obs:"")+(chv?" · chaves para entregar: "+chv.desc+" ("+chv.fotos.length+" foto"+(chv.fotos.length>1?"s":"")+")":""));volta()},id);
   if(ac==="chaves")return openModal({sm:1,body:`<header><h2>Chaves devolvidas</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd"><p class="note" style="margin:0 0 8px">Vistoria feita e chaves entregues: o encerramento vai para a coluna <b>Chaves entregues · fechamento financeiro</b>. Depois do acerto, use Concluir encerramento.</p><label class="f">Data da devolução *<input class="inp" type="date" id="chd_em" value="${hojeISO()}"></label><label class="f" style="margin-top:8px">Observação<input class="inp" id="chd_obs" placeholder="Ex.: 2 chaves e 1 controle do portão"></label></div><footer><button class="btn" data-close-btn>Voltar</button><button class="btn pri" id="chdOk">🔑 Registrar devolução</button></footer>`},()=>{$("#chdOk").onclick=()=>{const em=$("#chd_em").value||hojeISO();const obs=$("#chd_obs").value.trim();up({chavesEnt:{em,por:S.sessao?.nome||"",obs}},"Chaves devolvidas em "+dBR(em)+(obs?" · "+obs:"")+" · vai para o fechamento financeiro");toast("✓ Chaves devolvidas · fechamento financeiro");volta()}});
   if(ac==="chavesdes"){up({chavesEnt:null},"Chaves devolvidas: desfeito");return volta()}
   {const cc=ac.match(/^cc_(termo|seguro|garantia)(_des|_mail)?$/);if(cc){const k=cc[1],c={...(e.concl||{})};const por=S.sessao?.nome||"",em=hojeISO();const nomes={termo:"Termo de encerramento/rescisão",seguro:"Cancelamento do seguro incêndio",garantia:"Encerramento da garantia"};
@@ -6684,8 +6715,21 @@ function vistAgendar(o){let off=0,vt=o.atual?.vistoriador||VISTORIADORES[0],sel=
     $("#va_ant").onclick=()=>{off--;desenha()};$("#va_prox").onclick=()=>{off++;desenha()};$("#va_vt").onchange=e=>{vt=e.target.value;desenha()};$("#va_q").onchange=desenha;
     $("#va_grade").onclick=e=>{const b=e.target.closest("[data-vslot]");if(!b)return;$("#va_q").value=b.dataset.vslot;desenha()};
     $("#vaOk").onclick=()=>{const q=$("#va_q").value;if(!q){$("#vaErr").textContent="Escolha um horário livre.";return}const c=vistOcupado(vistTodas(),q,vt,o.ignorar,dur);if(c){$("#vaErr").textContent=c.bloq?(c.tipo==="feriado"?"Esse dia é feriado ("+c.ref+").":c.tipo==="fds"?"Vistoria só de segunda a sexta.":"Tem evento na agenda nesse horário ("+c.ref+")."):"Conflito com "+(c.tipo==="entrada"?"a entrada":"a saída")+" · "+c.ref+" ("+dt(c.quando)+", "+durTxt(c.dur)+").";return}o.onSave(q,vt,dur)}})}
-function vistRealizada(cb){openModal({sm:1,body:`<header><h2>Vistoria realizada</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd"><div class="lfsits"><label class="lfsit"><input type="radio" name="vr_p" value="sem" checked> <b>Sem pendência</b></label><label class="lfsit"><input type="radio" name="vr_p" value="com"> <b>Com pendência</b><span>Reparos, limpeza ou itens a resolver.</span></label></div>
-  <label class="f" style="margin-top:8px">Observação<input class="inp" id="vr_obs" placeholder="Ex.: pintura da sala e torneira da cozinha"></label></div><footer><button class="btn" data-close-btn>Cancelar</button><button class="btn pri" id="vrOk">Salvar</button></footer>`},()=>{$("#vrOk").onclick=()=>cb(document.querySelector('input[name="vr_p"]:checked').value,frase($("#vr_obs").value))})}
+function vistRealizada(cb,encId){openModal({sm:1,body:`<header><h2>Vistoria realizada</h2><button class="btn ghost x" data-close-btn>Fechar</button></header><div class="bd"><div class="lfsits"><label class="lfsit"><input type="radio" name="vr_p" value="sem" checked> <b>Sem pendência</b></label><label class="lfsit"><input type="radio" name="vr_p" value="com"> <b>Com pendência</b><span>Reparos, limpeza ou itens a resolver.</span></label></div>
+  <label class="f" style="margin-top:8px">Observação<input class="inp" id="vr_obs" placeholder="Ex.: pintura da sala e torneira da cozinha"></label>
+  ${encId?`<div class="vrchv"><b>🔑 Chaves para entregar na imobiliária</b><p class="note" style="margin:2px 0 8px">Fotografe todas as chaves, controles e tags que o inquilino vai devolver. As fotos saem no termo de devolução que ele assina, para a recepção conferir na entrega.</p>
+   <label class="f">O que será entregue *<input class="inp" id="vr_chd" placeholder="Ex.: 2 chaves da porta, 1 chave da caixa de correio, 1 controle do portão, 1 tag"></label>
+   <div class="vrfts" id="vr_fts"></div><label class="btn sm pri vrup">📷 Tirar foto ou anexar<input type="file" id="vr_ft" accept="image/*" capture="environment" multiple hidden></label><span class="note" id="vr_st"></span></div>`:""}
+  <p class="err" id="vrErr"></p></div><footer><button class="btn" data-close-btn>Cancelar</button><button class="btn pri" id="vrOk">Salvar</button></footer>`},()=>{
+  const F=[];const lista=()=>{const b=$("#vr_fts");if(!b)return;b.innerHTML=F.map((f,i)=>`<span class="vrft"><img src="${URL.createObjectURL(f)}" alt=""><button type="button" class="btn ghost" data-vrdel="${i}" title="Tirar">✕</button></span>`).join("");b.querySelectorAll("[data-vrdel]").forEach(x=>x.onclick=()=>{F.splice(Number(x.dataset.vrdel),1);lista()})};
+  if(encId)$("#vr_ft").onchange=ev=>{for(const f of ev.target.files)if(F.length<8)F.push(f);ev.target.value="";lista()};
+  $("#vrOk").onclick=async()=>{const pen=document.querySelector('input[name="vr_p"]:checked').value,obs=frase($("#vr_obs").value);if(!encId)return cb(pen,obs);
+    const desc=$("#vr_chd").value.trim();if(!desc){$("#vrErr").textContent="Descreva as chaves que serão entregues.";return}if(!F.length){$("#vrErr").textContent="Tire ou anexe ao menos uma foto das chaves.";return}
+    const b=$("#vrOk");b.disabled=true;$("#vrErr").textContent="";const ids=[];
+    try{for(let i=0;i<F.length;i++){$("#vr_st").textContent=`Enviando foto ${i+1} de ${F.length}…`;const b64=await fotoB64(F[i]);const bin=atob(String(b64).replace(/^data:[^,]+,/,""));const u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);
+        const d=await encUpload(encId,new File([u],`Chaves ${i+1}.jpg`,{type:"image/jpeg"}),"Chaves",()=>{});ids.push(d.id)}
+      cb(pen,obs,{desc,fotos:ids,em:nowISO(),por:S.sessao?.nome||""})}
+    catch(er){b.disabled=false;$("#vr_st").textContent="";$("#vrErr").textContent="Não foi possível enviar as fotos: "+er.message}}})}
 const VIST_MOT_REAG=["Pedido do inquilino","Pedido do proprietário","Imprevisto do vistoriador","Chaves indisponíveis","Outro"];
 function vistConfirmar(v){const c={em:nowISO(),por:S.sessao?.nome||""};
   if(v.src==="enc"){const e=S.encerramentos.get(v.id);if(!e)return;db.doc("encerramentos/"+v.id).update({vist:{...(e.vist||{}),conf:c},hist:rhist(e,"Vistoria de saída confirmada por "+c.por+": "+dt(v.quando)),atualizadoEm:nowISO()});
@@ -11247,7 +11291,7 @@ function ligarEscutas(){
     const ag=vistTodas().filter(v=>v.quando&&!v.feita).length;selos("hbVis",vi,ag,["a agendar","a agendar"],["agendada","agendadas"]);try{const AN=anuItens().filter(x=>!x.feito);selos("hbAnun",AN.filter(x=>x.acao==="baixar").length,AN.filter(x=>x.acao==="subir").length+0,["a baixar","a baixar"],["a subir","a subir"]);const nA=anuArquivados().length;const hb=$("#hbAnun");if(hb&&nA){hb.insertAdjacentHTML("beforeend",`<span class="sba">${nA} arquivado${nA>1?"s":""}</span>`);hb.classList.add("mselos")}}catch(e){}try{const O=[...(S.os||new Map()).values()].filter(o=>!osArq(o));selos("hbOsKb",O.filter(o=>(o.status||"aberta")==="aberta").length,O.filter(o=>["andamento","execucao"].includes(o.status)).length,["aberta","abertas"],["em andamento","em andamento"])}catch(x){}try{selosFin()}catch(x){}};
   db.collection("renovacoes").onSnapshot(s=>{S.renovacoes=new Map(s.docs.map(d=>[d.id,d.data()]));if(!$("#v-cren").hidden)renderRenov();badgesRV()},onErr);
   db.collection("indicacoes").onSnapshot(s=>{S.indicacoes=new Map(s.docs.map(d=>[d.id,d.data()]));if($("#v-cind")&&!$("#v-cind").hidden)try{indRender()}catch(x){}if($("#v-fin")&&!$("#v-fin").hidden&&S.finTab==="ind")try{renderFin()}catch(x){}},onErr);
-  db.collection("encerramentos").onSnapshot(s=>{S.encerramentos=new Map(s.docs.map(d=>[d.id,d.data()]));if(!$("#v-cenc").hidden)renderEncerr();if(!$("#v-cvis").hidden)renderVist();badgesRV();if($("#v-crec")&&!$("#v-crec").hidden)try{recRender()}catch(x){}},onErr);
+  db.collection("encerramentos").onSnapshot(s=>{S.encerramentos=new Map(s.docs.map(d=>[d.id,d.data()]));if(!$("#v-cenc").hidden)renderEncerr();if(!$("#v-cvis").hidden)renderVist();badgesRV();if($("#v-crec")&&!$("#v-crec").hidden)try{recRender()}catch(x){}try{tcVerificar()}catch(x){}},onErr);
   db.collection("locprocs").onSnapshot(s=>{S.locprocs=new Map(s.docs.map(d=>[d.id,d.data()]));if(!$("#v-mfk").hidden)try{renderMinhas()}catch(x){}try{mfTile()}catch(x){}if(!$("#v-locfic").hidden)renderLocFic();if(!$("#v-centr").hidden)renderEntrada();if(!$("#v-cvis").hidden)renderVist();try{badgesRV()}catch{}const V=locVisiveis();const n=locPode()?V.filter(p=>p.status==="analise").length:0;$("#hbLoc")&&($("#hbLoc").textContent=n?n+" em análise":"");
     const rc=(k,e)=>V.filter(p=>(p.kind||"loc")===k&&locEtapa(p)===e).length;selos("hbCLoc",rc("loc","novos"),rc("loc","andamento")+rc("loc","contrato"),["recebido","recebidos"]);selos("hbCAdm",rc("adm","novos"),rc("adm","andamento"),["recebido","recebidos"]);try{selosFin()}catch(x){}},onErr);
   db.collection("contatos").onSnapshot(s=>{S.contatos=new Map(s.docs.map(d=>[d.id,d.data()]));if(!$("#v-aut").hidden)autPreencheCorr()},onErr);
@@ -11301,6 +11345,7 @@ function sair(){api("logout").catch(()=>{});API.tk=null;API.ver=null;try{localSt
   const saidaT=new URLSearchParams(location.search).get("saida");if(saidaT){encPedidoTela(saidaT);return}
   const sairT=new URLSearchParams(location.search).get("sair");if(sairT){mktSairTela(sairT);return}
   const autT=new URLSearchParams(location.search).get("aut");if(autT){autPublicaTela(autT);return}
+  const chvT=new URLSearchParams(location.search).get("chaves");if(chvT){tcTela(chvT);return}
   const indT=new URLSearchParams(location.search).get("ind");if(indT){indPublicaTela(indT);return}
   const qs0=new URLSearchParams(location.search);const ficT=qs0.get("ficha")||(qs0.get("f")?"fic"+qs0.get("f"):"");if(ficT){fichaPublicaTela(ficT);return}
   const accT=new URLSearchParams(location.search).get("acesso");if(accT){try{history.replaceState(null,"",location.pathname)}catch{};API.tk=null;try{localStorage.removeItem("qc_api")}catch{};S.sessao=null;gravarSessao(null);aplicarPerfil();abrirEntrada();conviteTela(accT);return}
@@ -11872,10 +11917,12 @@ function integCarregar(){if(S.integSub){renderInteg();return}S.integSub=1;try{db
 
 /* v212 · Aviso de atualização: confere um arquivo pequeno (versao.json) publicado junto com o sistema.
    Se a versão publicada for diferente da que está aberta, mostra o aviso para a pessoa atualizar. */
-const SIS_VER="v267";
-const SIS_NOTAS="Lupa de pesquisa em todos os quadros; Encerramento com busca e etapas novas até a conclusão.";
+const SIS_VER="v269";
+const SIS_NOTAS="Recepção em quadro e termo de devolução de chaves assinado pelo celular, com fotos das chaves.";
 /* v226 · histórico das versões: o que mudou e quais áreas cada uma afeta (aparece no aviso e no menu lateral) */
 const SIS_HIST=[
+ {v:"v269",d:"24/12/2026",itens:[["Vistorias · saída","Ao marcar Vistoria realizada, o vistoriador descreve e fotografa as chaves que serão entregues na imobiliária (obrigatório). Ele fica registrado como quem liberou a entrega das chaves."],["Recepção · documental","Botão 📲 Termo de chaves no cartão: conferir o termo com as fotos, abrir no tablet para assinar, copiar o link ou enviar pelo WhatsApp. Quem gera o link aparece como quem recebeu as chaves."],["Termo de devolução de chaves","O inquilino (ou quem entrega em nome dele, com CPF) assina pelo celular, informa o novo endereço e telefone e baixa a sua via. As chaves ficam como recebidas e o PDF assinado, com as fotos e as 3 assinaturas (entregue por, recebido por e liberado por), é anexado ao encerramento."]]},
+ {v:"v268",d:"24/12/2026",itens:[["Recepção · documental","A tela virou um quadro com 4 colunas: Aguardando a entrega das chaves (entra quando a vistoria de saída é concluída, com o botão 🔑 Recebi as chaves) → Chaves recebidas · aguardando documentação (checklist com anexos) → Concluído · no cálculo financeiro (depois de enviar) → Arquivado · cálculo finalizado (quando o cálculo é finalizado no Encerramento)."]]},
  {v:"v267",d:"24/12/2026",itens:[["Todos os quadros (kanban)","Nova lupa 🔍 em cima de cada quadro: digite a unidade, o bloco, o nome ou o código e ficam só os cartões que batem, com a contagem em cada coluna. Telas com busca própria continuam com a delas."],["Encerramento","Barra de busca (unidade, bloco, condomínio, inquilino ou proprietário) que vale para o quadro e para as listas."],["Encerramento","Etapas reorganizadas, no quadro e nas abas: Aviso recebido · novo aviso (as solicitações novas aparecem aqui, com ATENDER) → Notificações · aguardando agendar a vistoria (avisos de 20 e 10 dias) → Vistoria agendada · confirmar → Vistoria feita · aguardando entrega das chaves (botão 🔑 Chaves devolvidas) → Chaves entregues · aguardando documentação → Cálculo financeiro · fechamento financeiro → Conclusão → Concluído."],["Recepção · documental","Novo setor em Contratos: depois da vistoria de saída, o encerramento vai para a Recepção, que recebe as chaves e junta os documentos num checklist com anexo em cada item: termo de recebimento das chaves assinado; condomínio (nada consta e última fatura); Neoenergia (última fatura e desligamento); IPTU/TLP (nada consta, última parcela e quem pagou); Caesb e gás, se houver; orçamentos dos prestadores; laudo comparativo. Com tudo pronto, Enviar para o cálculo financeiro."],["Encerramento","Rastreio: cada cartão e a ficha mostram em que setor o encerramento está parado (Contratos, Vistoria de entrada e saída, Recepção documental, Cálculo financeiro, Conclusão)."],["Encerramento","Conclusão com 3 confirmações: termo de encerramento ou de rescisão enviado; cancelamento do seguro incêndio solicitado (com e-mail pronto); encerramento da garantia solicitado (caução, fiador, seguro fiança, título de capitalização ou enxoval). Com as 3 feitas, Concluir encerramento."]]},
  {v:"v266",d:"22/12/2026",itens:[["Parceiros e indicação","O parceiro não informa mais venda ou locação no link: o corretor define na captação (Captado para: aluguel ou venda). Depois do anúncio pago, a indicação mostra 1ª parcela paga · aguardando a locação ou a venda."],["Financeiro","Indicações · parceiros ganhou o Acompanhamento · todas: tabela de todas as indicações (data, parceiro, proprietário, imóvel, negócio, corretor, etapa, parcela do anúncio, parcela da locação ou venda e total), além de A pagar e Pagos."],["Ficha do parceiro","Página com a arte Ganhe até R$ 1.200 e o texto oficial (como funciona, ganhos, por que começar agora). O nome de quem indica vem automático pelo link. Imóvel no padrão do sistema: escolhe o tipo e aparecem residencial, bloco e nº do apartamento (ou condomínio e nº da casa, ou edifício e nº da loja/sala), endereço, bairro e cidade. Duas confirmações obrigatórias: o proprietário sabe da indicação e autoriza o contato, e o Termo de Privacidade (LGPD)."],["Links de indicação","Cada usuário tem o seu link fixo e único (corretores e equipe) e a Park Sul tem o link da empresa. O link abre a ficha com o nome de quem indica (ex.: Você está indicando para: Aurélio Magno) e tem QR Code para baixar e usar em panfleto, cartão e tráfego pago."],["Seu painel (corretor)","Novo bloco Indicações dos seus parceiros: cartões com o imóvel, o proprietário, o parceiro, a etapa e a bonificação, e o botão Meu link de indicação."]]},
  {v:"v265",d:"22/12/2026",itens:[["PDF único e PDF completo","A equipe de locação (colaboradores) agora baixa o PDF com todos os documentos anexados, igual ao master. Antes o servidor recusava os anexos para quem não é master e o PDF saía só com as páginas geradas."]]},
@@ -13072,27 +13119,39 @@ const recObrig=REC_ITENS.filter(x=>x[3]);
 const recOk=(e,k)=>k==="chaves"?(!!recIt(e,k).ok||!!e.chavesEnt):!!recIt(e,k).ok;
 const recFeitos=e=>recObrig.filter(([k])=>recOk(e,k)).length;
 const recPronto=e=>recFeitos(e)===recObrig.length&&!!recIt(e,"iptu").pagador;
-const recFila=()=>[...(S.encerramentos||new Map()).entries()].map(([id,e])=>({...e,id})).filter(e=>e.vistReal&&!(e.fech||{}).docsOk&&!["concluido","cancelado"].includes(e.status));
+/* v268 · kanban da recepção: aguardando as chaves → aguardando documentação → concluído (enviado ao cálculo financeiro) → arquivado (cálculo finalizado) */
+const recFila=()=>[...(S.encerramentos||new Map()).entries()].map(([id,e])=>({...e,id})).filter(e=>e.vistReal&&e.status!=="cancelado");
+const recEtapa=e=>{const f=e.fech||{};if(f.docsOk||(e.recep||{}).enviado)return (f.calcOk||e.status==="concluido")?"arquivado":"concluido";if(e.status==="concluido")return "arquivado";return recOk(e,"chaves")?"docs":"chaves"};
+const REC_KB=[["chaves","Aguardando a entrega das chaves","#C1652F"],["docs","Chaves recebidas · aguardando documentação","#2f6fdb"],["concluido","Concluído · no cálculo financeiro","#7a4cc2"],["arquivado","Arquivado · cálculo finalizado","#1e8a4c"]];
 /* setor responsável por etapa (rastreio) */
 function encSetor(e){const k=typeof encKb==="function"?encKb(e):"";return {aviso:"Contratos · encerramento",notif:"Contratos · encerramento",agendada:"Vistoria de entrada e saída",chaves:"Recepção documental",docs:"Recepção documental",calc:"Contratos · cálculo financeiro",conclusao:"Contratos · conclusão",concluido:"Concluído",cancelado:"Cancelado"}[k]||""}
 
+const tcChip=e=>{const tc=e.termoChaves;if(!tc?.t)return "";if(tc.assinado)return `<span class="tcst ok">✓ Termo assinado em ${esc(dBR(String(tc.assinado.em).slice(0,10)))}</span>`;return tcVencido(tc)?`<span class="tcst">Link do termo vencido · gere outro</span>`:`<span class="tcst">📲 Termo enviado em ${esc(dBR(String(tc.criadoEm).slice(0,10)))} · aguardando assinatura</span>`};
+const tcBloco=(e,pode)=>{const tc=e.termoChaves||{};if(tc.assinado)return `<div class="tcbox ok"><span>✓ <b>Termo de devolução assinado</b> pelo inquilino em ${esc(tcHora(tc.assinado.em))} · recebido por ${esc(tc.por||"—")}</span><span class="tcbt"><button class="btn sm" type="button" data-tcver="${esc(e.id)}">Ver termo</button>${!tc.pdf&&pode?`<button class="btn sm pri" type="button" data-tcpdf="${esc(e.id)}">📎 Anexar o PDF assinado</button>`:""}</span></div>`;
+  return `<div class="tcbox">${tc.t?`<span>${tcVencido(tc)?"O link do termo venceu.":"📲 Termo enviado em "+esc(dBR(String(tc.criadoEm).slice(0,10)))+" por "+esc(tc.por||"—")+" · aguardando a assinatura do inquilino."}</span>`:`<span>O inquilino pode assinar o termo de devolução pelo celular.</span>`}${pode?`<span class="tcbt"><button class="btn sm${tc.t&&!tcVencido(tc)?"":" pri"}" type="button" data-tclink="${esc(e.id)}">📲 ${tc.t?"Enviar o termo de novo":"Enviar o termo para assinar"}</button></span>`:""}</div>`};
 function recTela(){if(S.viewAtual!=="crec"){setView("crec");return}recRender()}
-function recRender(){const box=$("#recBox");if(!box)return;const bq=semAcento(S.recBusca||"").toLowerCase().trim();
+function recRender(){const box=$("#recBox");if(!box)return;const bq=semAcento(S.recBusca||"").toLowerCase().trim();const pode=locPode();
   const txt=e=>semAcento([e.imovel,e.bloco,e.empreendimento,e.inquilino,e.proprietario].filter(Boolean).join(" ")).toLowerCase();
   const L=recFila().filter(e=>!bq||txt(e).includes(bq)).sort((a,b)=>String(a.saida||"").localeCompare(String(b.saida||"")));
-  const semCh=L.filter(e=>!recOk(e,"chaves")),comCh=L.filter(e=>recOk(e,"chaves"));
-  const card=e=>{const n=recFeitos(e),t=recObrig.length;const pr=recPronto(e);return `<div class="cagrow${pr?"":" quente"}" data-rec="${esc(e.id)}" role="button" tabindex="0"><small>${esc(["Encerramento",e.garantia].filter(Boolean).join(" · "))}</small><b>${esc([e.imovel,blTxt(e.bloco),e.empreendimento].filter(Boolean).join(" · "))}</b><span>Inquilino ${esc(e.inquilino||"—")} · vistoria feita em ${esc(dBR(String(e.vistReal.em||"").slice(0,10)))}${e.vistReal.pendencia==="com"?" · com pendência":""}</span><span class="recbar"><i style="width:${Math.round(n/t*100)}%"></i></span><span class="cagtag${pr?" ok":n?"":" urg"}">${pr?"✓ Pronto para o cálculo":n+" de "+t+" itens"}</span></div>`};
-  const lista=(tt,V,vz)=>`<div class="caglist"><div class="caghd"><b>${esc(tt)}</b><span class="osfn">${V.length}</span></div>${V.map(card).join("")||`<p class="note" style="padding:10px">${vz}</p>`}</div>`;
+  const card=e=>{const k=recEtapa(e),n=recFeitos(e),t=recObrig.length;const f=e.fech||{};
+    const linha=k==="chaves"?`vistoria feita em ${esc(dBR(String(e.vistReal.em||"").slice(0,10)))}${e.vistReal.pendencia==="com"?" · com pendência":""}`
+      :k==="docs"?`chaves recebidas em ${esc(dBR(String(e.chavesEnt?.em||recIt(e,"chaves").em||"").slice(0,10)))}`
+      :k==="concluido"?`enviado ao cálculo em ${esc(dBR(String(f.docsOk?.em||e.recep?.enviado?.em||"").slice(0,10)))}`
+      :`cálculo finalizado${f.calcOk?.em?" em "+esc(dBR(String(f.calcOk.em).slice(0,10))):""}`;
+    return `<div class="reckc" data-rec="${esc(e.id)}" role="button" tabindex="0"><small>${esc(["Encerramento",e.garantia].filter(Boolean).join(" · "))}</small><b>${esc([e.imovel,blTxt(e.bloco),e.empreendimento].filter(Boolean).join(" · "))}</b><span>Inquilino ${esc(e.inquilino||"—")}</span><span class="note">${linha}</span>${k==="chaves"||k==="docs"?`<span class="recbar"><i style="width:${Math.round(n/t*100)}%"></i></span><span class="recn">${n} de ${t} itens</span>`:""}${k==="chaves"&&e.vistReal?.chaves?`<span class="recchv">🔑 ${esc(e.vistReal.chaves.desc)} · 📷 ${(e.vistReal.chaves.fotos||[]).length} foto${(e.vistReal.chaves.fotos||[]).length===1?"":"s"} · liberado por ${esc(e.vistReal.chaves.por||"—")}</span>`:""}${k==="chaves"?tcChip(e):""}${k==="chaves"&&pode?`<span class="recbts"><button class="btn sm pri" type="button" data-tclink="${esc(e.id)}">📲 Termo de chaves</button><button class="btn sm" type="button" data-recchv="${esc(e.id)}">🔑 Recebi as chaves</button></span>`:""}${k==="docs"&&e.termoChaves?.assinado?`<span class="tcst ok">✓ Termo de chaves assinado</span>`:""}${k==="docs"?`<span class="recac">📎 Abrir checklist e anexar</span>`:""}</div>`};
   const foco=document.activeElement?.id==="recBusca";const pos=foco?document.activeElement.selectionStart:0;
-  box.innerHTML=`<div class="oshead"><p class="note">Depois que a vistoria de saída é concluída, o encerramento chega aqui. A recepção <b>recebe as chaves</b>, pede e anexa <b>toda a documentação</b> no checklist e, no fim, <b>envia para o cálculo financeiro</b> (Contratos). Cada item tem o seu anexo.</p></div>
+  box.innerHTML=`<div class="oshead"><p class="note">Quando o vistoriador conclui a vistoria de saída, o imóvel aparece em <b>Aguardando a entrega das chaves</b>. Ao receber, toque em <b>Recebi as chaves</b>. Depois, anexe a documentação no checklist e envie: o cartão vai para <b>Concluído</b> (cálculo financeiro no Encerramento). Quando o cálculo é finalizado, ele vai para <b>Arquivado</b>.</p></div>
    <div class="cebrow"><input class="inp osbusca" id="recBusca" type="search" placeholder="🔍 Buscar: unidade, bloco, condomínio, inquilino ou proprietário…" value="${esc(S.recBusca||"")}"></div>
-   ${lista("Aguardando a entrega das chaves",semCh,"Nenhum imóvel aguardando as chaves.")}${lista("Chaves recebidas · juntando a documentação",comCh,"Nenhum imóvel com documentação pendente.")}`;
+   ${kbEtapas(REC_KB,L,recEtapa,card)}`;
   const ib=$("#recBusca");ib.oninput=()=>{S.recBusca=ib.value;clearTimeout(S.recT);S.recT=setTimeout(recRender,250)};if(foco){ib.focus();try{ib.setSelectionRange(pos,pos)}catch(x){}}}
+async function recChaves(id){const r=S.encerramentos?.get(id);if(!r||!locPode())return;const R={...(r.recep||{})};const I={...(R.itens||{})};I.chaves={...(I.chaves||{}),ok:true,em:nowISO(),por:S.sessao?.nome||""};R.itens=I;
+  await db.doc("encerramentos/"+id).update({recep:R,...(r.chavesEnt?{}:{chavesEnt:{em:hojeISO(),por:S.sessao?.nome||"",obs:"Recebidas pela recepção"}}),hist:rhist(r,"Recepção: chaves recebidas"),atualizadoEm:nowISO()});
+  toast("✓ Chaves recebidas · agora junte a documentação");if(!$("#v-crec").hidden)recRender()}
 
 function recDialog(id){const e0=S.encerramentos?.get(id);if(!e0)return;const e={...e0,id};const pode=locPode();const D=e.docs||[];
   const docsDe=k=>{const ids=recIt(e,k).docs||[];return D.filter(x=>ids.includes(x.id))};
   const linha=([k,l,cat,obr])=>{const it=recIt(e,k);const ok=recOk(e,k);const ds=docsDe(k);return `<div class="recit${ok?" ok":""}"><label class="recck"><input type="checkbox" data-recok="${k}" ${ok?"checked":""} ${pode?"":"disabled"}><span><b>${esc(l)}</b>${obr?"":` <small class="note">(opcional)</small>`}${ok?`<small class="s">✓ ${esc(dBR(String(it.em||(k==="chaves"&&e.chavesEnt?.em)||"").slice(0,10)))}${(it.por||(k==="chaves"&&e.chavesEnt?.por))?" · "+esc(it.por||e.chavesEnt.por):""}</small>`:""}</span></label>
-     ${k==="iptu"?`<label class="f recpag">Quem pagou o IPTU *<select class="sel" data-recpag ${pode?"":"disabled"}><option value="">Selecione…</option>${REC_PAGADOR.map(p=>`<option${it.pagador===p?" selected":""}>${p}</option>`).join("")}</select></label>`:""}
+     ${k==="chaves"?tcBloco(e,pode):""}${k==="iptu"?`<label class="f recpag">Quem pagou o IPTU *<select class="sel" data-recpag ${pode?"":"disabled"}><option value="">Selecione…</option>${REC_PAGADOR.map(p=>`<option${it.pagador===p?" selected":""}>${p}</option>`).join("")}</select></label>`:""}
      <div class="recdocs">${ds.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">📎 ${esc(x.nome)}</a>`).join("")}${pode?`<label class="btn sm recup">📎 Anexar<input type="file" data-recarq="${k}" data-cat="${esc(cat)}" accept="application/pdf,image/*,.zip,.rar" multiple hidden></label>`:""}<span class="note recst" data-recst="${k}"></span></div></div>`};
   const pr=recPronto(e);
   openModal({body:`<header><h2>Recepção · ${esc([e.imovel,blTxt(e.bloco),e.empreendimento].filter(Boolean).join(" · "))}</h2><button class="btn ghost x" data-close-btn>Fechar</button></header>
@@ -13117,8 +13176,143 @@ function recDialog(id){const e0=S.encerramentos?.get(id);if(!e0)return;const e={
       await db.doc("encerramentos/"+id).update({fech:f,recep:{...(r.recep||{}),enviado:{em:nowISO(),por:S.sessao?.nome||""}},...(r.chavesEnt?{}:{chavesEnt:{em:hojeISO(),por:S.sessao?.nome||""}}),hist:rhist(r,"Recepção documental concluída · enviado para o cálculo financeiro"),atualizadoEm:nowISO()});
       closeModal();toast("✓ Enviado para o cálculo financeiro");if(!$("#v-crec").hidden)recRender()}})}
 
-document.addEventListener("click",e=>{const r=e.target.closest("[data-rec]");if(r){e.preventDefault();recDialog(r.dataset.rec);return}const oe=e.target.closest("[data-recenc]");if(oe){e.preventDefault();closeModal();setTimeout(()=>encDialog(oe.dataset.recenc),60);return}const g=e.target.closest("[data-gorec]");if(g){e.preventDefault();closeModal();recTela()}});
-document.addEventListener("keydown",e=>{if(e.key!=="Enter")return;const r=e.target.closest?.("[data-rec]");if(r)recDialog(r.dataset.rec)});
+document.addEventListener("click",e=>{const ch=e.target.closest("[data-recchv]");if(ch){e.preventDefault();e.stopPropagation();ch.disabled=true;recChaves(ch.dataset.recchv);return}const r=e.target.closest("[data-rec]");if(r){e.preventDefault();recDialog(r.dataset.rec);return}const oe=e.target.closest("[data-recenc]");if(oe){e.preventDefault();closeModal();setTimeout(()=>encDialog(oe.dataset.recenc),60);return}const g=e.target.closest("[data-gorec]");if(g){e.preventDefault();closeModal();recTela()}});
+document.addEventListener("keydown",e=>{if(e.key!=="Enter")return;const r=e.target.closest?.("[data-rec]");if(r&&!e.target.closest("[data-recchv]"))recDialog(r.dataset.rec)});
+
+/* v269 · Termo de devolução de chaves assinado pelo celular.
+   A recepção gera o link (botão no cartão "Aguardando a entrega das chaves") e envia pelo WhatsApp. O inquilino abre ?chaves=,
+   confere o termo, informa o novo endereço e telefone e assina com o dedo. O servidor registra a assinatura (rabisco em traços
+   compactos), marca as chaves como recebidas e o item do checklist. Quem gerou o link aparece no termo como quem recebeu as chaves
+   pela Park Sul Imóveis. O PDF com a identidade do sistema é gerado e anexado ao encerramento pelo próprio sistema. */
+const TC_DIAS=15;
+const tcImovel=e=>[e.imovel,blTxt(e.bloco),e.empreendimento].filter(Boolean).join(" · ");
+const tcEndPadrao=e=>[e.imovel?("Apartamento "+e.imovel).replace(/^Apartamento (apto|apartamento)\s*/i,"Apartamento "):"",e.bloco?"Bloco "+String(e.bloco).replace(/^bloco\s*/i,""):"",e.empreendimento,e.regiao,"Brasília/DF"].filter(Boolean).join(", ");
+const tcToken=()=>{const a=new Uint8Array(15);crypto.getRandomValues(a);return [...a].map(x=>"abcdefghijkmnpqrstuvwxyz23456789"[x%32]).join("")+"x"};
+const tcLink=(id,t)=>location.origin+location.pathname+"?chaves="+id+"."+t;
+const tcVencido=tc=>!tc?.criadoEm||(Date.now()-new Date(tc.criadoEm).getTime())>TC_DIAS*864e5;
+const tcDataExt=iso=>{const d=new Date(iso);const M=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];return `${String(d.getDate()).padStart(2,"0")} de ${M[d.getMonth()]} de ${d.getFullYear()}`};
+const tcHora=iso=>{const d=new Date(iso);return `${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}/${d.getFullYear()} às ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`};
+
+/* texto do termo (modelo da Park Sul) */
+function tcParagrafos(d){const E=esc;return [
+  `Compareceu nesta data à PARK SUL IMÓVEIS LTDA ME <b>${E(d.inquilino||"—")}</b>${d.assinado?.quem&&semAcento(d.assinado.quem).toLowerCase()!==semAcento(d.inquilino||"").toLowerCase()?`, representado(a) por <b>${E(d.assinado.quem)}</b>${d.assinado.doc?" (CPF "+E(d.assinado.doc)+")":""}`:""}, locatário(a) do imóvel situado em <b>${E(d.end||d.imovel||"—")}</b>, e restituiu neste ato as chaves do referido imóvel, de acordo com a CLÁUSULA II do Contrato de Locação${d.contrato?" nº <b>"+E(d.contrato)+"</b>":""}.`,
+  `Fica esclarecido, entretanto, que a aceitação das chaves por parte da administradora do imóvel, para simples vistoria, não implica renúncia do(a) LOCADOR(A) ao disposto no Artigo 565 e seguintes do Código Civil, nem tampouco quitação de aluguéis atrasados, água, luz, telefone, condomínio, IPTU/TLP, bem como reparos e pinturas em geral e outros encargos contratuais de responsabilidade do(a) LOCATÁRIO(A) e de seus FIADORES, os quais poderão ser exigidos por execução, caso seja necessário, conforme o disposto no Código de Processo Civil e nas Cláusulas II, VII e VIII do Contrato de Locação.`,
+  `Após a verificação e a vistoria do estado geral do imóvel, se constatado que ele se encontra nas mesmas condições avençadas e recebidas pelo(a) LOCATÁRIO(A), considerar-se-á rescindido o contrato na data de entrega das chaves para a vistoria. Entretanto, se o imóvel não estiver nas mesmas condições em que foi recebido, inclusive pintura e reparos em geral, não se considerará rescindido o contrato em epígrafe até que o(a) LOCATÁRIO(A) promova os reparos necessários.`,
+  `A entrega das chaves foi liberada pelo vistoriador <b>${E(d.vistoriador||"—")}</b>${d.liberadoEm?" após a vistoria de saída realizada em "+E(dBR(String(d.liberadoEm).slice(0,10))):""}, e as chaves foram recebidas na imobiliária por <b>${E(d.recebedor||"—")}</b>, conforme a descrição e as fotos abaixo.`,
+  `E por estarem assim de acordo, firmam o presente Termo de Declaração, assinado eletronicamente.`]}
+
+/* assinatura: traços compactos "x,y x,y|x,y ..." numa área de 600×200 */
+function tcDesenhar(cv,tr){const c=cv.getContext("2d");const w=cv.width,h=cv.height;c.clearRect(0,0,w,h);c.lineCap="round";c.lineJoin="round";c.strokeStyle="#0B1628";c.lineWidth=Math.max(2,w/220);
+  String(tr||"").split("|").filter(Boolean).forEach(s=>{const P=s.trim().split(" ").map(p=>p.split(",").map(Number));if(!P.length)return;c.beginPath();P.forEach(([x,y],i)=>{const X=x*w/600,Y=y*h/200;i?c.lineTo(X,Y):c.moveTo(X,Y)});if(P.length===1)c.lineTo(P[0][0]*w/600+.5,P[0][1]*h/200);c.stroke()})}
+function tcAssPng(tr){const cv=document.createElement("canvas");cv.width=900;cv.height=300;tcDesenhar(cv,tr);return cv.toDataURL("image/png")}
+function tcPad(cv){const T=[];let at=null;const pos=ev=>{const r=cv.getBoundingClientRect();return [Math.round(Math.max(0,Math.min(600,(ev.clientX-r.left)/r.width*600))),Math.round(Math.max(0,Math.min(200,(ev.clientY-r.top)/r.height*200)))]};
+  const red=()=>tcDesenhar(cv,T.map(s=>s.map(p=>p.join(",")).join(" ")).join("|"));
+  const fit=()=>{const r=cv.getBoundingClientRect();cv.width=Math.round(r.width*(devicePixelRatio||1));cv.height=Math.round(r.height*(devicePixelRatio||1));red()};
+  cv.style.touchAction="none";
+  cv.addEventListener("pointerdown",ev=>{ev.preventDefault();cv.setPointerCapture?.(ev.pointerId);at=[pos(ev)];T.push(at);red()});
+  cv.addEventListener("pointermove",ev=>{if(!at)return;const p=pos(ev),u=at[at.length-1];if(Math.abs(p[0]-u[0])+Math.abs(p[1]-u[1])<3)return;at.push(p);red()});
+  const fim=()=>{at=null};cv.addEventListener("pointerup",fim);cv.addEventListener("pointercancel",fim);cv.addEventListener("pointerleave",fim);
+  setTimeout(fit,30);addEventListener("resize",fit);
+  return {limpar:()=>{T.length=0;red()},valor:()=>T.filter(s=>s.length).map(s=>s.map(p=>p.join(",")).join(" ")).join("|"),pontos:()=>T.reduce((n,s)=>n+s.length,0)}}
+
+/* PDF com a identidade do sistema */
+function tcDocHtml(d){const E=esc;const logo=typeof AUT_LOGO!=="undefined"?`<img src="${AUT_LOGO}" alt="Park Sul Imóveis">`:"<b>PARK SUL IMÓVEIS</b>";const a=d.assinado||{};
+  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Termo de devolução de chaves · ${E(d.imovel||"")}</title><style>
+@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;background:#e9e6df;font:11.4px/1.55 Arial,Helvetica,sans-serif;color:#0B1628;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.folha{width:210mm;height:296mm;margin:10px auto;background:#fff;padding:11mm 14mm 9mm;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:7px;border-bottom:3px solid #C1652F}.cab img{height:42px}.cab small{display:block;text-align:right;font-size:7.8px;line-height:1.4;color:#46506a}
+.tit{display:flex;justify-content:space-between;align-items:center;background:#0B1628;color:#fff;border-radius:7px;padding:8px 14px}.tit b{font-size:13px;letter-spacing:.08em}.tit span{font-size:8.6px;color:#d9c4a3;text-align:right}
+.kpi{display:grid;grid-template-columns:1.3fr 1.5fr .8fr;gap:6px}.kpi div{border:1px solid #e4dccd;border-left:4px solid #C1652F;border-radius:6px;padding:6px 9px}.kpi span{display:block;font-size:7.4px;text-transform:uppercase;letter-spacing:.07em;color:#8a6a4f;font-weight:700}.kpi b{font-size:11.2px;line-height:1.25}
+.txt p{margin:0 0 8px;text-align:justify}
+.nv{display:grid;grid-template-columns:1.6fr 1fr;gap:6px}.nv div{border:1px solid #e4dccd;border-radius:6px;padding:6px 9px}.nv span{display:block;font-size:7.4px;text-transform:uppercase;letter-spacing:.07em;color:#6b7a99;font-weight:700}
+.lc{font-size:11px;margin:2px 0 0}
+.chv{border:1px solid #e4dccd;border-radius:7px;overflow:hidden}.chv h4{margin:0;background:#0B1628;color:#fff;font-size:10px;padding:5px 10px;letter-spacing:.04em}.chv p{margin:6px 10px;font-size:10.6px}.chv .fts{display:flex;gap:6px;flex-wrap:wrap;padding:0 10px 8px}.chv .fts img{height:${'${d.chaves.fotos.length>4?"30mm":"40mm"}'};max-width:43mm;object-fit:cover;border-radius:5px;border:1px solid #e4dccd}
+.ass{margin-top:22px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;align-items:end}.ass>div{display:flex;flex-direction:column;align-items:center;text-align:center}.ass img{height:62px;max-width:100%;object-fit:contain}.ass .rec{height:62px;text-align:center;display:flex;align-items:flex-end;justify-content:center;font:italic 15px Georgia,serif;color:#0B1628}
+.ass i{display:block;width:100%;border-bottom:1px solid #0B1628;margin:2px 0 4px}.ass b{font-size:10.4px}.ass small{font-size:8px;color:#6b7a99;line-height:1.35}
+.sel{margin-top:auto;border:1px solid #e4dccd;border-radius:7px;padding:6px 10px;font-size:7.8px;color:#46506a;line-height:1.45;background:#faf7f2}
+.rod{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #e4dccd;padding-top:5px;font-size:7.4px;color:#6b7a99}
+@media print{body{background:#fff}.folha{margin:0}}
+</style></head><body><div class="pg folhas"><section class="folha"><div class="cab">${logo}<small><b>PARK SUL IMÓVEIS LTDA ME</b> · CNPJ 18.157.109/0001-00 · CRECI 20892<br>SGCV Lote 22, Piso 2, Mezanino L2, Salas 01 e 02 · Shopping Casa Park · Park Sul · Brasília-DF<br>(61) 3026-2211 · (61) 98417-8464 · www.parksulimoveis.com · locacao@parksulimoveis.com</small></div>
+<div class="tit"><b>TERMO DE DEVOLUÇÃO DE CHAVES</b><span>${a.em?"assinado em "+E(tcHora(a.em)):"aguardando assinatura"}</span></div>
+<div class="kpi"><div><span>Locatário(a)</span><b>${E(d.inquilino||"—")}</b></div><div><span>Imóvel</span><b>${E(d.imovel||"—")}</b></div><div><span>Contrato de locação</span><b>${E(d.contrato||"—")}</b></div></div>
+<div class="txt">${tcParagrafos(d).map(p=>`<p>${p}</p>`).join("")}</div>
+<div class="nv"><div><span>Novo endereço</span>${E(a.end||"—")}</div><div><span>Novo telefone</span>${E(a.tel||"—")}</div></div>
+<div class="chv"><h4>CHAVES ENTREGUES</h4><p>${E(d.chaves.desc||"—")}</p>${d.chaves.fotos.length?`<div class="fts">${d.chaves.fotos.map(u=>`<img src="${u}" alt="Foto das chaves">`).join("")}</div>`:""}</div>
+<p class="lc">Brasília/DF, ${E(tcDataExt(a.em||new Date().toISOString()))}.</p>
+<div class="ass"><div>${a.ass?`<img src="${tcAssPng(a.ass)}" alt="Assinatura de quem entregou">`:`<div class="rec"></div>`}<i></i><b>ENTREGUE POR: ${E(String(a.quem||d.inquilino||"").toUpperCase())}</b><small>${a.quem&&a.quem!==d.inquilino?"em nome do(a) locatário(a) "+E(d.inquilino)+" · ":"Locatário(a) · "}assinatura eletrônica${a.em?" em "+E(tcHora(a.em)):""}</small></div>
+<div><div class="rec">${E(d.recebedor||"—")}</div><i></i><b>RECEBIDO POR: ${E(String(d.recebedor||"—").toUpperCase())}</b><small>Recepção · Park Sul Imóveis Ltda ME (administradora)</small></div>
+<div><div class="rec">${E(d.vistoriador||"—")}</div><i></i><b>ENTREGA LIBERADA POR: ${E(String(d.vistoriador||"—").toUpperCase())}</b><small>Vistoriador · vistoria de saída${d.liberadoEm?" em "+E(dBR(String(d.liberadoEm).slice(0,10))):""}</small></div></div>
+<div class="sel">Documento assinado eletronicamente pelo(a) locatário(a) pelo link pessoal enviado pela Park Sul Imóveis${a.em?", em "+E(tcHora(a.em))+" (horário de Brasília)":""}. Registro: ${E(d.reg||"—")}${a.ua?" · dispositivo: "+E(String(a.ua).slice(0,110)):""}.</div>
+<div class="rod"><em>Park Sul Imóveis · Sistema de gestão · Termo de devolução de chaves</em><span>1/1</span></div></section></div></body></html>`}
+const tcVistoriador=e=>e.vistReal?.chaves?.por||e.vistReal?.vistoriador||e.vist?.vistoriador||"";
+const tcDados=(e,id,info)=>{const tc=e.termoChaves||{};const ch=e.vistReal?.chaves||{};return {inquilino:e.inquilino||"",imovel:tcImovel(e),end:tc.end||tcEndPadrao(e),contrato:tc.contrato||"",recebedor:tc.por||"",assinado:tc.assinado||info?.assinado||null,reg:id||"",
+  vistoriador:info?.vistoriador||tcVistoriador(e),liberadoEm:info?.liberadoEm||e.vistReal?.em||"",chaves:{desc:info?.chaves?.desc||ch.desc||"",fotos:info?.chaves?.fotos||[]}}};
+async function tcInfoDe(id){const e=S.encerramentos?.get(id);const t=e?.termoChaves?.t;if(!t)return null;try{return await api("chavesInfo",{t:id+"."+t,interno:1})}catch(er){return null}}
+
+/* recepção: gerar e enviar o link */
+function tcLinkDialog(id){const e=S.encerramentos?.get(id);if(!e||!locPode())return;const tc=e.termoChaves||{};
+  if(tc.assinado){toast("O inquilino já assinou o termo.");return recDialog(id)}
+  const tel=String(tc.tel||e.telInq||e.tel||"").replace(/\D/g,"");
+  openModal({body:`<header><h2>Termo de devolução de chaves</h2><button class="btn ghost x" data-close-btn>Fechar</button></header>
+   <div class="bd"><p class="note" style="margin:0 0 10px">Antes de enviar, toque em <b>Conferir o termo e as fotos</b> e compare com as chaves entregues. Depois envie o link para o inquilino assinar no celular dele ou abra aqui para ele assinar no tablet. Você aparece no termo como quem <b>recebeu as chaves pela Park Sul Imóveis</b>. Depois da assinatura, as chaves ficam como recebidas e o PDF é anexado sozinho ao encerramento.</p>
+    <div class="grid2"><label class="f">Inquilino<input class="inp" value="${esc(e.inquilino||"")}" disabled></label><label class="f">WhatsApp do inquilino<input class="inp" id="tc_tel" inputmode="tel" value="${esc(tel)}" placeholder="(61) 9…"></label>
+    <label class="f" style="grid-column:1/-1">Endereço do imóvel (sai no termo)<input class="inp" id="tc_end" value="${esc(tc.end||tcEndPadrao(e))}"></label>
+    <label class="f">Nº do contrato de locação<input class="inp" id="tc_ctr" value="${esc(tc.contrato||"")}" placeholder="ex.: 0062"></label><label class="f">Recebido por<input class="inp" value="${esc(S.sessao?.nome||"")}" disabled></label><label class="f">Entrega liberada por (vistoriador)<input class="inp" value="${esc(tcVistoriador(e)||"—")}" disabled></label><label class="f">Chaves descritas na vistoria<input class="inp" value="${esc(e.vistReal?.chaves?.desc||"não informado")}" disabled></label></div>
+    ${tc.t&&!tcVencido(tc)?`<p class="note" style="margin:10px 0 0">Já existe um link gerado em ${esc(dBR(String(tc.criadoEm).slice(0,10)))} por ${esc(tc.por||"—")}. Ao gerar de novo, o link anterior deixa de valer.</p>`:""}<p class="err" id="tcErr"></p></div>
+   <footer class="tcfoot"><button class="btn" type="button" id="tcConf">👁 Conferir o termo e as fotos</button><button class="btn" type="button" id="tcAqui">🖊️ Abrir aqui para assinar</button><button class="btn" type="button" id="tcCopia">🔗 Copiar o link</button><button class="btn pri" type="button" id="tcWa">📲 Enviar pelo WhatsApp</button></footer>`},()=>{
+    const gerar=async()=>{const end=$("#tc_end").value.trim();if(!end){$("#tcErr").textContent="Informe o endereço do imóvel.";return null}
+      const r=S.encerramentos.get(id);const ant=r.termoChaves;const reusa=ant?.t&&!ant.assinado&&!tcVencido(ant);const t=reusa?ant.t:tcToken();const nt={t,criadoEm:reusa?ant.criadoEm:nowISO(),por:S.sessao?.nome||"",porId:S.sessao?.id||"",end,contrato:$("#tc_ctr").value.trim(),tel:$("#tc_tel").value.replace(/\D/g,"")};
+      await db.doc("encerramentos/"+id).update({termoChaves:nt,hist:reusa?(r.hist||[]):rhist(r,"Link do termo de devolução de chaves gerado"),atualizadoEm:nowISO()});return {link:tcLink(id,t),tel:nt.tel}};
+    $("#tcConf").onclick=async()=>{const g=await gerar();if(!g)return;for(let k=0;k<40&&pendente();k++)await new Promise(z=>setTimeout(z,250));tcVer(id)};
+    $("#tcAqui").onclick=async()=>{const w=window.open("","_blank");const g=await gerar();if(!g){w&&w.close();return}for(let k=0;k<40&&pendente();k++)await new Promise(z=>setTimeout(z,250));if(w)w.location=g.link;closeModal();toast("Termo aberto em outra aba para o inquilino assinar")};
+    $("#tcCopia").onclick=async()=>{const g=await gerar();if(!g)return;try{await navigator.clipboard.writeText(g.link)}catch{}closeModal();toast("✓ Link do termo copiado")};
+    $("#tcWa").onclick=async()=>{const g=await gerar();if(!g)return;const nome=String(e.inquilino||"").split(" ")[0];
+      const msg=`Olá${nome?", "+nome:""}! Aqui é da Park Sul Imóveis. Para formalizar a devolução das chaves do imóvel ${tcImovel(e)}, confira e assine o termo pelo link abaixo (leva menos de 1 minuto):\n\n${g.link}\n\nO link vale por ${TC_DIAS} dias. Qualquer dúvida, estamos à disposição.`;
+      const n=g.tel?(g.tel.length<=11?"55"+g.tel:g.tel):"";window.open("https://wa.me/"+n+"?text="+encodeURIComponent(msg),"_blank","noopener");closeModal();toast("✓ Link gerado")}})}
+
+/* recepção: gerar o PDF do termo assinado e anexar ao encerramento */
+async function tcAnexarPdf(id,manual){const e=S.encerramentos?.get(id);const tc=e?.termoChaves;if(!tc?.assinado||tc.pdf||!locPode())return;S.tcGer=S.tcGer||new Set();if(S.tcGer.has(id))return;S.tcGer.add(id);
+  try{const info=await tcInfoDe(id);const u=await gerarPdfHtml(tcDocHtml(tcDados(e,id,info)));const b=atob(u.split(",")[1]);const arr=new Uint8Array(b.length);for(let i=0;i<b.length;i++)arr[i]=b.charCodeAt(i);
+    const nome=("Termo de devolucao de chaves "+tcImovel(e).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9 ]+/g," ").replace(/\s+/g," ").trim()+".pdf");
+    const d=await encUpload(id,new File([arr],nome,{type:"application/pdf"}),"Outro documento",()=>{});
+    const r=S.encerramentos.get(id);const R={...(r.recep||{})};const I={...(R.itens||{})};I.chaves={...(I.chaves||{}),ok:true,em:I.chaves?.em||tc.assinado.em,por:I.chaves?.por||tc.por||"",docs:[...((I.chaves||{}).docs||[]),d.id]};R.itens=I;
+    await db.doc("encerramentos/"+id).update({recep:R,termoChaves:{...(r.termoChaves||tc),pdf:{id:d.id,em:nowISO(),por:S.sessao?.nome||""}},hist:rhist(r,"Termo de devolução de chaves assinado anexado (PDF)"),atualizadoEm:nowISO()});
+    if(manual)toast("✓ Termo assinado anexado")}
+  catch(er){if(manual)toast("Não foi possível gerar o PDF: "+er.message)}finally{S.tcGer.delete(id)}}
+function tcVerificar(){if(!S.sessao||!locPode())return;for(const [id,e] of (S.encerramentos||new Map())){const tc=e.termoChaves;if(tc?.assinado&&!tc.pdf&&(tc.porId===S.sessao.id||!tc.porId))tcAnexarPdf(id)}}
+async function tcVer(id){const e=S.encerramentos?.get(id);if(!e)return;const w=window.open("","_blank");if(!w)return toast("Libere as janelas do navegador para ver o termo.");w.document.write("<p style='font:14px Arial;padding:20px'>Carregando o termo e as fotos das chaves…</p>");
+  const info=await tcInfoDe(id);w.document.open();w.document.write(tcDocHtml(tcDados(e,id,info)).replace("<body>",`<body><div style="position:sticky;top:0;background:#fff7f0;border-bottom:1px solid #e9c9b0;padding:8px 14px;font:12px Arial;display:flex;justify-content:space-between;align-items:center;gap:10px"><span>Termo de devolução de chaves · confira a descrição e as fotos com as chaves entregues</span><button onclick="print()" style="background:#C1652F;color:#fff;border:0;border-radius:6px;padding:7px 12px;font-weight:700;cursor:pointer">Imprimir / salvar PDF</button></div>`));w.document.close()}
+
+/* página pública do inquilino */
+async function tcTela(p){document.documentElement.classList.add("ospub");let box=$("#osPub");if(!box){box=document.createElement("div");box.id="osPub";document.body.appendChild(box)}
+  box.innerHTML=`<div class="opw">${opBrand()}<div class="opcard"><p class="note">Carregando o termo…</p></div></div>`;const card=()=>box.querySelector(".opcard");
+  let d;try{d=await api("chavesInfo",{t:p})}catch(er){card().innerHTML=`<h2 style="margin:0">Link indisponível</h2><p>${esc(er.message)}</p><p class="note">Fale com a Park Sul Imóveis: (61) 3026-2211.</p>`;return}
+  const pronto=a=>{const dd={...d,assinado:a};card().innerHTML=`<div style="font-size:2.4rem;line-height:1;color:#1e8a4c">✓</div><h2 style="margin:0">Termo assinado com sucesso!</h2><p>A devolução das chaves do imóvel <b>${esc(d.imovel)}</b> foi registrada em ${esc(tcHora(a.em))}. A Park Sul Imóveis já recebeu o termo assinado.</p><button class="btn pri" type="button" id="tcBaixa" style="justify-self:start">📄 Baixar minha via (PDF)</button><p class="note" id="tcBst"></p>`;
+    $("#tcBaixa").onclick=async()=>{const b=$("#tcBaixa");b.disabled=true;$("#tcBst").textContent="Gerando o PDF…";try{const u=await gerarPdfHtml(tcDocHtml(dd));baixarPdf(u,"Termo de devolucao de chaves.pdf");$("#tcBst").textContent="✓ PDF baixado."}catch(er){$("#tcBst").textContent=er.message}b.disabled=false}};
+  if(d.assinado)return pronto(d.assinado);
+  card().innerHTML=`<div class="tcpub"><h2 style="margin:0">Termo de devolução de chaves</h2><p class="note" style="margin:0">Confira o termo, informe o seu novo endereço e telefone e assine no quadro abaixo.</p>
+   <div class="tckpi"><div><span>Locatário(a)</span><b>${esc(d.inquilino||"—")}</b></div><div><span>Imóvel</span><b>${esc(d.imovel||"—")}</b></div>${d.contrato?`<div><span>Contrato</span><b>${esc(d.contrato)}</b></div>`:""}<div><span>Chaves recebidas por</span><b>${esc(d.recebedor||"Park Sul Imóveis")}</b></div><div><span>Entrega liberada por</span><b>${esc(d.vistoriador||"—")}</b></div></div>
+   <div class="tcchv"><b>🔑 Chaves entregues</b><span>${esc(d.chaves?.desc||"—")}</span>${(d.chaves?.fotos||[]).length?`<div class="tcfts">${d.chaves.fotos.map(u=>`<img src="${u}" alt="Foto das chaves">`).join("")}</div>`:""}</div>
+   <div class="tctxt">${tcParagrafos(d).map(x=>`<p>${x}</p>`).join("")}</div>
+   <label class="f">Quem está entregando as chaves *<input class="inp" id="tcQuem" value="${esc(d.inquilino||"")}" autocomplete="name"></label>
+   <label class="f" id="tcDocL" hidden>CPF de quem está entregando *<input class="inp" id="tcDoc" inputmode="numeric" placeholder="000.000.000-00"></label>
+   <label class="f">Novo endereço *<input class="inp" id="tcEnd" autocomplete="street-address" placeholder="Rua, número, bairro, cidade"></label>
+   <label class="f">Novo telefone *<input class="inp" id="tcTel" inputmode="tel" autocomplete="tel" placeholder="(61) 9…"></label>
+   <div class="f"><span>Sua assinatura *</span><div class="tcpad"><canvas id="tcCv"></canvas><small>Assine aqui com o dedo</small></div><button class="btn sm" type="button" id="tcLimpa" style="justify-self:start">Limpar assinatura</button></div>
+   <label class="tcok"><input type="checkbox" id="tcAc"><span>Li o termo e declaro que devolvi as chaves do imóvel à Park Sul Imóveis nas condições descritas acima.</span></label>
+   <p class="err" id="tcErr"></p><button class="btn pri" type="button" id="tcOk" style="justify-self:stretch">✍️ Assinar o termo</button></div>`;
+  const outro=()=>semAcento($("#tcQuem").value.trim()).toLowerCase()!==semAcento(d.inquilino||"").toLowerCase();$("#tcQuem").oninput=()=>{$("#tcDocL").hidden=!outro()};
+  const pad=tcPad($("#tcCv"));$("#tcLimpa").onclick=()=>pad.limpar();
+  $("#tcOk").onclick=async()=>{const err=t=>{$("#tcErr").textContent=t};const end=$("#tcEnd").value.trim(),tel=$("#tcTel").value.trim();
+    const quem=$("#tcQuem").value.trim(),doc=$("#tcDoc").value.trim();if(quem.split(/\s+/).length<2)return err("Informe o nome completo de quem está entregando as chaves.");if(outro()&&doc.replace(/\D/g,"").length!==11)return err("Informe o CPF de quem está entregando as chaves.");
+    if(end.length<6)return err("Informe o seu novo endereço.");if(tel.replace(/\D/g,"").length<10)return err("Informe o seu novo telefone com DDD.");if(pad.pontos()<8)return err("Faça a sua assinatura no quadro.");if(!$("#tcAc").checked)return err("Marque a confirmação de que leu o termo.");
+    const ass=pad.valor();if(ass.length>14000)return err("A assinatura ficou muito grande. Toque em Limpar e assine de novo, de forma simples.");
+    const b=$("#tcOk");b.disabled=true;b.textContent="Assinando…";err("");
+    try{const r=await api("chavesAssinar",{t:p,ass,end,tel,quem,doc:outro()?doc:"",ua:navigator.userAgent.slice(0,180)});pronto({em:r.em||new Date().toISOString(),ass,end,tel,quem,doc:outro()?doc:""})}catch(er){err(er.message);b.disabled=false;b.textContent="✍️ Assinar o termo"}}}
+
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-tclink]");if(b){ev.preventDefault();ev.stopPropagation();tcLinkDialog(b.dataset.tclink);return}
+  const v=ev.target.closest("[data-tcver]");if(v){ev.preventDefault();tcVer(v.dataset.tcver);return}
+  const g=ev.target.closest("[data-tcpdf]");if(g){ev.preventDefault();g.disabled=true;tcAnexarPdf(g.dataset.tcpdf,true).then(()=>{closeModal();recDialog(g.dataset.tcpdf)})}},true);
 </script>
 
 </body>
