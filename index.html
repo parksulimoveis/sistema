@@ -7831,9 +7831,13 @@ const locGateOk=p=>!!p.docConf&&p.propAut?.st==="ok";
 function locGateHtml(pid,p,pode){const d=p.docConf,a=p.propAut;const it=(ok,tit,sub,btn)=>`<div class="lfpasso${ok?" ok":""}"><span class="lfpck" aria-hidden="true">${ok?"✓":""}</span><div><b>${tit}</b><small class="s">${sub}</small></div>${btn||""}</div>`;
   return `<h3 class="subt">Para avançar para Em andamento</h3><div class="lfpassos lfgate">
    ${it(!!d,"Documentação do locatário conferida",d?"Por "+esc(String(d.por||"").split(" ")[0])+" em "+esc(dt(d.em).slice(0,10)):"Confira os documentos e a ficha de cadastro",pode?`<button class="btn sm${d?" ghost":" pri"}" type="button" data-lfacao="docconf" data-lfproc2="${esc(pid)}">${d?"Desfazer":"Conferi a documentação"}</button>`:"")}
-   ${it(a?.st==="ok","Proprietário autorizou este cadastro",a?.st==="ok"?"Por "+esc(String(a.por||"").split(" ")[0])+" em "+esc(dt(a.em).slice(0,10)):a?.st==="nao"?"O proprietário não autorizou":p.propCom?"Pedido enviado · marque a resposta no bloco Proprietário":"Envie a 1ª comunicação no bloco Proprietário, acima","")}
+   ${it(a?.st==="ok","Proprietário autorizou este cadastro",a?.st==="ok"?"Por "+esc(String(a.por||"").split(" ")[0])+" em "+esc(dt(a.em).slice(0,10)):a?.st==="nao"?"O proprietário não autorizou":p.propCom?"Pedido enviado · marque aqui quando o proprietário autorizar":"Marque aqui quando o proprietário autorizar",pode?(a?.st==="ok"?`<button class="btn sm ghost" type="button" data-lfacao="propaut" data-v="ok" data-lfproc2="${esc(pid)}">Desfazer</button>`:`<button class="btn sm pri" type="button" data-gpaut="${esc(pid)}">✓ Proprietário autorizou</button>`):"")}
    <p class="note" style="margin:6px 2px 0">${locGateOk(p)?"Tudo confirmado: a ficha já pode seguir para Em andamento.":"Com as duas confirmações, a ficha vai sozinha para <b>Em andamento</b> (análise)."}</p></div>`}
 
+/* v275 · marcar à mão que o proprietário autorizou o cadastro (com confirmação) */
+document.addEventListener("click",e=>{const b=e.target.closest("[data-gpaut]");if(!b)return;e.preventDefault();e.stopPropagation();const pid=b.dataset.gpaut;const p=S.locprocs?.get(pid);if(!p)return;
+  const box=document.createElement("div");box.className="dupov";box.innerHTML=`<div class="dupbx info" role="alertdialog" aria-modal="true"><h3>O proprietário autorizou este cadastro?</h3><p>${esc(p.ref||"")}${p.cliNome?" · "+esc(p.cliNome):""}</p><p class="note">Fica registrado com o seu nome, a data e a hora. Com a documentação conferida, a ficha segue para Em andamento.</p><div class="dupbt"><button class="btn" type="button" data-ga="0">Cancelar</button><button class="btn pri" type="button" data-ga="1">OK · autorizou</button></div></div>`;
+  document.body.appendChild(box);box.querySelectorAll("[data-ga]").forEach(x=>x.onclick=()=>{box.remove();if(x.dataset.ga==="1")locAcao(pid,"propaut",{v:"ok"})})},true);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-bolabrir]");if(!b)return;e.preventDefault();closeModal();setTimeout(()=>bolDialog(b.dataset.bolabrir),60)});
 
 /* v224 · nome do proprietário obrigatório para dar andamento (Locação, Administração, Renovação e Encerramento). Quem informa é a equipe. */
@@ -11968,10 +11972,11 @@ function integCarregar(){if(S.integSub){renderInteg();return}S.integSub=1;try{db
 
 /* v212 · Aviso de atualização: confere um arquivo pequeno (versao.json) publicado junto com o sistema.
    Se a versão publicada for diferente da que está aberta, mostra o aviso para a pessoa atualizar. */
-const SIS_VER="v274";
-const SIS_NOTAS="Cadastro recebido: data de chegada e selo de alerta inteiros no cartão.";
+const SIS_VER="v275";
+const SIS_NOTAS="Locação: botão ✓ Proprietário autorizou no Cadastro recebido (um clique e OK).";
 /* v226 · histórico das versões: o que mudou e quais áreas cada uma afeta (aparece no aviso e no menu lateral) */
 const SIS_HIST=[
+ {v:"v275",d:"30/12/2026",itens:[["Locação · cadastro recebido","“Proprietário autorizou este cadastro” agora tem o botão ✓ Proprietário autorizou: um clique, confirma com OK e fica registrado (com Desfazer), sem depender da 1ª comunicação."]]},
  {v:"v274",d:"30/12/2026",itens:[["Cadastro recebido · alerta","A linha da ordem de chegada usa também o espaço da direita do cartão: data e selo de alerta inteiros, sem cortar."]]},
  {v:"v273",d:"30/12/2026",itens:[["Cadastro recebido · alerta","Linha da ordem de chegada com mais respiro: data sem o ano (quando é deste ano), selo de alerta encostado à direita, sem cortar o texto no cartão."]]},
  {v:"v272",d:"30/12/2026",itens:[["Cartões · ordem de chegada","A linha com a ordem e a data/hora de chegada fica fixa no rodapé do cartão, alinhada na mesma altura em todos os cartões da fila."],["Cadastro recebido · alerta","O número da ordem muda de cor pelo tempo sem movimento desde a chegada: azul até 48h, laranja de 48h a 72h e vermelho acima de 72h (conta em horas, não em dias)."]]},
