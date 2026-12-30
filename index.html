@@ -3372,6 +3372,8 @@ html body .lfcheg{display:flex;align-items:center;gap:6px;margin-top:4px;font-si
 html body .lfcheg{flex-wrap:nowrap;white-space:nowrap;gap:8px!important;min-width:0;max-width:100%}
 html body .lfchtx{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
 html body .lfcard.lfcard>.lfcheg{width:100%;box-sizing:border-box}
+html body .lfcard.lfcard.cx>.lfcheg{width:calc(100% + 32px)!important;max-width:none!important;margin-right:-32px!important}
+html body .lfcheg .lfalerta{padding:2px 7px}
 html body .lfcheg .lfalerta{margin-left:auto;flex:0 0 auto}
 html body .lfcheg .lford{flex:0 0 auto}
 html body .lfcheg.h-ok .lford{background:#2f6fdb}
@@ -11966,10 +11968,11 @@ function integCarregar(){if(S.integSub){renderInteg();return}S.integSub=1;try{db
 
 /* v212 · Aviso de atualização: confere um arquivo pequeno (versao.json) publicado junto com o sistema.
    Se a versão publicada for diferente da que está aberta, mostra o aviso para a pessoa atualizar. */
-const SIS_VER="v273";
-const SIS_NOTAS="Cadastro recebido: linha da ordem de chegada com mais respiro, sem cortar no cartão.";
+const SIS_VER="v274";
+const SIS_NOTAS="Cadastro recebido: data de chegada e selo de alerta inteiros no cartão.";
 /* v226 · histórico das versões: o que mudou e quais áreas cada uma afeta (aparece no aviso e no menu lateral) */
 const SIS_HIST=[
+ {v:"v274",d:"30/12/2026",itens:[["Cadastro recebido · alerta","A linha da ordem de chegada usa também o espaço da direita do cartão: data e selo de alerta inteiros, sem cortar."]]},
  {v:"v273",d:"30/12/2026",itens:[["Cadastro recebido · alerta","Linha da ordem de chegada com mais respiro: data sem o ano (quando é deste ano), selo de alerta encostado à direita, sem cortar o texto no cartão."]]},
  {v:"v272",d:"30/12/2026",itens:[["Cartões · ordem de chegada","A linha com a ordem e a data/hora de chegada fica fixa no rodapé do cartão, alinhada na mesma altura em todos os cartões da fila."],["Cadastro recebido · alerta","O número da ordem muda de cor pelo tempo sem movimento desde a chegada: azul até 48h, laranja de 48h a 72h e vermelho acima de 72h (conta em horas, não em dias)."]]},
  {v:"v271",d:"30/12/2026",itens:[["Locação · proprietário","A 2ª comunicação ao proprietário (contrato fechado) fica liberada a qualquer momento, sem esperar a aprovação."],["Locação · fiadores","Com a garantia Fiador, aparecem sempre os links do Fiador 1 e do Fiador 2 (o sistema cria o que faltar). Cada link tem “Cancelar o link · seguir só com o outro fiador”."],["Início · calendário do mês","Fim de ano: saiu o aviso de Natal; 31/12 atendimento remoto das 9h às 12h; 01/01 feriado; segunda-feira, 04/01, retorno normal."]]},
