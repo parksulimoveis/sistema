@@ -3369,7 +3369,11 @@ html body .tcfoot{flex-wrap:wrap;gap:6px}
 html body .lfcfia{border-color:#b42318!important;color:#b42318!important;background:#fff!important}
 /* v271 · ordem de chegada nos cartões */
 html body .lfcheg{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:12px;font-weight:600;color:#1e6a43}
-html body .lfcheg{flex-wrap:nowrap;white-space:nowrap}
+html body .lfcheg{flex-wrap:nowrap;white-space:nowrap;gap:8px!important;min-width:0;max-width:100%}
+html body .lfchtx{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+html body .lfcard.lfcard>.lfcheg{width:100%;box-sizing:border-box}
+html body .lfcheg .lfalerta{margin-left:auto;flex:0 0 auto}
+html body .lfcheg .lford{flex:0 0 auto}
 html body .lfcheg.h-ok .lford{background:#2f6fdb}
 html body .lfcheg.h-a .lford{background:#e07b20}
 html body .lfcheg.h-r .lford{background:#c62828;box-shadow:0 0 0 3px rgba(198,40,40,.18)}
@@ -5237,7 +5241,7 @@ function locSub(p){const k=p.kind||"loc",et=locEtapa(p);
   return ""}
 const locChegada=p=>String(locPrincipal(locFichas(p.id))?.recebidaEm||p.criadoEm||"");
 /* v271 · ordem de chegada: data e hora em que a ficha chegou + 1º, 2º, 3º dentro da coluna/lista (atendimento pela ordem de chegada) */
-const chegHora=iso=>{if(!iso)return "";const d=new Date(iso);if(isNaN(d))return "";const p2=n=>String(n).padStart(2,"0");return p2(d.getDate())+"/"+p2(d.getMonth()+1)+"/"+d.getFullYear()+" às "+p2(d.getHours())+":"+p2(d.getMinutes())};
+const chegHora=(iso,curto)=>{if(!iso)return "";const d=new Date(iso);if(isNaN(d))return "";const p2=n=>String(n).padStart(2,"0");return p2(d.getDate())+"/"+p2(d.getMonth()+1)+(curto&&d.getFullYear()===new Date().getFullYear()?"":"/"+d.getFullYear())+" às "+p2(d.getHours())+":"+p2(d.getMinutes())};
 const locRecebida=p=>{const m=locPrincipal(locFichas(p.id));return m&&m.status==="recebida"&&m.recebidaEm?m.recebidaEm:""};
 const ordChegada=(L,f)=>{const R=new Map();L.filter(x=>f(x)).sort((a,b)=>String(f(a)).localeCompare(String(f(b)))).forEach((x,i)=>R.set(x,i+1));return R};
 /* v272 · alerta de fila em Cadastro recebido: horas desde a chegada ou o último movimento (azul até 48h, laranja de 48h a 72h, vermelho acima de 72h) */
@@ -5278,7 +5282,7 @@ function locCard(p,ord){const aba=p.kind||"loc";const F=locFichas(p.id);const [f
   const LK=et==="aguardando"?locLinkInfo(p):null;const lk=LK?(LK.exp?`<span class="lflink exp">Link expirado em ${esc(dBR(String(LK.ate).slice(0,10)))}</span>`:`<span class="lflink${LK.dias<=3?" urg":""}">${LK.dias<=0?"Link vence hoje":LK.dias===1?"Link vence amanhã":"Link vence em "+LK.dias+" dias"} · ${esc(dBR(String(LK.ate).slice(0,10)))}</span>`):"";
   const cxk="lf:"+p.id,ab=cxAberto(cxk);
   return `<div class="lfcard cx st-${fk} et-${et}${LK&&LK.exp?" et-expirado":""}${sub?" sub-"+sub:""}${ab?" aberto":""}" data-cxk="${esc(cxk)}" data-lfproc="${esc(p.id)}" role="button" tabindex="0"><button type="button" class="cxtog" data-cxtog aria-expanded="${ab}" aria-label="${ab?"Fechar detalhes":"Ver detalhes"}"></button><span class="lfst">${esc(sub?LOC_SUB[sub]:fl)}</span>${(()=>{const D=locDupDe(p.id);return D.length?`<span class="lfdup" title="${esc(D.map(locDupTxt).join(" | "))}">⚠ Duplicidade · ${esc(D[0].p.corretor||"outro corretor")}</span>`:""})()}${pgm?`<span class="pgtag ${pgm==="Vencido"?"venc":"vig"}">${pgm}</span>`:""}
-      <b><small class="lfpap">${aba==="loc"?"Inq.":"Prop."}</small>${esc(tit)}</b><span class="lfref">${esc(p.ref||"Imóvel não informado")}</span><span class="lfcor">Corretor: ${esc(p.corretor||"—")}</span>${(()=>{const r=locRecebida(p);if(!r)return "";const h=et==="novos"?locParadaH(p):null;const cl=h==null?"":h>=72?" h-r":h>=48?" h-a":" h-ok";return `<span class="lfcheg${cl}">${ord?`<i class="lford" title="Ordem de chegada">${ord}º</i>`:""}Chegou em ${esc(chegHora(r))}${h!=null&&h>=48?`<em class="lfalerta" title="${h>=72?"Parada há mais de 72h sem movimento":Math.floor(h)+"h sem movimento"}">${h>=72?"⚠ +72h":Math.floor(h)+"h"}</em>`:""}</span>`})()}${lk}${["novos","andamento","contrato"].includes(et)&&!locPropNome({id:p.id,...p})?`<span class="lfsemprop">Falta o nome do proprietário</span>`:""}
+      <b><small class="lfpap">${aba==="loc"?"Inq.":"Prop."}</small>${esc(tit)}</b><span class="lfref">${esc(p.ref||"Imóvel não informado")}</span><span class="lfcor">Corretor: ${esc(p.corretor||"—")}</span>${(()=>{const r=locRecebida(p);if(!r)return "";const h=et==="novos"?locParadaH(p):null;const cl=h==null?"":h>=72?" h-r":h>=48?" h-a":" h-ok";return `<span class="lfcheg${cl}" title="Chegou em ${esc(chegHora(r))}">${ord?`<i class="lford" title="Ordem de chegada">${ord}º</i>`:""}<span class="lfchtx">Chegou em ${esc(chegHora(r,1).replace(" às "," · "))}</span>${h!=null&&h>=48?`<em class="lfalerta" title="${h>=72?"Parada há mais de 72h sem movimento":Math.floor(h)+"h sem movimento"}">${h>=72?"⚠ +72h":Math.floor(h)+"h"}</em>`:""}</span>`})()}${lk}${["novos","andamento","contrato"].includes(et)&&!locPropNome({id:p.id,...p})?`<span class="lfsemprop">Falta o nome do proprietário</span>`:""}
       <div class="cxbody">${sub&&fk==="pendente"?`<small class="lfsubtx">${esc(fl)}</small>`:""}${aba==="loc"||main?.dados?`<small class="lfpess">${pj?"Pessoa jurídica":"Pessoa física"}</small>`:""}
       <span class="lfmeta">${[val,main?.recebidaEm?"Ficha chegou "+d10(main.recebidaEm):"Enviada "+d10(p.criadoEm)].filter(Boolean).join(" · ")}</span>
       <span class="lfcks">${ck.join("")}</span>${st==="aprovado"&&p.aprov?.chvAg?`<span class="lfchv">Entrega das chaves: <b>${esc(dBR(p.aprov.chvAg))}</b></span>`:""}${locTrilha(p)}</div></div>`}
@@ -11962,10 +11966,11 @@ function integCarregar(){if(S.integSub){renderInteg();return}S.integSub=1;try{db
 
 /* v212 · Aviso de atualização: confere um arquivo pequeno (versao.json) publicado junto com o sistema.
    Se a versão publicada for diferente da que está aberta, mostra o aviso para a pessoa atualizar. */
-const SIS_VER="v272";
-const SIS_NOTAS="Cadastro recebido: ordem de chegada alinhada e alerta de fila (azul até 48h, laranja até 72h, vermelho acima de 72h sem movimento).";
+const SIS_VER="v273";
+const SIS_NOTAS="Cadastro recebido: linha da ordem de chegada com mais respiro, sem cortar no cartão.";
 /* v226 · histórico das versões: o que mudou e quais áreas cada uma afeta (aparece no aviso e no menu lateral) */
 const SIS_HIST=[
+ {v:"v273",d:"30/12/2026",itens:[["Cadastro recebido · alerta","Linha da ordem de chegada com mais respiro: data sem o ano (quando é deste ano), selo de alerta encostado à direita, sem cortar o texto no cartão."]]},
  {v:"v272",d:"30/12/2026",itens:[["Cartões · ordem de chegada","A linha com a ordem e a data/hora de chegada fica fixa no rodapé do cartão, alinhada na mesma altura em todos os cartões da fila."],["Cadastro recebido · alerta","O número da ordem muda de cor pelo tempo sem movimento desde a chegada: azul até 48h, laranja de 48h a 72h e vermelho acima de 72h (conta em horas, não em dias)."]]},
  {v:"v271",d:"30/12/2026",itens:[["Locação · proprietário","A 2ª comunicação ao proprietário (contrato fechado) fica liberada a qualquer momento, sem esperar a aprovação."],["Locação · fiadores","Com a garantia Fiador, aparecem sempre os links do Fiador 1 e do Fiador 2 (o sistema cria o que faltar). Cada link tem “Cancelar o link · seguir só com o outro fiador”."],["Início · calendário do mês","Fim de ano: saiu o aviso de Natal; 31/12 atendimento remoto das 9h às 12h; 01/01 feriado; segunda-feira, 04/01, retorno normal."]]},
  {v:"v270",d:"24/12/2026",itens:[["Financeiro · boletos","Condomínio proporcional pelos dias reais do mês: cota ÷ dias do mês (28 a 31) × dias de uso. Ex.: 29/12 a 31/12 = 3 dias de 31. O campo Até sugere o último dia do mês."],["Financeiro · boletos","Aluguel do 1º boleto: 1 mês (30 dias) cheio, nunca mais que isso (ex.: 29/12 a 28/01). Novo campo “Lançar proporcional?” no aluguel e no condomínio: quem lança decide. Aluguel proporcional = aluguel ÷ 30 × dias."],["Financeiro · boletos","IPTU/TLP: cada mês da cota vale metade da cota, pelos dias reais do mês (a cota inteira quando o período cobre os 2 meses)."],["Locação · checklist","As contas do checklist usam as mesmas regras do Financeiro (condomínio e IPTU pelos dias reais do mês; proporcional do vencido em mês de 30 dias)."]]},
